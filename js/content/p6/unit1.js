@@ -42,7 +42,7 @@ const t01 = {
         art: () => numberLine(-1, 1, { step: 1, minor: 0.25, points: [{ v: -0.75, label: '−¾' }, { v: -0.5, label: '−½', color: '#e8b341' }] }) },
       { who: 'arjun', text: '3 and −3 are both 3 steps from 0. They are <b>opposites</b>. And from −18 up to 4 is 18 steps to reach 0, then 4 more: the fridge is <b>22 degrees</b> warmer.' },
       { who: 'leo', mood: 'happy', text: 'One last tip: if a point moves 2 units and nobody says which way, <b>check both ways</b>. From −1 it could land on −3 or on 1.',
-        art: () => numberLine(-4, 2, { points: [{ v: -1, label: 'start', color: '#e8b341', below: true }, { v: -3 }, { v: 1, color: '#1f7a74' }], arrows: [{ from: -1, to: -3, text: '2 left' }, { from: -1, to: 1, text: '2 right', color: '#1f7a74' }] }) },
+        art: () => numberLine(-4, 2, { points: [{ v: -1, label: 'start', color: '#e8b341', below: true }, { v: -3 }, { v: 1, color: '#1f7a74' }], arrows: [{ from: -1, to: -3, text: '2 to the left' }, { from: -1, to: 1, text: '2 to the right', color: '#1f7a74' }] }) },
     ],
   },
   keys: [

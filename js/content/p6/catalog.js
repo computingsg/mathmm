@@ -19,6 +19,7 @@ export const UNITS = [
       { id: 'p6t05', n: 5, title: 'Simple Inequalities' },
       { id: 'p6t06', n: 6, title: 'Powers' },
       { id: 'p6S2', n: 'Story', title: 'Maths Story: The Knotted Rope and the New House', feature: true },
+      { id: 'p6L5', n: 'Life', title: 'Maths in Life: Running a Tea Shop', feature: true },
     ] },
   { id: 3, part: 'A', title: 'Seeing Shapes', icon: 'geometry', color: '#7a3f7d',
     topics: [
@@ -43,6 +44,7 @@ export const UNITS = [
       { id: 'p6t17', n: 17, title: 'Work Done Together, Think Separately' },
       { id: 'p6t18', n: 18, title: 'Work Problems with Ratios' },
       { id: 'p6S3', n: 'Story', title: 'Maths Story: The Golden Rectangle Poster', feature: true },
+      { id: 'p6L6', n: 'Life', title: 'Maths in Life: Rice by the Milk Tin', feature: true },
     ] },
   { id: 6, part: 'B', title: 'Let a Part Be Unknown', icon: 'suppose', color: '#1f7a74',
     topics: [

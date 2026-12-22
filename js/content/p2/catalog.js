@@ -23,6 +23,7 @@ export const UNITS = [
       { id: 'p2t06', n: 6, title: 'Split and Make Tens' },
       { id: 'p2t07', n: 7, title: 'How Multiplication Works' },
       { id: 'p2t08', n: 8, title: 'How Division Works' },
+      { id: 'p2L6', n: 'Life', title: 'Maths in Life: Eight Animals, Seven Days', feature: true },
       { id: 'p2S1', n: 'Story', title: 'Maths Story: The Magic Square Lantern', feature: true },
       { id: 'p2L1', n: 'Life', title: 'Maths in Life: Did Uncle Really Earn 1,500 Kyats?', feature: true },
     ] },
@@ -49,6 +50,7 @@ export const UNITS = [
       { id: 'p2t18', n: 18, title: 'Climbing Stairs' },
       { id: 'p2t19', n: 19, title: 'Cutting Logs' },
       { id: 'p2S2', n: 'Story', title: 'Maths Story: Counting Oranges in 3s, 5s and 7s', feature: true },
+      { id: 'p2L7', n: 'Life', title: 'Maths in Life: What Did Everyone Order?', feature: true },
     ] },
   { id: 8, part: 'B', title: 'Draw a Diagram', icon: 'bar', color: '#1f7a74',
     topics: [

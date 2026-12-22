@@ -24,6 +24,7 @@ export const UNITS = [
       { id: 'p3t06', n: 6, title: 'Group to Multiply and Divide' },
       { id: 'p3t07', n: 7, title: 'Pick a Base Number' },
       { id: 'p3S2', n: 'Story', title: 'Maths Story: The Sudoku Corner', feature: true },
+      { id: 'p3L5', n: 'Life', title: 'Maths in Life: The Five-Day Market', feature: true },
     ] },
   { id: 4, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#c98a1b',
     topics: [
@@ -37,6 +38,7 @@ export const UNITS = [
       { id: 'p3t12', n: 12, title: 'Number Patterns' },
       { id: 'p3t13', n: 13, title: 'Number Tables and Calendars' },
       { id: 'p3L2', n: 'Life', title: 'Maths in Life: The Question You Can\'t Say No To', feature: true },
+      { id: 'p3L6', n: 'Life', title: 'Maths in Life: Will It Happen?', feature: true },
     ] },
   { id: 6, part: 'A', title: 'Maths Modelling', icon: 'model', color: '#5b8f3a',
     topics: [

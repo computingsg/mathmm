@@ -11,6 +11,7 @@ export const UNITS = [
       { id: 'p1t01', n: 1, title: 'Tens and Ones: Place Value' },
       { id: 'p1t02', n: 2, title: 'Writing Numbers' },
       { id: 'p1t03', n: 3, title: 'Reading Numbers' },
+      { id: 'p1L6', n: 'Life', title: 'Maths in Life: Two Ways to Write a Number', feature: true },
     ] },
   { id: 2, part: 'A', title: 'Sense of Size', icon: 'bar', color: '#3f7fb0',
     topics: [
@@ -30,6 +31,7 @@ export const UNITS = [
       { id: 'p1t09', n: 9, title: 'How Adding Works' },
       { id: 'p1t10', n: 10, title: 'Making Tens' },
       { id: 'p1L1', n: 'Life', title: 'Maths in Life: Why Is There No 300-Kyat Note?', feature: true },
+      { id: 'p1L5', n: 'Life', title: 'Maths in Life: Stools at the Tea Shop', feature: true },
     ] },
   { id: 5, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#c98a1b',
     topics: [
