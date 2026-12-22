@@ -39,7 +39,7 @@ export function signChart() {
     const x = 8 + (i % 2) * 196, y = 8 + Math.floor(i / 2) * 62;
     return `<rect x="${x}" y="${y}" width="188" height="54" rx="10" fill="${C.cream}" ${S}/><rect x="${x}" y="${y}" width="12" height="54" rx="5" fill="${c}" ${S}/>${T(x + 100, y + 23, d, { size: 15 })}${T(x + 100, y + 43, a, { size: 14, w: 600, fill: '#6b554b' })}`;
   }).join('');
-  return svg('0 0 400 256', g, 'Eight cards: each day of the week with its animal, and two cards for Wednesday', 'style="max-width:470px"');
+  return svg('0 0 400 256', g, 'Eight cards: each day of the week with its animal, and two cards for Wednesday', 'data-roomy style="max-width:470px"');
 }
 
 // ---- picture graph: rows [label, value]; one cup stands for `key` ----
@@ -129,5 +129,5 @@ export function measures() {
   const tin = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-16" y="-30" width="32" height="32" fill="#d9d2c4" ${S}/><ellipse cx="0" cy="-30" rx="16" ry="5" fill="#fffdf6" ${S}/></g>`;
   return svg('0 0 420 170', `<path d="M20 44 L34 136 q46 14 92 0 L140 44z" fill="${C.wood}" ${S}/><ellipse cx="80" cy="44" rx="60" ry="15" fill="#fffdf6" ${S}/><path d="M27 84 q53 16 106 0 M31 110 q49 15 98 0" fill="none" ${S}/>
     <path d="M214 84 L222 134 q26 8 52 0 L282 84z" fill="${C.red}" ${S}/><ellipse cx="248" cy="84" rx="34" ry="9" fill="#fffdf6" ${S}/>${tin(366, 134, 1)}
-    ${T(80, 164, '1 tin')}${T(248, 164, '1 pyi')}${T(366, 164, '1 milk tin')}${T(177, 100, '= 16 ×', { size: 17, fill: C.red })}${T(318, 118, '= 8 ×', { size: 17, fill: C.red })}`, 'A big basket of rice holds 16 pyi, and a pyi holds 8 milk tins', 'style="max-width:480px"');
+    ${T(80, 164, '1 tin')}${T(248, 164, '1 pyi')}${T(366, 164, '1 milk tin')}${T(177, 100, '= 16 ×', { size: 17, fill: C.red })}${T(318, 118, '= 8 ×', { size: 17, fill: C.red })}`, 'A big basket of rice holds 16 pyi, and a pyi holds 8 milk tins', 'data-roomy style="max-width:480px"');
 }

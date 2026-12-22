@@ -28,7 +28,7 @@ const L3 = {
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: 'A bag of onions weighs <b>3 viss 25 ticals</b>. How many ticals is that?', template: '{0} ticals', blanks: [{ answer: 325 }],
       hint: '1 viss is 100 ticals.', solution: ['3 × 100 = 300', '300 + 25 = <b>325</b>'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Change to ticals.', template: '0.5 viss = {0} ticals &nbsp;&nbsp; 1.75 viss = {1} ticals', blanks: [{ answer: 50 }, { answer: 175 }],
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Change to ticals.', template: '0.5 viss = {0} ticals<br>1.75 viss = {1} ticals', blanks: [{ answer: 50 }, { answer: 175 }],
       hint: 'Multiply by 100.', solution: ['0.5 × 100 = <b>50</b>', '1.75 × 100 = <b>175</b>'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'Limes cost <b>4,000 kyats</b> for 1 viss. How much do <b>25 ticals</b> cost?', template: '{0} kyats', blanks: [{ answer: 1000 }],
       hint: '25 ticals is a quarter of a viss.', solution: ['4,000 ÷ 4 = <b>1,000</b>'] },
@@ -85,7 +85,7 @@ const L4 = {
       hint: 'Add 566, 606 and 571.', solution: ['566 + 606 = 1,172', '1,172 + 571 = <b>1,743</b>'] },
     { id: 'g', level: 3, type: 'mcq', prompt: 'In August, about <b>how many times</b> as much rain falls in Yangon as in Mandalay?', art: rainTable(), options: ['2 times', '4 times', '10 times', '40 times'], answer: 1,
       hint: 'Round 571 and 133 to easy numbers.', solution: ['571 is about 560 and 133 is about 140.', '560 ÷ 140 = 4, so about <b>4 times</b>'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Yangon’s rain for the whole year is <b>2,784 mm</b>. What is the average for one month? How many months have <b>more</b> than the average?', art: rainTable(), template: 'Average: {0} mm &nbsp;&nbsp; Months above it: {1}', blanks: [{ answer: 232, label: 'Average' }, { answer: 5, size: 'sm', label: 'Months above it' }],
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Yangon’s rain for the whole year is <b>2,784 mm</b>. What is the average for one month? How many months have <b>more</b> than the average?', art: rainTable(), template: 'Average: {0} mm<br>Months above it: {1}', blanks: [{ answer: 232, label: 'Average' }, { answer: 5, size: 'sm', label: 'Months above it' }],
       hint: 'Divide by 12. Then compare every month with your answer.', solution: ['2,784 ÷ 12 = <b>232</b>', 'May, June, July, August and September are above 232, so <b>5</b> months.'] },
   ],
   adult: '<b>What it builds:</b> reading a line graph and a table, describing a trend and using an average.<br><b>Common mistakes:</b> reading the wrong line; thinking that the average is what a usual month looks like. In Yangon no month is close to it except October.<br><b>Tip:</b> put a straight-sided jar outside in the rainy season and measure the water each morning. Draw the graph together.<br><b>Where the idea comes from:</b> the numbers are averages for 1981 to 2010, rounded to whole millimetres, from the climate tables on Wikipedia, which cite the Norwegian Meteorological Institute.',

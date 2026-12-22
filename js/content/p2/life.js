@@ -44,7 +44,7 @@ const L6 = {
     { id: 'g', level: 3, type: 'mcq', prompt: 'The <b>1st</b> of the month is a <b>Monday</b>. Which day is the <b>20th</b>?', options: pick(5, 6, 0, 1), answer: 1,
       hint: 'From the 1st to the 20th is 19 days.', solution: ['19 days is 2 weeks and 5 days.', '5 days after Monday is <b>Saturday</b>.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'A month has <b>30</b> days and starts on a <b>Sunday</b>. How many Sundays does it have, and how many Tuesdays?',
-      template: 'Sundays: {0} &nbsp;&nbsp; Tuesdays: {1}', blanks: [{ answer: 5, size: 'sm', label: 'Sundays' }, { answer: 4, size: 'sm', label: 'Tuesdays' }], hint: 'Write the dates: 1, 8, 15… for Sunday and 3, 10, 17… for Tuesday.', solution: ['Sundays: 1, 8, 15, 22, 29, so <b>5</b>', 'Tuesdays: 3, 10, 17, 24, so <b>4</b>. The next one would be the 31st.'] },
+      template: 'Sundays: {0}<br>Tuesdays: {1}', blanks: [{ answer: 5, size: 'sm', label: 'Sundays' }, { answer: 4, size: 'sm', label: 'Tuesdays' }], hint: 'Write the dates: 1, 8, 15… for Sunday and 3, 10, 17… for Tuesday.', solution: ['Sundays: 1, 8, 15, 22, 29, so <b>5</b>', 'Tuesdays: 3, 10, 17, 24, so <b>4</b>. The next one would be the 31st.'] },
   ],
   adult: '<b>What it builds:</b> counting in sevens and using what is left over, which is the start of division with a remainder.<br><b>Common mistakes:</b> counting today as day 1; forgetting that Wednesday has two animals.<br><b>Tip:</b> ask your child which day a birthday falls on this year, and let them check on the calendar.<br><b>Where the idea comes from:</b> the eight signs are a living custom in Myanmar. The page uses them only as a calendar chart and says nothing about fortune or belief.',
 };
@@ -87,7 +87,7 @@ const L7 = {
       hint: 'Add 12, 8, 10 and 5. Look for tens.', solution: ['12 + 8 = 20', '20 + 10 + 5 = <b>35</b>'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'Min Thu adds a row for <b>14</b> orders of palata. How many cups must he draw?', template: '{0} cups', blanks: [{ answer: 7 }],
       hint: 'One cup stands for 2 orders.', solution: ['14 ÷ 2 = <b>7</b>'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'In another graph <b>one cup stands for 5 orders</b>. The noodle row has <b>4</b> cups. How many orders is that? How many cups must be added to show <b>35</b> orders?', template: 'Orders: {0} &nbsp;&nbsp; Cups to add: {1}', blanks: [{ answer: 20, size: 'sm', label: 'Orders' }, { answer: 3, size: 'sm', label: 'Cups to add' }],
+    { id: 'g', level: 3, type: 'blanks', prompt: 'In another graph <b>one cup stands for 5 orders</b>. The noodle row has <b>4</b> cups. How many orders is that? How many cups must be added to show <b>35</b> orders?', template: 'Orders: {0}<br>Cups to add: {1}', blanks: [{ answer: 20, size: 'sm', label: 'Orders' }, { answer: 3, size: 'sm', label: 'Cups to add' }],
       hint: 'Count in fives. How many fives are in 35?', solution: ['4 × 5 = <b>20</b>', '35 ÷ 5 = 7 cups, and 7 − 4 = <b>3</b>'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'There were <b>30</b> orders in one day. Find the missing number.', art: table(['', 'Morning', 'Afternoon'], [['Drinks', 9, 6], ['Snacks', '?', 7]]), template: '{0}', blanks: [{ answer: 8 }],
       hint: 'Add 9, 6 and 7 first.', solution: ['9 + 6 + 7 = 22', '30 − 22 = <b>8</b>'] },

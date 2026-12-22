@@ -407,7 +407,7 @@ input.blank.wide{width:12em}
 /* the home page: a wide picture above a lacquer panel */
 .home-hero{background:var(--lacquer);border-radius:18px;color:#fff3da;box-shadow:0 14px 34px rgba(70,35,15,.25);position:relative}
 .home-hero .scene{position:relative;padding:12px 12px 0}
-.home-hero .scene img{display:block;width:100%;aspect-ratio:12/5.6;object-fit:cover;object-position:50% 60%;border-radius:10px 10px 0 0;outline:2px solid var(--gold);outline-offset:-2px}
+.home-hero .scene img{display:block;width:100%;height:auto;aspect-ratio:12/5.6;object-fit:cover;object-position:50% 60%;border-radius:10px 10px 0 0;outline:2px solid var(--gold);outline-offset:-2px}
 .home-hero .panel{padding:34px clamp(18px,5vw,56px) 28px;background:var(--band) center top 10px/36px 18px repeat-x;display:grid;grid-template-columns:1fr 1.1fr;gap:10px 36px;align-items:center}
 .home-hero h1{font-size:clamp(34px,5vw,54px);margin:8px 0 8px;color:#fff6e0}
 .home-hero h1 span{color:var(--gold)}
@@ -415,7 +415,7 @@ input.blank.wide{width:12em}
 .home-hero .hero-leo{right:26px;bottom:-46px;width:17%;max-width:140px}
 .home-hero .picker{background:#2d1c18;border:1px solid #6b4a35;border-radius:12px;padding:16px;margin:0}
 .home-hero .picker label{color:#ffd77d;flex-basis:100%}
-@media (max-width:760px){.home-hero .panel{grid-template-columns:1fr}.home-hero .scene img{aspect-ratio:12/7.5}.home-hero .hero-leo{width:24%;right:14px;bottom:-30px}}
+@media (max-width:760px){.home-hero .panel{grid-template-columns:1fr}.home-hero .scene img{aspect-ratio:12/7.5;height:auto}.home-hero .hero-leo{width:24%;right:14px;bottom:-30px}}
 .h-line{display:flex;align-items:center;gap:16px;margin:44px 0 6px}
 .h-line h2{margin:0;font-size:32px}
 .h-line::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
@@ -429,7 +429,7 @@ input.blank.wide{width:12em}
 @media (max-width:860px){.parasols{grid-template-columns:repeat(3,1fr)}}
 .around{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
 .around a{display:flex;flex-direction:column;background:var(--paper);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);border-bottom:5px solid var(--lv,var(--teal))}
-.around img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.around img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .around div{padding:12px 16px 14px}.around small{font-weight:700;color:var(--lv,var(--teal));font-size:14px}
 .around h3{margin:2px 0 0;font-size:21px}
 .around a:hover h3{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
@@ -482,3 +482,5 @@ html:lang(my) .brand-text small{letter-spacing:0;text-transform:none;line-height
 html:lang(my) svg text,html.my-digits svg text{font-family:'Cabin','Noto Sans Myanmar',sans-serif}
 html.my-digits svg text{font-family:'Noto Sans Myanmar','Cabin',sans-serif}
 .lang-toggle button[lang="my"]{font-family:'Noto Sans Myanmar',var(--font);font-weight:600}
+/* the Burmese menu words are longer, so on a phone the menu takes its own line */
+@media (max-width:560px){html:lang(my) .topbar{flex-wrap:wrap;gap:4px 12px}html:lang(my) .topnav{width:100%;justify-content:space-between;align-items:center}}

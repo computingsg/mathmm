@@ -1,6 +1,7 @@
 // Burmese labels inside the drawings and tables. The art functions draw their labels in English; when the site is in
 // Burmese, app.js calls startLabels() and each label is replaced as it appears, using js/i18n/labels.js.
 // A label that comes out wider than the English one is made a little smaller, so that it still fits its place.
+// A drawing with room to spare carries data-roomy, and its labels keep their size.
 import { LABELS, labelKey } from './i18n/labels.js';
 
 const FONT = "'Noto Sans Myanmar','Cabin',sans-serif";
@@ -30,6 +31,7 @@ function translate(node) {
   node.nodeValue = my;
   if (!label) return;
   p.style.fontFamily = FONT;
+  if (label.closest('[data-roomy]')) return;
   const now = width(label);
   if (was && now > was * 1.1) {
     const scale = Math.max(SMALLEST, (was * 1.1) / now);

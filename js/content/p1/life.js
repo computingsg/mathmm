@@ -32,7 +32,7 @@ const L5 = {
     { id: 'c', level: 1, type: 'blanks', prompt: 'There are <b>9</b> cups on the tray. Aunt puts <b>4</b> more on it. How many cups are there?',
       template: '{0} cups', blanks: [{ answer: 13 }], hint: '9 needs only 1 more to make 10.', solution: ['9 + 1 = 10. There are 3 more.', '10 + 3 = <b>13</b>'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'Fill in the missing numbers to work out <b>8 + 6</b>.', art: tenStools(8, 6),
-      template: '8 + {0} = 10 &nbsp;&nbsp; 10 + {1} = 14', blanks: [{ answer: 2, size: 'sm' }, { answer: 4, size: 'sm' }], hint: 'Split 6 into two parts. One part fills the table.', solution: ['8 + <b>2</b> = 10', '6 is 2 and 4, so 10 + <b>4</b> = 14.'] },
+      template: '8 + {0} = 10<br>10 + {1} = 14', blanks: [{ answer: 2, size: 'sm' }, { answer: 4, size: 'sm' }], hint: 'Split 6 into two parts. One part fills the table.', solution: ['8 + <b>2</b> = 10', '6 is 2 and 4, so 10 + <b>4</b> = 14.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: '<b>15</b> people come for tea. <b>10</b> sit at the big table. The others sit at the small table. How many sit at the small table?',
       template: '{0} people', blanks: [{ answer: 5 }], hint: '15 is ten and how many more?', solution: ['15 − 10 = <b>5</b>'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'There are <b>16</b> cups to wash. Min Thu washes <b>9</b> of them. How many are left?',
