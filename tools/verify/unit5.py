@@ -27,7 +27,7 @@ def speed_over_1h(boat, cur, down):
     v = boat + cur if down else -(boat - cur)
     return abs(v * 1)
 res['t14/a'] = [speed_over_1h(9, 2, True), speed_over_1h(9, 2, False)]
-# b: search paddling speed p with p + 3 = 10
+# b: search rowing speed p with p + 3 = 10
 p = unique([p for p in range(1, 50) if p + 3 == 10], 't14b')
 res['t14/b'] = [p, p - 3]
 # c: simulate km by km per minute until 45 km downstream (13 + 2)
@@ -51,10 +51,10 @@ def meets_at_3h(vb):
     tm = run_until([lambda t: 60 - (12 - 3) * t, lambda t: (vb + 3) * t], lambda a, b: b >= a, tmax=20)
     return tm == 3
 res['t14/h'] = [unique([vb for vb in range(4, 40) if meets_at_3h(vb)], 't14h')]
-# i: metres and minutes; current +x. Bottle and Su Su start at 0.
+# i: metres and minutes; current +x. Hat and Su Su start at 0.
 pad, cur = 6000 // 60, 3000 // 60          # m per minute
-chenda_at_10 = -(pad - cur) * 10; bottle_at_10 = cur * 10
-tt = run_until([lambda t: chenda_at_10 + (pad + cur) * t, lambda t: bottle_at_10 + cur * t], lambda n, b: n >= b, dt=Fr(1, 10))
+susu_at_10 = -(pad - cur) * 10; hat_at_10 = cur * 10
+tt = run_until([lambda t: susu_at_10 + (pad + cur) * t, lambda t: hat_at_10 + cur * t], lambda n, b: n >= b, dt=Fr(1, 10))
 res['t14/i'] = [tt]
 
 # ---------------- t15: trains; front position f, tail = f - length ----------------
@@ -101,7 +101,7 @@ print(f'{len(stored)} questions, {bad} mismatches, {len(missing)} unverified')
 # ---------------- explore numbers ----------------
 ex = []
 ex.append(('t14 down/up times 1 h, 2 h', [run_until([lambda t: 8 * t], lambda x: x >= 8), run_until([lambda t: 4 * t], lambda x: x >= 8)], [1, 2]))
-ex.append(('t14 coach boat 11/7 -> boat, current', list(unique([(b, c) for b in range(1, 30) for c in range(1, 30) if b + c == 11 and b - c == 7], 'ex')), [9, 2]))
+ex.append(("t14 uncle's boat 11/7 -> boat, current", list(unique([(b, c) for b in range(1, 30) for c in range(1, 30) if b + c == 11 and b - c == 7], 'ex')), [9, 2]))
 ex.append(('t15 cross 160+140 at 20', [run_until([lambda t: 20 * t], lambda f: f - 140 >= 160)], [15]))
 ex.append(('t15 lamp post 140 at 20', [run_until([lambda t: 20 * t], lambda f: f - 140 >= 0)], [7]))
 # table rows: (time, front from bridge start, tail) -> front 20t, tail 20t-140

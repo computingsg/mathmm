@@ -50,14 +50,14 @@ const t16 = {
   intro: 'In a number pattern, look at how each number <b>changes</b> to the next one. Does it go up by the same amount each time? Down? Does the jump get bigger? Write the jumps between the numbers, and the rule will pop out.',
   skills: ['Find the jump', 'Jumps that grow', 'Two patterns mixed together'],
   explore: {
-    setup: 'Saw Htoo visits Mandalay and walks along a row of old shophouses. The door numbers on his side go <b>1, 4, 7, 10, …</b> What is the number on the <b>next</b> door?',
-    art: () => svg('0 0 330 70', [1, 4, 7, 10].map((n, i) => `<rect x="${10 + i * 64}" y="12" width="48" height="40" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(34 + i * 64, 40, n, { size: 20, font: 'Baloo 2, sans-serif' })).join('') + `<rect x="266" y="12" width="48" height="40" rx="6" fill="#fff4d1" stroke="#cf3f2e" stroke-width="2" stroke-dasharray="5 4"/>` + T(290, 40, '?', { size: 20, fill: '#cf3f2e' }), 'Door numbers 1, 4, 7, 10 and a missing next number', 'style="max-width:340px"'),
+    setup: 'Saw Htoo is staying with Nang Kham\'s family near Inle Lake. The <b>five-day market</b> moves from village to village and then comes back. This month it is in Nyaungshwe on the <b>3rd, 8th, 13th and 18th</b>. On which day is the <b>next</b> market in Nyaungshwe?',
+    art: () => svg('0 0 330 70', [3, 8, 13, 18].map((n, i) => `<rect x="${10 + i * 64}" y="12" width="48" height="40" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(34 + i * 64, 40, n, { size: 20, font: 'Baloo 2, sans-serif' })).join('') + `<rect x="266" y="12" width="48" height="40" rx="6" fill="#fff4d1" stroke="#cf3f2e" stroke-width="2" stroke-dasharray="5 4"/>` + T(290, 40, '?', { size: 20, fill: '#cf3f2e' }), 'Market days 3, 8, 13, 18 and a missing next number', 'style="max-width:340px"'),
     steps: [
-      { who: 'arjun', mood: 'think', text: '1, 4, 7, 10… they skip some numbers.' },
-      { who: 'leo', mood: 'teach', text: 'Find the <b>jump</b> between neighbours: 1 to 4 is +3. 4 to 7 is +3. 7 to 10 is +3.' },
-      { who: 'chloe', text: 'The jump is always <b>+3</b>. So the next door is 10 + 3 = <b>13</b>.' },
-      { who: 'leo', mood: 'teach', text: 'Then 16, 19, 22… Once you know the rule, you can keep going for ever.' },
-      { who: 'arjun', mood: 'happy', text: 'I\'ll check on the way home!' },
+      { who: 'arjun', mood: 'think', text: '3, 8, 13, 18… they skip some days.' },
+      { who: 'leo', mood: 'teach', text: 'Find the <b>jump</b> between neighbours: 3 to 8 is +5. 8 to 13 is +5. 13 to 18 is +5.' },
+      { who: 'aisyah', text: 'The jump is always <b>+5</b>. So the next market day is 18 + 5 = <b>23</b>: the 23rd.' },
+      { who: 'leo', mood: 'teach', text: 'And the one after that is 23 + 5 = 28. Once you know the rule, you can keep going.' },
+      { who: 'arjun', mood: 'happy', text: 'Then I\'ll get up early on the 23rd!' },
     ],
   },
   keys: [
@@ -67,11 +67,11 @@ const t16 = {
     { title: 'Mixed patterns', text: 'Sometimes two patterns take turns: 1, 10, 2, 20, 3, 30 …' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'What comes next? <b>5, 10, 15, 20, ?</b>', template: '{0}', blanks: [{ answer: 25 }],
+    { id: 'a', level: 1, type: 'blanks', prompt: 'At the tea shop, each plate holds 5 samusas. Min Thu counts them plate by plate. What comes next? <b>5, 10, 15, 20, ?</b>', template: '{0}', blanks: [{ answer: 25 }],
       hint: 'Count in fives.', solution: ['The jump is +5.', '20 + 5 = <b>25</b>.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'What comes next? <b>30, 27, 24, 21, ?</b>', template: '{0}', blanks: [{ answer: 18 }],
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Auntie has 30 mangoes in her basket. Each customer buys 3. She counts how many are left. What comes next? <b>30, 27, 24, 21, ?</b>', template: '{0}', blanks: [{ answer: 18 }],
       hint: 'Is it going up or down? By how much?', solution: ['The jump is −3.', '21 − 3 = <b>18</b>.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Fill in the missing number: <b>2, 4, 6, 8, ?, 12</b>', template: '{0}', blanks: [{ answer: 10 }],
+    { id: 'c', level: 1, type: 'blanks', prompt: '<i>Mont lin maya</i> rice cakes are sold in pairs. Thiri counts them pair by pair. Fill in the missing number: <b>2, 4, 6, 8, ?, 12</b>', template: '{0}', blanks: [{ answer: 10 }],
       hint: 'Count in twos.', solution: ['The jump is +2: 8 + 2 = <b>10</b>, and 10 + 2 = 12 ✓.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'What comes next? <b>1, 2, 4, 7, 11, ?</b>', template: '{0}', blanks: [{ answer: 16 }],
       hint: 'Write the jumps: +1, +2, +3, …', solution: ['The jumps are +1, +2, +3, +4, so the next jump is +5.', '11 + 5 = <b>16</b>.'] },
@@ -86,7 +86,7 @@ const t16 = {
     { id: 'i', level: 3, type: 'blanks', prompt: 'What are the next two numbers? <b>2, 5, 3, 6, 4, 7, ?, ?</b>', template: '{0}, {1}', blanks: [{ answer: 5 }, { answer: 8 }],
       hint: 'Jumps: +3, −2, +3, −2 …', solution: ['The jumps take turns: +3, −2, +3, −2, +3.', '7 − 2 = <b>5</b>, then 5 + 3 = <b>8</b>.'] },
   ],
-  adult: '<b>Syllabus link:</b> Within the MoEYS Grade 1 curriculum (Number: whole numbers to 100; Patterns: counting on and back). Skip counting in 2s, 3s, 5s and 10s is Grade 2 in Myanmar. Growing jumps, doubling and mixed patterns are enrichment.<br><b>Common mistakes:</b> looking only at the last two numbers; missing that two patterns take turns.<br><b>Tip:</b> always write the jumps under the numbers; spot patterns on house numbers along your street, on calendars and on bus stops.',
+  adult: '<b>What it builds:</b> looking for the rule in a list of numbers and using it to say what comes next.<br><b>Common mistakes:</b> looking only at the last two numbers; not noticing that two patterns take turns.<br><b>Tip:</b> write the jumps under the numbers every time. Circle every market day, or every Sunday, on a wall calendar and read the pattern aloud.',
 };
 
 // ---------- t17 · Shape patterns ----------
@@ -96,7 +96,7 @@ const t17 = {
   intro: 'A <b>repeating</b> pattern has a part that repeats again and again, like ○ △ ○ △. Find the part that repeats, and you can say what comes at <b>any</b> place. A <b>growing</b> pattern gets bigger each step; count how much is added each time.',
   skills: ['Find the repeating part', 'What is in the 10th place?', 'Growing patterns'],
   explore: {
-    setup: 'Thiri makes a bead bracelet for Thingyan, to give to her grandmother: red, blue, blue, red, blue, blue, … What colour is the <b>10th</b> bead?',
+    setup: 'At Thadingyut, children thank their elders and bring them small gifts. Thiri threads a bead bracelet for her grandmother: red, blue, blue, red, blue, blue, … What colour is the <b>10th</b> bead?',
     art: () => tokens('ccccccccc?', { colors: ['#cf3f2e', '#3f7fb0', '#3f7fb0', '#cf3f2e', '#3f7fb0', '#3f7fb0', '#cf3f2e', '#3f7fb0', '#3f7fb0'], label: 'Beads: red, blue, blue, red, blue, blue, red, blue, blue, then a missing 10th bead' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'I could keep drawing beads until I get to 10…' },
@@ -115,24 +115,24 @@ const t17 = {
   practice: [
     { id: 'a', level: 1, type: 'mcq', prompt: 'What comes next?', art: tokens('ctctc?'), options: ['circle', 'triangle', 'square'], answer: 1,
       hint: 'Circle, triangle, circle, triangle …', solution: ['The pattern is circle, triangle, again and again.', 'Next is a <b>triangle</b>.'] },
-    { id: 'b', level: 1, type: 'mcq', prompt: 'What comes next?', art: tokens('ccsccsc?'), options: ['circle', 'square', 'triangle'], answer: 0,
+    { id: 'b', level: 1, type: 'mcq', prompt: 'Thiri paints shapes round the edge of a lacquer bowl. What comes next?', art: tokens('ccsccsc?'), options: ['circle', 'square', 'triangle'], answer: 0,
       hint: 'The repeating part is circle, circle, square.', solution: ['Circle, circle, square repeats. After one circle comes another circle.', 'Next is a <b>circle</b>.'] },
-    { id: 'c', level: 1, type: 'mcq', prompt: 'What comes next?', art: tokens('shtshts?'), options: ['square', 'heart', 'triangle'], answer: 1,
+    { id: 'c', level: 1, type: 'mcq', prompt: 'Nang Kham sews shapes along the strap of a Shan bag. What comes next?', art: tokens('shtshts?'), options: ['square', 'heart', 'triangle'], answer: 1,
       hint: 'Square, heart, triangle, then again.', solution: ['The unit is square, heart, triangle.', 'After the square comes the <b>heart</b>.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'Min Thu makes squares from matchsticks in a row. 1 square uses 4 sticks, 2 squares use 7, 3 squares use 10. How many sticks for <b>4</b> squares?',
       art: matchSquares([1, 2, 3], { label: 'Matchstick squares in a row: 1 square, 2 squares, 3 squares' }),
       template: '{0} sticks', blanks: [{ answer: 13 }], hint: 'Each new square adds 3 sticks.', solution: ['4, 7, 10 … each step adds 3.', '10 + 3 = <b>13</b> sticks.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Dots make triangles: 1, 3, 6, … How many dots in the <b>next</b> triangle?',
-      art: dotTriangles([1, 2, 3], { label: 'Triangles of dots: 1 dot, 3 dots, 6 dots' }),
-      template: '{0} dots', blanks: [{ answer: 10 }], hint: 'Each new triangle adds a longer row.', solution: ['1, 1 + 2 = 3, 3 + 3 = 6. Next we add a row of 4.', '6 + 4 = <b>10</b> dots.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'In Bagan, Zaw Zaw hangs coloured lights on his family\'s shophouse for the Water Festival. They go green, green, red, green, green, red, … How many <b>red</b> lights are there in the first <b>12</b> lights?',
-      template: '{0} red lights', blanks: [{ answer: 4 }], hint: 'Each group of 3 has 1 red light.', solution: ['12 lights make 4 groups of 3.', 'Each group has 1 red light: <b>4</b> red lights.'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Khin Khin lays small red seeds in triangles: 1, 3, 6, … How many seeds are in the <b>next</b> triangle?',
+      art: dotTriangles([1, 2, 3], { label: 'Triangles of red seeds: 1 seed, 3 seeds, 6 seeds' }),
+      template: '{0} seeds', blanks: [{ answer: 10 }], hint: 'Each new triangle adds a longer row.', solution: ['1, 1 + 2 = 3, 3 + 3 = 6. Next we add a row of 4.', '6 + 4 = <b>10</b> seeds.'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'For Thadingyut, Zaw Zaw hangs a row of paper lanterns along the front of his family\'s house in Bago. They go green, green, red, green, green, red, … How many <b>red</b> lanterns are there in the first <b>12</b>?',
+      template: '{0} red lanterns', blanks: [{ answer: 4 }], hint: 'Each group of 3 has 1 red lantern.', solution: ['12 lanterns make 4 groups of 3.', 'Each group has 1 red lantern: <b>4</b> red lanterns.'] },
     { id: 'g', level: 3, type: 'mcq', prompt: 'The letters go A, B, C, A, B, C, … What is the <b>20th</b> letter?', options: ['A', 'B', 'C'], answer: 1,
       hint: 'Groups of 3: the 18th letter ends the 6th group.', solution: ['3, 6, 9, 12, 15, 18 are all C.', 'The 19th is A and the 20th is <b>B</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Nang Kham builds a staircase pattern: step 1 uses 1 block, step 2 uses 3 blocks, step 3 uses 6 blocks, step 4 uses 10 blocks. How many blocks for <b>step 5</b>?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Nang Kham builds bigger and bigger staircases from wooden blocks. The 1st uses 1 block, the 2nd uses 3 blocks, the 3rd uses 6 blocks and the 4th uses 10 blocks. How many blocks does the <b>5th</b> staircase use?',
       template: '{0} blocks', blanks: [{ answer: 15 }], hint: 'The jumps are +2, +3, +4, …', solution: ['1, 3, 6, 10: the jumps are +2, +3, +4. Next jump: +5.', '10 + 5 = <b>15</b> blocks.'] },
   ],
-  adult: '<b>Syllabus link:</b> Within the MoEYS Grade 1 curriculum (Patterns: repeating patterns; Geometry: 2D shapes). Completing patterns by shape, size and colour fits Grade 1; finding the n-th term and growing patterns are enrichment.<br><b>Common mistakes:</b> choosing a repeating unit that is too short (red-blue instead of red-blue-blue); counting the groups wrongly.<br><b>Tip:</b> thread beads or line up bottle tops in a pattern and ask "what will the 15th one be?" before checking.',
+  adult: '<b>What it builds:</b> finding the part that repeats, and using it to say what comes at a place far along.<br><b>Common mistakes:</b> choosing a repeating part that is too short (red-blue instead of red-blue-blue); counting the groups wrongly.<br><b>Tip:</b> lay tamarind seeds, buttons and bottle tops in a pattern and ask "What will the 15th one be?" before checking. The patterns on longyis and Shan bags are good to talk about too.',
 };
 
 // ---------- t18 · Missing digits in + and − ----------
@@ -142,14 +142,14 @@ const t18 = {
   intro: 'Some digits in a column sum are hidden. Start with the <b>ones</b> column: what digit makes it work? Then do the <b>tens</b>. Watch out for <b>carrying</b> (when the ones make 10 or more) and <b>borrowing</b> (when you subtract a bigger ones digit). Always check by working out the whole sum.',
   skills: ['Ones column first', 'Carry and borrow', 'Check the whole sum'],
   explore: {
-    setup: 'Thiri spilled green pandan jam on her homework. She wipes it up and does not give up. Two digits are hidden: <b>3A + B4 = 59</b>. What are A and B?',
+    setup: 'Thiri does her homework at a tea-shop table and spills a little milk tea on it. She wipes it up and does not give up. Two digits are hidden: <b>3A + B4 = 59</b>. What are A and B?',
     art: () => column(['3A', 'B4', '59'], '+', { label: 'Column addition: 3 A plus B 4 equals 59' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Two hidden digits! Where do I start?' },
       { who: 'leo', mood: 'teach', text: 'Start with the <b>ones</b> column: A + 4 = 9. So A = <b>5</b>.' },
       { who: 'arjun', text: 'No carrying, because 9 is less than 10. Tens column: 3 + B = 5, so B = <b>2</b>.' },
       { who: 'leo', mood: 'teach', text: 'Check the whole sum: 35 + 24 = 59 ✓.' },
-      { who: 'chloe', mood: 'happy', text: 'Ones first, then tens, then check. Pandan jam can\'t stop me!' },
+      { who: 'chloe', mood: 'happy', text: 'Ones first, then tens, then check. A little milk tea can\'t stop me!' },
     ],
   },
   keys: [
@@ -176,7 +176,7 @@ const t18 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'Find A: <b>A5 + 5A = 99</b>.', art: column(['A5', '5A', '99'], '+', { label: 'A 5 plus 5 A equals 99' }),
       template: 'A = {0}', blanks: [{ answer: 4 }], hint: 'Ones: 5 + A = 9.', solution: ['Ones: 5 + A = 9, so A = 4. Tens: 4 + 5 = 9 ✓.', 'A = <b>4</b>: 45 + 54 = 99.'] },
   ],
-  adult: '<b>Syllabus link:</b> Beyond the MoEYS Grade 1 content: Grade 1 adds within 20; 2-digit column addition and subtraction with carrying is Grade 2 in Myanmar. Missing-digit puzzles are enrichment that deepen place value.<br><b>Common mistakes:</b> starting at the tens column; forgetting the carried or borrowed ten.<br><b>Tip:</b> after solving, cover a different digit and ask your child to make a new puzzle for you.',
+  adult: '<b>What it builds:</b> understanding place value in column adding and taking away, and testing an idea by checking it.<br><b>Common mistakes:</b> starting with the tens column; forgetting the ten that was carried or borrowed.<br><b>Tip:</b> after solving one, cover a different digit with a tamarind seed and ask your child to find it. Then let your child hide a digit for you.',
 };
 
 export default { p1t16: t16, p1t17: t17, p1t18: t18 };

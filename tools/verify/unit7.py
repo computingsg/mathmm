@@ -15,7 +15,7 @@ def unique(cands, name):
     return cands[0]
 
 def half(x):
-    """exact half; None if it is not a whole number (cannot split items/dollars in half)"""
+    """exact half; None if it is not a whole number (cannot split items/kyats in half)"""
     return x // 2 if x % 2 == 0 else None
 
 res = {}
@@ -32,7 +32,7 @@ def double_swap(w, c):   # W doubles C, then C doubles W
     if w > c: return None
     c, w = c - w, 2 * w
     return w, c
-ex = unique([(w, 40 - w) for w in range(0, 41) if double_swap(w, 40 - w) == (20, 20)], 'stickers')
+ex = unique([(w, 40 - w) for w in range(0, 41) if double_swap(w, 40 - w) == (20, 20)], 'rubber bands')
 assert ex == (25, 15), ex
 print('explore: Saw Htoo 12,000 kyats, Min Thu 25, Thiri 15  OK')
 
@@ -45,7 +45,7 @@ res['t20/a'] = [unique([m for m in range(1, 200000) if qa(m) == 15000], 'a')]
 # ---------- b: x3, -7, /4 gives 5 ----------
 res['t20/b'] = [unique([x for x in range(-100, 1000) if Fr(3 * x - 7, 4) == 5], 'b')]
 
-# ---------- c: add 8, half eaten, 14 left; MCQ of workings ----------
+# ---------- c: add 8, sell half, 14 left; MCQ of workings ----------
 def qc(x):
     t = x + 8
     return t - t / 2
@@ -77,7 +77,7 @@ c = [(d, f, 75 - d - f) for d in range(76) for f in range(76 - d)
      if qe(d, f, 75 - d - f) == (25, 25, 25)]
 res['t20/e'] = list(unique(c, 'e'))
 
-# ---------- f: dispensers (allow halves of a litre in the search) ----------
+# ---------- f: coolers (allow halves of a litre in the search) ----------
 def qf(a, b):
     p = a / 2
     a, b = a - p, b + p
@@ -86,7 +86,7 @@ def qf(a, b):
 c = [(a, 30 - a) for a in [Fr(k, 2) for k in range(0, 61)] if qf(a, 30 - a) == (15, 15)]
 res['t20/f'] = list(unique(c, 'f'))
 
-# ---------- g: Mei Ling & Kumar doubling, Kumar 8 more at the end ----------
+# ---------- g: Su Su & Lian doubling, Lian 8 more at the end ----------
 def qg(m, k):
     if k > m: return None
     m, k = m - k, 2 * k
@@ -96,7 +96,7 @@ def qg(m, k):
 c = [(m, 48 - m) for m in range(49) if (r := qg(m, 48 - m)) and r[1] - r[0] == 8]
 res['t20/g'] = list(unique(c, 'g'))
 
-# ---------- h: three-player doubling game ----------
+# ---------- h: three-player doubling (chinlone rounds) ----------
 def lose(t, i):
     t = list(t)
     for j in range(3):
@@ -111,7 +111,7 @@ def qh(t):
 c = [(h, j, 72 - h - j) for h in range(73) for j in range(73 - h) if qh((h, j, 72 - h - j)) == (24, 24, 24)]
 res['t20/h'] = list(unique(c, 'h'))
 
-# ---------- i: guppy tanks ----------
+# ---------- i: fish tanks ----------
 def qi(a, b, cc):
     if a < 12: return None
     a, b = a - 12, b + 12

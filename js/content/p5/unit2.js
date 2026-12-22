@@ -34,15 +34,15 @@ const t02 = {
   intro: 'When things can be arranged in equal rows with nothing left over, factors are at work. Learn to find <b>every</b> factor of a number, quickly and without missing any.',
   skills: ['Factors', 'Multiples', 'Factor pairs'],
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#dff3ff"/>
-    ${A.cloud(250, 18, .6)}${A.shophouse(14, 30, 70, 130, '#ffe3b3', 6)}
+    ${A.cloud(6, 4, .5)}${A.stiltHouse(16, 164, .88)}
     <path d="M0 150 h360 v50 a20 20 0 0 1 -20 20 h-320 a20 20 0 0 1 -20 -20z" fill="#bfe8c9"/>
     <rect x="132" y="66" width="214" height="146" rx="14" fill="#fff8ea" stroke="${INK}" stroke-width="2.5"/>
     ${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => pot(166 + c * 48, 98 + r * 40, ['#5b8f3a', '#2fa35b', '#58c97c'][r])).join('')).join('')}
     <rect x="150" y="16" width="190" height="36" rx="18" fill="#1f7a74"/>
     ${T(245, 40, 0, '3 rows of 4 = 12', { size: 18, fill: '#fff', font: 'Baloo 2, sans-serif' })}
-    ${kid('arjun', { x: 70, y: 96, s: .8, pose: 'wave' })}`, 'Saw Htoo beside 12 potted plants arranged in 3 rows of 4 at a rooftop garden'),
+    ${kid('arjun', { x: 70, y: 96, s: .8, pose: 'wave' })}`, 'Saw Htoo beside 12 potted plants in 3 rows of 4, in the yard of a house on posts'),
   explore: {
-    setup: 'It\'s the school\'s Independence Day concert! Teacher Khin Khin needs <b>36 chairs</b> in the school hall for the parents watching the dances. She wants <b>equal rows</b>, with no chair left over.',
+    setup: 'Today old pupils are coming back to school to pay respect to their retired teachers. Teacher Khin Khin needs <b>36 chairs</b> in the school hall for the guests. She wants <b>equal rows</b>, with no chair left over.',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
       ${[0, 1, 2, 3].map(r => [0, 1, 2, 3, 4, 5, 6, 7, 8].map(c => chair(60 + c * 30, 40 + r * 34, ['#cf3f2e', '#3f7fb0', '#e8b341', '#5b8f3a'][r])).join('')).join('')}
       ${kid('chloe', { x: 90, y: 190, s: .7, pose: 'think', mood: 'think' })}${leo({ x: 240, y: 196, s: .66, pose: 'point' })}`, 'Thiri and Shwe Zee with 36 chairs in 4 rows of 9'),
@@ -69,7 +69,7 @@ const t02 = {
       options: ['48 is a multiple of 6 and of 8', '8 is a multiple of 48', '6 and 8 are factors of 48', '48 is a factor of 6'], answer: [0, 2],
       hint: 'In a multiplication, the two numbers being multiplied are factors of the answer, and the answer is a multiple of each of them.',
       solution: ['48 ÷ 6 = 8 and 48 ÷ 8 = 6 with no remainder, so 48 is a multiple of 6 and of 8 ✓, and 6 and 8 are factors of 48 ✓.', '8 is a <b>factor</b> of 48, not a multiple of it ✗. 48 is a <b>multiple</b> of 6, not a factor of it ✗.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Auntie Mya has <b>40 rice cake</b> (little rice cakes) to arrange in a rectangle on a tray. Complete the factor pairs of 40.',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Auntie Mya has fried <b>40 samusas</b> for the tea shop. She sets them out in equal rows on a big tray. Complete the factor pairs of 40.',
       template: '40 = 1 × 40 = 2 × {0} = {1} × 10 = 5 × {2}<br>So 40 has {3} factors.',
       blanks: [{ answer: 20, size: 'sm' }, { answer: 4, size: 'sm' }, { answer: 8, size: 'sm' }, { answer: 8, size: 'sm', label: 'number of factors' }],
       hint: 'Divide 40 by 2, then find what times 10 makes 40, then divide 40 by 5. Count every number in the pairs.',
@@ -78,7 +78,7 @@ const t02 = {
       options: ['The smallest multiple of a number is the number itself.', 'Every factor of a number is smaller than the number.', '1 is a factor of every whole number.', 'A bigger number always has more factors than a smaller number.'], answer: [0, 2],
       hint: 'Is a number a factor of itself? Compare how many factors 20 and 23 have.',
       solution: ['The multiples of 7 are 7, 14, 21, …, so the smallest is 7 itself ✓.', 'Every number is a factor of itself (7 ÷ 7 = 1), so a factor is not always smaller ✗.', 'Any whole number ÷ 1 has no remainder ✓.', '20 has 6 factors (1, 2, 4, 5, 10, 20), but 23 has only 2 (1, 23) ✗.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'For the Independence Day dance, the Grade 5 pupils can stand in rows of <b>6</b> or in rows of <b>8</b> with nobody left over. There are more than 30 but fewer than 60 dancers. How many dancers are there?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'A Thingyan <i>yein</i> is a dance where everybody moves together in neat rows. Nilar\'s dance group can stand in rows of <b>6</b> or in rows of <b>8</b> with nobody left over. There are more than 30 but fewer than 60 dancers. How many dancers are there?',
       template: '{0} dancers', blanks: [{ answer: 48 }],
       hint: 'The number must be a multiple of 6 <b>and</b> a multiple of 8. List the multiples of 8 between 30 and 60 and test each one.',
       solution: ['Multiples of 8 between 30 and 60: 32, 40, 48, 56.', 'Which of these is also a multiple of 6? 32 ÷ 6, 40 ÷ 6 and 56 ÷ 6 leave remainders, but 48 ÷ 6 = 8.', 'There are <b>48</b> dancers.'] },
@@ -90,10 +90,10 @@ const t02 = {
       template: 'Number of factors = {0} &nbsp; Biggest factor smaller than N = {1}', blanks: [{ answer: 8, label: 'number of factors' }, { answer: 35, label: 'biggest factor smaller than N' }],
       hint: '2, 5 and 7 are factors, but so are products of them, like 2 × 5. Don\'t forget 1 and N itself. N = 70.',
       solution: ['N = 2 × 5 × 7 = 70.', 'Factors: 1; 2, 5, 7; 2 × 5 = 10, 2 × 7 = 14, 5 × 7 = 35; 2 × 5 × 7 = 70.', 'That is <b>8</b> factors. The biggest one smaller than 70 is <b>35</b> (70 ÷ 2).'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'Daw Mya packs <b>60 num kom</b> (sticky-rice cakes) into boxes for a clean-up day in her borey (housing estate). Every box must have the same number of cakes, with none left over. She wants <b>more than 1 box</b> and <b>more than 1 cake in each box</b>. How many different ways can she pack them?',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'The whole village is mending the footbridge today. Daw Mya has steamed <b>60 <i>phet htoke</i></b> (sticky-rice cakes in banana leaf) for the helpers and packs them into baskets. Every basket must have the same number of cakes, with none left over. She wants <b>more than 1 basket</b> and <b>more than 1 cake in each basket</b>. How many different ways can she pack them?',
       template: '{0} ways', blanks: [{ answer: 10 }],
-      hint: 'The number of cakes in a box must be a factor of 60. List all the factors of 60, then cross out the ones that break the rules.',
-      solution: ['Factor pairs of 60: 1 × 60, 2 × 30, 3 × 20, 4 × 15, 5 × 12, 6 × 10. So 60 has 12 factors.', '1 cake per box (60 boxes) and 60 cakes in 1 box are not allowed.', '12 − 2 = <b>10</b> ways (2, 3, 4, 5, 6, 10, 12, 15, 20 or 30 cakes per box).'] },
+      hint: 'The number of cakes in a basket must be a factor of 60. List all the factors of 60, then cross out the ones that break the rules.',
+      solution: ['Factor pairs of 60: 1 × 60, 2 × 30, 3 × 20, 4 × 15, 5 × 12, 6 × 10. So 60 has 12 factors.', '1 cake per basket (60 baskets) and 60 cakes in 1 basket are not allowed.', '12 − 2 = <b>10</b> ways (2, 3, 4, 5, 6, 10, 12, 15, 20 or 30 cakes per basket).'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'How many whole numbers from 1 to 50 have an <b>odd</b> number of factors?',
       template: '{0} numbers', blanks: [{ answer: 7 }],
       hint: 'Factors come in pairs. When can a number have one factor without a partner? Think about 6 × 6 = 36.',
@@ -103,7 +103,7 @@ const t02 = {
       hint: 'A number with exactly 3 factors must be a square number (why?). Which square numbers have only 3 factors?',
       solution: ['Exactly 3 factors is an odd number of factors, so the number must be a square.', 'A square like 36 has many factors, but the square of a <b>prime</b> has only three: 25 has 1, 5, 25 and 49 has 1, 7, 49.', 'Odd 2-digit squares of primes: 25 and 49. Greater than 30: House No. <b>49</b>.'] },
   ],
-  adult: '<b>MoEYS link:</b> builds on multiplication and division facts (MoEYS Grades 2–4); factors are first met in <b>Grade 3</b>, and common factors and multiples follow in <b>Grade 6</b> (Number), so this topic is partly <b>Enrichment</b> beyond the MoEYS Grade 5 content. Questions f, h and i (counting factors from a product, and square numbers having an odd number of factors) are <b>enrichment</b>.<br><b>Common mistakes:</b> saying "4 is a factor" without saying of what; missing a factor because the search was not done in order; forgetting 1 and the number itself; thinking bigger numbers have more factors.<br><b>Tip:</b> the "stop when the pairs meet" rule means you only need to test divisors up to about the square root of the number. For 36, test up to 6.',
+  adult: '<b>What it builds:</b> finding every factor of a number in an orderly way, and telling factors from multiples. Questions f, h and i are extra challenges.<br><b>Common mistakes:</b> saying "4 is a factor" without saying of what; missing a factor because the search was not done in order; forgetting 1 and the number itself; thinking bigger numbers have more factors.<br><b>Tip:</b> give your child 24 or 36 dried beans or tamarind seeds and ask for every rectangle they can make. Then ask when it is safe to stop looking: for 36, trying 1 to 6 is enough, because after 6 × 6 the pairs repeat.',
 };
 
 
@@ -145,13 +145,13 @@ const t03 = {
     ${T(180, 35, 0, 'Line 10 · every 12 min', { size: 13, fill: '#e8b341' })}${T(180, 53, 0, 'Line 63 · every 15 min', { size: 13, fill: '#c9b8ff' })}
     <g transform="translate(40 78)"><rect width="128" height="62" rx="12" fill="#5b8f3a" stroke="${INK}" stroke-width="2.5"/><rect x="10" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="42" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="74" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="104" y="10" width="18" height="34" rx="4" fill="#cfefff"/><circle cx="28" cy="64" r="10" fill="${INK}"/><circle cx="100" cy="64" r="10" fill="${INK}"/>${T(56, 52, 0, '10', { size: 16, fill: '#fff' })}</g>
     <g transform="translate(196 78)"><rect width="128" height="62" rx="12" fill="#7a3f7d" stroke="${INK}" stroke-width="2.5"/><rect x="10" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="42" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="74" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="104" y="10" width="18" height="34" rx="4" fill="#cfefff"/><circle cx="28" cy="64" r="10" fill="${INK}"/><circle cx="100" cy="64" r="10" fill="${INK}"/>${T(56, 52, 0, '63', { size: 16, fill: '#fff' })}</g>
-    ${T(180, 188, 0, 'Together again in … minutes?', { size: 16, font: 'Baloo 2, sans-serif' })}`, 'Two buses at a bus terminal with different departure intervals'),
+    ${T(180, 188, 0, 'Together again in … minutes?', { size: 16, font: 'Baloo 2, sans-serif' })}`, 'Two city buses at a Yangon bus terminal that leave at different intervals'),
   explore: {
-    setup: 'At the community centre\'s cloth-painting class, Daw Fatima has a piece of cloth <b>42 cm</b> long and <b>30 cm</b> wide. She wants to cut it into <b>squares that are as big as possible</b>, all the same size, with no cloth wasted.',
+    setup: 'Nang Kham\'s aunt weaves cloth beside Inle Lake. She has a spare piece <b>42 cm</b> long and <b>30 cm</b> wide, and she wants to sew little purses from it. She will cut it into <b>squares that are as big as possible</b>, all the same size, with no cloth wasted.',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0f5"/>
       <g transform="translate(44 44)">${(() => { let g = ''; const k = 6; g += `<rect width="${42 * k}" height="${30 * k}" fill="#e8b341" stroke="${INK}" stroke-width="3"/>`; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) if ((i + j) % 2 === 0) g += `<rect x="${i * 36}" y="${j * 36}" width="36" height="36" fill="#ff8a7a" opacity=".55"/>`; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) g += `<circle cx="${i * 36 + 18}" cy="${j * 36 + 18}" r="7" fill="none" stroke="#7a3f7d" stroke-width="2"/>`; return g; })()}</g>
       ${T(170, 32, 0, '42 cm × 30 cm cloth', { size: 16, font: 'Baloo 2, sans-serif' })}
-      ${kid('aisyah', { x: 110, y: 238, s: .44, pose: 'wave' })}${kid('weiming', { x: 230, y: 238, s: .44, pose: 'think', mood: 'think' })}`, 'A 42 cm by 30 cm piece of cloth with a pattern of squares'),
+      ${kid('aisyah', { x: 110, y: 238, s: .44, pose: 'wave' })}${kid('weiming', { x: 230, y: 238, s: .44, pose: 'think', mood: 'think' })}`, 'Nang Kham and Min Thu with a 42 cm by 30 cm piece of cloth marked in squares'),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'The side of each square must fit <b>exactly</b> into 42 cm <b>and</b> into 30 cm. So it must be a factor of both numbers: a <b>common factor</b>.' },
       { who: 'weiming', text: 'Factors of 42: <b>1, 2, 3, 6</b>, 7, 14, 21, 42.<br>Factors of 30: <b>1, 2, 3</b>, 5, <b>6</b>, 10, 15, 30.<br>The common factors are 1, 2, 3 and 6. The biggest is <b>6</b>.' },
@@ -172,27 +172,27 @@ const t03 = {
       template: 'HCF = {0} &nbsp; LCM = {1}', blanks: [{ answer: 6, label: 'HCF' }, { answer: 36, label: 'LCM' }],
       hint: 'Use the ladder: 12 and 18 can both be divided by 2, then by 3.',
       solution: ['2 | 12, 18 → 6, 9', '3 | 6, 9 → 2, 3 (nothing else goes into both)', 'HCF = 2 × 3 = <b>6</b>. LCM = 2 × 3 × 2 × 3 = <b>36</b>.', 'Check: 6 × 36 = 216 = 12 × 18 ✓'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'For Teachers\' Day, Teacher Hla Hla cuts two ribbons, <b>45 cm</b> and <b>75 cm</b> long, into pieces that are all the same length and <b>as long as possible</b>, with nothing wasted. How long is each piece, and how many pieces are there altogether?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'At Thadingyut, Hla Hla wraps gifts for her grandparents and her teachers. She cuts two ribbons, <b>45 cm</b> and <b>75 cm</b> long, into pieces that are all the same length and <b>as long as possible</b>, with nothing wasted. How long is each piece, and how many pieces are there altogether?',
       template: 'Each piece is {0} cm long. There are {1} pieces.', blanks: [{ answer: 15, label: 'length of a piece' }, { answer: 8, label: 'number of pieces' }],
       hint: '"As long as possible" and "nothing wasted" means the HCF of 45 and 75.',
       solution: ['Factors of 45: 1, 3, 5, 9, 15, 45. Factors of 75: 1, 3, 5, 15, 25, 75.', 'HCF = <b>15</b>, so each piece is 15 cm long.', '45 ÷ 15 = 3 and 75 ÷ 15 = 5, so there are 3 + 5 = <b>8</b> pieces.'] },
     { id: 'c', level: 1, type: 'mcq', prompt: 'Which of these problems are solved by finding the <b>LCM</b>?',
-      options: ['Two lights blink every 4 s and every 6 s. When do they next blink together?', 'Share 24 apples and 36 oranges equally among as many baskets as possible.', 'Find the smallest number of sweets that can be packed in 5s or in 8s with none left over.', 'Cut a 20 cm by 28 cm card into the biggest squares possible.'], answer: [0, 2],
+      options: ['Two fireflies blink every 4 s and every 6 s. When do they next blink together?', 'Share 24 mangoes and 36 oranges equally among as many baskets as possible.', 'Find the smallest number of jaggery balls that can be packed in 5s or in 8s with none left over.', 'Cut a 20 cm by 28 cm sheet of Pindaya paper into the biggest squares possible.'], answer: [0, 2],
       hint: '"Together again" and "smallest number that fits both" point to the LCM. "Biggest pieces" and "as many groups as possible" point to the HCF.',
       solution: ['A: blinking together again happens at common multiples of 4 and 6, so this is the LCM (12 s) ✓.', 'B: as many baskets as possible is the HCF of 24 and 36 (12 baskets) ✗.', 'C: the smallest number that 5 and 8 both divide into is the LCM (40) ✓.', 'D: the biggest square is the HCF of 20 and 28 (4 cm) ✗.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'At a Yangon City Bus terminal, the Line 10 bus leaves every <b>12 minutes</b> and the Line 63 bus leaves every <b>15 minutes</b>. Both buses leave together at <b>6.30 a.m.</b> When do they next leave together?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'At a YBS bus terminal in Yangon, the Line 10 bus leaves every <b>12 minutes</b> and the Line 63 bus leaves every <b>15 minutes</b>. Both buses leave together at <b>6.30 a.m.</b> When do they next leave together?',
       template: 'At {0}.{1} a.m.', blanks: [{ answer: 7, size: 'sm', label: 'hour' }, { answer: 30, size: 'sm', label: 'minutes' }],
       hint: 'Find the LCM of 12 and 15. That many minutes after 6.30 a.m., both buses leave together.',
       solution: ['Multiples of 15: 15, 30, 45, <b>60</b>. 60 ÷ 12 = 5, so the LCM of 12 and 15 is 60.', 'They leave together every 60 minutes.', '60 minutes after 6.30 a.m. is <b>7.30 a.m.</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'For Children\'s Day, Daw Lin shares <b>62 erasers</b> and <b>45 pencils</b> equally among the class monitors. Afterwards <b>2 erasers are left over</b>, but she needs <b>3 more pencils</b> to give everyone the same number. What is the greatest possible number of class monitors?',
-      template: '{0} class monitors', blanks: [{ answer: 12 }],
+    { id: 'e', level: 2, type: 'blanks', prompt: 'After the school spelling competition, Teacher Daw Lin shares <b>62 erasers</b> and <b>45 pencils</b> equally among the prize winners. Afterwards <b>2 erasers are left over</b>, but she needs <b>3 more pencils</b> to give everyone the same number. What is the greatest possible number of prize winners?',
+      template: '{0} prize winners', blanks: [{ answer: 12 }],
       hint: 'First fix the numbers so that they share exactly: remove the 2 leftover erasers, and add the 3 missing pencils. Then find the HCF.',
-      solution: ['Erasers shared exactly: 62 − 2 = 60. Pencils shared exactly: 45 + 3 = 48.', 'The number of class monitors is a common factor of 60 and 48. HCF of 60 and 48 = <b>12</b>.', 'Check: 12 class monitors get 5 erasers each (60) with 2 left ✓, and 4 pencils each would need 48, which is 3 more than 45 ✓.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'For Chinese New Year, Mrs Ni Ni packs mandarin oranges. Packed in bags of 3, there are 2 left over. In bags of 4, there are 3 left over. In bags of 5, there are 4 left over. What is the <b>smallest</b> number of oranges she could have?',
+      solution: ['Erasers shared exactly: 62 − 2 = 60. Pencils shared exactly: 45 + 3 = 48.', 'The number of prize winners is a common factor of 60 and 48. HCF of 60 and 48 = <b>12</b>.', 'Check: 12 prize winners get 5 erasers each (60) with 2 left ✓, and 4 pencils each would need 48, which is 3 more than 45 ✓.'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'For Chinese New Year, Daw Ni Ni packs mandarin oranges at her fruit stall in Yangon\'s Chinatown. Packed in bags of 3, there are 2 left over. In bags of 4, there are 3 left over. In bags of 5, there are 4 left over. What is the <b>smallest</b> number of oranges she could have?',
       template: '{0} oranges', blanks: [{ answer: 59 }],
       hint: 'Each time, the leftover is exactly <b>1 less</b> than a full bag. What happens if you add 1 more orange?',
       solution: ['With 1 more orange, every way of packing would come out exactly. So the number of oranges + 1 is a common multiple of 3, 4 and 5.', 'LCM of 3, 4 and 5 = 60.', 'Smallest number of oranges = 60 − 1 = <b>59</b>. (Check: 59 = 3 × 19 + 2 = 4 × 14 + 3 = 5 × 11 + 4 ✓)'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'Ja Seng\'s mother, in their Cham village near Taunggyi, baked butter cookies for Hari Raya Aidilfitri (Eid). Whether she packs them in bags of 4, 6 or 9, there is always <b>1</b> left over. She baked between 50 and 100 cookies. How many did she bake?',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'Mariam and Musa\'s mother baked butter cookies for Eid, to share with the neighbours. Whether she packs them in bags of 4, 6 or 9, there is always <b>1</b> left over. She baked between 50 and 100 cookies. How many did she bake?',
       template: '{0} cookies', blanks: [{ answer: 73 }],
       hint: 'Take away the 1 leftover cookie. The rest is a common multiple of 4, 6 and 9.',
       solution: ['Cookies − 1 is a common multiple of 4, 6 and 9.', 'LCM of 4, 6 and 9 = 36. Common multiples: 36, 72, 108, …', 'Cookies = 37, 73, 109, … Between 50 and 100: <b>73</b>.'] },
@@ -200,12 +200,12 @@ const t03 = {
       template: 'Smaller = {0} &nbsp; Larger = {1}', blanks: [{ answer: 24, label: 'smaller number' }, { answer: 56, label: 'larger number' }],
       hint: 'Both numbers are multiples of 8: write them as 8 × a and 8 × b, where a and b have no common factor except 1. What must a × b be?',
       solution: ['Write the numbers as 8a and 8b, where a and b share no common factor (otherwise the HCF would be bigger than 8).', 'LCM = 8 × a × b = 168, so a × b = 21.', 'Sum: 8a + 8b = 80, so a + b = 10.', 'a × b = 21 and a + b = 10 gives a = 3, b = 7.', 'The numbers are 8 × 3 = <b>24</b> and 8 × 7 = <b>56</b>. (Check: HCF 8, LCM 168, sum 80 ✓)'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'At the Water Festival light show on the Yangon riverside, three lights flash every <b>6 s</b>, <b>8 s</b> and <b>10 s</b>. All three flash together at exactly <b>8.00 p.m.</b> How many times do all three flash together from 8.00 p.m. to 8.10 p.m., counting both 8.00 p.m. and 8.10 p.m.?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'A street in Yangon is lit up for Thadingyut, the festival of lights. Three strings of coloured lights flash every <b>6 s</b>, <b>8 s</b> and <b>10 s</b>. All three flash together at exactly <b>8.00 p.m.</b> How many times do all three flash together from 8.00 p.m. to 8.10 p.m., counting both 8.00 p.m. and 8.10 p.m.?',
       template: '{0} times', blanks: [{ answer: 6 }],
       hint: 'Find the LCM of 6, 8 and 10 in seconds. How many seconds are there in 10 minutes?',
       solution: ['LCM of 6, 8 and 10: 2 | 6, 8, 10 → 3, 4, 5, which share no more factors, so LCM = 2 × 3 × 4 × 5 = 120 s.', 'They flash together every 120 s (2 minutes): at 8.00, 8.02, 8.04, 8.06, 8.08 and 8.10 p.m.', 'That is <b>6</b> times.'] },
   ],
-  adult: '<b>MoEYS link:</b> common factors and common multiples are taught in <b>Grade 6</b> of the MoEYS curriculum (Number), so for Grade 5 this topic is <b>Enrichment</b>; three numbers at once and the HCF × LCM fact go beyond the primary content. The ladder (short division) method is a quick written way to find both.<br><b>Common mistakes:</b> mixing up the two ("biggest pieces" needs the HCF even though the word "biggest" sounds like a multiple); forgetting to adjust for leftovers or shortfalls before finding the HCF/LCM; stopping the ladder too early.<br><b>Tip:</b> ask "Is my answer bigger or smaller than the numbers I started with?" The HCF is never bigger than the smaller number; the LCM is never smaller than the bigger number.',
+  adult: '<b>What it builds:</b> choosing between the highest common factor and the lowest common multiple, and finding both with the ladder (short division). Working with three numbers, and the HCF × LCM fact, are extra challenges.<br><b>Common mistakes:</b> mixing up the two ("biggest pieces" needs the HCF, although "biggest" sounds like a multiple); forgetting to adjust for leftovers or shortfalls first; stopping the ladder too early.<br><b>Tip:</b> clap a beat together: one person claps on every 3rd count, the other taps a spoon on every 4th, and listen for the count when both sound at once. Then ask, "Is my answer bigger or smaller than the numbers I started with?" The HCF is never bigger than the smaller number; the LCM is never smaller than the bigger one.',
 };
 
 const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
@@ -236,17 +236,17 @@ const t04 = {
   intro: 'Some numbers can be arranged into neat rectangles in many ways. Others refuse to be anything but one long line! Meet the <b>primes</b>, the building blocks of every whole number.',
   skills: ['Primes', 'Composites', 'Odd and even'],
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff6e4"/>
-    <g transform="translate(22 30)">${kuehArray(3, 4, '12 = 3 × 4 ✓ rectangle', '#dc7a93')}</g>
-    <g transform="translate(22 140)">${kuehArray(1, 7, '7: only 1 row!', '#5b8f3a')}</g>
-    ${leo({ x: 286, y: 92, s: .72, pose: 'point', mood: 'happy' })}`, 'Twelve cakes in a 3 by 4 rectangle and seven cakes that only fit in one row'),
+    <g transform="translate(70 30)">${kuehArray(3, 4, '12 = 3 × 4 ✓ rectangle', '#e8b341')}</g>
+    <g transform="translate(37 140)">${kuehArray(1, 7, '7: only 1 row!', '#c98b55')}</g>
+    ${leo({ x: 286, y: 92, s: .72, pose: 'point', mood: 'happy' })}`, 'Twelve round rice pancakes in a 3 by 4 rectangle and seven that only fit in one row'),
   explore: {
-    setup: 'Thiri is helping at Grandma Khin\'s cake stall at the Bagan night market, selling num chak chan (layered cakes) and other sweets. Grandma likes every tray to be a <b>rectangle with at least 2 rows</b>, and every row the same length.',
+    setup: 'Thiri is helping her grandmother sell <i>bein mont</i>, round rice pancakes hot from the clay pan, at an evening market in Bagan. Grandma likes every tray to be a <b>rectangle with at least 2 rows</b>, and every row the same length.',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef8ff"/>
       <rect x="20" y="22" width="300" height="118" rx="12" fill="#fff" stroke="${INK}" stroke-width="2.5"/>
-      <g transform="translate(34 34)">${kuehArray(2, 6, '2 × 6', '#dc7a93')}</g><g transform="translate(200 34)">${kuehArray(3, 4, '3 × 4', '#e8b341')}</g>
+      <g transform="translate(34 34)">${kuehArray(2, 6, '2 × 6', '#c98b55')}</g><g transform="translate(200 34)">${kuehArray(3, 4, '3 × 4', '#e8b341')}</g>
       ${T(170, 160, 0, '12 cakes: many rectangles', { size: 15 })}
       <rect x="20" y="176" width="300" height="56" rx="12" fill="#fff" stroke="${INK}" stroke-width="2.5"/>
-      <g transform="translate(26 186)">${kuehArray(1, 13, '', '#5b8f3a')}</g>
+      <g transform="translate(26 186)">${kuehArray(1, 13, '', '#f0d9a8')}</g>
       ${T(170, 258, 0, '13 cakes: only one long row!', { size: 15, fill: '#d6453a' })}
       ${kid('chloe', { x: 300, y: 254, s: .3, pose: 'think', mood: 'think' })}`, '12 cakes arranged as 2 by 6 and 3 by 4, and 13 cakes in a single row'),
     steps: [
@@ -266,7 +266,7 @@ const t04 = {
     { title: 'Testing a number', text: 'Divide only by primes, and stop once prime × prime is bigger than the number. For any number below 100, testing 2, 3, 5 and 7 is enough.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'mcq', prompt: 'On Sports Day, which of these bib numbers are <b>prime</b>?',
+    { id: 'a', level: 1, type: 'mcq', prompt: 'The runners on school sports day wear numbers on their shirts. Which of these numbers are <b>prime</b>?',
       options: ['21', '29', '39', '41', '51', '57'], answer: [1, 3],
       hint: 'Test each number by dividing by 2, 3, 5 and 7. A quick check for 3: add the digits. If the sum is a multiple of 3, so is the number.',
       solution: ['21 = 3 × 7 ✗', '29: not divisible by 2, 3, 5 or 7 ✓ prime', '39 = 3 × 13 ✗', '41: not divisible by 2, 3, 5 or 7 ✓ prime', '51 = 3 × 17 ✗ (5 + 1 = 6, a multiple of 3)', '57 = 3 × 19 ✗ (5 + 7 = 12, a multiple of 3)'] },
@@ -280,19 +280,19 @@ const t04 = {
       blanks: [{ answer: 2, size: 'sm' }, { answer: 13, size: 'sm' }, { answer: 5, size: 'sm' }, { answer: 13, size: 'sm' }, { answer: 7, size: 'sm' }, { answer: 13, size: 'sm' }],
       hint: 'Try dividing by the small primes 2, 3, 5, 7 in turn.',
       solution: ['26 ÷ 2 = 13, so 26 = <b>2 × 13</b>.', '65 ends in 5: 65 ÷ 5 = 13, so 65 = <b>5 × 13</b>.', '91 ÷ 7 = 13, so 91 = <b>7 × 13</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Min Thu takes two different city buses to school in Yangon. Both bus line numbers are <b>prime numbers</b>, and they add up to <b>45</b>. What are the two line numbers?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Min Thu rides two different YBS buses to visit his aunt\'s tea shop in Yangon. Both bus line numbers are <b>prime numbers</b>, and they add up to <b>45</b>. What are the two line numbers?',
       template: 'Line {0} and Line {1} (smaller first)', blanks: [{ answer: 2, size: 'sm', label: 'smaller line number' }, { answer: 43, size: 'sm', label: 'larger line number' }],
       hint: '45 is odd. Odd + odd = even, so the two primes cannot both be odd.',
       solution: ['Two odd numbers always add up to an even number, but 45 is odd.', 'So one of the primes must be the only even prime, <b>2</b>.', 'The other is 45 − 2 = <b>43</b>, which is prime ✓.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Volunteers pack <b>125 Independence Day goodie bags</b> into cartons. The number of cartons is a <b>prime</b> number, and each carton holds the same <b>composite</b> number of goodie bags. How many cartons are there, and how many goodie bags are in each?',
-      template: '{0} cartons, {1} goodie bags in each', blanks: [{ answer: 5, label: 'cartons' }, { answer: 25, label: 'goodie bags in each' }],
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Before school opens in June, volunteers pack <b>125 sets of notebooks</b> for village schools into cartons. The number of cartons is a <b>prime</b> number, and each carton holds the same <b>composite</b> number of sets. How many cartons are there, and how many sets are in each?',
+      template: '{0} cartons, {1} sets in each', blanks: [{ answer: 5, label: 'cartons' }, { answer: 25, label: 'sets in each' }],
       hint: 'Write 125 as a product of two numbers in every possible way. Which way uses a prime and a composite?',
-      solution: ['125 = 1 × 125 = 5 × 25. (125 ÷ 2, 3, 4, 6, 7, … do not work.)', '1 is not prime, so 1 carton of 125 is not allowed. 25 cartons of 5 is not allowed either, because 25 is not prime.', 'So there are <b>5</b> cartons (prime) with <b>25</b> goodie bags in each (composite).'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Three friends\' locker numbers are prime numbers a, b and c, with a &lt; b &lt; c. Also a + b = 16 and b + c = 24. What is a + b + c?',
+      solution: ['125 = 1 × 125 = 5 × 25. (125 ÷ 2, 3, 4, 6, 7, … do not work.)', '1 is not prime, so 1 carton of 125 is not allowed. 25 cartons of 5 is not allowed either, because 25 is not prime.', 'So there are <b>5</b> cartons (prime) with <b>25</b> sets in each (composite).'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Three friends play in the same football team. Their shirt numbers are prime numbers a, b and c, with a &lt; b &lt; c. Also a + b = 16 and b + c = 24. What is a + b + c?',
       template: 'a + b + c = {0}', blanks: [{ answer: 29 }],
       hint: 'List the pairs of primes that add up to 16, and the pairs that add up to 24. The number b must appear in both lists.',
       solution: ['Pairs of primes adding to 16: 3 + 13, 5 + 11.', 'Pairs of primes adding to 24: 5 + 19, 7 + 17, 11 + 13.', 'b must be the bigger number in the first pair and the smaller number in the second pair. Only <b>11</b> works: a = 5, b = 11, c = 13.', 'a + b + c = 5 + 11 + 13 = <b>29</b>'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'Shwe Zee is delivering flyers for the school fair to houses numbered <b>60 to 80</b> on Street 63. He only visits houses whose numbers are prime. How many houses does he visit?',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'Tonight the village will stir a big pan of <i>htamanè</i> (sticky rice with peanuts and sesame). Shwe Zee flies out with invitations to the houses numbered <b>60 to 80</b>, but he only visits houses whose numbers are prime. How many houses does he visit?',
       template: '{0} houses', blanks: [{ answer: 5 }],
       hint: 'Skip the even numbers and the numbers ending in 5. Then test the rest by dividing by 3 and 7.',
       solution: ['Odd numbers from 60 to 80 not ending in 5: 61, 63, 67, 69, 71, 73, 77, 79.', 'Cross out multiples of 3 (63, 69) and of 7 (77).', 'Primes left: 61, 67, 71, 73, 79, which is <b>5</b> houses.'] },
@@ -305,7 +305,7 @@ const t04 = {
       hint: 'To make the largest one small, the 8 primes should be as close to each other as possible. 200 ÷ 8 = 25. Could the largest prime be 23? Try the next prime up.',
       solution: ['200 ÷ 8 = 25, so the largest prime must be at least 25. The first prime that is 25 or more is 29 (23 is too small: 8 × 23 = 184 &lt; 200).', 'Can 29 work? Try 29 × 6 = 174, then 200 − 174 = 26 = 23 + 3.', '29 + 29 + 29 + 29 + 29 + 29 + 23 + 3 = 200 uses 8 primes ✓.', 'So the smallest possible largest prime is <b>29</b>.'] },
   ],
-  adult: '<b>MoEYS link:</b> primes and composite numbers are taught in <b>Grade 6</b> of the MoEYS curriculum (Number), so for Grade 5 this is an early look; divisibility by 2, 3 and 5 (Grade 5) helps. The sieve and the parity puzzles (questions d, f, h and i) are <b>Enrichment</b>; prime factorisation goes beyond the primary content. It is a favourite area for maths olympiad questions.<br><b>Common mistakes:</b> thinking 1 is prime; thinking all odd numbers are prime (9, 21, 51, 57, 91 are traps); forgetting that 2 is prime.<br><b>Tip:</b> the parity idea (odd + odd = even, so an odd sum of two primes must include 2) unlocks many puzzle questions. Encourage children to ask "odd or even?" early.',
+  adult: '<b>What it builds:</b> knowing what makes a number prime, and testing numbers in an orderly way. The odd-and-even puzzles (questions d, f, h and i) are extra challenges.<br><b>Common mistakes:</b> thinking 1 is prime; thinking all odd numbers are prime (9, 21, 51, 57 and 91 are traps); forgetting that 2 is prime.<br><b>Tip:</b> set out bottle caps or limes in rows and ask, "Is this number a rectangle or only one long line?" For puzzles, get into the habit of asking "odd or even?" first: if two primes add up to an odd number, one of them must be 2.',
 };
 
 // factor tree: node = number or [number, left, right]. Leaves get their own columns, so nothing overlaps.
@@ -335,7 +335,7 @@ const t05 = {
   intro: 'Every whole number bigger than 1 can be built by multiplying primes, and there is only one way to do it! Learn to draw <b>factor trees</b> and use prime factors to crack puzzles about ages, products and factors.',
   skills: ['Factor trees', 'Prime factors', 'Counting factors'],
   explore: {
-    setup: 'At a Thingyan party under their grandmother\'s stilt house in Mandalay, Cousin Su Su says: "Our three ages multiplied together make <b>1001</b>. We are all older than 1." How old are the cousins?',
+    setup: 'It is Thingyan, and three cousins are rolling <i>mont lone yay paw</i> (rice balls with jaggery inside) at Grandma\'s house in Mandalay. Cousin Su Su says to Saw Htoo and his friends: "Our three ages multiplied together make <b>1001</b>. We are all older than 1." How old are the cousins?',
     steps: [
       { who: 'arjun', mood: 'think', text: '1001 is big… where do I even start? Guessing will take forever.' },
       { who: 'leo', text: 'Break it into <b>prime factors</b>. Try the small primes one by one: 1001 is odd (not ÷ 2), its digits add to 2 (not ÷ 3), it does not end in 0 or 5 (not ÷ 5). Try 7: 1001 ÷ 7 = <b>143</b>. Then 143 ÷ 11 = <b>13</b>.', art: () => factorTree([1001, 7, [143, 11, 13]]) },
@@ -349,7 +349,7 @@ const t05 = {
     { title: 'Prime factorisation', text: 'Write a number as a product of primes: 84 = 2 × 2 × 3 × 7. Use a factor tree, or keep dividing by 2, 3, 5, 7, 11, … Every number has only <b>one</b> prime factorisation.' },
     { title: 'Index notation', text: '2 × 2 × 2 is written 2<sup>3</sup> ("2 cubed"). So 360 = 2<sup>3</sup> × 3<sup>2</sup> × 5.' },
     { title: 'Counting factors', text: 'Add 1 to each power and multiply: 360 = 2<sup>3</sup> × 3<sup>2</sup> × 5<sup>1</sup> has (3+1) × (2+1) × (1+1) = 24 factors.' },
-    { title: 'Puzzle power', text: 'When numbers multiply to a given product (ages, room numbers, prices), factorise the product first. The primes show you every possibility.' },
+    { title: 'Puzzle power', text: 'When numbers multiply to a given product (ages, page numbers, sides of a plot), factorise the product first. The primes show you every possibility.' },
   ],
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: 'Write 84 as a product of prime factors, from smallest to largest.',
@@ -360,7 +360,7 @@ const t05 = {
       options: ['6 × 10', '2 × 30', '2 × 2 × 3 × 5', '4 × 3 × 5'], answer: 2,
       hint: 'Every number in a prime factorisation must be prime.',
       solution: '6, 10, 30 and 4 are not prime, so only <b>2 × 2 × 3 × 5</b> is a prime factorisation of 60.' },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'A rectangular garden bed at a community garden has an area of <b>91 m²</b>. Its length and width are whole numbers of metres, and neither is 1 m. What are its length and width?',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'In the cool season, Kyaw Kyaw\'s family grows peanuts on a rectangular plot beside the Ayeyarwady. The plot has an area of <b>91 m²</b>. Its length and width are whole numbers of metres, and neither is 1 m. What are its length and width?',
       template: 'Length {0} m, width {1} m', blanks: [{ answer: 13, label: 'length' }, { answer: 7, label: 'width' }],
       hint: 'Try dividing 91 by 2, 3, 5 and 7.',
       solution: ['91 is not ÷ 2, 3 or 5, but 91 ÷ 7 = 13. So 91 = 7 × 13, and both are prime.', 'The only way without using 1 m: length <b>13 m</b>, width <b>7 m</b>.'] },
@@ -368,11 +368,11 @@ const t05 = {
       template: '{0} factors', blanks: [{ answer: 12 }],
       hint: '72 = 2 × 2 × 2 × 3 × 3. How many choices are there for the number of 2s, and for the number of 3s?',
       solution: ['72 = 2<sup>3</sup> × 3<sup>2</sup>.', 'A factor can use 0, 1, 2 or 3 twos (4 choices) and 0, 1 or 2 threes (3 choices).', '4 × 3 = <b>12</b> factors: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72 ✓'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Kyaw Kyaw\'s house number on Street 271 and the number of the house next door are two <b>consecutive</b> whole numbers whose product is <b>702</b>. What are the two numbers?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Zaw Zaw opens a storybook. The page numbers on the left and right pages are two <b>consecutive</b> whole numbers whose product is <b>702</b>. What are the two numbers?',
       template: '{0} and {1}', blanks: [{ answer: 26, label: 'smaller number' }, { answer: 27, label: 'larger number' }],
       hint: 'Factorise 702, then regroup the primes into two numbers that are 1 apart. They must be close to each other. What is 25 × 25?',
       solution: ['702 = 2 × 3 × 3 × 3 × 13.', 'The two numbers are close together, near 26 (since 26 × 26 = 676).', 'Group as 2 × 13 = 26 and 3 × 3 × 3 = 27.', 'The numbers are <b>26</b> and <b>27</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Daw Lin\'s three children are all different ages, each <b>older than 1</b>. The product of their ages is <b>105</b>. What is the sum of their ages?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Daw Mya\'s three grandchildren are all different ages, each <b>older than 1</b>. The product of their ages is <b>105</b>. What is the sum of their ages?',
       template: 'Sum = {0}', blanks: [{ answer: 15 }],
       hint: 'Factorise 105 into primes. Can any prime be split further?',
       solution: ['105 = 3 × 5 × 7, three different primes.', 'Three ages, each bigger than 1, must be exactly 3, 5 and 7.', 'Sum = 3 + 5 + 7 = <b>15</b>'] },
@@ -389,7 +389,7 @@ const t05 = {
       hint: 'Each end zero comes from a 10 = 2 × 5. There are plenty of 2s, so count how many 5s appear in the prime factors.',
       solution: ['Each zero at the end needs a factor 10 = 2 × 5.', 'Factors of 5 come from 5, 10, 15 and 20: four 5s. (No number up to 20 contains 5 × 5.)', 'There are many more 2s than 5s, so there are <b>4</b> zeros.', '(Check: 1 × 2 × … × 20 = 2 432 902 008 176 640 000.)'] },
   ],
-  adult: '<b>MoEYS link:</b> prime factorisation and index notation are not in the MoEYS Grades 1–6 curriculum (they come in lower secondary, from Grade 7), so this is <b>Enrichment</b> beyond the MoEYS Grade 5 content. It builds directly on the prime numbers in Topic 4 (MoEYS Grade 6). The "add 1 to each power and multiply" rule for counting factors is an olympiad favourite.<br><b>Common mistakes:</b> stopping a factor tree at a composite number (e.g. leaving a 9); forgetting the 1 + 1 for a prime that appears once; counting 2s instead of 5s for end zeros.<br><b>Tip:</b> let children start factor trees in different ways and compare. Discovering that they always reach the same primes is a powerful moment.',
+  adult: '<b>What it builds:</b> breaking a number into primes and using them to solve product puzzles. Small raised numbers (2<sup>3</sup>) and the "add 1 to each power and multiply" rule go beyond primary school, so treat them as an extra for children who enjoy a challenge.<br><b>Common mistakes:</b> stopping a factor tree at a number that is not prime (e.g. leaving a 9); forgetting the 1 + 1 for a prime that appears once; counting 2s instead of 5s for end zeros.<br><b>Tip:</b> pick a number you see at home, such as the last page number of a book. Each of you starts its factor tree in a different way, then compare. Discovering that you both reach the same primes is a powerful moment.',
 };
 
 /* ===================== Topic 6: Divisibility Detective ===================== */
@@ -403,13 +403,13 @@ const t06 = {
     <circle cx="110" cy="150" r="34" fill="#dff3ff" stroke="${INK}" stroke-width="5"/><path d="M134 174 l30 30" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>${T(110, 158, 0, '÷ 9 ?', { size: 18, fill: '#d6453a' })}
     ${leo({ x: 290, y: 120, s: .72, pose: 'point', mood: 'think' })}`, 'Number cards and a magnifying glass, with Shwe Zee the little golden owl'),
   explore: {
-    setup: 'Mr Tun Tun\'s grocery shop sold <b>72 identical packets</b> of Mawlamyine pepper to a school canteen. The receipt got wet: the total shows <b>$□67.9□</b>, with the first and last digits smudged. Mr Tun Tun wants to charge the canteen exactly the right amount, not a cent more. Every packet costs the same. What was the total?',
+    setup: 'U Tun Tun sends <b>72 identical packets</b> of dried tea leaves from Kalaw to a shop in Yangon by bus. He weighed them all together and wrote the total mass on the label, but the rain got to it! Now it shows <b>□679□ g</b>, with the first and last digits smudged. Every packet has the same mass, a whole number of grams. What was the total?',
     steps: [
-      { who: 'weiming', mood: 'think', text: 'In cents, the total is a 5-digit number □679□. It must be a multiple of 72, because 72 packets cost the same. But I can\'t divide by 72 without knowing the digits!' },
+      { who: 'weiming', mood: 'think', text: 'The total is a 5-digit number, □679□. It must be a multiple of 72, because all 72 packets have the same mass. But I can\'t divide by 72 without knowing the digits!' },
       { who: 'leo', text: 'Split 72 into <b>8 × 9</b> (they share no common factor). The total must divide by 8 <b>and</b> by 9. Each has a quick test that only needs some of the digits.' },
       { who: 'chloe', text: '<b>Test for 8:</b> the number made by the <b>last three digits</b> must divide by 8. So 79□ must divide by 8. Only <b>792</b> works (792 = 8 × 99). The last digit is <b>2</b>!' },
       { who: 'arjun', text: '<b>Test for 9:</b> the <b>digit sum</b> must divide by 9. □ + 6 + 7 + 9 + 2 = □ + 24. The next multiple of 9 is 27, so the first digit is <b>3</b>.' },
-      { who: 'leo', text: 'The total was <b>$367.92</b>. Check: 36 792 ÷ 72 = 511, so each packet cost <b>$5.11</b>. Case closed! 🔍',
+      { who: 'leo', text: 'The total was <b>36 792 g</b>. Check: 36 792 ÷ 72 = 511, so each packet has a mass of <b>511 g</b>: 500 g of tea and an 11 g bag. Case closed! 🔍',
         art: () => `<table class="tbl"><thead><tr><th>Divides by</th><th>Detective test</th></tr></thead><tbody>
           <tr><td>2, 5, 10</td><td>look at the last digit</td></tr><tr><td>4</td><td>last <b>two</b> digits divide by 4</td></tr><tr><td>8</td><td>last <b>three</b> digits divide by 8</td></tr>
           <tr><td>3, 9</td><td><b>digit sum</b> divides by 3 (or 9)</td></tr><tr><td>11</td><td>(sum of digits in odd places) − (sum in even places) is 0 or divides by 11</td></tr>
@@ -460,7 +460,7 @@ const t06 = {
       hint: 'List the 2-digit multiples of 13. For each one, which last digit makes the digit sum a multiple of 9? Sometimes there are two choices!',
       solution: ['2-digit multiples of 13: 13, 26, 39, 52, 65, 78, 91.', 'For each, choose a last digit so the digit sum is a multiple of 9: 13 → 135; 26 → 261; 39 → 396; 52 → 522; 65 → 657; 78 → 783; 91 → 918.', 'Could any have two choices (last digit 0 and 9)? Only if the first two digits already add to a multiple of 9, but none of them do.', 'So there are <b>7</b> numbers.'] },
   ],
-  adult: '<b>MoEYS link:</b> divisibility by 2, 3 and 5 is in the MoEYS <b>Grade 5</b> curriculum (Number), and odd and even numbers from Grade 2. The tests for 4, 8, 9 and 11 and the combined tests are <b>Enrichment</b>. Missing-digit problems combining two tests are common in olympiad-style papers.<br><b>Common mistakes:</b> using 12 = 2 × 6 (which share a factor) instead of 3 × 4; for 8, checking only two digits; mixing up the odd and even places in the 11 test.<br><b>Tip:</b> ask children to explain why the digit-sum test works (10 = 9 + 1, 100 = 99 + 1, …). It is a beautiful early piece of reasoning.',
+  adult: '<b>What it builds:</b> quick tests for exact division, and using two clues together to find a missing digit. The tests for 8 and 11 and the combined tests are extra challenges.<br><b>Common mistakes:</b> splitting 12 into 2 × 6 (which share a factor) instead of 3 × 4; for 8, checking only two digits; mixing up the odd and even places in the 11 test.<br><b>Tip:</b> look together at the long numbers on bus tickets, food packets or motorbike number plates, and race to say which of 2, 3, 4, 5 and 9 divide them. Then ask why the digit-sum test works (10 = 9 + 1, 100 = 99 + 1, …).',
 };
 
 /* ===================== Topic 7: Decimal Shortcuts ===================== */
@@ -470,10 +470,10 @@ const t07 = {
   intro: 'Why work hard when you can work smart? Spot <b>friendly pairs</b>, take out common factors and round to easy numbers. Beat the calculator with decimals!',
   skills: ['Friendly pairs', 'Distributive law', 'Rounding and adjusting'],
   explore: {
-    setup: 'At a food court in Yangon, Daw Mya buys <b>8</b> packets of chicken rice at <b>$4.25</b> each for her family, and Uncle Kyaw buys <b>2</b> more at the same price for his. Thiri and Nang Kham try to find the total in their heads.',
+    setup: 'It is five-day market morning on Inle Lake. Daw Mya loads <b>8</b> baskets of tomatoes from the floating gardens into a boat, each <b>4.25 kg</b>. Uncle Kyaw adds <b>2</b> more baskets with the same mass. Thiri and Nang Kham try to find the total mass in their heads.',
     steps: [
       { who: 'chloe', mood: 'think', text: '8 × 4.25 = … and then 2 × 4.25 = … and then add them. That\'s a lot of steps!' },
-      { who: 'leo', text: 'Both use <b>$4.25</b>. Take it out as a <b>common factor</b>: 8 × 4.25 + 2 × 4.25 = (8 + 2) × 4.25 = 10 × 4.25 = <b>$42.50</b>. One easy step!' },
+      { who: 'leo', text: 'Both parts use <b>4.25</b>. Take it out as a <b>common factor</b>: 8 × 4.25 + 2 × 4.25 = (8 + 2) × 4.25 = 10 × 4.25 = <b>42.5</b>, so the boat carries 42.5 kg of tomatoes. One easy step!' },
       { who: 'aisyah', text: 'I know some <b>friendly pairs</b> that make 1 or 10: 0.25 × 4 = 1, 0.125 × 8 = 1, 1.25 × 8 = 10, 2.5 × 4 = 10, 0.5 × 2 = 1.',
         art: () => `<table class="tbl"><thead><tr><th>Friendly pair</th><th>Makes</th></tr></thead><tbody><tr><td>0.5 × 2</td><td>1</td></tr><tr><td>0.25 × 4</td><td>1</td></tr><tr><td>0.125 × 8</td><td>1</td></tr><tr><td>2.5 × 4</td><td>10</td></tr><tr><td>1.25 × 8</td><td>10</td></tr><tr><td>12.5 × 8</td><td>100</td></tr></tbody></table>` },
       { who: 'arjun', text: 'So 0.125 × 72 = 0.125 × 8 × 9 = 1 × 9 = <b>9</b>. I split 72 into 8 × 9 to make a friendly pair!' },
@@ -492,10 +492,10 @@ const t07 = {
       template: '0.25 × 3.7 × 4 = {0}<br>1.25 × 2.3 × 8 = {1}', blanks: [{ answer: 3.7 }, { answer: 23 }],
       hint: 'Multiply the friendly pair first.',
       solution: ['0.25 × 4 = 1, so the answer is 1 × 3.7 = <b>3.7</b>.', '1.25 × 8 = 10, so the answer is 10 × 2.3 = <b>23</b>.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'U Ba buys <b>4.6 kg</b> of dried fish at $7.30 per kg and another 4.6 kg of potatoes at $2.70 per kg at the market in Bago. What does he pay altogether?',
-      template: '${0}', blanks: [{ answer: 46 }],
-      hint: 'Both parts use 4.6 kg. 4.6 × 7.30 + 4.6 × 2.70 = 4.6 × (… + …).',
-      solution: ['4.6 × 7.30 + 4.6 × 2.70 = 4.6 × (7.30 + 2.70)', '= 4.6 × 10 = <b>$46.00</b>'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'U Ba cooks for a noodle shop in Bago. At the market he buys <b>4.6 kg</b> of garlic at 7,300 kyats per kg and 4.6 kg of onions at 2,700 kyats per kg. What does he pay altogether?',
+      template: '{0} kyats', blanks: [{ answer: 46000 }],
+      hint: 'Both parts use 4.6 kg. 4.6 × 7,300 + 4.6 × 2,700 = 4.6 × (… + …).',
+      solution: ['4.6 × 7,300 + 4.6 × 2,700 = 4.6 × (7,300 + 2,700)', '= 4.6 × 10,000 = <b>46,000 kyats</b>'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'Work out 0.125 × 72 using a friendly pair.',
       template: '{0}', blanks: [{ answer: 9 }],
       hint: '72 = 8 × 9.',
@@ -508,10 +508,10 @@ const t07 = {
       template: '{0}', blanks: [{ answer: 74 }],
       hint: '0.74 = 0.1 × 7.4. Now look for a common factor.',
       solution: ['0.74 = 0.1 × 7.4.', '9.9 × 7.4 + 0.1 × 7.4 = (9.9 + 0.1) × 7.4 = 10 × 7.4 = <b>74</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A café near Angkor Wat sells num pang (Khmer baguette sandwich) sets at <b>$3.99</b> each. A tour group buys <b>25</b> sets. Find the total quickly.',
-      template: '${0}', blanks: [{ answer: 99.75 }],
-      hint: '$3.99 = $4 − $0.01. Work out 25 × $4, then take away 25 × $0.01.',
-      solution: ['25 × 3.99 = 25 × (4 − 0.01) = 100 − 0.25', '= <b>$99.75</b>'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'A village in the hills near Kalaw brings spring water down through a long pipe. The villagers join <b>25</b> lengths of pipe, and each length covers <b>3.99 m</b> once it is pushed into the next one. How far does the pipe reach? Find the total quickly.',
+      template: '{0} m', blanks: [{ answer: 99.75 }],
+      hint: '3.99 = 4 − 0.01. Work out 25 × 4, then take away 25 × 0.01.',
+      solution: ['25 × 3.99 = 25 × (4 − 0.01) = 100 − 0.25', '= <b>99.75 m</b>'] },
     { id: 'g', level: 2, type: 'blanks', prompt: 'Work out 6.25 × 4.37 + 62.5 × 0.563.',
       template: '{0}', blanks: [{ answer: 62.5 }],
       hint: 'Rewrite 62.5 × 0.563 so that it has a factor 6.25 too.',
@@ -525,7 +525,7 @@ const t07 = {
       hint: 'Make every part have the factor 4.8: 0.48 × 37.5 = 4.8 × 3.75, and 2.4 × 2 = 4.8 × 1.',
       solution: ['0.48 × 37.5 = 4.8 × 3.75 (point moved). And 2.4 × 2 = 4.8 × 1 (double one, halve the other).', '4.8 × (7.25 + 3.75 − 1) = 4.8 × 10', '= <b>48</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> within the MoEYS <b>Grade 5</b> curriculum (Number: decimals to 2 places, multiplying decimals by whole numbers); multiplying a decimal by a decimal comes in <b>Grade 6</b>. Using the distributive law with decimals and "moving the decimal point" between factors is <b>enrichment</b> that strengthens number sense.<br><b>Common mistakes:</b> moving the decimal point in the same direction in both factors; forgetting the adjustment step in "round and adjust"; using a common factor that only appears in some of the terms.<br><b>Tip:</b> have children estimate first (about how big should the answer be?) so they can spot a misplaced decimal point.',
+  adult: '<b>What it builds:</b> looking at a whole calculation first and choosing an easier way through it. "Moving the decimal point" between two factors is an extra challenge that strengthens number sense.<br><b>Common mistakes:</b> moving the decimal point in the same direction in both factors; forgetting to adjust after rounding; taking out a common factor that is only in some of the parts.<br><b>Tip:</b> at the market, work out 5 things at 990 kyats together: 5 × 1,000, then take away 5 × 10. It is the same trick as 9.9 or 3.99. Before any decimal sum, ask for a rough answer, so a misplaced decimal point is easy to spot.',
 };
 
 const OP = (c, sym) => `<span style="color:${c};font-weight:900">${sym}</span>`;
@@ -547,7 +547,7 @@ const t08 = {
   intro: '+, −, × and ÷ are not the only operations! Mathematicians invent new symbols with their own rules. Learn to read a new rule carefully and follow it exactly, even when it is backwards or nested.',
   skills: ['Following rules', 'Order of operations', 'Working backwards'],
   explore: {
-    setup: 'At the science museum, a "code machine" takes in two numbers a and b and follows a secret rule: <b>a ' + STAR + ' b = 2 × a − b + 5</b>.',
+    setup: 'At a school science fair in Taunggyi, the older pupils have built a "code machine" from a cardboard box. It takes in two numbers, a and b, and follows a secret rule: <b>a ' + STAR + ' b = 2 × a − b + 5</b>.',
     steps: [
       { who: 'aisyah', text: 'Let me try 6 ' + STAR + ' 4. Put a = 6 and b = 4 into the rule: 2 × 6 − 4 + 5 = <b>13</b>.', art: () => machine(6, 4, '2a − b + 5', 13) },
       { who: 'weiming', mood: 'think', text: 'Is 4 ' + STAR + ' 6 the same? 2 × 4 − 6 + 5 = <b>7</b>. Different! The <b>order matters</b> for this rule: the first number is always a.' },
@@ -567,7 +567,7 @@ const t08 = {
       template: '7 ' + DIA + ' 4 = {0}', blanks: [{ answer: 13 }],
       hint: 'Put a = 7 and b = 4 into 3 × a − 2 × b.',
       solution: ['3 × 7 − 2 × 4 = 21 − 8 = <b>13</b>'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'At a game stall at the school carnival, a ' + HASH + ' b = a × b − (a + b). Work out 6 ' + HASH + ' 5.',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'At a puzzle table at the school science fair, a ' + HASH + ' b = a × b − (a + b). Work out 6 ' + HASH + ' 5.',
       template: '6 ' + HASH + ' 5 = {0}', blanks: [{ answer: 19 }],
       hint: 'Multiply first, then subtract the sum.',
       solution: ['6 × 5 − (6 + 5) = 30 − 11 = <b>19</b>'] },
@@ -587,7 +587,7 @@ const t08 = {
       template: '10 ' + TRI + ' 4 = {0}<br>If x ' + TRI + ' 4 = 50, then x = {1}', blanks: [{ answer: 46 }, { answer: 11, label: 'x' }],
       hint: 'x ' + TRI + ' 4 = x + (x + 1) + (x + 2) + (x + 3) = 4 × x + 6.',
       solution: ['10 ' + TRI + ' 4 = 10 + 11 + 12 + 13 = <b>46</b>', 'x ' + TRI + ' 4 = 4 × x + 6 = 50, so 4 × x = 44 and x = <b>11</b>.'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'In a game at the playground, a ' + HASH + ' b means "the <b>larger</b> of a and b" and a ' + DIA + ' b means "the <b>smaller</b> of a and b". Work out (2.5 ' + HASH + ' 1.9) ' + DIA + ' (3 ' + DIA + ' 2.2).',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'Saw Htoo invents a game with number cards. In it, a ' + HASH + ' b means "the <b>larger</b> of a and b" and a ' + DIA + ' b means "the <b>smaller</b> of a and b". Work out (2.5 ' + HASH + ' 1.9) ' + DIA + ' (3 ' + DIA + ' 2.2).',
       template: '{0}', blanks: [{ answer: 2.2 }],
       hint: 'Work out each bracket first.',
       solution: ['2.5 ' + HASH + ' 1.9 = 2.5 (the larger)', '3 ' + DIA + ' 2.2 = 2.2 (the smaller)', '2.5 ' + DIA + ' 2.2 = <b>2.2</b> (the smaller)'] },
@@ -600,7 +600,7 @@ const t08 = {
       hint: 'Start with the innermost bracket: 3 ' + STAR + ' 5.',
       solution: ['3 ' + STAR + ' 5 = (3 + 5) ÷ 2 = 4', '2 ' + STAR + ' 4 = (2 + 4) ÷ 2 = 3', '1 ' + STAR + ' 3 = (1 + 3) ÷ 2 = <b>2</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> "defined operations" are not in the MoEYS Grades 1–6 curriculum, but they practise <b>brackets</b> and missing numbers with all four operations (MoEYS Grade 5) and prepare children for <b>letters for numbers</b> (Grade 6) and algebra (Grade 7). This topic is <b>Enrichment</b>, common in olympiad papers.<br><b>Common mistakes:</b> swapping a and b; ignoring brackets; forgetting the normal order of operations inside the rule.<br><b>Tip:</b> let children invent their own operation and test a friend. Checking whether a ' + STAR + ' b = b ' + STAR + ' a is a lovely early look at "commutative" rules.',
+  adult: '<b>What it builds:</b> reading a new rule slowly, putting numbers in the right places, and using brackets and the order of operations. It is an early taste of algebra and goes beyond primary school.<br><b>Common mistakes:</b> swapping a and b; ignoring brackets; forgetting the normal order of operations inside the rule.<br><b>Tip:</b> take turns to invent a secret rule for two numbers, such as "double the first, then add the second". Say only the answers, and let the other person guess the rule. Checking whether a ' + STAR + ' b = b ' + STAR + ' a is a lovely first look at when order matters.',
 };
 
 /* ===================== Story 1: Climbing the Stilt House Stairs ===================== */
@@ -620,17 +620,17 @@ function _unusedStairsPic(paths) {
 const S1 = {
   id: 'p5S1',
   title: 'Maths Story: Climbing the Stilt House Stairs',
-  intro: 'Min Thu is staying in Nampan, a village of very tall stilt houses by the Inle Lake. He climbs the long stairs every day, taking one or two steps at a time. How many different ways can he do it? The answer hides one of the most famous number patterns in the world!',
+  intro: 'Min Thu is staying in Nampan, a village of wooden houses on posts in Inle Lake. He climbs the stairs from the boat landing many times a day, taking one or two steps at a time. How many different ways can he do it? The answer hides one of the most famous number patterns in the world!',
   skills: ['Patterns', 'Counting ways', 'Fibonacci numbers'],
   explore: {
-    setup: 'The houses in Nampan stand high on stilts, because the lake rises many metres in the rainy season. Min Thu walks up to the porch. Each time, he climbs either <b>1 step</b> or <b>2 steps</b>. Nang Kham wonders: "How many different ways can you climb a flight of <b>10 steps</b>?"',
+    setup: 'The houses in Nampan stand on tall posts over the water, because the lake rises in the rainy season. Min Thu steps out of the boat and goes up to the porch. With each move, he climbs either <b>1 step</b> or <b>2 steps</b>. Nang Kham wonders: "How many different ways can you climb a flight of <b>10 steps</b>?"',
     steps: [
       { who: 'weiming', mood: 'think', text: 'Ten steps is too many to list. Let me start small. 1 step: only (1). 2 steps: (1,1) or (2), which is 2 ways. 3 steps: (1,1,1), (1,2), (2,1): 3 ways.' },
       { who: 'aisyah', text: '4 steps: 1+1+1+1, 1+1+2, 1+2+1, 2+1+1, 2+2. That makes <b>5 ways</b>. So far it goes 1, 2, 3, 5…' },
       { who: 'leo', mood: 'think', text: 'Think about your <b>last move</b> onto step 4. You either came from step 3 (one step) or from step 2 (two steps). So ways(4) = ways(3) + ways(2) = 3 + 2 = 5. Each number is the <b>sum of the two before it</b>!' },
       { who: 'arjun', text: 'So: 1, 2, 3, 5, 8, 13, 21, 34, 55, <b>89</b>. There are <b>89 ways</b> to climb 10 steps!',
         art: () => [[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]].map(r => `<table class="tbl" style="margin-bottom:6px"><tbody><tr><th>Steps</th>${r.map(n => `<th>${n}</th>`).join('')}</tr><tr><th>Ways</th>${r.map(n => `<td class="${n === 10 ? 'hl' : ''}">${stairs(n)}</td>`).join('')}</tr></tbody></table>`).join('') },
-      { who: 'chloe', text: 'These are the <b>Fibonacci numbers</b>: 1, 1, 2, 3, 5, 8, 13, … In a big sunflower, the seeds curl in spirals, and the numbers of spirals are usually two Fibonacci neighbours, such as 34 and 55!' },
+      { who: 'chloe', text: 'These are the <b>Fibonacci numbers</b>: 1, 1, 2, 3, 5, 8, 13, … In a big sunflower, like the ones in the fields of Shan State, the seeds curl in spirals, and the numbers of spirals are usually two Fibonacci neighbours, such as 34 and 55!' },
       { who: 'leo', text: 'The same pattern counts lots of things: ways to tile a long path with 2-by-1 tiles, family trees of bees, and the spirals on pineapples and pine cones. A simple rule, "add the last two", makes something beautiful.' },
     ],
   },
@@ -653,13 +653,13 @@ const S1 = {
       options: ['21', '40', '89', '100', '144'], answer: [0, 2, 4],
       hint: 'List the Fibonacci numbers up to 150.',
       solution: '1, 1, 2, 3, 5, 8, 13, <b>21</b>, 34, 55, <b>89</b>, <b>144</b>. 40 and 100 are not in the list.' },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'The stairs of the village school have <b>12</b> steps. How many ways can Thiri climb it, taking 1 or 2 steps at a time?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'The stairs of the village school have <b>12</b> steps. How many ways can Thiri climb them, taking 1 or 2 steps at a time?',
       template: '{0} ways', blanks: [{ answer: 233 }],
       hint: '10 steps: 89 ways. 9 steps: 55 ways. Keep going.',
       solution: ['11 steps: 89 + 55 = 144', '12 steps: 144 + 89 = <b>233</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'A path at Kep beach is 2 m wide and <b>8 m</b> long. It is paved with tiles 1 m by 2 m, which can lie across or along the path. In how many different ways can it be paved?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'A path down to Chaungtha beach is 2 m wide and <b>8 m</b> long. It is paved with concrete slabs, each 1 m by 2 m, which can lie across or along the path. In how many different ways can it be paved?',
       template: '{0} ways', blanks: [{ answer: 34 }],
-      hint: 'Look at the end of the path. Either one tile lies across it (leaving 7 m), or two tiles lie along it side by side (leaving 6 m).',
+      hint: 'Look at the end of the path. Either one slab lies across it (leaving 7 m), or two slabs lie along it side by side (leaving 6 m).',
       solution: ['ways(n) = ways(n − 1) + ways(n − 2), with ways(1) = 1 and ways(2) = 2.', '1, 2, 3, 5, 8, 13, 21, <b>34</b>'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'Of the first <b>30</b> Fibonacci numbers (1, 1, 2, 3, 5, …), how many are <b>even</b>?',
       template: '{0}', blanks: [{ answer: 10 }],
@@ -669,7 +669,7 @@ const S1 = {
       template: '{0} ways', blanks: [{ answer: 24 }],
       hint: 'Now the last move can come from 1, 2 or 3 steps below. ways(1) = 1, ways(2) = 2, ways(3) = 4.',
       solution: ['ways(n) = ways(n − 1) + ways(n − 2) + ways(n − 3).', 'ways(1) = 1, ways(2) = 2, ways(3) = 4 (1+1+1, 1+2, 2+1, 3).', 'ways(4) = 4 + 2 + 1 = 7, ways(5) = 7 + 4 + 2 = 13, ways(6) = 13 + 7 + 4 = <b>24</b>'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'The stairs of another stilt house are broken at <b>step 5</b>: nobody may stand on it. Taking 1 or 2 steps at a time, how many ways can Min Thu climb <b>10 steps</b>?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'The stairs of another house on the lake are broken at <b>step 5</b>: nobody may stand on it. Taking 1 or 2 steps at a time, how many ways can Min Thu climb <b>10 steps</b>?',
       template: '{0} ways', blanks: [{ answer: 25 }],
       hint: 'He must jump from step 4 straight to step 6. Count the ways to reach step 4, then the ways from step 6 to step 10.',
       solution: ['To avoid step 5, he must step on 4 and then take a 2-step to 6.', 'Ways to reach step 4: 5. Ways from step 6 to step 10 (4 more steps): 5.', 'Total: 5 × 5 = <b>25</b>'] },
@@ -678,7 +678,7 @@ const S1 = {
       hint: 'The 11th Fibonacci number is 89.',
       solution: ['1 + 1 + 2 + 3 + 5 + 8 + 13 + 21 + 34 + 55 = <b>143</b>.', 'The 11th is 34 + 55 = 89, and the 12th is 55 + 89 = <b>144</b>.', 'The sum of the first n Fibonacci numbers is always 1 less than the (n + 2)th one!'] },
   ],
-  adult: '<b>About this story:</b> the Fibonacci sequence is usually introduced with a famous puzzle about rabbits from 13th-century Italy. Here children discover the same numbers on the stairs of a tall stilt house at Nampan, through the key idea of thinking about the <b>last move</b> (a first taste of recursion). <b>MoEYS link:</b> number patterns (MoEYS Patterns and Algebra, Grades 1–5); recursive counting is <b>Enrichment</b>.<br><b>Discussion:</b> ask children to find Fibonacci numbers in nature in a park, a garden or the market near home: count the spirals on a pineapple, a sunflower or a lotus seed head.',
+  adult: '<b>What it builds:</b> solving a small case first, spotting a pattern and explaining it by thinking about the <b>last move</b>. Counting this way goes beyond primary school, but the adding is easy.<br><b>Where the idea comes from:</b> these numbers are often introduced with a famous puzzle about rabbits from 13th-century Italy. Here children discover the same numbers on the stairs of a house on Inle Lake.<br><b>Common mistakes:</b> counting (1,2) and (2,1) as the same way; adding the wrong two numbers after a long list; guessing the pattern without asking why it works.<br><b>Tip:</b> try it on real stairs with 3, 4 and then 5 steps. Afterwards, count the spirals on a pineapple from the market: you will often find 8 or 13.',
 };
 
 export default { p5t02: t02, p5t03: t03, p5t04: t04, p5t05: t05, p5t06: t06, p5t07: t07, p5t08: t08, p5S1: S1 };

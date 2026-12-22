@@ -27,12 +27,12 @@ function routeMap(cells, { from = [0, 0], to, diag = [], cuts = [], blocked = []
   for (const [x, y] of holes) F.rect(x, y, 1, 1, { fill: '#9fd3ff', stroke: 'none', sw: 0 });
   const edges = edgesOf(cells, { diag, cuts });
   for (const [a, b] of edges) F.line(a, b, { sw: 2.2 });
-  for (const [a, b] of cuts) { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; F.line(a, b, { stroke: '#ffffff', sw: 4 }); F.line(a, b, { stroke: '#e5537a', sw: 2.5, dash: '5 4' }); F.text(m, '✖', { size: 14, fill: '#e5537a', dy: -1 }); }
-  for (const p of blocked) F.text(p, '✖', { size: 18, fill: '#e5537a', dy: -1 });
+  for (const [a, b] of cuts) { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; F.line(a, b, { stroke: '#ffffff', sw: 4 }); F.line(a, b, { stroke: '#cf3f2e', sw: 2.5, dash: '5 4' }); F.text(m, '✖', { size: 14, fill: '#cf3f2e', dy: -1 }); }
+  for (const p of blocked) F.text(p, '✖', { size: 18, fill: '#cf3f2e', dy: -1 });
   if (counts) { const f = countAll(edges, from, blocked); const pts = new Map(); edges.forEach(([a, b]) => { pts.set(key(a), a); pts.set(key(b), b); });
     for (const p of pts.values()) F.text(p, String(f(p)), { size: 12, dx: 9, dy: -9, fill: '#155c57' }); }
-  F.dot(from, { r: 6, fill: '#dc7a93' }).text(from, fromLab, { dx: -16, dy: 6, size: 14 });
-  F.dot(to, { r: 6, fill: '#7fd4cf' }).text(to, toLab, { dx: 17, dy: 6, size: 14 });
+  F.dot(from, { r: 6, fill: '#e58d7b' }).text(from, fromLab, { dx: -16, dy: 6, size: 14 });
+  F.dot(to, { r: 6, fill: '#8cc7bf' }).text(to, toLab, { dx: 17, dy: 6, size: 14 });
   for (const [k, lab] of Object.entries(marks)) { const p = k.split(',').map(Number); F.dot(p, { r: 5, fill: '#e8b341' }).text(p, lab, { dx: 11, dy: 12, size: 13 }); }
   return F.render();
 }
@@ -49,23 +49,23 @@ function letterTriangle(word) {
 }
 // a 2x2x2 block of cubes with corners A and B
 function cubeBlock() {
-  const s = 46, ox = 30, oy = 120, dx = 26, dy = -20; let g = '';
+  const s = 46, ox = 30, oy = 154, dx = 26, dy = -20; let g = '';
   const P = (x, y, z) => [ox + x * s + z * dx, oy - y * s + z * dy];
   const L = (a, b, c = INK, w = 2) => `<line x1="${P(...a)[0]}" y1="${P(...a)[1]}" x2="${P(...b)[0]}" y2="${P(...b)[1]}" stroke="${c}" stroke-width="${w}"/>`;
-  for (let i = 0; i <= 2; i++) for (let j = 0; j <= 2; j++) { g += L([0, i, j], [2, i, j], '#999', 1.5) + L([i, 0, j], [i, 2, j], '#999', 1.5) + L([i, j, 0], [i, j, 2], '#999', 1.5); }
+  for (let i = 0; i <= 2; i++) for (let j = 0; j <= 2; j++) { g += L([0, i, j], [2, i, j], '#a5823c', 1.8) + L([i, 0, j], [i, 2, j], '#a5823c', 1.8) + L([i, j, 0], [i, j, 2], '#a5823c', 1.8); }
   const A = P(0, 0, 0), B = P(2, 2, 2);
-  g += `<circle cx="${A[0]}" cy="${A[1]}" r="6" fill="#dc7a93" stroke="${INK}"/><circle cx="${B[0]}" cy="${B[1]}" r="6" fill="#7fd4cf" stroke="${INK}"/>` + T(A[0] - 10, A[1] + 16, 'A', { size: 14 }) + T(B[0] + 12, B[1] - 6, 'B', { size: 14 });
-  return svg('0 0 230 150', g, 'A 2 by 2 by 2 block of cubes with corner A at the front bottom left and B at the back top right', 'style="max-width:240px"');
+  g += `<circle cx="${A[0]}" cy="${A[1]}" r="6" fill="#e58d7b" stroke="${INK}"/><circle cx="${B[0]}" cy="${B[1]}" r="6" fill="#8cc7bf" stroke="${INK}"/>` + T(A[0] - 10, A[1] + 16, 'A', { size: 14 }) + T(B[0] + 12, B[1] - 6, 'B', { size: 14 });
+  return svg('0 0 210 180', g, 'A bamboo frame of 2 by 2 by 2 cubes with corner A at the front bottom left and B at the back top right', 'style="max-width:240px"');
 }
 
 /* ===================== Topic 22: Counting Shortest Routes ===================== */
 const t22 = {
   id: 'p5t22',
   title: 'Counting Shortest Routes',
-  intro: 'How many different shortest ways are there to walk from home to school on a grid of streets? Too many to draw one by one, but a clever <b>adding trick</b> counts them all.',
+  intro: 'How many different shortest ways are there to walk through downtown Yangon from home to the tea shop? Too many to draw one by one, but a clever <b>adding trick</b> counts them all.',
   skills: ['Addition principle', 'Labelling points', 'Grids'],
   explore: {
-    setup: 'Nang Kham walks from her home <b>A</b> to the market <b>B</b>. Like many streets in Yangon, the streets make a grid, 4 blocks across and 2 blocks up. She always walks <b>right</b> or <b>up</b>, so every route is a shortest route. How many different shortest routes are there?',
+    setup: 'Min Thu walks from his home <b>A</b> to his aunt\'s tea shop <b>B</b>. The old streets of downtown Yangon make a grid, and the tea shop is 4 blocks across and 2 blocks up. He always walks <b>right</b> or <b>up</b>, so every route is a shortest route. How many different shortest routes are there?',
     art: () => routeMap(rect(4, 2), { to: [4, 2] }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'I tried drawing them all and lost count after 9!' },
@@ -86,7 +86,7 @@ const t22 = {
       art: routeMap(rect(2, 2), { to: [2, 2], maxw: 200 }), template: '{0} routes', blanks: [{ answer: 6 }],
       hint: 'Write 1 along the bottom and left edges, then add.',
       solution: ['Bottom row: 1, 1, 1. Next row: 1, 2, 3. Top row: 1, 3, <b>6</b>.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'How many shortest routes are there from A to B on this 3 by 3 grid?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'On Inle Lake, narrow water lanes run between the floating gardens. A farmer rows her boat from A to B, always going right or up. How many shortest routes are there on this 3 by 3 grid?',
       art: routeMap(rect(3, 3), { to: [3, 3], maxw: 240 }), template: '{0} routes', blanks: [{ answer: 20 }],
       hint: 'Rows of numbers: 1 1 1 1, then 1 2 3 4, then 1 3 6 10…',
       solution: ['Rows: 1 1 1 1 → 1 2 3 4 → 1 3 6 10 → 1 4 10 <b>20</b>.'] },
@@ -94,7 +94,7 @@ const t22 = {
       options: ['6', '10', '24'], answer: 1,
       hint: 'Every route into this corner arrives from the left OR from below.',
       solution: 'Routes from the left (6) plus routes from below (4): <b>10</b>. We add because each route comes one way or the other, never both.' },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'A grid of paths is <b>5</b> blocks across and <b>3</b> blocks up. How many shortest routes from the bottom-left corner to the top-right corner?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'People walk between the rice fields on low earth banks. These banks make a grid <b>5</b> fields across and <b>3</b> fields up. How many shortest routes are there from the bottom-left corner to the top-right corner?',
       art: routeMap(rect(5, 3), { to: [5, 3], maxw: 300 }), template: '{0} routes', blanks: [{ answer: 56 }],
       hint: 'Keep adding row by row. The top row ends with the answer.',
       solution: ['Rows: 1 1 1 1 1 1 → 1 2 3 4 5 6 → 1 3 6 10 15 21 → 1 4 10 20 35 <b>56</b>.'] },
@@ -102,24 +102,24 @@ const t22 = {
       art: routeMap(rect(4, 3), { to: [4, 3], marks: { '2,1': 'C' }, maxw: 280 }), template: '{0} routes', blanks: [{ answer: 18 }],
       hint: 'Count A to C, then C to B. For each way to C there are the same number of ways on to B.',
       solution: ['A to C (2 across, 1 up): 3 routes.', 'C to B (2 across, 2 up): 6 routes.', '3 × 6 = <b>18</b> routes.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Now corner <b>C</b> is closed for road works, so routes must <b>not</b> pass through it. How many shortest routes from A to B?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'After heavy rain, the crossing at <b>C</b> is under water, so routes must <b>not</b> pass through it. How many shortest routes from A to B?',
       art: routeMap(rect(4, 3), { to: [4, 3], blocked: [[2, 1]], maxw: 280 }), template: '{0} routes', blanks: [{ answer: 17 }],
       hint: 'Either label C as 0 and keep adding, or take all routes and subtract the ones through C.',
       solution: ['All routes on a 4 by 3 grid: 35.', 'Routes through C: 18 (from the last question).', '35 − 18 = <b>17</b>.'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'Two corners are closed (marked ✖). How many shortest routes from A to B?',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'It is market day, and stalls fill two of the crossings (marked ✖), so nobody can walk through them. How many shortest routes from A to B?',
       art: routeMap(rect(4, 3), { to: [4, 3], blocked: [[1, 1], [3, 2]], maxw: 280 }), template: '{0} routes', blanks: [{ answer: 7 }],
-      hint: 'Write 0 at each closed corner, then add as usual.',
+      hint: 'Write 0 at each blocked corner, then add as usual.',
       solution: ['Row 0: 1 1 1 1 1. Row 1: 1 0 1 2 3. Row 2: 1 1 2 0 3. Row 3: 1 2 4 4 <b>7</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Eight small cubes make a 2 × 2 × 2 block. An ant walks along the edges from corner A to the opposite corner B, always moving <b>right</b>, <b>up</b> or <b>backwards</b> (never turning back). How many shortest routes are there?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Bamboo poles are tied together to make a frame of eight equal cubes, 2 × 2 × 2. An ant walks along the poles from corner A to the opposite corner B, always moving <b>right</b>, <b>up</b> or <b>towards the back</b> (never the opposite way). How many shortest routes are there?',
       art: cubeBlock(), template: '{0} routes', blanks: [{ answer: 90 }],
       hint: 'Every shortest route has 2 steps right, 2 up and 2 back: 6 steps. Choose where the 2 right steps go, then the 2 up steps.',
       solution: ['Choose 2 of the 6 steps to be "right": 15 ways.', 'Choose 2 of the remaining 4 to be "up": 6 ways. The rest are "back".', '15 × 6 = <b>90</b> routes.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'A chess king starts at the bottom-left corner of a 4 by 4 board of squares. Each move goes one square <b>right</b>, <b>up</b>, or <b>diagonally up-right</b>. In how many ways can it reach the top-right square?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'In <i>sittuyin</i>, Myanmar\'s traditional chess, the king moves one square at a time. Kyaw Kyaw puts a king on the bottom-left square of a small 4 by 4 board. Each move must go one square <b>right</b>, <b>up</b>, or <b>diagonally up-right</b>. In how many ways can it reach the top-right square?',
       template: '{0} ways', blanks: [{ answer: 63 }],
       hint: 'Now each square adds THREE numbers: from the left, from below and from the bottom-left diagonal.',
       solution: ['Row 1: 1 1 1 1. Row 2: 1 3 5 7. Row 3: 1 5 13 25. Row 4: 1 7 25 <b>63</b>.', '(Each square = left + below + diagonal below-left.)'] },
   ],
-  adult: '<b>MoEYS link:</b> number patterns and careful listing appear across MoEYS Grades 1–6, but the <b>addition and multiplication principles</b> of counting are <b>Enrichment</b>, not in the Grades 1–6 curriculum (they belong to secondary school and olympiad combinatorics).<br><b>Common mistakes:</b> drawing routes one by one and missing some; multiplying instead of adding at a corner; forgetting a blocked corner counts as 0.<br><b>Tip:</b> after your child fills in a grid, ask them to check the diagonal pattern 1, 2, 6, 20… (these are Pascal\'s triangle numbers).',
+  adult: '<b>What it builds:</b> counting in an organised way, by adding up smaller counts instead of drawing every route. This goes beyond primary school, but it needs only addition.<br><b>Common mistakes:</b> drawing routes one by one and missing some; multiplying instead of adding at a corner; forgetting a blocked corner counts as 0.<br><b>Tip:</b> draw a small grid of streets near your home, with your house at one corner and a shop at the other. Put a peanut on each corner as your child writes its number. On a square grid, ask them to look at the corners going diagonally from A: 1, 2, 6, 20…',
 };
 
 /* ===================== Topic 23: Shortest Routes on Tricky Maps ===================== */
@@ -128,10 +128,10 @@ const L2 = []; for (let x = 0; x < 5; x++) for (let y = 0; y < 4; y++) if (!(x <
 const t23 = {
   id: 'p5t23',
   title: 'Shortest Routes on Tricky Maps',
-  intro: 'Real maps are not perfect rectangles. There are ponds, staircases, closed roads and shortcuts. The adding trick still works: you just have to be careful at the tricky corners.',
+  intro: 'Real maps are not perfect rectangles. There are ponds, hillsides, closed roads and shortcuts. The adding trick still works: you just have to be careful at the tricky corners.',
   skills: ['Irregular grids', 'Closed roads', 'Shortcuts'],
   explore: {
-    setup: 'The wide stone steps in the park have tiles that make a grid shaped like a staircase. Min Thu starts at the bottom-left corner <b>A</b> and climbs to the top-right corner <b>B</b>, always moving <b>right</b> or <b>up</b> along the lines. How many shortest routes are there?',
+    setup: 'The friends are visiting a vegetable farm on a hillside near Kalaw. The paths between the beds make a grid shaped like a staircase. Min Thu starts at the bottom-left corner <b>A</b> and climbs to the top-right corner <b>B</b>, always walking <b>right</b> or <b>up</b> along the paths. How many shortest routes are there?',
     art: () => routeMap(stairCells, { to: [5, 4], maxw: 320 }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'The grid is not a rectangle. Some corners are missing!' },
@@ -148,40 +148,40 @@ const t23 = {
     { title: 'Shortcuts', text: 'A diagonal shortcut is one more way in: add that neighbour\'s number too.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'A building (blue) sits in the middle of the street grid. How many shortest routes from A to B?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'A market hall (blue) stands in the middle of a grid of streets in Mandalay. How many shortest routes from A to B?',
       art: routeMap(rect(4, 3, [[1, 1], [2, 1]]), { to: [4, 3], holes: [[1, 1], [2, 1]], maxw: 280 }), template: '{0} routes', blanks: [{ answer: 26 }],
       hint: 'The line through the middle of the building is missing. The corner just above it can only be reached from the left.',
       solution: ['Row 0: 1 1 1 1 1. Row 1: 1 2 3 4 5.', 'Row 2: 1, 3, then the corner above the middle of the building has no line from below, so it gets only 3 from the left: 3. Then 7, 12.', 'Row 3: 1, 4, 7, 14, <b>26</b>.'] },
-    { id: 'b', level: 2, type: 'blanks', prompt: 'A 2 by 2 pond sits in the middle of a 4 by 4 grid of paths. How many shortest routes from A to B?',
+    { id: 'b', level: 2, type: 'blanks', prompt: 'A lotus pond covers 2 by 2 blocks in the middle of a park with a 4 by 4 grid of paths. How many shortest routes from A to B?',
       art: routeMap(rect(4, 4, [[1, 1], [2, 1], [1, 2], [2, 2]]), { to: [4, 4], holes: [[1, 1], [2, 1], [1, 2], [2, 2]], maxw: 290 }), template: '{0} routes', blanks: [{ answer: 34 }],
       hint: 'The centre corner of the pond has no lines at all. Write 0 there.',
       solution: ['The only corner that loses its lines is the centre of the pond.', 'All routes on a 4 by 4 grid: 70. Routes through the centre: 6 × 6 = 36.', '70 − 36 = <b>34</b>.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Start at the <b>K</b> at the top. Each step goes to one of the two letters just below. In how many ways can you read the word <b>KIRI</b>?',
-      art: letterTriangle('KIRI'), template: '{0} ways', blanks: [{ answer: 8 }],
-      hint: 'Write how many ways reach each letter. The top K gets 1.',
-      solution: ['Second row (I): 1, 1. Third row (R): 1, 2, 1. Bottom row (I): 1, 3, 3, 1.', 'Add the bottom row: 1 + 3 + 3 + 1 = <b>8</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'One short road (dashed, ✖) is closed for repairs. How many shortest routes from A to B?',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Nang Kham writes the name of her lake in a triangle. Start at the <b>I</b> at the top. Each step goes to one of the two letters just below. In how many ways can you read the word <b>INLE</b>?',
+      art: letterTriangle('INLE'), template: '{0} ways', blanks: [{ answer: 8 }],
+      hint: 'Write how many ways reach each letter. The top letter gets 1.',
+      solution: ['Second row (N): 1, 1. Third row (L): 1, 2, 1. Bottom row (E): 1, 3, 3, 1.', 'Add the bottom row: 1 + 3 + 3 + 1 = <b>8</b>.'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'One short street (dashed, ✖) is dug up to lay a new water pipe. How many shortest routes from A to B?',
       art: routeMap(rect(4, 3), { to: [4, 3], cuts: [[[1, 1], [2, 1]]], maxw: 280 }), template: '{0} routes', blanks: [{ answer: 23 }],
-      hint: 'At the corner just right of the closed road, only add the number from below.',
+      hint: 'At the corner just right of the closed street, only add the number from below.',
       solution: ['Row 0: 1 1 1 1 1.', 'Row 1: 1, 2, (closed from the left) 1, 2, 3.', 'Row 2: 1, 3, 4, 6, 9. Row 3: 1, 4, 8, 14, <b>23</b>.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Thiri must collect a parcel at <b>C</b> but must avoid the closed corner ✖. How many shortest routes from A to B?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Thiri must collect some bamboo for her family\'s lacquer workshop at <b>C</b>, but a parked ox cart blocks the corner marked ✖. How many shortest routes from A to B?',
       art: routeMap(rect(4, 3), { to: [4, 3], marks: { '1,1': 'C' }, blocked: [[3, 2]], maxw: 280 }), template: '{0} routes', blanks: [{ answer: 8 }],
       hint: 'A to C: count. Then C to B without the ✖ corner: count. Multiply.',
       solution: ['A to C: 2 routes.', 'C to B avoiding ✖ (label from C): row of C: 1 1 1 1; next row: 1 2 0 1; top row: 1 3 3 4. So 4 routes.', '2 × 4 = <b>8</b> routes.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Two blocks have a diagonal footpath (a shortcut). You may move right, up, or along a diagonal. How many routes from A to B?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'People have worn a diagonal footpath (a shortcut) across two peanut fields. You may move right, up, or along a diagonal. How many routes from A to B?',
       art: routeMap(rect(3, 2), { to: [3, 2], diag: [[1, 0], [2, 1]], maxw: 240 }), template: '{0} routes', blanks: [{ answer: 16 }],
-      hint: 'At the top-right corner of each shortcut block, add three numbers: left, below and the diagonal.',
+      hint: 'At the top-right corner of each shortcut field, add three numbers: left, below and the diagonal.',
       solution: ['Row 0: 1 1 1 1.', 'Row 1: 1, 2, then 2 + 1 + 1 (shortcut) = 4, then 4 + 1 = 5.', 'Row 2: 1, 3, 3 + 4 = 7, then 7 + 5 + 4 (shortcut) = <b>16</b>.'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'Letters are arranged in a triangle with 7 rows: <b>S</b> on top, then A, M, P, E, A, H. Moving down to one of the two letters just below each time, in how many ways can you read <b>SAMPEAH</b> (the Khmer greeting with joined hands)?',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'Letters are arranged in a triangle with 7 rows: <b>T</b> on top, then H, A, N, A, K, A. Moving down to one of the two letters just below each time, in how many ways can you read <b>THANAKA</b> (the cool yellow paste, made from tree bark, that many people wear on their cheeks)?',
       template: '{0} ways', blanks: [{ answer: 64 }],
       hint: 'Each step has 2 choices. How many steps are there?',
       solution: ['There are 6 steps down, each with 2 choices.', '2 × 2 × 2 × 2 × 2 × 2 = <b>64</b>. (Or add the bottom row of Pascal\'s triangle: 1 + 6 + 15 + 20 + 15 + 6 + 1 = 64.)'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'A park is shaped like this: the top-left corner is a fenced garden with no paths. How many shortest routes from A to B?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'This is a map of the paths in a school\'s grounds. The top-left corner is a fenced vegetable garden with no paths. How many shortest routes from A to B?',
       art: routeMap(L2, { to: [5, 4], maxw: 300 }), template: '{0} routes', blanks: [{ answer: 105 }],
-      hint: 'The corners on the left edge above the garden can\'t be reached at all. Write the numbers carefully along the garden\'s edge.',
+      hint: 'There are no paths inside the garden, so nothing comes from that side. Write the numbers carefully along the garden\'s edge.',
       solution: ['Rows 0–2 as usual: 1 1 1 1 1 1 / 1 2 3 4 5 6 / 1 3 6 10 15 21.', 'Row 3 (the first corner has only a line from below): 6, 16, 31, 52.', 'Row 4: 6, 22, 53, <b>105</b>.'] },
   ],
-  adult: '<b>MoEYS link:</b> <b>Enrichment</b> counting (addition principle), not in the MoEYS Grades 1–6 curriculum. Irregular maps train careful, systematic work, which helps with all heuristics.<br><b>Common mistakes:</b> using a formula for a rectangle when the map is not a rectangle; adding a neighbour across a missing line; forgetting the extra number from a shortcut.<br><b>Tip:</b> print a map and let your child write the numbers in pencil. Mistakes are easy to find by checking each corner\'s two (or three) arrows.',
+  adult: '<b>What it builds:</b> careful, step-by-step work on a map that no ready-made formula fits. This goes beyond primary school, though it uses only addition.<br><b>Common mistakes:</b> using a formula for a rectangle when the map is not a rectangle; adding a neighbour across a missing line; forgetting the extra number from a shortcut.<br><b>Tip:</b> copy a map onto the back of an old calendar page and let your child write the numbers in pencil. To find a mistake, point to one corner at a time and ask, "Which paths lead into here?"',
 };
 
 export default { p5t22: t22, p5t23: t23 };

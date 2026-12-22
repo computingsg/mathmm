@@ -7,7 +7,7 @@ const F = (a, b) => frac(a, b);
 
 // place-value table: rows of digit strings like '18.59'; highlight column index (0-based over all columns)
 function pvTable(rows, { label = '' } = {}) {
-  const heads = ['Tens', 'Ones', '.', 'Tenths', 'Hundredths'], cw = [62, 62, 22, 76, 98], x0 = 8;
+  const heads = ['Tens', 'Ones', '.', 'Tenths', 'Hundredths'], cw = [62, 62, 22, 98, 98], x0 = 8;
   const xs = cw.reduce((a, w, i) => (a.push((a[i - 1] ?? x0) + (i ? cw[i - 1] : 0)), a), []);
   const W = x0 + cw.reduce((a, b) => a + b, 0) + 8, rh = 34, H = 40 + rows.length * rh + 6;
   let g = `<rect x="${x0}" y="6" width="${W - 16}" height="32" rx="6" fill="#cdeffd" stroke="${INK}" stroke-width="2"/>`;
@@ -47,10 +47,10 @@ function bulbs(bits, { label = '', places = true } = {}) {
 const t01 = {
   id: 'p3t01',
   title: 'Meet Decimals',
-  intro: 'Prices like <b>$2.50</b> and heights like <b>1.35 m</b> use a <b>decimal point</b>. The digits after the point are <b>tenths</b> and <b>hundredths</b>. To compare decimals, line them up in a place-value table and compare from the left.',
+  intro: 'Weights like <b>2.50 kg</b> of tomatoes and heights like <b>1.35 m</b> use a <b>decimal point</b>. The digits after the point are <b>tenths</b> and <b>hundredths</b>. To compare decimals, line them up in a place-value table and compare from the left.',
   skills: ['Tenths and hundredths', 'Place-value table', 'Compare from the left'],
   explore: {
-    setup: 'At Sports Day, three friends check their 100 m times on the scoreboard: Min Thu <b>18.59 s</b>, Nang Kham <b>18.61 s</b> and Saw Htoo <b>17.50 s</b>. The <b>shortest</b> time wins. Who won? (Whoever it is, the other two will cheer for them!)',
+    setup: 'At school Sports Day, three friends check their 100 m times on the scoreboard: Min Thu <b>18.59 s</b>, Nang Kham <b>18.61 s</b> and Saw Htoo <b>17.50 s</b>. The <b>shortest</b> time wins. Who won? (Whoever it is, the other two will cheer for them!)',
     steps: [
       { who: 'weiming', mood: 'think', text: '18.61 has more… Wait, is a bigger number better or worse in a race?' },
       { who: 'leo', mood: 'teach', text: 'In a race, a <b>smaller</b> time is faster. Let\'s put the three times in a place-value table so the points line up.',
@@ -80,23 +80,23 @@ const t01 = {
       options: ['0.9', '0.85', '0.099', '0.8'], answer: [0],
       hint: 'Look at the tenths digit of each number.',
       solution: ['Tenths: 0.9 has 9, 0.85 has 8, 0.099 has 0, 0.8 has 8.', '<b>0.9</b> is the biggest. More digits does not mean bigger!'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Ribbons for the class party: Khine\'s is <b>2.85 m</b>, Zaw Zaw\'s is <b>3.5 m</b> and Su Su\'s is <b>3.45 m</b>. Whose ribbon is the <b>longest</b>, and how many metres long is it?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Kites need long tails to fly well. Khine\'s kite tail is <b>2.85 m</b>, Zaw Zaw\'s is <b>3.5 m</b> and Su Su\'s is <b>3.45 m</b>. Whose kite tail is the <b>longest</b>, and how many metres long is it?',
       template: '{0} m', blanks: [{ answer: 3.5 }],
       hint: 'Compare the whole metres first, then the tenths.',
-      solution: ['2.85 has 2 whole metres; 3.5 and 3.45 have 3.', 'Tenths: 3.5 has 5, 3.45 has 4. So Zaw Zaw\'s ribbon is longest: <b>3.5 m</b>.'] },
+      solution: ['2.85 has 2 whole metres; 3.5 and 3.45 have 3.', 'Tenths: 3.5 has 5, 3.45 has 4. So Zaw Zaw\'s kite tail is longest: <b>3.5 m</b>.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'What is the <b>smallest</b> digit that can go in the box?<br>5.▢2 &gt; 5.46',
       template: '{0}', blanks: [{ answer: 5 }],
       hint: 'Try 4 first: is 5.42 bigger than 5.46?',
       solution: ['5.42 &lt; 5.46, so 4 is too small.', '5.52 &gt; 5.46, so the smallest digit is <b>5</b>.'] },
-    { id: 'f', level: 2, type: 'mcq', prompt: 'Put these prices in order from <b>cheapest</b> to <b>dearest</b>: $4.09, $4.90, $4.19, $4.1',
-      options: ['$4.09, $4.1, $4.19, $4.90', '$4.1, $4.09, $4.19, $4.90', '$4.09, $4.19, $4.1, $4.90', '$4.90, $4.19, $4.1, $4.09'], answer: [0],
-      hint: '$4.1 is the same as $4.10.',
-      solution: ['Write each with two decimal places: 4.09, 4.90, 4.19, 4.10.', 'Order: <b>$4.09, $4.1, $4.19, $4.90</b>'] },
+    { id: 'f', level: 2, type: 'mcq', prompt: 'Four bags of Inle tomatoes are weighed at the market. Put them in order from <b>lightest</b> to <b>heaviest</b>: 4.09 kg, 4.90 kg, 4.19 kg, 4.1 kg',
+      options: ['4.09 kg, 4.1 kg, 4.19 kg, 4.90 kg', '4.1 kg, 4.09 kg, 4.19 kg, 4.90 kg', '4.09 kg, 4.19 kg, 4.1 kg, 4.90 kg', '4.90 kg, 4.19 kg, 4.1 kg, 4.09 kg'], answer: [0],
+      hint: '4.1 kg is the same as 4.10 kg.',
+      solution: ['Write each with two decimal places: 4.09, 4.90, 4.19, 4.10.', 'Order: <b>4.09 kg, 4.1 kg, 4.19 kg, 4.90 kg</b>'] },
     { id: 'g', level: 2, type: 'blanks', prompt: 'Use each of the cards <b>3</b>, <b>7</b> and <b>1</b> once to make a decimal of the form ▢.▢▢.',
       template: 'Biggest: {0} &nbsp;&nbsp; Smallest: {1}', blanks: [{ answer: 7.31, label: 'biggest' }, { answer: 1.37, label: 'smallest' }],
       hint: 'Put the biggest digit in the place with the highest value.',
       solution: ['Biggest: 7 in the ones, then 3, then 1: <b>7.31</b>', 'Smallest: 1 in the ones, then 3, then 7: <b>1.37</b>'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Four friends pick rambutans at a fruit farm in Mandalay: <b>3.8 kg</b>, <b>4.15 kg</b>, <b>3.94 kg</b> and <b>4.2 kg</b>. Thida picked the most. Khun Aung picked the least. Aung Aung picked more than Nilar. How much did Aung Aung pick?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'In the cool season, four friends help to pick strawberries on a farm near Pyin Oo Lwin: <b>3.8 kg</b>, <b>4.15 kg</b>, <b>3.94 kg</b> and <b>4.2 kg</b>. Thida picked the most. Khun Aung picked the least. Aung Aung picked more than Nilar. How much did Aung Aung pick?',
       template: '{0} kg', blanks: [{ answer: 4.15 }],
       hint: 'First put the four amounts in order from least to most.',
       solution: ['Order: 3.8 &lt; 3.94 &lt; 4.15 &lt; 4.2', 'Thida has the most: 4.2. Khun Aung has the least: 3.8.', 'Aung Aung and Nilar share 3.94 and 4.15. Aung Aung has more, so Aung Aung picked <b>4.15 kg</b>.'] },
@@ -105,7 +105,7 @@ const t01 = {
       hint: 'Between 8.9 and 9 means it looks like 8.9▢.',
       solution: ['It must be 8.9▢, so the ones digit is 8.', 'Hundredths digit: 8 − 6 = 2.', 'The number is <b>8.92</b> (digits 8, 9, 2 are all different ✓).'] },
   ],
-  adult: '<b>Syllabus link:</b> an early start for Grade 3: in the MoEYS curriculum, decimals with one place (ordering, + and −) come in <b>Grade 4</b> and two decimal places in <b>Grade 5</b>. It builds on Grade 3 place value (thousands, hundreds, tens, ones) and on prices in dollars and cents.<br><b>Common mistakes:</b> thinking the decimal with more digits is bigger (0.85 &gt; 0.9); comparing digit by digit without lining up the points; forgetting that 3.50 = 3.5.<br><b>Tip:</b> use money! $0.90 is 90 cents and $0.85 is 85 cents, so it is easy to see which is more.',
+  adult: '<b>What it builds:</b> reading, writing and comparing decimals with tenths and hundredths, using place value.<br><b>Common mistakes:</b> thinking the decimal with more digits is bigger (0.85 &gt; 0.9); comparing digits without lining up the points; forgetting that 3.50 = 3.5.<br><b>Tip:</b> use a tape measure. 0.90 m is 90 cm and 0.85 m is 85 cm, so it is easy to see which is longer. Measure a longyi, a door and a table, and write each length in metres.',
 };
 
 // ---------- t02 · Fractions: meet and compare ----------
@@ -115,7 +115,7 @@ const t02 = {
   intro: 'A fraction is part of a whole cut into <b>equal</b> parts. ' + F(3, 5) + ' means 3 of 5 equal parts. To compare fractions, check whether they have the <b>same bottom</b> (denominator) or the <b>same top</b> (numerator).',
   skills: ['Equal parts', 'Same denominator', 'Same numerator'],
   explore: {
-    setup: 'Thiri\'s mum bakes two same-sized pandan cakes to take to Grandma (Yeay) Kim next door for Thingyan. One is cut into <b>6</b> equal slices and the other into <b>8</b> equal slices. Thiri can take <b>one slice</b> from either cake. Which slice is bigger: ' + F(1, 6) + ' or ' + F(1, 8) + '?',
+    setup: 'For Thadingyut, Thiri\'s mum bakes two same-sized semolina cakes (<i>sanwin makin</i>) to take to Grandma and the elders next door. One is cut into <b>6</b> equal slices and the other into <b>8</b> equal slices. Thiri can take <b>one slice</b> from either cake. Which slice is bigger: ' + F(1, 6) + ' or ' + F(1, 8) + '?',
     steps: [
       { who: 'chloe', mood: 'think', text: '8 is bigger than 6, so ' + F(1, 8) + ' must be bigger?' },
       { who: 'leo', mood: 'teach', text: 'Let\'s draw it! Two bars the same length. One cut into 6 equal parts, one into 8.',
@@ -154,7 +154,7 @@ const t02 = {
       template: '{0}', blanks: [{ answer: 10 }],
       hint: 'Same numerator. To be smaller, the pieces must be smaller, so the denominator must be bigger than 9.',
       solution: ['The denominator must be bigger than 9. The smallest is <b>10</b>.'] },
-    { id: 'f', level: 2, type: 'mcq', prompt: 'Three friends each run part of a 1 km route around the Olympic Stadium in Yangon. Zaw Zaw runs ' + F(7, 10) + ' km, Khine runs 0.9 km and Lian runs ' + F(6, 10) + ' km. Who runs the <b>farthest</b>?',
+    { id: 'f', level: 2, type: 'mcq', prompt: 'Three friends each run part of a 1 km path beside Inya Lake in Yangon. Zaw Zaw runs ' + F(7, 10) + ' km, Khine runs 0.9 km and Lian runs ' + F(6, 10) + ' km. Who runs the <b>farthest</b>?',
       options: ['Zaw Zaw', 'Khine', 'Lian'], answer: [1],
       hint: '0.9 km is 9 tenths of a kilometre.',
       solution: ['0.9 = ' + F(9, 10) + '.', F(9, 10) + ' &gt; ' + F(7, 10) + ' &gt; ' + F(6, 10) + ', so <b>Khine</b> runs the farthest.'] },
@@ -162,16 +162,16 @@ const t02 = {
       options: [F(1, 8) + ', ' + F(3, 8) + ', ' + F(3, 5) + ', ' + F(7, 8), F(1, 8) + ', ' + F(3, 5) + ', ' + F(3, 8) + ', ' + F(7, 8), F(3, 8) + ', ' + F(1, 8) + ', ' + F(3, 5) + ', ' + F(7, 8), F(1, 8) + ', ' + F(3, 8) + ', ' + F(7, 8) + ', ' + F(3, 5)], answer: [0],
       hint: 'Compare the eighths first. Then compare ' + F(3, 5) + ' with ' + F(3, 8) + ' (same top) and with ' + F(7, 8) + ' (how far from 1?).',
       solution: ['Eighths: ' + F(1, 8) + ' &lt; ' + F(3, 8) + ' &lt; ' + F(7, 8), F(3, 5) + ' &gt; ' + F(3, 8) + ' (same top, fifths are bigger)', F(3, 5) + ' is ' + F(2, 5) + ' short of 1, but ' + F(7, 8) + ' is only ' + F(1, 8) + ' short, so ' + F(3, 5) + ' &lt; ' + F(7, 8), 'Order: <b>' + F(1, 8) + ', ' + F(3, 8) + ', ' + F(3, 5) + ', ' + F(7, 8) + '</b>'] },
-    { id: 'h', level: 3, type: 'mcq', prompt: 'Three same-sized sticky-rice cakes (num ansom). Su Su eats ' + F(5, 6) + ' of the first, Sai Lin eats ' + F(7, 8) + ' of the second, and Min Zaw eats ' + F(4, 5) + ' of the third. Who eats the <b>most</b>?',
+    { id: 'h', level: 3, type: 'mcq', prompt: 'At U Kumar\'s tea shop, three friends each get a palata of the same size. Each palata is cut into equal pieces. Su Su eats ' + F(5, 6) + ' of hers, Sai Lin eats ' + F(7, 8) + ' of his, and Min Zaw eats ' + F(4, 5) + ' of his. Who eats the <b>most</b>?',
       options: ['Su Su', 'Sai Lin', 'Min Zaw'], answer: [1],
-      hint: 'Each one is exactly one piece short of a whole. Whose missing piece is the smallest?',
+      hint: 'Each friend leaves exactly one piece. Whose missing piece is the smallest?',
       solution: ['Missing pieces: ' + F(1, 6) + ', ' + F(1, 8) + ' and ' + F(1, 5) + '.', F(1, 8) + ' is the smallest missing piece, so <b>Sai Lin</b> eats the most.'] },
     { id: 'i', level: 3, type: 'compare', prompt: 'Compare. Think about how far each fraction is from 1.',
       pairs: [[F(14, 15), F(16, 17), '<'], [F(9, 10), F(99, 100), '<'], [F(5, 6), F(6, 7), '<']],
       hint: F(14, 15) + ' is ' + F(1, 15) + ' short of 1; ' + F(16, 17) + ' is ' + F(1, 17) + ' short. The smaller the gap, the bigger the fraction.',
       solution: ['Gaps: ' + F(1, 15) + ' &gt; ' + F(1, 17) + ', so ' + F(14, 15) + ' &lt; ' + F(16, 17), 'Gaps: ' + F(1, 10) + ' &gt; ' + F(1, 100) + ', so ' + F(9, 10) + ' &lt; ' + F(99, 100), 'Gaps: ' + F(1, 6) + ' &gt; ' + F(1, 7) + ', so ' + F(5, 6) + ' &lt; ' + F(6, 7)] },
   ],
-  adult: '<b>Syllabus link:</b> within the MoEYS <b>Grade 3</b> curriculum (Number: fractions from 1/10 to 1, numerator and denominator, comparing fractions with denominators 2, 4 and 8). Other denominators, denominators above 10 (questions d, i), comparing with the same numerator and the "gap to 1" idea (questions h and i) go beyond, as Enrichment; equivalent fractions come in Grade 4.<br><b>Common mistakes:</b> thinking ' + F(1, 8) + ' &gt; ' + F(1, 6) + ' because 8 &gt; 6; forgetting that the parts must be equal.<br><b>Tip:</b> fold paper strips into halves, quarters and eighths, and lay them side by side.',
+  adult: '<b>What it builds:</b> understanding a fraction as equal parts of a whole, and comparing fractions by thinking about the size of the pieces.<br><b>Common mistakes:</b> thinking ' + F(1, 8) + ' &gt; ' + F(1, 6) + ' because 8 &gt; 6; forgetting that the parts must be equal.<br><b>Tip:</b> fold paper strips of the same length into halves, quarters and eighths and lay them side by side. At breakfast, cut a palata or a nan bya into equal pieces and name each fraction.',
 };
 
 // ---------- L1 · Binary ----------
@@ -181,7 +181,7 @@ const L1 = {
   intro: 'Computers, phones and even traffic lights store everything using just two signals: <b>off (0)</b> and <b>on (1)</b>. Counting with only 0 and 1 is called <b>binary</b>. Instead of "full at ten", binary is <b>full at two</b>.',
   skills: ['On and off', 'Place values 1, 2, 4, 8, 16', 'Change to and from binary'],
   explore: {
-    setup: 'At a science fair in Yangon, Min Thu sees a row of <b>4</b> light bulbs. A sign says: "Each bulb is worth a number: <b>8, 4, 2, 1</b>. Add the bulbs that are ON." Which number do the bulbs show?',
+    setup: 'It is Thadingyut, the festival of lights, and Min Thu\'s street in Yangon is glowing. In one window he sees a puzzle: a row of <b>4</b> light bulbs and a card that says: "Each bulb is worth a number: <b>8, 4, 2, 1</b>. Add the bulbs that are ON." Which number do the bulbs show?',
     art: () => bulbs('1101', { label: 'Four bulbs worth 8, 4, 2 and 1: the 8, 4 and 1 bulbs are on, the 2 bulb is off' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'The 8, 4 and 1 bulbs are on. 8 + 4 + 1 = <b>13</b>!' },
@@ -231,12 +231,12 @@ const L1 = {
       template: '{0}', blanks: [{ answer: '10001', kind: 'text' }],
       hint: 'Change both to normal numbers, add, then change back. Or add column by column: 1 + 1 = 10, so write 0 and carry 1.',
       solution: ['1011 = 11 and 110 = 6', '11 + 6 = 17 = 16 + 1', 'In binary: <b>10001</b>'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'Khine has 5 cards. Card A shows the numbers whose binary ends in 1; card B shows the numbers whose binary has a 1 in the "2" place; card C, the "4" place; card D, the "8" place; card E, the "16" place. Her friend thinks of a number and says it is on cards <b>A, C and E</b> only. What is the number?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Khine does a magic trick at the school fair with 5 cards. Card A shows the numbers whose binary ends in 1; card B shows the numbers whose binary has a 1 in the "2" place; card C, the "4" place; card D, the "8" place; card E, the "16" place. Her friend thinks of a number and says it is on cards <b>A, C and E</b> only. What is the number?',
       template: '{0}', blanks: [{ answer: 21 }],
       hint: 'Card A is the 1 place, C is the 4 place and E is the 16 place.',
       solution: ['On A, C and E: the 1, 4 and 16 places are on.', '16 + 4 + 1 = <b>21</b>. (This is a famous binary mind-reading trick!)'] },
   ],
-  adult: '<b>Syllabus link:</b> binary is not in the MoEYS Grades 1–6 curriculum: Enrichment. It is a fun link to <b>computing</b> and to ICT in secondary school (number systems). It strengthens Grade 3 place value, doubling and division with remainders.<br><b>Where the idea comes from:</b> the German mathematician Gottfried Leibniz wrote about binary in 1703, and every digital computer uses it today.<br><b>Common mistakes:</b> reading the remainders from top to bottom instead of bottom to top; using place values 1, 2, 3, 4 instead of 1, 2, 4, 8.<br><b>Tip:</b> count on your fingers in binary: each finger up or down is a 1 or 0. Ten fingers can count to 1023!',
+  adult: '<b>What it builds:</b> place value, doubling, and division with remainders. Binary goes beyond primary school, but children enjoy it as a secret code.<br><b>Where the idea comes from:</b> the German mathematician Gottfried Leibniz wrote about binary in 1703, and digital computers use it today.<br><b>Common mistakes:</b> reading the remainders from top to bottom instead of bottom to top; using place values 1, 2, 3, 4 instead of 1, 2, 4, 8.<br><b>Tip:</b> count on your fingers in binary: a finger up is 1 and a finger down is 0. Ten fingers can count to 1023!',
 };
 
 export default { p3t01: t01, p3t02: t02, p3L1: L1 };

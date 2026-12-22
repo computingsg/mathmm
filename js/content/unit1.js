@@ -36,12 +36,12 @@ const t01 = {
     <text x="100" y="135" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#0f7a73">0.25 L each ✓ stops</text>
     <text x="100" y="158" font-family="Baloo 2, sans-serif" font-weight="800" font-size="17" fill="${A.ink}">3 friends</text>
     ${[0, 1, 2].map(i => A.cup(98 + i * 50, 165, .66, { h: 34, w: 34 })).join('')}
-    <text x="262" y="190" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#d6453a">0.333… L ∞</text>`, 'A 1-litre bottle of dragon-fruit juice shared among 4 cups and among 3 cups'),
+    <text x="262" y="190" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#d6453a">0.333… L ∞</text>`, 'A 1-litre bottle of watermelon juice shared among 4 cups and among 3 cups'),
   explore: {
-    setup: 'Daw Lin makes <b>1 litre</b> of pink dragon-fruit juice and shares it equally among her children.',
+    setup: 'It is a hot afternoon in April. Daw Lin makes <b>1 litre</b> of cool watermelon juice and shares it equally among the children who have come to play.',
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef8ff"/>
       ${A.bottle(150, 40, { label: '1 L' })}
-      ${kid('aisyah', { x: 70, y: 150, s: .8, pose: 'wave' })}${kid('weiming', { x: 270, y: 150, s: .8, mood: 'think', pose: 'think' })}`, 'Nang Kham and Min Thu with the juice bottle'),
+      ${kid('aisyah', { x: 70, y: 150, s: .8, pose: 'wave' })}${kid('weiming', { x: 270, y: 150, s: .8, mood: 'think', pose: 'think' })}`, 'Nang Kham and Min Thu with the bottle of watermelon juice'),
     steps: [
       { who: 'leo', text: 'If <b>4</b> children share 1 L, each gets 1 ÷ 4 litres. Let\'s divide step by step:', art: () => divSteps(1, 4, 6) },
       { who: 'aisyah', text: 'So 1 ÷ 4 = <b>0.25</b>. The remainder became <b>0</b>, so the division <b>stops</b>. This is a <b>terminating decimal</b>.' },
@@ -62,10 +62,10 @@ const t01 = {
       options: ['3 ÷ 4', '2 ÷ 3', '7 ÷ 8', '5 ÷ 6', '9 ÷ 5'], answer: [0, 2, 4],
       hint: 'Work out each division. Does the remainder ever become 0?',
       solution: ['3 ÷ 4 = 0.75 ✓ stops', '2 ÷ 3 = 0.666… ✗ goes on', '7 ÷ 8 = 0.875 ✓ stops', '5 ÷ 6 = 0.8333… ✗ goes on', '9 ÷ 5 = 1.8 ✓ stops'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Mr Tun Tun pours <b>5 L</b> of soya milk equally into <b>8</b> jugs. How much milk is in each jug?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'At his tea shop, U Kumar pours <b>5 L</b> of milk tea equally into <b>8</b> flasks. How much milk tea is in each flask?',
       template: '5 ÷ 8 = {0} L', blanks: [{ answer: 0.625 }],
       hint: '5 ÷ 8: start with 50 ÷ 8, then bring down a 0 each time.',
-      solution: ['50 ÷ 8 = 6 remainder 2', '20 ÷ 8 = 2 remainder 4', '40 ÷ 8 = 5 remainder 0, so it stops.', 'Each jug has <b>0.625 L</b>.'] },
+      solution: ['50 ÷ 8 = 6 remainder 2', '20 ÷ 8 = 2 remainder 4', '40 ÷ 8 = 5 remainder 0, so it stops.', 'Each flask has <b>0.625 L</b>.'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'Work out 5 ÷ 9. Write the first three decimal places.',
       template: '5 ÷ 9 = 0.{0}{1}{2}…', blanks: [{ answer: 5, size: 'sm' }, { answer: 5, size: 'sm' }, { answer: 5, size: 'sm' }],
       hint: '50 ÷ 9 = 5 remainder 5. What happens next?',
@@ -95,7 +95,7 @@ const t01 = {
       hint: 'The block has 6 digits. Find the remainder when 2026 is divided by 6.',
       solution: ['2026 ÷ 6 = 337 remainder 4 (because 6 × 337 = 2022).', 'So the 2026th digit is the 4th digit of the block 4 2 8 <b>5</b> 7 1.', 'The answer is <b>5</b>.'] },
   ],
-  adult: 'Enrichment: beyond the MoEYS Grade 4 content. In Myanmar, Grade 4 meets decimals with one place; dividing to get longer decimals (e.g. 5 ÷ 8 = 0.625) comes in Grades 5 and 6, where decimals go to 2 and 3 places. Recurring decimals and the dot notation are not part of the MoEYS Grades 1–6 curriculum, so this topic is <b>enrichment</b>. The key idea for children: a decimal stops when a remainder of 0 appears, and repeats once a remainder they have seen before comes back.',
+  adult: '<b>What it builds:</b> understanding why some divisions stop and others go on forever. A decimal stops when the remainder becomes 0, and it repeats once a remainder comes back that has been seen before. Recurring decimals go beyond primary school, so take this page as a treat, not a test.<br><b>Common mistakes:</b> putting a dot on a digit that does not repeat, as in 0.1666…; stopping after a few digits and calling the answer exact.<br><b>Tip:</b> do 1 ÷ 3 and 1 ÷ 4 together on paper, and circle each remainder. Then try the same sums on a phone calculator and talk about what it shows.',
 };
 
 /* ===================== Topic 2 ===================== */
@@ -106,7 +106,7 @@ const t02 = {
   skills: ['Place value', 'Comparing', 'Ordering'],
   art: () => svg('-10 0 340 250', `<rect x="-10" width="340" height="250" rx="20" fill="#f1edff"/>${A.balance('0.33', '0.333…', 7)}`, 'A balance scale comparing 0.33 and 0.333…'),
   explore: {
-    setup: 'In a class game, each pupil draws a number card. <b>The bigger number wins!</b> Thiri draws [[r:0.(3)]] and Saw Htoo draws 0.33.',
+    setup: 'It is pouring with rain at break time, so the class plays a card game indoors. Each player picks a number card. <b>The bigger number wins!</b> Thiri picks [[r:0.(3)]] and Saw Htoo picks 0.33.',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
       <g transform="translate(40 20) rotate(-6)"><rect width="110" height="70" rx="12" fill="#fff" stroke="${A.ink}" stroke-width="3"/><text x="55" y="48" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="30" fill="#cf3f2e">0.3̇</text></g>
       <g transform="translate(190 20) rotate(5)"><rect width="110" height="70" rx="12" fill="#fff" stroke="${A.ink}" stroke-width="3"/><text x="55" y="48" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="30" fill="#1f7a74">0.33</text></g>
@@ -162,30 +162,30 @@ const t02 = {
       hint: '[[r:0.(6)]] = 0.6666… Try the box as 5, then 6, then 7.',
       solution: ['[[r:0.(6)]] = 0.6666…', 'If the box is 0 to 5, then 0.6☐7 &lt; 0.66, so it is smaller. ✓', 'If the box is 6: 0.667 &gt; 0.6666…, so it is <b>not</b> smaller.', 'If the box is 7, 8 or 9, it is bigger.', 'So <b>6</b> digits work: 0, 1, 2, 3, 4, 5.'] },
   ],
-  adult: 'Enrichment: beyond the MoEYS Grade 4 content. It builds on MoEYS Grade 4 (Number: ordering decimals with one place by place value), extended to more places as in Grades 5 and 6. Recurring decimals are not part of the MoEYS Grades 1–6 curriculum, so this topic is <b>enrichment</b>. The new twist is making the "hidden" digits visible by writing the decimal out in full. A common mistake is thinking [[r:0.(15)]] and [[r:0.1(5)]] are equal because they start the same way.',
+  adult: '<b>What it builds:</b> comparing decimals one place at a time, even when they never end. Writing a recurring decimal out in full makes the hidden digits visible. This goes beyond primary school.<br><b>Common mistakes:</b> thinking that [[r:0.(15)]] and [[r:0.1(5)]] are equal because they start the same way; thinking that a longer decimal is always bigger.<br><b>Tip:</b> write each number on squared paper, one digit in each square, with the decimal points lined up. Slide a finger along until the digits differ.',
 };
 
 /* ===================== Topic 3 ===================== */
-const prataArt = () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff4dd"/>
+const palataArt = () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff4dd"/>
   ${A.prata(95, 105, 4, 0)}${A.prata(240, 105, 4, 1)}
-  <text x="168" y="200" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="${A.ink}">7 quarters = 1¾ roti</text>
-  ${A.kopi(300, 20, .7)}`, 'Two roti pancakes cut into quarters, with 7 pieces left');
+  <text x="168" y="200" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="${A.ink}">7 quarters = 1¾ palatas</text>
+  ${A.kopi(300, 20, .7)}`, 'Two palatas cut into quarters, with 7 pieces left, and a cup of tea');
 const t03 = {
   id: 't03',
   title: 'Proper Fractions, Improper Fractions and Mixed Numbers',
-  intro: 'At the roti stall, every roti pancake is cut into equal pieces. What happens when you eat <i>more</i> than one whole roti? Meet improper fractions and mixed numbers!',
+  intro: 'At the tea shop, a hot, flaky palata is cut into equal pieces. What happens when you eat <i>more</i> than one whole palata? Meet improper fractions and mixed numbers!',
   skills: ['Fractions', 'Mixed numbers', 'Converting'],
-  art: prataArt,
+  art: palataArt,
   explore: {
-    setup: 'At the roti stall at the night market, Uncle Htet Htet cuts every roti (a round pancake) into <b>4 equal pieces</b>. Each piece is [[f:1/4]] of a roti.',
+    setup: 'Min Thu brings Nang Kham to his aunt\'s tea shop in Yangon. His aunt fries flat, round palatas and cuts each one into <b>4 equal pieces</b>. Each piece is [[f:1/4]] of a palata.',
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff4dd"/>
       <rect x="0" y="0" width="340" height="60" rx="20" fill="#ffd8a8"/><path d="M0 40 h340" stroke="#cf3f2e" stroke-width="10" stroke-dasharray="26 14"/>
       ${kid('aisyah', { x: 85, y: 110, s: .9, pose: 'wave' })}${kid('weiming', { x: 255, y: 110, s: .9, pose: 'cheer' })}
-      ${A.table(30, 210, 280)}${A.prata(100, 198, 4, 1, 34)}${A.prata(240, 198, 4, 0, 34)}`, 'Nang Kham and Min Thu at the roti stall'),
+      ${A.table(30, 210, 280)}${A.prata(100, 198, 4, 1, 34)}${A.prata(240, 198, 4, 0, 34)}`, 'Nang Kham and Min Thu eating palata at the tea shop'),
     steps: [
-      { who: 'aisyah', text: 'I ate 3 pieces. That\'s [[f:3/4]] of a roti. The numerator (3) is <b>smaller</b> than the denominator (4), so [[f:3/4]] is a <b>proper fraction</b>. It is less than 1 whole.',
+      { who: 'aisyah', text: 'I ate 3 pieces. That\'s [[f:3/4]] of a palata. The numerator (3) is <b>smaller</b> than the denominator (4), so [[f:3/4]] is a <b>proper fraction</b>. It is less than 1 whole.',
         art: () => A.fractionCircles(4, 3, 1, { label: 'three quarters' }) },
-      { who: 'weiming', text: 'I was hungry and ate 7 pieces! That\'s [[f:7/4]] of a roti.',
+      { who: 'weiming', text: 'I was hungry and ate 7 pieces! That\'s [[f:7/4]] of a palata.',
         art: () => A.fractionCircles(4, 7, 2, { label: 'seven quarters' }) },
       { who: 'leo', text: 'In [[f:7/4]], the numerator is <b>bigger than or equal to</b> the denominator. It is an <b>improper fraction</b>, which means 1 whole or more.' },
       { who: 'arjun', text: '7 quarters = 4 quarters + 3 quarters = 1 whole and [[f:3/4]]. We write this as the <b>mixed number</b> [[m:1 3/4]]. Quick way: 7 ÷ 4 = 1 remainder 3.' },
@@ -216,9 +216,9 @@ const t03 = {
       template: '{f:0,1} = {m:2,3,4}', blanks: [{ answer: 17 }, { answer: 6 }, { answer: 2 }, { answer: 5 }, { answer: 6 }],
       hint: 'Each circle has 6 equal parts. Count all the shaded parts.',
       solution: ['Each circle is cut into 6 parts, so each part is [[f:1/6]].', 'Shaded parts: 6 + 6 + 5 = 17, so the shaded part is [[f:17/6]].', '17 ÷ 6 = 2 remainder 5, so [[f:17/6]] = [[m:2 5/6]].'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Daw Mya makes <b>23</b> rice cakes (rice cake) for her school\'s food fair. A box holds <b>4</b> rice cakes. How many boxes\' worth of rice cakes is that? Write your answer as a mixed number.',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Daw Mya bakes <b>23</b> squares of <i>sanwin makin</i> (semolina cake) for the school food fair. A box holds <b>4</b> squares. How many boxes\' worth of cake is that? Write your answer as a mixed number.',
       template: '{m:0,1,2} boxes', blanks: [{ answer: 5 }, { answer: 3 }, { answer: 4 }],
-      hint: '23 ÷ 4 = ? remainder ? The leftover rice cakes fill part of a box.',
+      hint: '23 ÷ 4 = ? remainder ? The leftover squares fill part of a box.',
       solution: ['23 ÷ 4 = 5 remainder 3', '5 full boxes and 3 out of 4 places in the next box are filled.', 'That is [[m:5 3/4]] boxes.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'A fraction has denominator 7 and is an <b>improper</b> fraction. What is the <b>smallest</b> possible numerator?',
       template: 'Smallest numerator = {0}', blanks: [{ answer: 7, size: 'sm' }],
@@ -237,36 +237,38 @@ const t03 = {
       hint: `For ${frac(v('a'), 5)} to be improper, ${v('a')} must be at least 5. For ${frac(v('a'), 8)} to be proper, ${v('a')} must be less than 8.`,
       solution: [`Improper ${frac(v('a'), 5)} means ${v('a')} ≥ 5.`, `Proper ${frac(v('a'), 8)} means ${v('a')} &lt; 8.`, `So ${v('a')} can be 5, 6 or 7: <b>3</b> values.`] },
   ],
-  adult: 'Partly within the MoEYS curriculum: Grade 4 works with fractions such as equivalent and like fractions (Number), while changing between improper fractions and mixed numbers is listed in Grade 5. For Grade 4 this topic is a gentle step ahead. Encourage children to sketch circles or bars when unsure. Note that a fraction such as [[f:5/5]] counts as improper.',
+  adult: '<b>What it builds:</b> seeing that a fraction can be more than 1 whole, and that an improper fraction and a mixed number are two names for the same amount.<br><b>Common mistakes:</b> thinking that every fraction is less than 1; forgetting that a fraction such as [[f:5/5]] counts as improper; adding the whole number to the numerator without multiplying first.<br><b>Tip:</b> cut a few rice crackers, palatas or paper circles into quarters. Count the pieces aloud ("five quarters, six quarters…"), then push them together to make wholes.',
 };
 
 /* ===================== Topic 4 ===================== */
-const toastArt = () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#eafaf0"/>
-  ${A.kayaToast(30, 120, 1)}${A.kopi(140, 80, .9)}${A.eggs(70, 170, 1)}
-  <text x="70" y="40" font-family="Baloo 2, sans-serif" font-weight="800" font-size="22" fill="${A.ink}">1 set = $4</text>
-  ${A.mysteryBox(230, 70, 'n', 1.05)}
-  <text x="272" y="185" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="#7a3f7d">cost = 4n</text>`, 'A breakfast set costs 4 dollars; a mystery box labelled n');
+// a plate of samusas (golden triangles)
+const samusas = (x, y, n = 4, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="0" rx="58" ry="15" fill="#fff" stroke="${A.ink}" stroke-width="3"/>${Array.from({ length: n }, (_, i) => `<path d="M${-45 + i * 22} 3 q12 -7 24 0 l-12 -26z" fill="#e0a040" stroke="${A.ink}" stroke-width="2.4" stroke-linejoin="round"/>`).join('')}</g>`;
+const plateArt = () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#eafaf0"/>
+  ${samusas(88, 118, 4, 1.15)}${A.kopi(164, 128, .8)}
+  <text x="24" y="50" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="${A.ink}">1 plate = 4 samusas</text>
+  ${A.mysteryBox(240, 66, 'n', 1.05)}
+  <text x="272" y="196" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="#7a3f7d">4n samusas</text>`, 'A plate of 4 samusas and a cup of tea; a mystery box labelled n');
 const t04 = {
   id: 't04',
   title: 'Using Letters to Stand for Numbers',
   intro: 'What if you don\'t know a number yet? Give it a letter! Letters let us write rules that work for <i>any</i> number.',
   skills: ['Patterns', 'Expressions', 'Substitution'],
-  art: toastArt,
+  art: plateArt,
   explore: {
-    setup: 'At the old coffee shop near Bogyoke Market, one breakfast set (toast, soft-boiled eggs and a drink) costs <b>$4</b>.',
+    setup: 'At the tea shop near Bogyoke Market, snacks come to the table on little plates. One plate has <b>4 samusas</b>.',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eafaf0"/>
       <rect x="40" y="18" width="260" height="56" rx="12" fill="#fff" stroke="${A.ink}" stroke-width="3"/>
-      <text x="170" y="44" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="18" fill="#1f7a74">COFFEE SHOP MENU</text>
-      <text x="170" y="64" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="${A.ink}">Breakfast set ........ $4</text>
+      <text x="170" y="44" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="18" fill="#1f7a74">TEA SHOP</text>
+      <text x="170" y="64" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="${A.ink}">1 plate = 4 samusas</text>
       ${kid('chloe', { x: 80, y: 120, s: .85, pose: 'think', mood: 'think' })}
       ${leo({ x: 250, y: 130, s: .72, pose: 'point' })}
-      ${A.table(20, 232, 300)}${A.kayaToast(40, 226, .7)}${A.kopi(130, 186, .7)}${A.mysteryBox(220, 162, 'n', .8)}`, 'Thiri and Shwe Zee at a coffee shop with a mystery box labelled n'),
+      ${A.table(20, 232, 300)}${samusas(72, 224, 4, .8)}${A.kopi(140, 196, .62)}${A.mysteryBox(220, 162, 'n', .8)}`, 'Thiri and Shwe Zee at a tea shop with a plate of 4 samusas and a mystery box labelled n'),
     steps: [
-      { who: 'weiming', text: '2 sets cost 2 × $4 = $8. 5 sets cost 5 × $4 = $20. Easy!' },
-      { who: 'chloe', mood: 'think', text: 'But our class doesn\'t know yet how many sets we will order. How do we write the cost?' },
-      { who: 'leo', text: 'Use a letter! Let <b>n</b> stand for the number of sets. The cost is n × 4 dollars. In maths we write this as <b>4n</b>, with the number first and no × sign.',
-        art: () => `<table class="tbl"><tr><th>Number of sets</th><td>1</td><td>2</td><td>3</td><td>5</td><td><i>n</i></td></tr><tr><th>Cost ($)</th><td>4</td><td>8</td><td>12</td><td>20</td><td><b>4<i>n</i></b></td></tr></table>` },
-      { who: 'arjun', text: 'If we order 7 sets, put 7 in place of n: 4 × 7 = <b>$28</b>. This is called <b>substituting</b>.' },
+      { who: 'weiming', text: '2 plates have 2 × 4 = 8 samusas. 5 plates have 5 × 4 = 20 samusas. Easy!' },
+      { who: 'chloe', mood: 'think', text: 'But our class is coming after the school trip, and we don\'t know yet how many plates we will order. How do we write the number of samusas?' },
+      { who: 'leo', text: 'Use a letter! Let <b>n</b> stand for the number of plates. The number of samusas is n × 4. In maths we write this as <b>4n</b>, with the number first and no × sign.',
+        art: () => `<table class="tbl"><tr><th>Plates</th><td>1</td><td>2</td><td>3</td><td>5</td><td><i>n</i></td></tr><tr><th>Samusas</th><td>4</td><td>8</td><td>12</td><td>20</td><td><b>4<i>n</i></b></td></tr></table>` },
+      { who: 'arjun', text: 'If we order 7 plates, put 7 in place of n: 4 × 7 = <b>28</b> samusas. This is called <b>substituting</b>.' },
       { who: 'aisyah', text: 'Letters can stand for other things too. If I am <i>a</i> years old and my brother is 3 years older, he is <b><i>a</i> + 3</b> years old.' },
     ],
   },
@@ -277,19 +279,19 @@ const t04 = {
     { title: 'Words → letters', text: '"5 more than <i>a</i>" = <i>a</i> + 5 · "<i>m</i> take away 7" = <i>m</i> − 7 · "3 times <i>b</i>" = 3<i>b</i>' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'mcq', prompt: `A carton holds 12 eggs. How many eggs are there in ${v('b')} cartons?`,
+    { id: 'a', level: 1, type: 'mcq', prompt: `A carton holds 12 bottles of drinking water. How many bottles are there in ${v('b')} cartons?`,
       options: [`12${v('b')}`, `${v('b')} + 12`, `12 − ${v('b')}`, `${v('b')} ÷ 12`], answer: 0,
-      hint: 'How many eggs are in 2 cartons? In 3 cartons? What do you do each time?',
-      solution: `2 cartons: 12 × 2. 3 cartons: 12 × 3. So ${v('b')} cartons: 12 × ${v('b')} = <b>12${v('b')}</b> eggs.` },
+      hint: 'How many bottles are in 2 cartons? In 3 cartons? What do you do each time?',
+      solution: `2 cartons: 12 × 2. 3 cartons: 12 × 3. So ${v('b')} cartons: 12 × ${v('b')} = <b>12${v('b')}</b> bottles.` },
     { id: 'b', level: 1, type: 'blanks', prompt: `If ${v('x')} = 5, what is the value of 4${v('x')} + 3?`,
       template: `4${v('x')} + 3 = {0}`, blanks: [{ answer: 23 }],
       hint: `4${v('x')} means 4 × ${v('x')}. Multiply first, then add.`,
       solution: ['4 × 5 = 20', '20 + 3 = <b>23</b>'] },
-    { id: 'c', level: 1, type: 'mcq', prompt: `Thiri had $${v('m')}. She spent $7 at the bookshop. How much money does she have left?`,
-      options: [`$(${v('m')} − 7)`, `$(${v('m')} + 7)`, `$(7 − ${v('m')})`, `$7${v('m')}`], answer: 0,
+    { id: 'c', level: 1, type: 'mcq', prompt: `Thiri had ${v('m')} kyats. She spent 700 kyats on a pen. How much money does she have left?`,
+      options: [`(${v('m')} − 700) kyats`, `(${v('m')} + 700) kyats`, `(700 − ${v('m')}) kyats`, `700${v('m')} kyats`], answer: 0,
       hint: 'Spending money means taking away.',
-      solution: `She started with $${v('m')} and took away $7, so she has <b>$(${v('m')} − 7)</b> left.` },
-    { id: 'd', level: 2, type: 'blanks', prompt: `A rectangle is ${v('l')} cm long and 6 cm wide. Its perimeter is 2 × (${v('l')} + 6) cm. Find the perimeter when ${v('l')} = 9.`,
+      solution: `She started with ${v('m')} kyats and took away 700 kyats, so she has <b>(${v('m')} − 700) kyats</b> left.` },
+    { id: 'd', level: 2, type: 'blanks', prompt: `Thiri's mother paints a gold line all the way round the lid of a small lacquer box. The lid is a rectangle ${v('l')} cm long and 6 cm wide. Its perimeter is 2 × (${v('l')} + 6) cm. Find the perimeter when ${v('l')} = 9.`,
       template: 'Perimeter = {0} cm', blanks: [{ answer: 30 }],
       hint: 'Work out the brackets first: 9 + 6.',
       solution: ['9 + 6 = 15', '2 × 15 = <b>30 cm</b>'] },
@@ -315,35 +317,37 @@ const t04 = {
       hint: `${v('a')} is 3 more than ${v('b')}. Two numbers add up to 15 and differ by 3…`,
       solution: [`If we take away the difference: 15 − 3 = 12 is two lots of ${v('b')}.`, `${v('b')} = 12 ÷ 2 = 6`, `${v('a')} = 6 + 3 = 9. Check: 9 + 6 = 15 ✓, 9 − 6 = 3 ✓`] },
   ],
-  adult: 'Enrichment: beyond the MoEYS Grade 4 content. It links to MoEYS Grade 4 (Patterns and Algebra: missing numbers such as 3 + □ = 7), but letters for numbers and substituting come in Grade 6, and solving two unknowns together is lower-secondary work (Grade 7 in Myanmar), so this topic is <b>enrichment</b>. The aim is for children to see a letter as "a number we haven\'t decided yet", and to write and substitute into simple expressions. The last question uses the same thinking as the "sum and difference" bar model.',
+  adult: '<b>What it builds:</b> seeing a letter as "a number we haven\'t decided yet", and writing one short rule that works for any number. This is the start of algebra and goes beyond the usual Grade 4 work.<br><b>Common mistakes:</b> reading 4<i>n</i> as "forty-something" instead of 4 × <i>n</i>; thinking that a letter stands for an object (<i>n</i> is the <i>number</i> of plates, not a plate).<br><b>Tip:</b> put the same number of beans in several cups and hide how many. Call that number <i>n</i>, ask "How many beans in 3 cups?", then look inside and work it out.',
 };
 
 /* ===================== Maths in Life: Spread the Risk ===================== */
+// Snack box from art.js, with the green balls recoloured rice-white for mont lone yay paw
+const snackBox = (...a) => A.kuehBox(...a).replaceAll('#4fae5a', '#ffffff');
 const L1art = () => svg('0 0 400 230', `<rect width="400" height="230" rx="20" fill="#e9f7ff"/>
   <text x="38" y="66" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="#d6453a">Plan</text><text x="38" y="88" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="26" fill="#d6453a">A</text>
   <text x="38" y="166" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="#0f7a73">Plan</text><text x="38" y="188" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="26" fill="#0f7a73">B</text>
-  ${A.kuehBox(76, 30, { ondeh: 12 }, { w: 98, h: 66 })}${A.kuehBox(184, 30, { lapis: 12 }, { w: 98, h: 66 })}${A.kuehBox(292, 30, { tart: 12 }, { w: 98, h: 66 })}
+  ${snackBox(76, 30, { ondeh: 12 }, { w: 98, h: 66 })}${snackBox(184, 30, { lapis: 12 }, { w: 98, h: 66 })}${snackBox(292, 30, { tart: 12 }, { w: 98, h: 66 })}
   <path d="M70 116 h320" stroke="#b9d7ee" stroke-width="3" stroke-dasharray="8 8"/>
-  ${[0, 1, 2].map(i => A.kuehBox(76 + i * 108, 134, { ondeh: 4, lapis: 4, tart: 4 }, { w: 98, h: 66 })).join('')}`, 'Plan A: one kind of cake per box. Plan B: every box has all three kinds');
-const carry = (key, x, y, counts, mood = 'happy') => `${kid(key, { x, y, s: .8, mood, pose: mood === 'think' ? 'think' : 'stand' })}${A.kuehBox(x - 34, y + 36, counts, { w: 68, h: 40 })}`;
+  ${[0, 1, 2].map(i => snackBox(76 + i * 108, 134, { ondeh: 4, lapis: 4, tart: 4 }, { w: 98, h: 66 })).join('')}`, 'Plan A: one kind of snack per box. Plan B: every box has all three kinds');
+const carry = (key, x, y, counts, mood = 'happy') => `${kid(key, { x, y, s: .8, mood, pose: mood === 'think' ? 'think' : 'stand' })}${snackBox(x - 34, y + 36, counts, { w: 68, h: 40 })}`;
 const L1 = {
   id: 'L1',
   title: 'Spread the Risk',
-  intro: 'Why do people say "don\'t put all your eggs in one basket"? Carrying Khmer cakes home on a rainy day shows us why.',
+  intro: 'Why do people say "don\'t put all your eggs in one basket"? Carrying Myanmar snacks home on a rainy day shows us why.',
   skills: ['Reasoning', 'Sharing equally', 'Real life'],
   art: L1art,
   explore: {
-    setup: 'After a cake-making class at the community hall, Min Thu, Nang Kham and Saw Htoo have made <b>12 mont lone yay paw</b> (palm-sugar rice balls), <b>12 pieces of layer cake</b> and <b>12 rice cake</b> (small rice cakes). They will share them equally among their <b>3 families</b>. It has just rained (it is the rainy season), and the path home is slippery!',
+    setup: 'Daw Mya has taught Min Thu, Nang Kham and Saw Htoo to make snacks. They have <b>12 mont lone yay paw</b> (rice balls with jaggery inside), <b>12 pieces of kyauk kyaw</b> (coconut jelly) and <b>12 mont lin maya</b> (little round rice cakes). They will share them equally among their <b>3 families</b>. It is the rainy season, and the path home is muddy and slippery!',
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e2f3ff"/>
       ${A.cloud(30, 20, .9)}${A.cloud(220, 34, .7)}
       <path d="M0 200 q170 -30 340 0 v100 h-340z" fill="#9edcaa"/><path d="M60 300 q60 -80 140 -100 q60 -10 140 -4 v104z" fill="#e9d8b8"/>
       ${A.puddle(250, 262, 100)}
-      ${carry('weiming', 70, 120, { ondeh: 4, lapis: 4, tart: 4 })}${carry('aisyah', 170, 130, { ondeh: 4, lapis: 4, tart: 4 })}${carry('arjun', 270, 120, { ondeh: 4, lapis: 4, tart: 4 }, 'think')}`, 'Three friends each carrying a box of cakes past a puddle'),
+      ${carry('weiming', 70, 120, { ondeh: 4, lapis: 4, tart: 4 })}${carry('aisyah', 170, 130, { ondeh: 4, lapis: 4, tart: 4 })}${carry('arjun', 270, 120, { ondeh: 4, lapis: 4, tart: 4 }, 'think')}`, 'Three friends each carrying a box of snacks past a puddle'),
     steps: [
-      { who: 'weiming', text: '<b>Plan A:</b> I carry all the mont lone yay paw, Nang Kham carries all the layer cake, and Saw Htoo carries all the rice cake. We share them out later.' },
-      { who: 'arjun', mood: 'think', text: 'Hmm… what if one of us slips and drops a box? Then <b>nobody</b> gets that kind of cake!' },
-      { who: 'aisyah', text: '<b>Plan B:</b> each of us carries one box with <b>4 mont lone yay paw, 4 pieces of layer cake and 4 rice cake</b>. That\'s exactly one family\'s share.' },
-      { who: 'chloe', text: 'If one box drops in Plan B, we still lose 12 pieces, the same as Plan A. But the other two families still get <b>every</b> kind of cake.' },
+      { who: 'weiming', text: '<b>Plan A:</b> I carry all the mont lone yay paw, Nang Kham carries all the kyauk kyaw, and Saw Htoo carries all the mont lin maya. We share them out later.' },
+      { who: 'arjun', mood: 'think', text: 'Hmm… what if one of us slips and drops a box? Then <b>nobody</b> gets that kind of snack!' },
+      { who: 'aisyah', text: '<b>Plan B:</b> each of us carries one box with <b>4 mont lone yay paw, 4 pieces of kyauk kyaw and 4 mont lin maya</b>. That\'s exactly one family\'s share.' },
+      { who: 'chloe', text: 'If one box drops in Plan B, we still lose 12 pieces, the same as Plan A. But the other two families still get <b>every</b> kind of snack.' },
       { who: 'leo', text: 'That\'s called <b>spreading the risk</b>. When something might go wrong, split things up so that one accident can\'t ruin everything. In other words: don\'t put all your eggs in one basket!' },
     ],
   },
@@ -351,13 +355,13 @@ const L1 = {
     { title: 'Spread the risk', text: 'Split important things into different places, so one accident only affects a small part.' },
     { title: 'Same total, smaller damage', text: 'Spreading out does not change how much you have. It changes how much one accident can hurt.' },
     { title: 'Equal shares', text: 'To pack one family\'s share in each box, divide each kind of item by the number of boxes.' },
-    { title: 'In real life', text: 'Saving your project in two places, or carrying water for a hike in every bag: that is spreading the risk too.' },
+    { title: 'In real life', text: 'Saving your project in two places, or putting some drinking water in every bag for a climb up Mount Zwegabin: that is spreading the risk too.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'mcq', prompt: 'In <b>Plan A</b>, Saw Htoo slips and drops his box of rice cake. How many rice cake are left?',
+    { id: 'a', level: 1, type: 'mcq', prompt: 'In <b>Plan A</b>, Saw Htoo slips and drops his box of mont lin maya. How many mont lin maya are left?',
       options: ['0', '4', '8', '12'], answer: 0,
-      hint: 'In Plan A, where are all the rice cake?',
-      solution: 'In Plan A, all 12 rice cake are in Saw Htoo\'s box. If it drops, <b>0</b> are left, and no family gets any.' },
+      hint: 'In Plan A, where are all the mont lin maya?',
+      solution: 'In Plan A, all 12 mont lin maya are in Saw Htoo\'s box. If it drops, <b>0</b> are left, and no family gets any.' },
     { id: 'g', level: 1, type: 'mcq', prompt: 'Which of these is an example of <b>spreading the risk</b>?',
       options: ['Keeping all your class photos on one phone only', 'Saving your project on the school laptop <b>and</b> on a thumb drive', 'Packing all the team\'s water bottles into one bag', 'Bringing only one pencil to the exam'], answer: 1,
       hint: 'Which choice still works if one thing gets lost or broken?',
@@ -366,11 +370,11 @@ const L1 = {
       template: '{0} mont lone yay paw', blanks: [{ answer: 8 }],
       hint: 'Each box in Plan B has 4 mont lone yay paw. How many boxes are still safe?',
       solution: ['2 boxes are still safe.', '2 × 4 = <b>8</b> mont lone yay paw are left.'] },
-    { id: 'd', level: 1, type: 'mcq', prompt: 'Which plan makes sure that, even if one box drops, the other families still get <b>all three</b> kinds of cake?',
+    { id: 'd', level: 1, type: 'mcq', prompt: 'Which plan makes sure that, even if one box drops, the other families still get <b>all three</b> kinds of snack?',
       options: ['Plan A', 'Plan B', 'Both plans', 'Neither plan'], answer: 1,
-      hint: 'In which plan does every box have every kind of cake?',
-      solution: 'In Plan B every box has all three kinds, so the boxes that are still safe still have mont lone yay paw, layer cake and rice cake. The answer is <b>Plan B</b>.' },
-    { id: 'c', level: 2, type: 'blanks', prompt: 'In each plan, exactly <b>one</b> box drops. How many cakes are lost <b>altogether</b>?',
+      hint: 'In which plan does every box have every kind of snack?',
+      solution: 'In Plan B every box has all three kinds, so the boxes that are still safe still have mont lone yay paw, kyauk kyaw and mont lin maya. The answer is <b>Plan B</b>.' },
+    { id: 'c', level: 2, type: 'blanks', prompt: 'In each plan, exactly <b>one</b> box drops. How many pieces are lost <b>altogether</b>?',
       template: 'Plan A: {0} pieces &nbsp;&nbsp; Plan B: {1} pieces', blanks: [{ answer: 12 }, { answer: 12 }],
       hint: 'Count everything inside one box for each plan.',
       solution: ['Plan A: one box holds 12 pieces of one kind, so 12 are lost.', 'Plan B: one box holds 4 + 4 + 4 = 12 pieces, so 12 are lost.', 'Both plans lose the <b>same number</b>. Plan B just spreads the loss out.'] },
@@ -383,7 +387,7 @@ const L1 = {
       hint: 'How many snacks are in one box? How many boxes are still fine?',
       solution: ['One box: 5 + 4 = 9 snacks', 'Boxes still fine: 4 − 2 = 2', '2 × 9 = <b>18</b> snacks'] },
   ],
-  adult: 'This "Maths in Life" page builds reasoning and fair-sharing skills, within the MoEYS Grade 4 curriculum (Number: multiplication and division). It also links to the Grade 4 money work (saving and spending wisely). The big idea, spreading risk (diversification), shows up later in science (backups), daily life and money management. Ask your child: "Where else could we use this idea?"',
+  adult: '<b>What it builds:</b> fair sharing by division, and thinking ahead about what could go wrong. The big idea, spreading the risk, is useful for the rest of life: with money, with travel and with important papers.<br><b>Common mistakes:</b> thinking that Plan B loses fewer pieces (both plans lose 12); dividing only one kind of snack when packing a family\'s share.<br><b>Tip:</b> ask, "Where else could we use this idea?" You might keep the family\'s photos in two places, or put a little money in two different bags when you travel.',
 };
 
 export default { t01, t02, t03, t04, L1 };

@@ -67,7 +67,7 @@ assert sure_number(explore_bag, lambda s: s['S'] >= 2) == 9
 assert min_fullest(13, 12) == 2 and min_fullest(12, 4) == 3
 
 # ---------- practice ----------
-# a: 9 curry puffs in 4 boxes. Check which sentences hold for EVERY packing.
+# a: 9 samusas in 4 boxes. Check which sentences hold for EVERY packing.
 D = list(distributions(9, 4))
 statements = [
     lambda d: min(d) >= 2,          # every box has at least 2
@@ -99,12 +99,12 @@ scores = {sum(t) for t in product([1, 2, 3], repeat=3)}
 assert scores == set(range(3, 10))
 computed['t26/e'] = [len(scores), min_fullest(30, len(scores))]
 
-# f: smallest number of 2,000-kyats notes in 12 red envelopes so that EVERY packing has an envelope with >= 10,000 kyats (5 notes)
-assert 10000 // 2000 == 5
+# f: smallest number of 1,000-kyat notes in 12 red envelopes so that EVERY packing has an envelope with >= 5,000 kyats (5 notes)
+assert 5000 // 1000 == 5
 f = next(n for n in range(1, 500) if not can_fill(n, 12, 4))
-# cross-check with a smaller full enumeration of the same idea: 3 ang baos, 5 notes needed -> 13
+# cross-check with a smaller full enumeration of the same idea: 3 envelopes, 5 notes needed -> 13
 assert next(n for n in range(1, 40) if all(max(x) >= 5 for x in distributions(n, 3))) == 13 == 3 * 4 + 1
-computed['t26/f'] = [10000 // 2000, f, f * 2000]   # answer in kyats: 49 notes x 2,000 = 98,000
+computed['t26/f'] = [5000 // 1000, f, f * 1000]   # answer in kyats: 49 notes x 1,000 = 49,000
 
 # g: 8 orange, 6 lemon, 5 strawberry
 g_bag = {'O': 8, 'L': 6, 'S': 5}
@@ -119,8 +119,8 @@ assert any(not has11(c) for c in combinations(range(1, 11), h - 1))
 assert not has11((1, 2, 3, 4, 5))
 computed['t26/h'] = [h]
 
-# i: columns coloured from R, W, Y with top != bottom
-pats = [(t, b) for t in 'RWY' for b in 'RWY' if t != b]
+# i: columns coloured from R, G, B with top != bottom
+pats = [(t, b) for t in 'RGB' for b in 'RGB' if t != b]
 def has_repeat(cols): return len(set(cols)) < len(cols)
 i2 = next(m for m in range(1, 10) if all(has_repeat(c) for c in product(pats, repeat=m)))
 assert any(not has_repeat(c) for c in product(pats, repeat=i2 - 1))
@@ -130,7 +130,7 @@ computed['t26/i'] = [len(pats), i2, min_fullest(20, len(pats))]
 art = subprocess.run(['node', '--input-type=module', '-e', """
 import u from './js/content/unit12.js';
 const t = u.t26;
-const count = s => { const m = {}; for (const x of s.matchAll(/font-size="[\\d.]+" fill="#23304a">([SOL])<\\/text>/g)) m[x[1]] = (m[x[1]] || 0) + 1; return m; };
+const count = s => { const m = {}; for (const x of s.matchAll(/font-size="[\\d.]+" fill="#[0-9a-f]+">([SOL])<\\/text>/g)) m[x[1]] = (m[x[1]] || 0) + 1; return m; };
 console.log(JSON.stringify({ explore: count(t.explore.steps[4].art()), g: count(t.practice[6].art) }));
 """], cwd=ROOT, capture_output=True, text=True, check=True).stdout
 pic = json.loads(art)

@@ -61,7 +61,7 @@ const t01 = {
   intro: 'In a number, <b>where</b> a digit sits tells you what it is worth. In <b>36</b>, the 3 is in the <b>tens</b> place, so it means 3 tens, or 30. The 6 is in the <b>ones</b> place, so it means 6 ones. The same digit can be worth different amounts in different places!',
   skills: ['Tens and ones', 'The same digit, different values', 'Hundreds (a peek ahead)'],
   explore: {
-    setup: 'Thiri\'s house in Bagan is house No. <b>66</b>. "The two 6s look the same," she says. "Do they mean the same thing?"',
+    setup: 'In Bagan, Thiri rides to her auntie\'s house in horse cart No. <b>66</b>. "The two 6s on the cart look the same," she says. "Do they mean the same thing?"',
     art: () => blocks(0, 6, 6, { label: '66 in base-ten blocks: 6 tens rods and 6 ones cubes' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'They are both 6. So they must be the same… right?' },
@@ -91,9 +91,9 @@ const t01 = {
     { id: 'd', level: 2, type: 'blanks', prompt: 'In <b>55</b>, the left 5 is worth how much <b>more</b> than the right 5?',
       template: '{0}', blanks: [{ answer: 45 }],
       hint: 'The left 5 is worth 50. The right 5 is worth 5.', solution: ['Left 5 = 50, right 5 = 5.', '50 − 5 = <b>45</b> more.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Saw Htoo has <b>3</b> packets of <b>10</b> stickers and <b>14</b> loose stickers. How many stickers does he have?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Saw Htoo helps at his grandma\'s fruit stall. He has <b>3</b> bags of <b>10</b> limes and <b>14</b> loose limes. How many limes is that?',
       template: '{0}', blanks: [{ answer: 44 }],
-      hint: '14 loose stickers = 1 ten and 4 ones.', solution: ['3 packets = 30 stickers.', '30 + 14 = <b>44</b>. (14 ones = 1 ten and 4 ones, so 4 tens and 4 ones.)'] },
+      hint: '14 loose limes = 1 ten and 4 ones.', solution: ['3 bags = 30 limes.', '30 + 14 = <b>44</b>. (14 ones = 1 ten and 4 ones, so 4 tens and 4 ones.)'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'A 2-digit number has <b>7</b> in the ones place. Its tens digit is <b>2 less</b> than its ones digit. What is the number?',
       template: '{0}', blanks: [{ answer: 57 }],
       hint: 'The tens digit is 7 − 2.', solution: ['Tens digit = 7 − 2 = 5.', 'The number is <b>57</b>.'] },
@@ -108,7 +108,7 @@ const t01 = {
       template: '{0}', blanks: [{ answer: 2 }],
       hint: 'The tens digit must be 8 or 9.', solution: ['Tens digit bigger than 7: 8 or 9.', 'The numbers are 87 and 97: <b>2</b> numbers.'] },
   ],
-  adult: '<b>MoEYS link:</b> Within the MoEYS Grade 1 curriculum (Number: whole numbers to 100, tens and ones). Hundreds (question g) preview Grade 2 (numbers to 1,000).<br><b>Common mistakes:</b> reading the value of a digit as just the digit (saying the 8 in 83 is worth 8); forgetting to regroup 10 loose ones into a ten.<br><b>Tip:</b> bundle ice-cream sticks into tens with rubber bands, then lay the bundles and loose sticks under a tens/ones mat.',
+  adult: '<b>What it builds:</b> knowing that a digit\'s place decides what it is worth. Question g peeks ahead at hundreds.<br><b>Common mistakes:</b> reading the value of a digit as just the digit (saying the 8 in 83 is worth 8); forgetting to change 10 loose ones into a ten.<br><b>Tip:</b> tie thin bamboo sticks or drinking straws into tens with rubber bands. Lay the bundles on the left and the loose sticks on the right, then ask your child to say the number.',
 };
 
 // ---------- t02 · Writing numbers ----------
@@ -118,13 +118,13 @@ const t02 = {
   intro: 'To write a number, start from the <b>biggest</b> place and work right. If a place has <b>nothing</b> in it, write a <b>0</b> there to hold the place. Without the 0, 1 hundred and 5 ones would look like 15 instead of <b>105</b>!',
   skills: ['Write from the biggest place', 'Zero holds a place', 'Numbers from an abacus'],
   explore: {
-    setup: 'At the bank in Yangon, Min Thu\'s mum changes money. She gets <b>1</b> $100 note, <b>no</b> $10 notes and <b>4</b> $1 notes. Min Thu writes the amount as <b>$14</b>. Is he right?',
+    setup: 'Min Thu visits Thiri\'s family workshop in Bagan, where thin strips of bamboo are woven into bowls. He counts <b>1</b> big bundle of 100 strips, <b>no</b> small bundles of 10 and <b>4</b> loose strips. Min Thu writes <b>14</b>. Is he right?',
     art: () => pvChart(['hundreds', 'tens', 'ones'], [1, '?', 4], { label: 'Place-value chart: 1 hundred, a missing tens digit, 4 ones' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'I see a 1 and a 4, so I wrote 14.' },
       { who: 'leo', mood: 'teach', text: 'Let\'s use a place-value chart. Hundreds: <b>1</b>. Tens: there are <b>none</b>. Ones: <b>4</b>.' },
-      { who: 'aisyah', text: 'If we leave the tens empty, the 1 slides into the tens place and becomes 1 ten. That is only $14!' },
-      { who: 'leo', mood: 'teach', text: 'So we write a <b>0</b> in the tens place to hold it: <b>104</b>. Mum has <b>$104</b>.' },
+      { who: 'chloe', text: 'If we leave the tens empty, the 1 slides into the tens place and becomes 1 ten. 14 strips are not enough to weave even a small bowl!' },
+      { who: 'leo', mood: 'teach', text: 'So we write a <b>0</b> in the tens place to hold it: <b>104</b>. There are <b>104</b> strips.' },
       { who: 'weiming', mood: 'happy', text: 'Zero is small, but it does an important job!' },
     ],
   },
@@ -147,7 +147,7 @@ const t02 = {
       template: '{0}', blanks: [{ answer: 207 }], hint: 'The tens rod has no beads. What do you write there?', solution: ['Hundreds 2, tens 0, ones 7.', 'The number is <b>207</b>.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Write the number: <b>4 ones</b> and <b>9 tens</b>. (Careful: the order is mixed up!)',
       template: '{0}', blanks: [{ answer: 94 }], hint: 'Put the tens on the left.', solution: ['9 tens = 90, 4 ones = 4.', '90 + 4 = <b>94</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Write the number: <b>3 hundreds</b> and <b>5 ones</b>.',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'A stall in Pathein has <b>3 hundreds</b> and <b>5 ones</b> of small paper parasols. Write the number.',
       template: '{0}', blanks: [{ answer: 305 }], hint: 'There are no tens. Hold the place with a 0.', solution: ['Hundreds 3, tens 0, ones 5.', 'The number is <b>305</b>.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'Thiri has <b>5</b> beads. She puts them all on an abacus with a <b>tens</b> rod and a <b>ones</b> rod. What is the <b>biggest</b> number she can show? What is the <b>smallest</b>?',
       template: 'biggest {0}, smallest {1}', blanks: [{ answer: 50 }, { answer: 5 }],
@@ -156,7 +156,7 @@ const t02 = {
       template: '{0}', blanks: [{ answer: 4 }],
       hint: 'Tens beads can be 0, 1, 2 or 3.', solution: ['Tens 3, ones 0: 30. Tens 2, ones 1: 21. Tens 1, ones 2: 12. Tens 0, ones 3: 3.', 'That is <b>4</b> numbers.'] },
   ],
-  adult: '<b>MoEYS link:</b> Within the MoEYS Grade 1 curriculum (Number: reading and writing whole numbers to 100). Three-digit numbers with a zero (c, d, f) preview Grade 2. The explore uses US dollar notes, which Myanmar families use alongside kyats.<br><b>Common mistakes:</b> leaving out the 0 that holds an empty place (writing 37 for 3 hundreds and 7 ones); writing the digits in the order they are given instead of by place.<br><b>Tip:</b> draw an empty place-value chart first, fill every column, then copy the digits out.',
+  adult: '<b>What it builds:</b> writing a number from its places, with 0 holding any empty place. Three-digit numbers (c, d, f) are a step further.<br><b>Common mistakes:</b> leaving out the 0 that holds an empty place (writing 37 for 3 hundreds and 7 ones); writing the digits in the order they are given instead of by place.<br><b>Tip:</b> draw an empty place-value chart, put dry beans or tamarind seeds in each column, then copy the digits out. An empty column gets a 0.',
 };
 
 // ---------- t03 · Reading numbers ----------
@@ -166,14 +166,14 @@ const t03 = {
   intro: 'We read numbers from the <b>left</b>: hundreds, then tens, then ones. Say "hundred", then "<b>and</b>", then the rest: <b>245</b> is "two hundred and forty-five". A <b>0</b> is not read out: <b>307</b> is "three hundred and seven", and <b>50</b> is just "fifty".',
   skills: ['Read from the left', 'Zeros are silent', 'Number words'],
   explore: {
-    setup: 'At the Water Festival in Yangon, Nang Kham sees a sign: <b>170</b> rowers are racing today. Saw Htoo reads it as "one seven zero". Nang Kham reads it as "one hundred and seventy". Who is reading it the right way?',
+    setup: 'It is boat festival time on Inle Lake. Nang Kham and Saw Htoo see a board by the water: <b>170</b> leg-rowers are racing today. Saw Htoo reads it as "one seven zero". Nang Kham reads it as "one hundred and seventy". Who is reading it the right way?',
     art: () => pvChart(['hundreds', 'tens', 'ones'], [1, 7, 0], { label: 'Place-value chart: 1 hundred, 7 tens, 0 ones' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'I just say each digit. One, seven, zero.' },
       { who: 'leo', mood: 'teach', text: 'That is fine for a phone number, Saw Htoo. But as an <b>amount</b>, we read by places. Hundreds: <b>1</b>, so "one hundred".' },
       { who: 'aisyah', text: 'Tens: <b>7</b>, so "seventy". Ones: <b>0</b>, so we say nothing!' },
       { who: 'leo', mood: 'teach', text: 'Put it together: "one hundred <b>and</b> seventy". A zero at the end is silent.' },
-      { who: 'arjun', mood: 'happy', text: 'So 170 children at our school is "one hundred and seventy children". Got it!' },
+      { who: 'arjun', mood: 'happy', text: 'So "one hundred and seventy" leg-rowers are racing. That is a lot of rowers!' },
     ],
   },
   keys: [
@@ -196,7 +196,7 @@ const t03 = {
       hint: 'The tens place is 0. Zeros are silent.', solution: ['Hundreds: two hundred. Tens: 0 (silent). Ones: nine.', 'We say "<b>two hundred and nine</b>".'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Write in numerals: <b>four hundred and eleven</b>.',
       template: '{0}', blanks: [{ answer: 411 }], hint: 'Eleven is 1 ten and 1 one.', solution: ['Four hundred = 400, eleven = 11.', '400 + 11 = <b>411</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Write in numerals: <b>one hundred and eighty</b>.',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'At the market, Daw Mya says, "I have <b>one hundred and eighty</b> eggs today." Write her number in numerals.',
       template: '{0}', blanks: [{ answer: 180 }], hint: 'Eighty is 8 tens and 0 ones.', solution: ['One hundred = 100, eighty = 80.', '100 + 80 = <b>180</b>.'] },
     { id: 'g', level: 3, type: 'mcq', prompt: 'Which of these numbers is read with <b>no</b> "and" in it?',
       options: ['105', '300', '250', '119'], answer: 1,
@@ -204,7 +204,7 @@ const t03 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'Thiri reads a number as "five hundred and five". Min Thu writes it as <b>5005</b>. What should he have written?',
       template: '{0}', blanks: [{ answer: 505 }], hint: 'Put it in a hundreds, tens, ones chart.', solution: ['Hundreds 5, tens 0, ones 5.', 'The number is <b>505</b>. Min Thu wrote "500" and then "5" side by side.'] },
   ],
-  adult: '<b>MoEYS link:</b> Within the MoEYS Grade 1 curriculum (Number: reading and writing whole numbers to 100); number words are formally Grade 2. Three-digit numbers preview Grade 2. In Khmer, pupils read numbers the Khmer way (170 is មួយរយចិតសិប), and Grade 1 also learns the Khmer numerals (១៧០).<br><b>Common mistakes:</b> confusing "-teen" and "-ty" (15 and 50); writing "five hundred and five" as 5005 by copying 500 then 5.<br><b>Tip:</b> say numbers aloud on lift buttons, bus numbers and price tags at the market, and ask your child to write what they hear.',
+  adult: '<b>What it builds:</b> matching a spoken number, a written word and the numerals. In Burmese, 170 is တစ်ရာ့ခုနစ်ဆယ်, and the small dot in ရာ့ does the job of the English "and".<br><b>Common mistakes:</b> confusing "-teen" and "-ty" (15 and 50); writing "five hundred and five" as 5005 by copying 500 and then 5.<br><b>Tip:</b> read bus numbers, price tags and calendar dates aloud together, in Burmese and in English, and ask your child to write what they hear. Try the Myanmar numerals too: 170 is ၁၇၀.',
 };
 
 export default { p1t01: t01, p1t02: t02, p1t03: t03 };

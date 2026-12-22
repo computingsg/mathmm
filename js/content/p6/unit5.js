@@ -33,7 +33,7 @@ function workBar(segs, { top = 'whole job = 1', label = '', w = 380 } = {}) {
     const sw = s.f * w;
     g += `<rect x="${x.toFixed(1)}" y="${y}" width="${sw.toFixed(1)}" height="${hgt}" fill="${s.color || '#cdeffd'}" stroke="${INK}" stroke-width="2.5"/>`;
     if (s.label) g += T(x + sw / 2, y + hgt / 2 + 5, s.label, { size: 13 });
-    if (s.sub) g += T(x + sw / 2, y + hgt + 20, s.sub, { size: 12, fill: '#4a5670', weight: 700 });
+    if (s.sub) g += T(Math.max(x + sw / 2, 34), y + hgt + 20, s.sub, { size: 12, fill: '#4a5670', weight: 700 });
     x += sw;
   });
   const alt = label || `A bar for the whole job split into parts: ${segs.map(s => (s.label || '') + (s.sub ? ' (' + s.sub + ')' : '')).join(', ')}`;
@@ -71,7 +71,7 @@ const t15 = {
   intro: 'The two hands of a clock are like two runners on a round track. The minute hand is faster, so it keeps <b>catching up</b> with the hour hand. Use speed, distance and time to find exactly when the hands meet, form a right angle or make a straight line.',
   skills: ['Speeds of the hands', 'Catching up', 'Overlap, right angle, straight line'],
   explore: {
-    setup: 'Saw Htoo\'s football training starts at <b>3 o\'clock</b>. Coach says, "We stop for a drink when the two hands of the clock <b>first overlap</b>." At exactly what time is the drink break?',
+    setup: 'On a school field in Hpa-An, Saw Htoo and his friends start their cane-ball (<i>chinlone</i>) practice at <b>3 o\'clock</b>. His uncle, who coaches them, says, "We stop for sugarcane juice when the two hands of the clock <b>first overlap</b>." At exactly what time is the break?',
     art: () => clock(3, 0, { shade: true, note: '90°' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'At 3 o\'clock the hands are 90° apart. The minute hand has to catch up 90°. But the hour hand keeps moving too!' },
@@ -79,7 +79,7 @@ const t15 = {
       { who: 'aisyah', text: 'So every minute, the minute hand gains 6 − 0.5 = <b>5.5°</b> on the hour hand. That\'s like the difference in speed in a chase.' },
       { who: 'leo', mood: 'think', text: 'Time to catch up = distance to gain ÷ speed difference = 90 ÷ 5.5. Dividing by 5.5 (that is, 11/2) is the same as multiplying by 2/11: 90 × 2/11 = 180/11 = <b>16 4/11 minutes</b>.',
         art: () => clock(3, 180 / 11, { label: 'A clock at about 3:16, with the minute hand lying exactly on top of the hour hand' }) },
-      { who: 'chloe', mood: 'happy', text: 'So the drink break is at <b>3:16 4/11</b>, about 16 minutes and 22 seconds past 3!' },
+      { who: 'chloe', mood: 'happy', text: 'So the sugarcane juice comes at <b>3:16 4/11</b>, about 16 minutes and 22 seconds past 3!' },
       { who: 'weiming', mood: 'think', text: 'When are the hands in a <b>straight line</b> after that? The minute hand must gain another 180°: 180 × 2/11 = 32 8/11 minutes later.' },
     ],
   },
@@ -104,7 +104,7 @@ const t15 = {
       template: '{0}°', blanks: [{ answer: 75 }],
       hint: 'Minute hand: 30 × 6 = 180°. Hour hand: 3 × 30 + 30 × 0.5.',
       solution: ['Minute hand: 30 × 6 = 180°', 'Hour hand: 3 × 30 + 30 × 0.5 = 90 + 15 = 105°', 'Angle: 180 − 105 = <b>75°</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Uncle Tun opens his coffee shop at 6 a.m. At what time <b>after 6 o\'clock</b> do the clock hands first overlap?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'U Kumar opens his tea shop in Yangon at 6 a.m. At what time <b>after 6 o\'clock</b> do the clock hands first overlap?',
       template: '6 : {m:0,1,2}', blanks: [{ answer: 32, label: 'whole minutes' }, { answer: 8, label: 'numerator' }, { answer: 11, label: 'denominator' }],
       hint: 'At 6 o\'clock the hands are 180° apart. Gain 180° at 5.5° per minute.',
       solution: ['Angle to gain: 180°', '180 ÷ 5.5 = 180 × 2/11 = 360/11 = 32 8/11 minutes', 'The hands overlap at <b>6:32 8/11</b>.'] },
@@ -120,7 +120,7 @@ const t15 = {
       template: '{m:0,1,2} minutes', blanks: [{ answer: 65, label: 'whole minutes' }, { answer: 5, label: 'numerator' }, { answer: 11, label: 'denominator' }],
       hint: 'To overlap again, the minute hand must lap the hour hand: gain a full 360°.',
       solution: ['360 × 2/11 = 720/11 = <b>65 5/11 minutes</b>', 'So the next overlap is a little after 1:05, not at 1:05 exactly.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Thiri starts her roneat (Khmer xylophone) practice between 3 and 4 o\'clock, when the clock hands <b>overlap</b>. She stops, also before 4 o\'clock, when the hands are in a <b>straight line</b>. How long does she practise?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Thiri starts practising the <i>pattala</i> (bamboo xylophone) between 3 and 4 o\'clock, when the clock hands <b>overlap</b>. She stops, also before 4 o\'clock, when the hands are in a <b>straight line</b>. How long does she practise?',
       template: '{m:0,1,2} minutes', blanks: [{ answer: 32, label: 'whole minutes' }, { answer: 8, label: 'numerator' }, { answer: 11, label: 'denominator' }],
       hint: 'You don\'t need either clock time! From overlapping to a straight line, the minute hand gains exactly 180°.',
       solution: ['From overlap to straight line the minute hand gains 180°.', '180 × 2/11 = 360/11 = <b>32 8/11 minutes</b>', '(Check: overlap at 3:16 4/11, straight line at 3:49 1/11.)'] },
@@ -129,7 +129,7 @@ const t15 = {
       hint: 'In 12 hours, how many times does the minute hand lap the hour hand? In each lap, how many times are they at 90°?',
       solution: ['In 12 hours the minute hand turns 12 rounds and the hour hand 1 round, so the minute hand laps it 12 − 1 = 11 times.', 'In each lap the angle between them passes 90° twice (once on the way out, once on the way back).', '11 × 2 = <b>22</b> times. (Not 24: you might expect 2 in every hour, but at exactly 3:00 and 9:00 one right angle is shared by two hours.)'] },
   ],
-  adult: '<b>MoEYS link:</b> Enrichment: clock-hand angle problems are not in the MoEYS Grades 1–6 curriculum. They combine angles in degrees (MoEYS Grades 4–5 Geometry) with time and speed (distance-speed-time is MoEYS Grade 6): the hands are two "runners" on a circular track, and the catch-up rule time = distance gap ÷ speed difference applies exactly as in the catching-up topics met earlier on this site.<br><b>Common mistakes:</b> forgetting that the hour hand moves between the numbers (3:30 is not 90°); dividing by 6 instead of 5.5; writing 16.36 minutes instead of the exact 16 4/11.<br><b>Tip:</b> 5.5 = 11/2, so "÷ 5.5" is "× 2/11". Answers with elevenths are a good sign!',
+  adult: '<b>What it builds:</b> using speed, angle and time together, by seeing the two hands as runners on a round track: time = gap ÷ speed difference. This goes beyond primary school.<br><b>Common mistakes:</b> forgetting that the hour hand moves between the numbers (at 3:30 the angle is not 90°); dividing by 6 instead of 5.5; writing 16.36 minutes instead of the exact 16 4/11.<br><b>Tip:</b> turn the hands of an old wall clock slowly and watch the minute hand catch the hour hand. For the sums, 5.5 = 11/2, so "÷ 5.5" is "× 2/11"; answers with elevenths are a good sign.',
 };
 
 // ---------- t16 · Work done separately, think together ----------
@@ -138,16 +138,16 @@ const t16 = {
   title: 'Work Done Separately, Think Together',
   intro: 'In a work problem, call the whole job <b>1</b>. A team that takes 10 days does 1/10 of the job each day. When two teams take turns, a clever trick is to <b>pretend part of it was done together</b>, because you know how fast they are together.',
   skills: ['Whole job = 1', 'Rate = 1 ÷ time', 'Turn "one after the other" into "together"'],
-  art: () => workBar(Array.from({ length: 12 }, (_, i) => ({ f: 1 / 12, label: String(i + 1), color: i % 2 ? '#cdeffd' : '#ffd3cc' })), { top: 'whole mural = 1: together, 1/12 of it a day for 12 days', label: 'A bar for the whole mural split into 12 equal parts: working together, the two teams paint 1/12 of it each day' }),
+  art: () => workBar(Array.from({ length: 12 }, (_, i) => ({ f: 1 / 12, label: String(i + 1), color: i % 2 ? '#cdeffd' : '#ffd3cc' })), { top: 'whole bridge = 1: together, 1/12 of it a day for 12 days', label: 'A bar for the whole bridge split into 12 equal parts: working together, the two teams build 1/12 of it each day' }),
   explore: {
-    setup: 'For a community clean-up day, two teams of volunteers paint a big mural on the long outside wall of the village school. <b>Working together</b>, they would finish in <b>12 days</b>. Instead, Team Blue paints alone for <b>8 days</b>, then Team Red takes over and finishes alone in <b>18 days</b>. How long would Team Red take on its own?',
+    setup: 'Each cool season, when the river is low, the people of a village near Hpa-An rebuild their long bamboo footbridge. Two teams of villagers do the work. <b>Working together</b>, they would finish in <b>12 days</b>. Instead, Team Blue works alone for <b>8 days</b>, then Team Red takes over and finishes alone in <b>18 days</b>. How long would Team Red take on its own?',
     steps: [
       { who: 'weiming', mood: 'think', text: 'We don\'t know either team\'s speed on its own. Where do we start?' },
-      { who: 'leo', mood: 'teach', text: 'Call the whole mural <b>1</b>. Together they do 1/12 of it each day. Now split Red\'s 18 days into 8 + 10, and imagine Blue\'s 8 days and Red\'s first 8 days happened <b>at the same time</b>.',
-        art: () => workBar([{ f: 8 / 20, label: 'Blue 8 days', color: '#cdeffd' }, { f: 12 / 20, label: 'Red 18 days', color: '#ffd3cc' }], { label: 'A bar for the whole mural: Blue\'s 8 days followed by Red\'s 18 days' }) },
-      { who: 'aisyah', text: '8 days of Blue + 8 days of Red = 8 days together = 8 × 1/12 = <b>2/3</b> of the mural.',
+      { who: 'leo', mood: 'teach', text: 'Call the whole bridge <b>1</b>. Together they do 1/12 of it each day. Now split Red\'s 18 days into 8 + 10, and imagine Blue\'s 8 days and Red\'s first 8 days happened <b>at the same time</b>.',
+        art: () => workBar([{ f: 8 / 20, label: 'Blue 8 days', color: '#cdeffd' }, { f: 12 / 20, label: 'Red 18 days', color: '#ffd3cc' }], { label: 'A bar for the whole bridge: Blue\'s 8 days followed by Red\'s 18 days' }) },
+      { who: 'aisyah', text: '8 days of Blue + 8 days of Red = 8 days together = 8 × 1/12 = <b>2/3</b> of the bridge.',
         art: () => workBar([{ f: 2 / 3, label: 'together 8 days', sub: '8 × 1/12 = 2/3', color: '#d8f5e1' }, { f: 1 / 3, label: 'Red 10 days', sub: '1 − 2/3 = 1/3', color: '#ffd3cc' }], { label: 'The same bar redrawn: 8 days together make two thirds; Red alone for 10 more days makes the last third' }) },
-      { who: 'leo', mood: 'think', text: 'That leaves 1 − 2/3 = <b>1/3</b>, done by Red alone in the other 18 − 8 = 10 days. So Red does 1/3 ÷ 10 = 1/30 of the mural a day.' },
+      { who: 'leo', mood: 'think', text: 'That leaves 1 − 2/3 = <b>1/3</b>, done by Red alone in the other 18 − 8 = 10 days. So Red does 1/3 ÷ 10 = 1/30 of the bridge a day.' },
       { who: 'chloe', mood: 'happy', text: 'Team Red alone would take <b>30 days</b>. And Blue does 1/12 − 1/30 = 1/20 a day, so Blue alone would take 20 days.' },
       { who: 'arjun', text: 'Check: Blue 8 days = 8/20 = 2/5. Red 18 days = 18/30 = 3/5. 2/5 + 3/5 = 1 ✓' },
     ],
@@ -159,36 +159,36 @@ const t16 = {
     { title: 'Check at the end', text: 'Put your rates back into the story. The parts of the job must add up to exactly 1.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Tap A fills a fish tank in <b>6 hours</b>. Tap B fills it in <b>3 hours</b>. With both taps on, how long does it take?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Pump A fills the school\'s water tank in <b>6 hours</b>. Pump B fills it in <b>3 hours</b>. With both pumps on, how long does it take?',
       template: '{0} hours', blanks: [{ answer: 2 }],
       hint: 'Each hour: A fills 1/6 and B fills 1/3 of the tank.',
       solution: ['Together per hour: 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2', 'Time: 1 ÷ 1/2 = <b>2 hours</b>'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Mr Ni Ni can tile a kitchen in <b>10 days</b>, and U Ba in <b>15 days</b>. How long do they take working together?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'U Ni Ni can weave the bamboo walls for a village house in <b>10 days</b>, and U Ba in <b>15 days</b>. How long do they take working together?',
       template: '{0} days', blanks: [{ answer: 6 }],
       hint: 'Add the rates 1/10 and 1/15.',
       solution: ['1/10 + 1/15 = 3/30 + 2/30 = 5/30 = 1/6 per day', 'Together: <b>6 days</b>'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Two printers together print the school magazine in <b>4 hours</b>. The older printer alone takes <b>12 hours</b>. How long does the newer printer take alone?',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Two machines at a printing shop in Yangon together print the school\'s yearly magazine in <b>4 hours</b>. The older machine alone takes <b>12 hours</b>. How long does the newer machine take alone?',
       template: '{0} hours', blanks: [{ answer: 6 }],
-      hint: 'Together rate minus the older printer\'s rate.',
-      solution: ['1/4 − 1/12 = 3/12 − 1/12 = 2/12 = 1/6 per hour', 'Newer printer alone: <b>6 hours</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Team X and Team Y together repaint a large school in <b>24 days</b>. Instead, Team X works alone for <b>16 days</b>, then Team Y finishes alone in <b>36 days</b>. How long would Team X take on its own?',
+      hint: 'Together rate minus the older machine\'s rate.',
+      solution: ['1/4 − 1/12 = 3/12 − 1/12 = 2/12 = 1/6 per hour', 'Newer machine alone: <b>6 hours</b>'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Before the rains come, Team X and Team Y together can dig a village pond in <b>24 days</b>. Instead, Team X works alone for <b>16 days</b>, then Team Y finishes alone in <b>36 days</b>. How long would Team X take on its own?',
       art: workBar([{ f: 0.4, label: 'X 16 days', color: '#cdeffd' }, { f: 0.6, label: 'Y 36 days', color: '#ffd3cc' }]),
       template: '{0} days', blanks: [{ answer: 40 }],
       hint: 'Think of 16 days together, then Y alone for 36 − 16 = 20 days. Find Y\'s rate first.',
       solution: ['16 days together: 16 × 1/24 = 2/3', 'Y alone for 20 days does 1/3, so Y\'s rate is 1/3 ÷ 20 = 1/60', 'X\'s rate: 1/24 − 1/60 = 5/120 − 2/120 = 3/120 = 1/40', 'Team X alone: <b>40 days</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'A and B together finish a job in <b>20 days</b>. A works alone for <b>10 days</b>, and then B works alone for <b>40 days</b> to finish it. How long would each take alone?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Two weavers in Amarapura, A and B, together finish an order of longyis in <b>20 days</b>. Instead, A works alone for <b>10 days</b>, and then B works alone for <b>40 days</b> to finish it. How long would each take alone?',
       template: 'A alone: {0} days &nbsp;&nbsp; B alone: {1} days', blanks: [{ answer: 30, label: 'A alone days' }, { answer: 60, label: 'B alone days' }],
       hint: '10 days together, then B alone for 30 days.',
       solution: ['10 days together: 10 × 1/20 = 1/2', 'B alone for 30 days does 1/2, so B\'s rate = 1/60 → B alone <b>60 days</b>', 'A\'s rate = 1/20 − 1/60 = 2/60 = 1/30 → A alone <b>30 days</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A tap fills a pond in <b>20 minutes</b>. A drain empties the full pond in <b>30 minutes</b>. If the tap and the drain are both open, how long does it take to fill the empty pond?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'A tap fills the washing tank behind a house in <b>20 minutes</b>. A drain empties the full tank in <b>30 minutes</b>. If the tap and the drain are both open, how long does it take to fill the empty tank?',
       template: '{0} minutes', blanks: [{ answer: 60 }],
       hint: 'The drain works <b>against</b> the tap, so subtract its rate.',
       solution: ['Each minute: 1/20 − 1/30 = 3/60 − 2/60 = 1/60', 'Time: <b>60 minutes</b>'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'Khine can sew a set of Apsara dance costumes for the Water Festival in <b>12 days</b>, and her aunt in <b>18 days</b>. How long would they take together?',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'Khine can sew the costumes for a Thingyan dance group in <b>12 days</b>, and her aunt in <b>18 days</b>. How long would they take together?',
       template: '{m:0,1,2} days', blanks: [{ answer: 7, label: 'whole days' }, { answer: 1, label: 'numerator' }, { answer: 5, label: 'denominator' }],
       hint: '1/12 + 1/18. Then turn the rate upside down.',
       solution: ['1/12 + 1/18 = 3/36 + 2/36 = 5/36 per day', 'Time: 1 ÷ 5/36 = 36/5 = <b>7 1/5 days</b>'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'A and B together can do a job in <b>15 days</b>. A works alone for <b>6 days</b>, then B works alone for <b>10 days</b>, and now <b>half</b> the job is done. How long would A take on his own?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Two potters in Twante, A and B, together can make an order of water pots in <b>15 days</b>. A works alone for <b>6 days</b>, then B works alone for <b>10 days</b>, and now <b>half</b> the order is done. How long would A take alone to make the whole order?',
       template: '{0} days', blanks: [{ answer: 24 }],
       hint: 'Think of 6 days together, then B alone for 4 days. The total is 1/2, not 1.',
       solution: ['6 days together: 6 × 1/15 = 2/5', 'B alone for 4 days: 1/2 − 2/5 = 1/10, so B\'s rate = 1/40', 'A\'s rate: 1/15 − 1/40 = 8/120 − 3/120 = 5/120 = 1/24', 'A alone: <b>24 days</b>'] },
@@ -197,7 +197,7 @@ const t16 = {
       hint: 'Add all three pair-rates. Every crew is counted twice!',
       solution: ['1/10 + 1/12 + 1/15 = 6/60 + 5/60 + 4/60 = 15/60 = 1/4', 'That is A + B + C counted twice, so all three: 1/8 per hour → <b>8 hours</b>', 'A alone: 1/8 − (B + C) = 1/8 − 1/12 = 3/24 − 2/24 = 1/24 → <b>24 hours</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> Enrichment: work-rate problems are not in the MoEYS Grades 1–6 curriculum, but they use only Grade 5–6 fraction skills (adding, subtracting and dividing fractions, unlike denominators in Grade 6). Calling the whole job "1" is the key modelling step, and the bar diagrams are the bar model.<br><b>Common mistakes:</b> adding the <i>times</i> (10 days + 15 days) instead of the <i>rates</i>; forgetting to turn a rate back into a time at the end (rate 1/6 → 6 days).<br><b>Tip:</b> if the numbers allow, "give the job a size" instead of 1: for 10 days and 15 days, a job of 30 parts makes the rates 3 and 2 parts per day, with no fractions at all.',
+  adult: '<b>What it builds:</b> calling a whole job 1 and adding rates written as fractions. This goes beyond primary school, but it uses only adding, subtracting and dividing fractions.<br><b>Common mistakes:</b> adding the <i>times</i> (10 days + 15 days) instead of the <i>rates</i>; forgetting to turn a rate back into a time at the end (rate 1/6 → 6 days).<br><b>Tip:</b> talk it through with a job at home: if one person shells a basket of peas in 10 minutes and another in 15, imagine 30 handfuls. They do 3 and 2 handfuls a minute, and there are no fractions at all.',
 };
 
 // ---------- t17 · Work done together, think separately ----------
@@ -207,10 +207,10 @@ const t17 = {
   intro: 'Now the opposite trick. When someone joins partway through, split the "together" time back into <b>each person\'s own work</b>. Then add up how many days each person worked in total.',
   skills: ['Count each worker\'s days', 'Together → separately', 'What is left?'],
   explore: {
-    setup: 'For the school\'s Green Week, Saw Htoo paints a long fence alone for <b>4 days</b>. Then Thiri joins him, and together they finish in <b>6 more days</b>. Thiri alone would need <b>12 days</b> for the whole fence. How long would Saw Htoo need alone?',
+    setup: 'The school garden needs a long bamboo fence to keep the goats out. Saw Htoo builds it alone for <b>4 days</b>. Then Thiri joins him, and together they finish in <b>6 more days</b>. Thiri alone would need <b>12 days</b> for the whole fence. How long would Saw Htoo need alone?',
     steps: [
       { who: 'chloe', mood: 'think', text: 'We know my rate (1/12 a day), but the together part mixes us up.' },
-      { who: 'leo', mood: 'teach', text: 'Untangle it. Saw Htoo painted on <b>all</b> the days: 4 + 6 = 10 days. Thiri painted only on the last 6 days.',
+      { who: 'leo', mood: 'teach', text: 'Untangle it. Saw Htoo worked on <b>all</b> the days: 4 + 6 = 10 days. Thiri worked only on the last 6 days.',
         art: () => workBar([{ f: 0.5, label: 'Saw Htoo 10 days', color: '#cdeffd' }, { f: 0.5, label: 'Thiri 6 days', sub: '6 × 1/12 = 1/2', color: '#ffd3cc' }], { label: 'A bar for the whole fence split into Saw Htoo\'s 10 days of work and Thiri\'s 6 days of work, which is one half' }) },
       { who: 'aisyah', text: 'Thiri\'s 6 days: 6 × 1/12 = <b>1/2</b> of the fence. So Saw Htoo did the other <b>1/2</b>.' },
       { who: 'leo', mood: 'think', text: 'Saw Htoo did 1/2 in 10 days, so his rate is 1/2 ÷ 10 = 1/20 of the fence a day.' },
@@ -232,15 +232,15 @@ const t17 = {
       template: '{f:0,1}', blanks: [{ answer: 1, label: 'numerator' }, { answer: 2, label: 'denominator' }],
       hint: 'Together each day: 1/15 + 1/10.',
       solution: ['1/15 + 1/10 = 2/30 + 3/30 = 1/6 per day', '3 days: 3 × 1/6 = 1/2', 'Left: 1 − 1/2 = <b>1/2</b>'] },
-    { id: 'c', level: 2, type: 'blanks', prompt: 'Tap A fills a tank in <b>8 hours</b>, tap B in <b>12 hours</b>. Tap A runs alone for <b>2 hours</b>, then tap B is turned on too. How many <b>more</b> hours until the tank is full?',
+    { id: 'c', level: 2, type: 'blanks', prompt: 'Pump A fills a village water tank in <b>8 hours</b>, pump B in <b>12 hours</b>. Pump A runs alone for <b>2 hours</b>, then pump B is turned on too. How many <b>more</b> hours until the tank is full?',
       template: '{m:0,1,2} hours', blanks: [{ answer: 3, label: 'whole hours' }, { answer: 3, label: 'numerator' }, { answer: 5, label: 'denominator' }],
-      hint: 'First find what is left after 2 hours. Then divide by the rate of both taps.',
-      solution: ['A alone for 2 hours: 2/8 = 1/4. Left: 3/4', 'Both taps: 1/8 + 1/12 = 3/24 + 2/24 = 5/24 per hour', '3/4 ÷ 5/24 = 3/4 × 24/5 = 18/5 = <b>3 3/5 hours</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'A can finish a job in <b>20 days</b> and B in <b>30 days</b>. They start together, then B leaves, and A finishes the last part alone in <b>5 days</b>. For how many days did they work together?',
+      hint: 'First find what is left after 2 hours. Then divide by the rate of both pumps.',
+      solution: ['A alone for 2 hours: 2/8 = 1/4. Left: 3/4', 'Both pumps: 1/8 + 1/12 = 3/24 + 2/24 = 5/24 per hour', '3/4 ÷ 5/24 = 3/4 × 24/5 = 18/5 = <b>3 3/5 hours</b>'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'At a boatyard on Inle Lake, boat builder A can finish a wooden boat in <b>20 days</b> and boat builder B in <b>30 days</b>. They start one together, then B leaves, and A finishes the last part alone in <b>5 days</b>. For how many days did they work together?',
       template: '{0} days', blanks: [{ answer: 9 }],
-      hint: 'A\'s 5 days alone did 5/20 of the job. The rest was done together.',
-      solution: ['A alone: 5 × 1/20 = 1/4', 'Together: 3/4 of the job at 1/20 + 1/30 = 5/60 = 1/12 per day', '3/4 ÷ 1/12 = <b>9 days</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Team A works alone for <b>5 days</b>. Then Team B joins, and together they finish in <b>10 more days</b>. Team B alone would take <b>25 days</b>. How long would Team A take alone?',
+      hint: 'A\'s 5 days alone did 5/20 of the boat. The rest was done together.',
+      solution: ['A alone: 5 × 1/20 = 1/4', 'Together: 3/4 of the boat at 1/20 + 1/30 = 5/60 = 1/12 per day', '3/4 ÷ 1/12 = <b>9 days</b>'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'After the rains, two teams mend the road to a village. Team A works alone for <b>5 days</b>. Then Team B joins, and together they finish in <b>10 more days</b>. Team B alone would take <b>25 days</b>. How long would Team A take alone?',
       art: workBar([{ f: 0.6, label: 'A 15 days', color: '#cdeffd' }, { f: 0.4, label: 'B 10 days', color: '#ffd3cc' }]),
       template: '{0} days', blanks: [{ answer: 25 }],
       hint: 'A worked 5 + 10 = 15 days in all. B worked 10 days.',
@@ -249,7 +249,7 @@ const t17 = {
       template: '{0} hours', blanks: [{ answer: 8 }],
       hint: 'Find what is done in the first 2 hours together, then how long U Kyaw needs for the rest.',
       solution: ['Together for 2 hours: 2 × (1/9 + 1/18) = 2 × 3/18 = 1/3', 'U Kyaw alone: 2/3 ÷ 1/9 = 6 hours', 'Total: 2 + 6 = <b>8 hours</b>'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'A and B work together for <b>4 days</b>; then A finishes alone in <b>6 days</b>. A alone would take <b>15 days</b>. How long would B take alone?',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'Carpenters A and B make new desks for a school. They work together for <b>4 days</b>; then A finishes alone in <b>6 days</b>. A alone would take <b>15 days</b> for all the desks. How long would B take alone?',
       template: '{0} days', blanks: [{ answer: 12 }],
       hint: 'A worked 10 days in all. B worked only 4 days.',
       solution: ['A did 10 × 1/15 = 2/3', 'B did 1/3 in 4 days: rate 1/12', 'B alone: <b>12 days</b>'] },
@@ -262,7 +262,7 @@ const t17 = {
       hint: 'Count how many days each person really worked: A 12 − 2, B 12 − 3.',
       solution: ['A worked 10 days: 10/15 = 2/3', 'B worked 9 days and did 1/3: rate 1/3 ÷ 9 = 1/27', 'B alone: <b>27 days</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> Enrichment: work-rate problems are not in the MoEYS Grades 1–6 curriculum; they use Grade 6 multiplication and division of fractions. These "joining" and "leaving" problems are a classic test of careful reading: the key question is always "how many days did <i>this</i> person actually work?"<br><b>Common mistakes:</b> giving the early starter only the "alone" days; mixing up "more days" with "total days"; using the together rate for a stage when only one worker was there.<br><b>Tip:</b> draw a simple timeline, one row for each worker, and shade the days each one worked.',
+  adult: '<b>What it builds:</b> careful reading: the key question is always "How many days did <i>this</i> person really work?" The sums use multiplying and dividing fractions. This goes beyond primary school.<br><b>Common mistakes:</b> giving the early starter only the "alone" days; mixing up "more days" with "total days"; using the together rate for a stage when only one worker was there.<br><b>Tip:</b> lay matchsticks or beans in rows, one row for each worker and one bean for each day worked. The rows show at once who worked for how long.',
 };
 
 // ---------- t18 · Work with ratios ----------
@@ -273,15 +273,15 @@ const t18 = {
   skills: ['Rates as units', 'Total units of work', 'Time ratio is the rate ratio turned round'],
   art: () => workBar([{ f: 2 / 5, label: 'A: 2 units a day', color: '#cdeffd' }, { f: 3 / 5, label: 'B: 3 units a day', color: '#ffd3cc' }], { top: 'together: 5 units a day', label: 'A bar for one day of work: A does 2 units and B does 3 units, 5 units together' }),
   explore: {
-    setup: 'Nang Kham and her older brother Musa pack boxes of cakes for Hari Raya (Eid) orders from their Cham neighbours in Taunggyi. Musa packs at a rate of <b>3 boxes</b> for every <b>2</b> that Nang Kham packs. Nang Kham packs alone for <b>2 hours</b>, then Musa joins, and after <b>4 more hours</b> together, <b>half</b> the order is packed. How long would Musa take to pack the whole order alone?',
+    setup: 'In Yangon, Mariam and her older brother Musa pack boxes of semolina cake for the families who have ordered it for Eid. Musa packs <b>3 boxes</b> for every <b>2</b> that Mariam packs. Mariam packs alone for <b>2 hours</b>, then Musa joins, and after <b>4 more hours</b> together, <b>half</b> the order is packed. How long would Musa take to pack the whole order alone?',
     art: () => workBar([{ f: 0.5, label: 'packed so far', color: '#d8f5e1' }, { f: 0.5, label: 'still to pack', color: '#fff' }], { top: 'whole order', label: 'A bar for the whole cake order: half is packed and half is still to pack' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'We don\'t know how many boxes there are. Can we still do it?' },
-      { who: 'leo', mood: 'teach', text: 'Yes! Use the ratio. Say Nang Kham packs <b>2 units</b> an hour and Musa <b>3 units</b> an hour. Together: 2 + 3 = 5 units an hour.' },
-      { who: 'weiming', text: 'Nang Kham alone, 2 hours: 2 × 2 = 4 units. Together, 4 hours: 4 × 5 = 20 units. So far 4 + 20 = <b>24 units</b>.',
-        art: () => workBar([{ f: 4 / 48, label: '4', sub: 'Nang Kham', color: '#cdeffd' }, { f: 20 / 48, label: 'together 20', color: '#d8f5e1' }, { f: 0.5, label: 'still to pack', color: '#fff' }], { top: 'whole order', label: 'A bar for the whole order: 4 units by Nang Kham alone, 20 units together, and the other half still to pack' }) },
+      { who: 'leo', mood: 'teach', text: 'Yes! Use the ratio. Say Mariam packs <b>2 units</b> an hour and Musa <b>3 units</b> an hour. Together: 2 + 3 = 5 units an hour.' },
+      { who: 'weiming', text: 'Mariam alone, 2 hours: 2 × 2 = 4 units. Together, 4 hours: 4 × 5 = 20 units. So far 4 + 20 = <b>24 units</b>.',
+        art: () => workBar([{ f: 4 / 48, label: '4', sub: 'Mariam', color: '#cdeffd' }, { f: 20 / 48, label: 'together 20', color: '#d8f5e1' }, { f: 0.5, label: 'still to pack', color: '#fff' }], { top: 'whole order', label: 'A bar for the whole order: 4 units by Mariam alone, 20 units together, and the other half still to pack' }) },
       { who: 'leo', mood: 'think', text: '24 units is <b>half</b> the order, so the whole order is 48 units.' },
-      { who: 'chloe', mood: 'happy', text: 'Musa alone: 48 ÷ 3 = <b>16 hours</b>. And Nang Kham alone: 48 ÷ 2 = 24 hours.' },
+      { who: 'chloe', mood: 'happy', text: 'Musa alone: 48 ÷ 3 = <b>16 hours</b>. And Mariam alone: 48 ÷ 2 = 24 hours.' },
       { who: 'arjun', text: 'Look: their rates are 3 : 2, and their times are 16 : 24 = 2 : 3. The faster worker needs less time, so the time ratio is the rate ratio <b>turned round</b>.' },
     ],
   },
@@ -312,34 +312,34 @@ const t18 = {
       template: '{0} days', blanks: [{ answer: 11 }],
       hint: 'A: 1 unit a day. B: 2 units a day. Count the units in both stages.',
       solution: ['A alone: 4 × 1 = 4 units', 'Together: 6 × 3 = 18 units', 'Job: 22 units. B alone: 22 ÷ 2 = <b>11 days</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Two machines make face masks. Their rates are in the ratio <b>5 : 3</b>. Together they fill an order in <b>15 hours</b>. How long would the faster machine take alone?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Two machines at a village oil mill press peanut oil. Their rates are in the ratio <b>5 : 3</b>. Together they press an order in <b>15 hours</b>. How long would the faster machine take alone?',
       template: '{0} hours', blanks: [{ answer: 24 }],
       hint: 'Together: 5 + 3 = 8 units an hour.',
       solution: ['Order: 15 × 8 = 120 units', 'Faster machine: 120 ÷ 5 = <b>24 hours</b>'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'Zaw Zaw types <b>2/3</b> as fast as his sister. Together they type the class newsletter in <b>12 minutes</b>. How long would Zaw Zaw take alone?',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'Zaw Zaw shells peanuts <b>2/3</b> as fast as his sister. Together they shell a whole tray in <b>12 minutes</b>. How long would Zaw Zaw take alone?',
       template: '{0} minutes', blanks: [{ answer: 30 }],
       hint: 'Zaw Zaw : sister = 2 : 3.',
-      solution: ['Rates 2 : 3, together 5 units a minute', 'Newsletter: 12 × 5 = 60 units', 'Zaw Zaw alone: 60 ÷ 2 = <b>30 minutes</b>'] },
+      solution: ['Rates 2 : 3, together 5 units a minute', 'Tray: 12 × 5 = 60 units', 'Zaw Zaw alone: 60 ÷ 2 = <b>30 minutes</b>'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'A\'s and B\'s rates are in the ratio <b>3 : 2</b>. To finish a job, A works alone for <b>5 days</b> and then B works alone for <b>9 days</b>. How long would they take if they worked <b>together</b> from the start?',
       template: '{m:0,1,2} days', blanks: [{ answer: 6, label: 'whole days' }, { answer: 3, label: 'numerator' }, { answer: 5, label: 'denominator' }],
       hint: 'Job in units: 5 × 3 + 9 × 2. Together they do 5 units a day.',
       solution: ['Job: 5 × 3 + 9 × 2 = 15 + 18 = 33 units', 'Together: 3 + 2 = 5 units a day', '33 ÷ 5 = <b>6 3/5 days</b>'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'A and B work at rates in the ratio <b>2 : 3</b>. Together they would take <b>20 days</b> for a job. After <b>4 days</b> together, B gets a better tool and <b>doubles</b> his rate (A stays the same). How many days does the whole job take?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Lacquerware polishers A and B work at rates in the ratio <b>2 : 3</b>. Together they would take <b>20 days</b> for an order of bowls. After <b>4 days</b> together, B gets a better polishing wheel and <b>doubles</b> his rate (A stays the same). How many days does the whole order take?',
       template: '{0} days', blanks: [{ answer: 14 }],
       hint: 'Job: 20 × (2 + 3) units. After the change, B does 6 units a day.',
       solution: ['Job: 20 × 5 = 100 units', 'First 4 days: 4 × 5 = 20 units. Left: 80 units', 'New rate together: 2 + 6 = 8 units a day; 80 ÷ 8 = 10 days', 'Total: 4 + 10 = <b>14 days</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> Partly within the MoEYS curriculum: ratio notation is Grade 5 and direct proportion is Grade 6 (Number), using the "units" method of the bar model; the work-rate setting itself is Enrichment. Giving rates as units avoids fractions altogether, which makes this a good bridge from Grade 6 ratio questions to enrichment work problems.<br><b>Common mistakes:</b> using the rate ratio as the time ratio (they are inverses); turning "25% faster" into 4 : 5 instead of 5 : 4; forgetting to double the units when only half the job was done.<br><b>Tip:</b> after finding the size of the job in units, every "how long" question is a single division.',
+  adult: '<b>What it builds:</b> using a ratio to count work in units, which often avoids fractions altogether. The ratio idea is one Grade 6 pupils can handle; the work problems go beyond primary school.<br><b>Common mistakes:</b> using the rate ratio as the time ratio (they are the other way round); turning "25% faster" into 4 : 5 instead of 5 : 4; forgetting to double the units when only half the job was done.<br><b>Tip:</b> fold clothes or shell peanuts together for one minute, count what each person did, and write the ratio. Then ask who would finish the whole pile sooner, and how much sooner.',
 };
 
 // ---------- S3 · Golden rectangle ----------
 const S3 = {
   id: 'p6S3',
   title: 'The Golden Rectangle Poster',
-  intro: 'Why do some rectangles just look "right"? Thiri is designing a poster for the school art exhibition and finds a special shape, connected to a famous number pattern, that artists and architects have used for centuries.',
+  intro: 'Why do some rectangles just look "right"? Thiri draws the patterns for her family\'s lacquerware in Bagan, and now she is designing a poster for the school art show. She finds a special shape, connected to a famous number pattern, that artists and architects have used for centuries.',
   skills: ['Fibonacci numbers', 'Ratios close to 1.618', 'Cut off a square'],
   explore: {
-    setup: 'Thiri has some sheets of card for her art-exhibition poster. Some look too long and thin, some too square. She asks Shwe Zee which shape looks best.',
+    setup: 'Thiri has some sheets of card for her art-show poster, with a border of flowers and leaves like the ones on Bagan lacquerware. Some look too long and thin, some too square. She asks Shwe Zee which shape looks best.',
     steps: [
       { who: 'chloe', mood: 'think', text: 'This card is 13 cm by 8 cm, and it looks really balanced. What\'s special about it?' },
       { who: 'leo', mood: 'teach', text: 'Cut off the biggest square you can: an 8 by 8 square. What is left is 8 by 5. Cut a square again: 5 by 3 is left. Then 3 by 2, then 2 by 1, then 1 by 1.',
@@ -395,7 +395,7 @@ const S3 = {
       hint: 'Width = 100 ÷ 1.618. The square cut off has side equal to the width.',
       solution: ['Width = 100 ÷ 1.618 ≈ 61.8 → <b>62 cm</b>', 'Cut off a 62 by 62 square: 100 − 62 = 38', 'Piece left: <b>62 cm by 38 cm</b>. And 62 ÷ 38 ≈ 1.63: golden again!'] },
   ],
-  adult: '<b>MoEYS link:</b> Enrichment. Uses ratio (MoEYS Grades 5–6), rounding of decimals (Grades 5–6) and area. The Fibonacci sequence is named after Leonardo of Pisa (about 1200), and the same numbers were described even earlier by Indian mathematicians; the golden ratio is (1 + √5) ÷ 2 ≈ 1.618, which pupils will meet properly in secondary school.<br><b>A note on claims:</b> the golden ratio does appear in maths and in some designs, but many popular claims (that it is hidden in every famous building or face) are exaggerated. Encourage pupils to measure and check for themselves.<br><b>Tip:</b> draw the Fibonacci squares on grid paper and add a quarter-circle in each square to make the famous spiral.',
+  adult: '<b>What it builds:</b> ratio, rounding decimals and area, all met through one number pattern. The golden ratio itself goes beyond primary school.<br><b>Common mistakes:</b> dividing the shorter side by the longer; forgetting that the first two Fibonacci numbers are both 1; counting only the squares cut off and not the last square left.<br><b>Tip:</b> draw the Fibonacci squares on squared paper and add a quarter-circle in each to make the famous spiral. Then measure a book, an envelope and a calendar at home: which is closest to 1.618?<br><b>Where the idea comes from:</b> the numbers are named after Leonardo of Pisa (about 1200), but Indian scholars had described them earlier. Many popular claims, such as the golden ratio being hidden in every famous building or face, are exaggerated, so encourage children to measure and check.',
 };
 
 export default { p6t15: t15, p6t16: t16, p6t17: t17, p6t18: t18, p6S3: S3 };

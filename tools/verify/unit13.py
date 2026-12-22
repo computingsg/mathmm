@@ -17,12 +17,12 @@ computed, notes = {}, {}
 # ---------------- Explore: 9 buses (45 or 30 seats), 345 people, every seat taken ----------------
 ex = [(c, 9 - c) for c in range(10) if 45 * c + 30 * (9 - c) == 345]
 assert ex == [(5, 4)], ex
-assert 5 * 320 + 4 * 240 == 2560
+assert 5 * 320000 + 4 * 240000 == 2560000
 assert 9 * 45 == 405 and 405 - 345 == 60 and 45 - 30 == 15 and 60 // 15 == 4
 assert [c * 45 + (9 - c) * 30 for c in (9, 8, 7, 6, 5)] == [405, 390, 375, 360, 345]
 
 # ---------------- a: 37 adult + 37 child tickets ----------------
-computed['CZ/a'] = [sum([18] * 37) + sum([12] * 37)]
+computed['CZ/a'] = [sum([18000] * 37) + sum([12000] * 37)]
 assert 37 * 18 == 666 and 37 * 12 == 444
 
 # ---------------- b: digits printed on pages 8..64 (count characters) ----------------
@@ -65,12 +65,12 @@ pent = [ang(I[k], I[(k + 1) % 5], I[(k - 1) % 5]) for k in range(5)]
 assert all(abs(p - 108) < 1e-6 for p in pent), pent
 computed['CZ/d'] = [round(tips[0]), round(sum(tips))]
 
-# ---------------- e: banners with 3 stripes, 4 colours, touching stripes differ ----------------
+# ---------------- e: flags with 3 stripes, 4 colours, touching stripes differ ----------------
 ban = [s for s in itertools.product('RWBY', repeat=3) if s[0] != s[1] and s[1] != s[2]]
 computed['CZ/e'] = [len(ban)]
 notes['CZ/e'] = f'(wrong idea all different: {sum(1 for s in ban if s[0] != s[2])})'
 
-# ---------------- f: simulate the kuih bangkit story for every starting number ----------------
+# ---------------- f: simulate the peanut brittle story for every starting number ----------------
 def run(n):
     if n % 3: return None
     n -= n // 3 + 2

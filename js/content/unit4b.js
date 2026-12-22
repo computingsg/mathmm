@@ -129,6 +129,10 @@ function card(x, y, n, c = '#cf3f2e', s = 1) {
     <text x="26" y="47" text-anchor="middle" ${HEAD} font-size="28" fill="${c}">${n}</text></g>`;
 }
 
+// tea shop furniture: a low wooden table and a small plastic stool (cx = middle, y = top)
+const teaTable = (x, y, w) => `<rect x="${x + 24}" y="${y + 12}" width="13" height="44" fill="#a86f3f" ${A.stroke}/><rect x="${x + w - 37}" y="${y + 12}" width="13" height="44" fill="#a86f3f" ${A.stroke}/><path d="M${x + 36} ${y + 38} H${x + w - 36}" stroke="${A.ink}" stroke-width="4"/><rect x="${x}" y="${y}" width="${w}" height="16" rx="5" fill="#c98b55" ${A.stroke}/>`;
+const stool = (cx, y, c) => `<path d="M${cx - 17} ${y + 6} l-6 26 h8 l5 -18 h20 l5 18 h8 l-6 -26z" fill="${c}" ${A.stroke} stroke-width="2.5"/><rect x="${cx - 21}" y="${y}" width="42" height="9" rx="4" fill="${c}" ${A.stroke} stroke-width="2.5"/>`;
+
 /* ---------- tables ---------- */
 const factTable = (k, hits) => `<table class="tbl"><tbody>${[0, 3, 6].map(r => `<tr>${[1, 2, 3].map(c => r + c).map(i => `<td style="white-space:nowrap;padding:4px 8px" class="${hits.includes(i) ? 'hl' : ''}">${k} × ${i} = ${k * i}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
@@ -147,14 +151,14 @@ const t12 = {
     ${leo({ x: 284, y: 112, s: .6, pose: 'point' })}
     <text x="286" y="30" text-anchor="middle" ${HEAD} font-size="19" fill="#d6453a">Find the</text><text x="286" y="52" text-anchor="middle" ${HEAD} font-size="19" fill="#d6453a">missing digits!</text>`, 'A multiplication with missing digits, a magnifying glass and Shwe Zee pointing'),
   explore: {
-    setup: 'Min Thu was doing his homework at the coffee shop when a cup of coffee tipped over! The stall auntie brings a cloth, and Min Thu thanks her and helps to wipe the table. He decides to rescue his work instead of giving up. Three digits in one multiplication are now hidden under the stain. Each lettered box hides one digit.',
+    setup: 'After school, Min Thu does his homework on a low table at his aunt\'s tea shop in Yangon. Oh no, a cup of milk tea tips over! His aunt brings a cloth, and Min Thu thanks her and helps to wipe the table. He decides to rescue his work instead of giving up. Three digits in one multiplication are now hidden under the tea stain. Each lettered box hides one digit.',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff1dc"/>
       <rect x="0" y="0" width="340" height="56" rx="20" fill="#ffd8a8"/><path d="M0 40 h340" stroke="#1f7a74" stroke-width="10" stroke-dasharray="26 14"/>
-      ${kid('weiming', { x: 74, y: 104, s: .86, mood: 'think', pose: 'think' })}
-      ${leo({ x: 272, y: 112, s: .7, pose: 'point' })}
-      ${A.table(20, 214, 300)}
+      ${kid('weiming', { x: 74, y: 128, s: .86, mood: 'think', pose: 'think' })}
+      ${leo({ x: 272, y: 132, s: .7, pose: 'point' })}
+      ${teaTable(20, 214, 300)}
       ${paper(98, 142, 128, 74, 3)}${placed(mulInner(t12ex), 120, 140, .44)}${splash(196, 168, .75)}
-      ${A.kopi(234, 160, .62)}`, 'Min Thu and Shwe Zee at a coffee shop table with a coffee-stained worksheet'),
+      ${A.kopi(234, 160, .62)}${stool(52, 262, '#cf3f2e')}${stool(288, 262, '#3f7fb0')}`, 'Min Thu and Shwe Zee at a low tea shop table with a tea-stained page of homework'),
     steps: [
       { who: 'weiming', mood: 'think', text: 'Oh no! I can only read <b>?4 × ? = 3?2</b>. Three digits are hidden. Where do I even start?', art: () => mulArt(t12ex) },
       { who: 'leo', text: 'Start with the <b>ones</b> digit. The 2 at the end of the answer comes only from <b>4 × <i>b</i></b>. Which numbers in the 4 times table end in 2?', art: () => factTable(4, [3, 8]) },
@@ -171,7 +175,7 @@ const t12 = {
     { title: 'Two kinds of puzzle', text: 'In a <b>code puzzle</b> with capital letters (A, B, C), the same letter is the same digit, and different letters are different digits. In a <b>missing-digit puzzle</b>, each small lettered box is separate, so two boxes may hold the same digit.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Su Su copied a multiplication from the board, but two digits got smudged. Find the digit in each lettered box.',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Su Su copied a multiplication from the blackboard, but two digits got smudged. Find the digit in each lettered box.',
       art: mulArt({ a: 'a8', b: '7', p: '2b6' }), puz: { kind: 'mul', a: 'a8', b: '7', p: '2b6' }, labels: 'ab',
       template: `${lv('a')} = {0} &nbsp;&nbsp; ${lv('b')} = {1}`, blanks: [{ answer: 3, size: 'sm' }, { answer: 6, size: 'sm' }],
       hint: 'The answer is in the 200s. Try a few numbers ending in 8: what are 28 × 7 and 38 × 7?',
@@ -180,35 +184,35 @@ const t12 = {
       options: ['2', '4', '7', '9'], answer: [1, 3],
       hint: 'Say the 6 times table and look only at the last digit: 6, 12, 18, 24, …',
       solution: ['2 × 6 = 12 ✗ (ends in 2)', '4 × 6 = 24 ✓', '7 × 6 = 42 ✗ (ends in 2)', '9 × 6 = 54 ✓', 'So it could be <b>4 or 9</b>. Last-digit clues often give two choices, so keep both in mind!'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Min Zaw worked out a multiplication at the playground shelter near his flat, but the rain blurred two digits. Find them.',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Min Zaw was doing his homework in the cool shade under his house on posts when the wind blew the rain in. Two digits are blurred. Find them.',
       art: mulArt({ a: '1a4', b: '3', p: 'b72' }), puz: { kind: 'mul', a: '1a4', b: '3', p: 'b72' }, labels: 'ab',
       template: `${lv('a')} = {0} &nbsp;&nbsp; ${lv('b')} = {1}`, blanks: [{ answer: 2, size: 'sm' }, { answer: 3, size: 'sm' }],
       hint: '4 × 3 = 12: write 2 and carry 1. Then <i>a</i> × 3 + 1 must end in 7.',
       solution: ['Ones: 4 × 3 = 12. Write 2, carry 1.', 'Tens: <i>a</i> × 3 + 1 ends in 7, so <i>a</i> × 3 ends in 6. Only 2 × 3 = 6 works, so <i>a</i> = 2 (and nothing is carried).', 'Hundreds: 1 × 3 = 3, so <i>b</i> = 3.', 'Check: 124 × 3 = 372 ✓. <b><i>a</i> = 2, <i>b</i> = 3</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'At the Maths Club, Thida\'s puzzle card says the answer is in the <b>1500s</b>. Find the three missing digits.',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Thida\'s mother weaves cloth for longyis in Amarapura. She wove the same length on each of <b>4</b> days, and Thida worked out the total in centimetres. Three digits are now hidden by ink, but Thida remembers that the answer is in the <b>1500s</b>. Find the missing digits.',
       art: mulArt({ a: 'a7b', b: '4', p: '15c6' }), puz: { kind: 'mul', a: 'a7b', b: '4', p: '15c6' }, labels: 'abc',
       template: `${lv('a')} = {0} &nbsp;&nbsp; ${lv('b')} = {1} &nbsp;&nbsp; ${lv('c')} = {2}`, blanks: [{ answer: 3, size: 'sm' }, { answer: 9, size: 'sm' }, { answer: 1, size: 'sm' }],
       hint: 'Which digits times 4 end in 6? Then: 1500 ÷ 4 = 375 and 1600 ÷ 4 = 400.',
       solution: ['Ones: <i>b</i> × 4 ends in 6, so <i>b</i> = 4 (16) or <i>b</i> = 9 (36).', 'Size: 375 × 4 = 1500 and 400 × 4 = 1600, so the top number is from 375 to 399. That makes <i>a</i> = 3.', 'Test both choices: 374 × 4 = 1496 ✗ (not in the 1500s), 379 × 4 = 1516 ✓', 'So <b><i>a</i> = 3, <i>b</i> = 9, <i>c</i> = 1</b>.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'From the Puzzle Corner of the school newsletter: a number in the twenties is multiplied by a 1-digit number. Find the missing digits.',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'From the Puzzle Corner of the class wall newspaper: a number in the twenties is multiplied by a 1-digit number. Find the missing digits.',
       art: mulArt({ a: '2a', b: 'b', p: 'c74' }), puz: { kind: 'mul', a: '2a', b: 'b', p: 'c74' }, labels: 'abc',
       template: `${lv('a')} = {0} &nbsp;&nbsp; ${lv('b')} = {1} &nbsp;&nbsp; ${lv('c')} = {2}`, blanks: [{ answer: 9, size: 'sm' }, { answer: 6, size: 'sm' }, { answer: 1, size: 'sm' }],
       hint: 'What is the biggest answer you could get? (Try 29 × 9.) What does that tell you about <i>c</i>?',
       solution: ['The biggest possible answer is 29 × 9 = 261, so the answer cannot be 274 or more. It must be 174, so <i>c</i> = 1.', '174 ÷ <i>b</i> must be a number in the twenties. If <i>b</i> is 5 or less, 174 ÷ <i>b</i> is more than 34 (too big). If <i>b</i> = 9, 174 ÷ 9 is less than 20 (too small). So <i>b</i> is 6, 7 or 8.', '174 ÷ 6 = 29 exactly ✓. (174 ÷ 7 and 174 ÷ 8 leave remainders.)', 'Check: 29 × 6 = 174 ✓. <b><i>a</i> = 9, <i>b</i> = 6, <i>c</i> = 1</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Teacher Khin Khin wrote this long multiplication on the whiteboard, then rubbed out five digits. Remember: the second row is the top number × <b>30</b>, which is why it ends in 0.',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Teacher Khin Khin wrote this long multiplication on the blackboard, then rubbed out five digits. Remember: the second row is the top number × <b>30</b>, which is why it ends in 0.',
       art: mulArt({ a: 'a7', b: '3b', parts: ['2c2', 'd410'], p: '1e92' }), puz: { kind: 'mul', a: 'a7', b: '3b', parts: ['2c2', 'd410'], p: '1e92' }, labels: 'abcde',
       template: `${lv('a')} = {0} &nbsp; ${lv('b')} = {1} &nbsp; ${lv('c')} = {2} &nbsp; ${lv('d')} = {3} &nbsp; ${lv('e')} = {4}`,
       blanks: [{ answer: 4, size: 'sm' }, { answer: 6, size: 'sm' }, { answer: 8, size: 'sm' }, { answer: 1, size: 'sm' }, { answer: 6, size: 'sm' }],
       hint: 'First row: 7 × <i>b</i> must end in 2. Second row: <i>a</i>7 × 3 = <i>d</i>41.',
       solution: ['First row ends in 2, so 7 × <i>b</i> ends in 2. 7 × 6 = 42, so <i>b</i> = 6.', 'Second row: <i>a</i>7 × 30 = <i>d</i>410, so <i>a</i>7 × 3 = <i>d</i>41. 7 × 3 = 21 (write 1, carry 2). Then <i>a</i> × 3 + 2 ends in 4, so <i>a</i> × 3 ends in 2: <i>a</i> = 4. 47 × 3 = 141, so <i>d</i> = 1.', 'First row: 47 × 6 = 282, so <i>c</i> = 8.', 'Add the rows: 282 + 1410 = 1692, so <i>e</i> = 6.', '<b><i>a</i> = 4, <i>b</i> = 6, <i>c</i> = 8, <i>d</i> = 1, <i>e</i> = 6</b> (47 × 36 = 1692)'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'Code-breaking game at the science museum! Each letter stands for a digit. The same letter is always the same digit, and different letters are different digits. Crack the code.',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'The slow train to Kalaw takes hours, so Khun Aung and Sai Lin pass the time with code puzzles. Each letter stands for a digit. The same letter is always the same digit, and different letters are different digits. Crack the code.',
       art: eqArt('AB × 4 = CBA', 'Letter puzzle: AB times 4 equals CBA'), puz: { kind: 'eq', eq: 'AB × 4 = CBA' }, labels: 'ABC',
       template: 'A = {0} &nbsp;&nbsp; B = {1} &nbsp;&nbsp; C = {2}', blanks: [{ answer: 8, size: 'sm' }, { answer: 2, size: 'sm' }, { answer: 3, size: 'sm' }],
       hint: 'A is the last digit of (B × 4), so A must be even. Try A = 2, 4, 6 and 8 in turn.',
       solution: ['A is the ones digit of B × 4, so A is even: 2, 4, 6 or 8.', 'For each A, choose B so that B × 4 ends in A. Then check that the <b>tens</b> digit of the answer is B:',
         '<table class="tbl"><tr><th>A</th><th>try</th><th>tens digit = B?</th></tr><tr><td>2</td><td>23 × 4 = 92, 28 × 4 = 112</td><td>✗ ✗</td></tr><tr><td>4</td><td>41 × 4 = 164, 46 × 4 = 184</td><td>✗ ✗</td></tr><tr><td>6</td><td>64 × 4 = 256, 69 × 4 = 276</td><td>✗ ✗</td></tr><tr><td>8</td><td>82 × 4 = <b>328</b>, 87 × 4 = 348</td><td class="hl">✓ ✗</td></tr></table>',
         'So 82 × 4 = 328: <b>A = 8, B = 2, C = 3</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Mi Cho\'s little brother scribbled over her long multiplication, and only the answer, <b>988</b>, can still be read! Find all seven missing digits.',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Mi Cho\'s little brother left thanaka fingerprints all over her long multiplication, and only the answer, <b>988</b>, can still be read! Find all seven missing digits.',
       art: mulArt({ a: '3a', b: '2b', parts: ['cde', 'fg0'], p: '988' }), puz: { kind: 'mul', a: '3a', b: '2b', parts: ['cde', 'fg0'], p: '988' }, labels: 'abcdefg',
       template: `${lv('a')} = {0} &nbsp; ${lv('b')} = {1} &nbsp; ${lv('c')} = {2} &nbsp; ${lv('d')} = {3} &nbsp; ${lv('e')} = {4} &nbsp; ${lv('f')} = {5} &nbsp; ${lv('g')} = {6}`,
       blanks: [8, 6, 2, 2, 8, 7, 6].map(n => ({ answer: n, size: 'sm' })),
@@ -217,13 +221,13 @@ const t12 = {
         'Test each <i>b</i> with an <i>a</i> that makes <i>a</i> × <i>b</i> end in 8: <i>b</i> = 6: 33 × 26 = 858 ✗, 38 × 26 = <b>988</b> ✓ · <i>b</i> = 7: 34 × 27 = 918 ✗ · <i>b</i> = 8: 31 × 28 = 868 ✗, 36 × 28 = 1008 ✗ · <i>b</i> = 9: 32 × 29 = 928 ✗',
         'So the puzzle is 38 × 26. First row: 38 × 6 = 228. Second row: 38 × 20 = 760. Check: 228 + 760 = 988 ✓',
         '<b><i>a</i> = 8, <i>b</i> = 6, <i>c</i> = 2, <i>d</i> = 2, <i>e</i> = 8, <i>f</i> = 7, <i>g</i> = 6</b>'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'An Independence Day quiz puzzle: a 2-digit number multiplied by <b>itself</b> ends with the same two digits it started with! Same letter = same digit; different letters = different digits.',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Thiri\'s puzzle for the class quiz in Bagan: a 2-digit number multiplied by <b>itself</b> ends with the same two digits it started with! Same letter = same digit; different letters = different digits.',
       art: eqArt('AB × AB = CAB', 'Letter puzzle: AB times AB equals CAB'), puz: { kind: 'eq', eq: 'AB × AB = CAB' }, labels: 'ABC',
       template: 'A = {0} &nbsp;&nbsp; B = {1} &nbsp;&nbsp; C = {2}', blanks: [{ answer: 2, size: 'sm' }, { answer: 5, size: 'sm' }, { answer: 6, size: 'sm' }],
       hint: 'B × B must end in B. Which digits do that? Also, the answer has only 3 digits, so AB cannot be too big.',
       solution: ['B × B ends in B. Only 0, 1, 5 and 6 work (0 × 0 = 0, 1 × 1 = 1, 5 × 5 = 25, 6 × 6 = 36).', 'The answer has 3 digits, and 32 × 32 = 1024 has 4, so AB is 31 or less.', 'Try them: 10 × 10 = 100 ✗, 15 × 15 = 225 ✗, 16 × 16 = 256 ✗, 20 × 20 = 400 ✗, 21 × 21 = 441 ✗, 25 × 25 = <b>625</b> ✓, 26 × 26 = 676 ✗, 30 × 30 = 900 ✗, 31 × 31 = 961 ✗ (11 is not allowed, because A and B must be different.)', 'So 25 × 25 = 625: <b>A = 2, B = 5, C = 6</b>.'] },
   ],
-  adult: 'Links to the MoEYS Grade 4 curriculum (Number: multiplying up to 4-digit by 1-digit and 3-digit by 2-digit numbers, and estimation). Solving digit puzzles is <b>Enrichment</b> (olympiad style): it trains pupils to reason about place value, regrouping (carrying) and the size of an answer. Common mistakes: forgetting the carried digit, stopping at the first last-digit choice instead of testing both, and forgetting that the tens row of a long multiplication ends in 0. Tip: ask your child to say <i>why</i> each digit is forced, and always to check the finished multiplication.',
+  adult: '<b>What it builds:</b> careful thinking about place value, carrying and the size of an answer, using multiplication facts your child already knows. These puzzles are enrichment. <b>Common mistakes:</b> forgetting the carried digit; stopping at the first last-digit choice instead of testing both; forgetting that the tens row of a long multiplication ends in 0. <b>Tip:</b> write a multiplication on paper and hide two digits with tamarind seeds or buttons. Ask your child to say <i>why</i> each digit must be there, and to check the whole multiplication at the end.',
 };
 
 /* ===================== Topic 13 ===================== */
@@ -242,17 +246,19 @@ const t13 = {
     ${kid('arjun', { x: 296, y: 86, s: .78, pose: 'wave' })}
     <rect x="252" y="196" width="88" height="8" rx="4" fill="#9edcaa"/>`, 'A chalkboard with a long division puzzle and Saw Htoo waving'),
   explore: {
-    setup: 'Nang Kham\'s long division worksheet got caught in the rain at the bus stop. Some digits were washed away! Each lettered box hides one digit.',
-    svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e2efff"/>
-      ${A.cloud(20, 18, .9)}${A.cloud(230, 28, .8)}${rain(20, 60, 300, 150, 22)}
-      <rect x="150" y="84" width="176" height="16" rx="6" fill="#3f7fb0" stroke="${A.ink}" stroke-width="3"/>
-      <rect x="160" y="100" width="10" height="150" fill="#9aa4b5" stroke="${A.ink}" stroke-width="2.5"/><rect x="306" y="100" width="10" height="150" fill="#9aa4b5" stroke="${A.ink}" stroke-width="2.5"/>
-      <rect x="176" y="190" width="124" height="12" rx="4" fill="#c98b55" stroke="${A.ink}" stroke-width="2.5"/>
-      <rect x="214" y="54" width="76" height="28" rx="6" fill="#fff" stroke="${A.ink}" stroke-width="2.5"/><text x="252" y="74" text-anchor="middle" ${HEAD} font-size="16" fill="#1f7a74">BUS 12</text>
-      <path d="M0 250 h340 v50 h-340z" fill="#b8c2d6"/>${A.puddle(80, 268, 110)}
-      ${kid('aisyah', { x: 82, y: 128, s: .82, mood: 'think', pose: 'think' })}
-      ${paper(110, 140, 64, 76, 8)}${splash(146, 176, .6, '#3f7fb0')}
-      ${leo({ x: 246, y: 152, s: .62, pose: 'wave' })}`, 'Nang Kham at a rainy bus stop with a wet worksheet, and Shwe Zee'),
+    setup: 'Nang Kham is coming home by boat from her grandma\'s house on Inle Lake when the rain pours down. Her long division homework gets wet, and some digits are washed away! Each lettered box hides one digit.',
+    svgArt: () => svg('0 0 340 300', `<defs><clipPath id="u4bboat"><rect x="0" y="0" width="340" height="232"/></clipPath></defs>
+      <rect width="340" height="300" rx="20" fill="#dbeaf2"/>
+      <path d="M0 128 q50 -44 104 -18 t112 -14 t124 14 v40 h-340z" fill="#9cc0a4"/>
+      ${A.cloud(20, 18, .9)}${A.cloud(236, 12, .8)}
+      <path d="M0 146 H340 V280 Q340 300 320 300 H20 Q0 300 0 280z" fill="#8cc4e0"/>
+      ${A.stiltHouse(232, 172, .7)}
+      <path d="M14 196 h30 M286 200 h34 M20 284 h40 M150 288 h44 M264 278 h36" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <g clip-path="url(#u4bboat)">${kid('aisyah', { x: 104, y: 152, s: .78, mood: 'think', pose: 'think' })}${leo({ x: 218, y: 172, s: .56, pose: 'wave' })}</g>
+      ${paper(134, 164, 56, 62, 8)}${splash(166, 194, .55, '#3f7fb0')}
+      <path d="M14 214 Q40 226 70 228 H262 Q298 226 328 208 Q306 258 266 262 H76 Q36 256 14 214z" fill="#8a5a3c" stroke="${A.ink}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M40 236 Q160 248 300 234" fill="none" stroke="#c98b55" stroke-width="4" stroke-linecap="round"/>
+      ${rain(20, 56, 300, 150, 22)}`, 'Nang Kham and Shwe Zee in a wooden boat on Inle Lake in the rain, with a wet page of homework and a house on posts behind them'),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'I divided by <b>5</b>, but now five digits are missing. Where do I begin?', art: () => divArt(t13ex) },
       { who: 'leo', text: 'Start at the <b>bottom</b>. The remainder is 0, so the last two rows are equal: 2<i>e</i> = 20, and <i>e</i> = <b>0</b>. That 0 was <b>brought down</b> from the top, so <i>b</i> = <b>0</b> too.' },
@@ -264,36 +270,36 @@ const t13 = {
   },
   keys: [
     { title: 'Remainder < divisor', text: 'When you divide by 6, the remainder can only be 0, 1, 2, 3, 4 or 5. If 6 or more were left, you could share out once more.' },
-    { title: 'Product rows', text: 'Each row under a subtraction line comes from <b>divisor × one quotient digit</b>. If 72 sits under a 9 in the quotient, the divisor is 72 ÷ 9 = 8.' },
+    { title: 'Product rows', text: 'Each row you subtract comes from <b>divisor × one quotient digit</b>. If 72 sits under a 9 in the quotient, the divisor is 72 ÷ 9 = 8.' },
     { title: 'Bring-downs', text: 'A digit that is brought down drops <b>straight down its column</b>, so it matches the digit at the top of that column.' },
     { title: 'Check backwards', text: 'Quotient × divisor + remainder = dividend. For 745 ÷ 8 = 93 R 1: 93 × 8 + 1 = 745 ✓' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'mcq', prompt: 'Uncle Zaw packs rice cake (little rice cakes) into boxes of <b>6</b>. He fills as many boxes as he can. Which of these could be the number of pieces <b>left over</b>?',
+    { id: 'a', level: 1, type: 'mcq', prompt: 'Uncle Zaw grows avocados near Kalaw. For the market, he packs them into baskets of <b>6</b>, and he fills as many baskets as he can. Which of these could be the number of avocados <b>left over</b>?',
       options: ['0', '3', '5', '6', '8'], answer: [0, 1, 2],
-      hint: 'If 6 or more pieces were left, what could Uncle Zaw do?',
-      solution: ['0 left over: every box is full ✓', '3 and 5 are less than 6 ✓', '6 or 8 left over? Then he could fill one more box, so these are not remainders ✗', 'When we divide by 6, the remainder is always <b>0, 1, 2, 3, 4 or 5</b>.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Some digits in Kyaw Kyaw\'s long division have rubbed off. Find them.',
+      hint: 'If 6 or more avocados were left, what could Uncle Zaw do?',
+      solution: ['0 left over: every basket is full ✓', '3 and 5 are less than 6 ✓', '6 or 8 left over? Then he could fill one more basket, so these are not remainders ✗', 'When we divide by 6, the remainder is always <b>0, 1, 2, 3, 4 or 5</b>.'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Kyaw Kyaw worked out a long division on his slate, and some digits rubbed off inside his shoulder bag. Find them.',
       art: divArt({ d: '4', n: 'a6', q: '2b', rows: ['c', '16', '1d', ' 0'] }), puz: { kind: 'div', d: '4', n: 'a6', q: '2b', rows: ['c', '16', '1d', ' 0'] }, labels: 'abcd',
       template: `${lv('a')} = {0} &nbsp; ${lv('b')} = {1} &nbsp; ${lv('c')} = {2} &nbsp; ${lv('d')} = {3}`, blanks: [9, 4, 8, 6].map(n => ({ answer: n, size: 'sm' })),
       hint: 'The first quotient digit is 2, so the first product is 2 × 4. In the row 16, the 1 is what was left over and the 6 was brought down.',
       solution: ['First product: 2 × 4 = 8, so <i>c</i> = 8.', '<i>a</i> − 8 left 1 (the 1 in 16), so <i>a</i> = 9.', '16 ÷ 4 = 4, so <i>b</i> = 4. The product is 4 × 4 = 16, so <i>d</i> = 6.', 'Check: 24 × 4 = 96 ✓. <b><i>a</i> = 9, <i>b</i> = 4, <i>c</i> = 8, <i>d</i> = 6</b>'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Daw Fatima packs spring rolls into boxes of <b>7</b>. She fills <b>8</b> boxes, and there are not enough spring rolls left to fill another box. How many spring rolls could she have had? Give the <b>smallest</b> and the <b>largest</b> possible number.',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'For Eid, Daw Fatima packs samusas into boxes of <b>7</b> to give to her neighbours. She fills <b>8</b> boxes, and there are not enough samusas left to fill another box. How many samusas could she have had? Give the <b>smallest</b> and the <b>largest</b> possible number.',
       art: eqArt('□□ ÷ 7 = 8 R □', 'A missing 2-digit number divided by 7 is 8 remainder something', { plain: 'R' }),
       template: 'Smallest: {0} &nbsp;&nbsp; Largest: {1}', blanks: [{ answer: 56 }, { answer: 62 }],
       hint: 'The remainder can be any number from 0 up to 6. Use: quotient × divisor + remainder.',
-      solution: ['8 full boxes hold 8 × 7 = 56 spring rolls.', 'The leftover (remainder) is less than 7, so it is from 0 to 6.', 'Smallest: 56 + 0 = <b>56</b>. Largest: 56 + 6 = <b>62</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Khine shared her stickers equally among <b>6</b> friends, with some left over. In her long division, six digits are missing. Find them.',
+      solution: ['8 full boxes hold 8 × 7 = 56 samusas.', 'The leftover (remainder) is less than 7, so it is from 0 to 6.', 'Smallest: 56 + 0 = <b>56</b>. Largest: 56 + 6 = <b>62</b>.'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Khine picked up tiny shells on the beach and shared them equally among <b>6</b> jars, with some left over. In her long division, six digits are missing. Find them.',
       art: divArt({ d: '6', n: '7a9', q: '1b4', rows: ['6', '1c', '12', ' d9', ' 2e', '  f'] }), puz: { kind: 'div', d: '6', n: '7a9', q: '1b4', rows: ['6', '1c', '12', ' d9', ' 2e', '  f'] }, labels: 'abcdef',
       template: `${lv('a')} = {0} &nbsp; ${lv('b')} = {1} &nbsp; ${lv('c')} = {2} &nbsp; ${lv('d')} = {3} &nbsp; ${lv('e')} = {4} &nbsp; ${lv('f')} = {5}`, blanks: [4, 2, 4, 2, 4, 5].map(n => ({ answer: n, size: 'sm' })),
       hint: 'Fill the easy ones first: 12 = 6 × ?, and 4 × 6 = 2<i>e</i>. Then remember the last remainder <i>f</i> must be less than 6.',
       solution: ['12 = 6 × 2, so <i>b</i> = 2. The last quotient digit is 4: 4 × 6 = 24, so <i>e</i> = 4.', '<i>d</i>9 − 24 = <i>f</i>, and <i>f</i> is less than 6. The only number ending in 9 from 24 to 29 is 29, so <i>d</i> = 2 and <i>f</i> = 29 − 24 = 5.', 'That 2 was left over from 1<i>c</i> − 12, so 1<i>c</i> = 14: <i>c</i> = 4.', '<i>c</i> was brought down from the top, so <i>a</i> = <i>c</i> = 4.', 'Check: 124 × 6 + 5 = 744 + 5 = 749 ✓', '<b><i>a</i> = 4, <i>b</i> = 2, <i>c</i> = 4, <i>d</i> = 2, <i>e</i> = 4, <i>f</i> = 5</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'For the class newsletter, Zaw Zaw hid even the <b>divisor</b> in his puzzle! Find the missing digits.',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'For the class wall newspaper, Zaw Zaw hid even the <b>divisor</b> in his puzzle! Find the missing digits.',
       art: divArt({ d: 'a', n: '74b', q: ' 9c', rows: ['72', ' d5', ' 24', '  1'] }), puz: { kind: 'div', d: 'a', n: '74b', q: ' 9c', rows: ['72', ' d5', ' 24', '  1'] }, labels: 'abcd',
       template: `${lv('a')} = {0} &nbsp; ${lv('b')} = {1} &nbsp; ${lv('c')} = {2} &nbsp; ${lv('d')} = {3}`, blanks: [8, 5, 3, 2].map(n => ({ answer: n, size: 'sm' })),
       hint: 'The first product, 72, sits under the quotient digit 9. So 9 × <i>a</i> = 72.',
       solution: ['9 × <i>a</i> = 72, so the divisor <i>a</i> = 8.', '74 − 72 = 2, so <i>d</i> = 2. The 5 beside it was brought down, so <i>b</i> = 5.', '24 = 8 × 3, so <i>c</i> = 3. And 25 − 24 = 1, the remainder ✓', 'Check: 93 × 8 + 1 = 745 ✓. <b><i>a</i> = 8, <i>b</i> = 5, <i>c</i> = 3, <i>d</i> = 2</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A code to open the treasure box at the Scouts camp: same letter = same digit, different letters = different digits. Crack it!',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'At the school camp in Pyin Oo Lwin, a box of strawberries is locked with a code. Same letter = same digit, different letters = different digits. Crack it!',
       art: eqArt('ABC ÷ 4 = CA', 'Letter puzzle: ABC divided by 4 equals CA'), puz: { kind: 'eq', eq: 'ABC ÷ 4 = CA' }, labels: 'ABC',
       template: 'A = {0} &nbsp;&nbsp; B = {1} &nbsp;&nbsp; C = {2}', blanks: [{ answer: 1, size: 'sm' }, { answer: 6, size: 'sm' }, { answer: 4, size: 'sm' }],
       hint: 'Multiply back: CA × 4 = ABC. Since CA is less than 100, ABC is less than 400. So what can A be?',
@@ -303,7 +309,7 @@ const t13 = {
       template: 'Smallest divisor = {0} &nbsp;&nbsp; Dividend = {1}', blanks: [{ answer: 6, size: 'sm' }, { answer: 287 }],
       hint: 'The remainder must be smaller than the divisor.',
       solution: ['The remainder 5 must be less than the divisor, so the divisor is at least 6. The smallest divisor is <b>6</b>.', 'Dividend = quotient × divisor + remainder = 47 × 6 + 5 = 282 + 5 = <b>287</b>.', 'Check: 287 ÷ 6 = 47 R 5 ✓'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: '<b>Maths Olympiad Club challenge:</b> a <b>2-digit</b> divisor that ends in 1. Find all the missing digits.',
+    { id: 'h', level: 3, type: 'blanks', prompt: '<b>Maths Club challenge:</b> a <b>2-digit</b> divisor that ends in 1. Find all the missing digits.',
       art: divArt({ d: 'a1', n: '902', q: ' bc', rows: ['de', ' 8f', ' 8g', '  h'] }), puz: { kind: 'div', d: 'a1', n: '902', q: ' bc', rows: ['de', ' 8f', ' 8g', '  h'] }, labels: 'abcdefgh',
       template: `${lv('a')} = {0} &nbsp; ${lv('b')} = {1} &nbsp; ${lv('c')} = {2} &nbsp; ${lv('d')} = {3} &nbsp; ${lv('e')} = {4} &nbsp; ${lv('f')} = {5} &nbsp; ${lv('g')} = {6} &nbsp; ${lv('h')} = {7}`,
       blanks: [4, 2, 2, 8, 2, 2, 2, 0].map(n => ({ answer: n, size: 'sm' })),
@@ -317,19 +323,19 @@ const t13 = {
         'Try A = 1 to 7: 1125 ✗ (A = B), 2250 ✗ (A = B), 3375 ✗ (A = B), 4500 ✗ (C = D), 5625 ✗ (A = D), <b>6750</b> ✓, 7875 ✗ (A = C)',
         'Check: 6750 ÷ 9 = 750 ✓. <b>A = 6, B = 7, C = 5, D = 0</b>'] },
   ],
-  adult: 'Links to the MoEYS Grade 4 curriculum (Number: dividing up to 4-digit numbers by 1-digit numbers, with remainders). Division by a 2-digit number, as in question 8, comes in Grade 5. Question 9 uses the bar model "units" idea. Digit puzzles in general are <b>Enrichment</b>. Common mistakes: allowing a remainder that is as big as the divisor, and forgetting that a brought-down digit must match the digit at the top of its column. Tip: after solving, always check with quotient × divisor + remainder = dividend.',
+  adult: '<b>What it builds:</b> a real understanding of long division, because every row has to make sense. These puzzles are enrichment, and question 8 uses a 2-digit divisor. <b>Common mistakes:</b> allowing a remainder as big as the divisor; forgetting that a brought-down digit must match the digit at the top of its column. <b>Tip:</b> share a handful of peanuts or dried beans into equal bowls and look at what is left over: could you go round once more? After each puzzle, check with quotient × divisor + remainder = dividend.',
 };
 
 /* ===================== Maths Story: The Sports Day Relay Plan ===================== */
 const BLU = '#2f6fd6', RED = '#e0282e', TRACK = '#e07a5f';
 // The runners. Times are each runner's best 100 m leg time in seconds (smaller = faster).
-const S1RED = [['Aung Aung', 15.2], ['Mariam', 16.4], ['Zaw Zaw', 17.6]];          // Red House's posted order, legs 1 to 3
-const S1BLUE = [['Sai Lin', 15.6], ['Su Su', 16.8], ['Kyaw Kyaw', 18.0]];    // Blue House runners, fastest first
+const S1RED = [['Aung Aung', 15.2], ['Mariam', 16.4], ['Zaw Zaw', 17.6]];          // the Red team's posted order, legs 1 to 3
+const S1BLUE = [['Sai Lin', 15.6], ['Su Su', 16.8], ['Kyaw Kyaw', 18.0]];    // Blue team runners, fastest first
 const S1COL = { 'Sai Lin': '#1f7a74', 'Su Su': '#7a3f7d', 'Kyaw Kyaw': '#c98a1b' };
 const sec = t => `${t.toFixed(1)} s`;
 const RUNNER = {
-  hafiz: { skin: '#c98e66', hair: 'short', hairC: '#1d1716', shirt: BLU, bottom: '#f4f6fb' },
-  daniel: { skin: '#f0c9a4', hair: 'curly', hairC: '#6b4a2e', shirt: RED, bottom: '#f4f6fb' },
+  blue: { skin: '#c98e66', hair: 'short', hairC: '#1d1716', shirt: BLU, bottom: '#f4f6fb' },
+  red: { skin: '#d9a57a', hair: 'curly', hairC: '#1f1a18', shirt: RED, bottom: '#f4f6fb' },
 };
 const baton = (x, y, c = '#e8b341', rot = -30) => `<rect x="${x - 4}" y="${y - 14}" width="8" height="28" rx="4" transform="rotate(${rot} ${x} ${y})" fill="${c}" stroke="${A.ink}" stroke-width="2.5"/>`;
 const speedLines = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"><path d="M0 0 h-26"/><path d="M4 14 h-34"/><path d="M0 28 h-22"/></g>`;
@@ -354,6 +360,9 @@ function trophy(x, y, s = 1) {
     <rect x="-4" y="-5" width="8" height="10" fill="#c98a1b" stroke="${A.ink}" stroke-width="2.5"/><rect x="-14" y="4" width="28" height="9" rx="3" fill="#c98b55" stroke="${A.ink}" stroke-width="2.5"/>
     <path d="M-6 -32 q-2 10 2 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>`;
 }
+// a long wooden schoolroom with a tin roof; (x, y) is the ground at its left end
+const schoolhouse = (x, y, w) => `<rect x="${x}" y="${y - 34}" width="${w}" height="34" fill="#f6e3b8" stroke="${A.ink}" stroke-width="2.5"/><path d="M${x - 6} ${y - 32} l14 -22 h${w - 16} l14 22z" fill="#5b8f3a" stroke="${A.ink}" stroke-width="2.5" stroke-linejoin="round"/>
+  ${[.1, .32, .74].map(k => `<rect x="${x + w * k}" y="${y - 26}" width="${w * .15}" height="12" fill="#8fc8ff" stroke="${A.ink}" stroke-width="2"/>`).join('')}<rect x="${x + w * .54}" y="${y - 26}" width="${w * .13}" height="26" fill="#8a5a3c" stroke="${A.ink}" stroke-width="2"/>`;
 const flipX = (cx, inner) => `<g transform="translate(${cx * 2} 0) scale(-1 1)">${inner}</g>`;
 
 // One leg-by-leg result table. pairs: [[redIndex, blueName], …] in leg order.
@@ -388,7 +397,7 @@ function timeLine() {
 }
 // Tree diagram of the 6 orders.
 function orderTree() {
-  const ini = { 'Sai Lin': 'A', 'Su Su': 'C', 'Kyaw Kyaw': 'M' };
+  const ini = { 'Sai Lin': 'L', 'Su Su': 'S', 'Kyaw Kyaw': 'K' };
   const chip = (x, y, n) => `<rect x="${x - 15}" y="${y - 13}" width="30" height="26" rx="8" fill="${S1COL[n]}" stroke="${A.ink}" stroke-width="2.5"/><text x="${x}" y="${y + 6}" text-anchor="middle" ${HEAD} font-size="16" fill="#fff">${ini[n]}</text>`;
   const line = (x1, y1, x2, y2) => `<path d="M${x1 + 15} ${y1} L${x2 - 15} ${y2}" stroke="#9aa4b5" stroke-width="2.5" fill="none"/>`;
   const RY = k => 52 + k * 32, X1 = 46, X2 = 136, X3 = 226;
@@ -403,7 +412,7 @@ function orderTree() {
     }
     g += chip(X1, y1, S1ORDERS[2 * a][0]);
   }
-  g += `<text x="170" y="${RY(5) + 36}" text-anchor="middle" ${NUM} font-size="12" fill="#56627a">A = Sai Lin · C = Su Su · M = Kyaw Kyaw</text>`;
+  g += `<text x="170" y="${RY(5) + 36}" text-anchor="middle" ${NUM} font-size="12" fill="#56627a">L = Sai Lin · S = Su Su · K = Kyaw Kyaw</text>`;
   g += `<text x="170" y="${RY(5) + 54}" text-anchor="middle" ${NUM} font-size="13" fill="${A.ink}">3 choices × 2 choices × 1 choice = 6 orders</text>`;
   return svg(`0 0 340 ${RY(5) + 64}`, g, 'A tree diagram listing the 6 running orders for Sai Lin, Su Su and Kyaw Kyaw', 'style="max-width:380px"');
 }
@@ -411,24 +420,24 @@ function orderTree() {
 const S1 = {
   id: 'S1',
   title: 'The Sports Day Relay Plan',
-  intro: 'Can a house with <i>slightly slower</i> runners still win the relay trophy? On Sports Day, Min Thu finds a way, just by changing the running order!',
+  intro: 'Can a team with <i>slightly slower</i> runners still win the relay trophy? On Sports Day, Min Thu finds a way, just by changing the running order!',
   skills: ['Strategy', 'Listing all cases', 'Comparing decimals'],
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e6f5ff"/>
     ${A.cloud(150, 50, .7)}${A.cloud(250, 62, .55)}
-    ${A.shophouse(14, 58, 60, 70, '#ffe3b3', 5)}${A.shophouse(286, 48, 60, 80, '#d9e8ff', 6)}
+    ${schoolhouse(8, 118, 96)}${A.tree(262, 120, .5)}${A.palm(338, 122, .5)}
     ${bunting(12)}
-    <text x="180" y="70" text-anchor="middle" ${HEAD} font-size="24" fill="${BLU}">SPORTS DAY</text>
+    <text x="190" y="60" text-anchor="middle" ${HEAD} font-size="23" fill="${BLU}">SPORTS DAY</text>
     <rect x="0" y="118" width="360" height="102" fill="#8edb9f"/>
     <path d="M0 150 Q180 124 360 150 V202 Q180 178 0 202z" fill="${TRACK}" stroke="${A.ink}" stroke-width="3" stroke-linejoin="round"/>
     <path d="M0 176 Q180 151 360 176" fill="none" stroke="#fff" stroke-width="3"/>
     <path d="M300 141 L306 193" stroke="#fff" stroke-width="6"/>
     <rect x="296" y="96" width="6" height="52" fill="#9aa4b5" stroke="${A.ink}" stroke-width="2"/><path d="M299 100 l28 -6 v14 l-28 6z" fill="#fff" stroke="${A.ink}" stroke-width="2"/><text x="313" y="109" text-anchor="middle" ${NUM} font-size="9" fill="${A.ink}">FINISH</text>
-    ${speedLines(98, 116, .9)}<g transform="rotate(8 128 125)">${kid(RUNNER.hafiz, { x: 128, y: 92, s: .52, pose: 'wave' })}${baton(150, 95)}</g>
-    ${speedLines(198, 140, .9)}<g transform="rotate(8 228 149)">${kid(RUNNER.daniel, { x: 228, y: 116, s: .52, pose: 'wave', mood: 'think' })}${baton(250, 119)}</g>
-    ${leo({ x: 40, y: 152, s: .4, pose: 'wave' })}`, 'Sports Day: a Blue House runner and a Red House runner race with batons on a school track, with blocks of flats, bunting and Shwe Zee cheering'),
+    ${speedLines(98, 116, .9)}<g transform="rotate(8 128 125)">${kid(RUNNER.blue, { x: 128, y: 92, s: .52, pose: 'wave' })}${baton(150, 95)}</g>
+    ${speedLines(198, 140, .9)}<g transform="rotate(8 228 149)">${kid(RUNNER.red, { x: 228, y: 116, s: .52, pose: 'wave', mood: 'think' })}${baton(250, 119)}</g>
+    ${leo({ x: 40, y: 152, s: .4, pose: 'wave' })}`, 'Sports Day: a runner from the Blue team and a runner from the Red team race with batons on a school field, with a schoolhouse, bunting and Shwe Zee cheering'),
   explore: {
     title: 'The Story',
-    setup: 'It is Sports Day at Min Thu\'s school in Yangon! The last event is the <b>Grade 4 House Relay</b>. Each house sends <b>3 runners</b>, one for each 100 m leg. The stopwatch team times every leg, and on each leg the house with the <b>faster</b> runner wins that leg. Win <b>2 of the 3 legs</b> and your house takes the trophy. Min Thu is the <b>Blue House</b> captain. The <b>Red House</b> captain, Mi Cho, has already pinned her running order on the board.',
+    setup: 'It is a cool, dry morning, just right for Sports Day at Min Thu\'s school in Yangon! His friends Nang Kham, Saw Htoo and Thiri have come to cheer. The last event is the <b>Grade 4 relay</b>. Each team sends <b>3 runners</b>, one for each 100 m leg. The teachers time every leg, and the team with the <b>faster</b> runner wins that leg. Win <b>2 of the 3 legs</b> and your team takes the trophy. Min Thu is the captain of the <b>Blue team</b>. The captain of the <b>Red team</b>, Mi Cho, has already pinned her running order on the board.',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e6f5ff"/>
       <rect x="0" y="196" width="340" height="104" fill="#9edcaa"/>
       <path d="M0 262 H340 V280 Q340 300 320 300 H20 Q0 300 0 280z" fill="${TRACK}"/><path d="M0 280 H340" stroke="#fff" stroke-width="3"/>
@@ -438,12 +447,12 @@ const S1 = {
       <rect x="98" y="22" width="144" height="118" rx="5" fill="#fff"/>
       <text x="170" y="40" text-anchor="middle" ${HEAD} font-size="13" fill="${A.ink}">GRADE 4 RELAY</text>
       <text x="166" y="60" text-anchor="middle" ${HEAD} font-size="12" fill="${RED}">RED</text><text x="219" y="60" text-anchor="middle" ${HEAD} font-size="12" fill="${BLU}">BLUE</text>
-      ${S1RED.map(([n], i) => `<text x="104" y="${84 + i * 22}" ${NUM} font-size="11" fill="#56627a">Leg ${i + 1}</text><text x="166" y="${84 + i * 22}" text-anchor="middle" ${NUM} font-size="12" fill="${RED}">${n}</text><rect x="205" y="${71 + i * 22}" width="28" height="17" rx="4" fill="#fff4d1" stroke="#c98a1b" stroke-width="2" stroke-dasharray="4 3"/><text x="219" y="${84 + i * 22}" text-anchor="middle" ${NUM} font-size="12" fill="#7a3f7d">?</text>`).join('')}
+      ${S1RED.map(([n], i) => `<text x="102" y="${84 + i * 22}" ${NUM} font-size="10.5" fill="#56627a">Leg ${i + 1}</text><text x="171" y="${84 + i * 22}" text-anchor="middle" ${NUM} font-size="11" fill="${RED}">${n}</text><rect x="205" y="${71 + i * 22}" width="28" height="17" rx="4" fill="#fff4d1" stroke="#c98a1b" stroke-width="2" stroke-dasharray="4 3"/><text x="219" y="${84 + i * 22}" text-anchor="middle" ${NUM} font-size="12" fill="#7a3f7d">?</text>`).join('')}
       ${trophy(170, 226, .8)}
       ${kid('weiming', { x: 52, y: 178, s: .66, mood: 'think', pose: 'think' })}
       <g transform="rotate(-8 84 236)"><rect x="70" y="214" width="30" height="38" rx="4" fill="#c98b55" stroke="${A.ink}" stroke-width="2.5"/><rect x="75" y="222" width="20" height="26" fill="#fff"/><path d="M78 230 h14 M78 236 h14 M78 242 h10" stroke="#9aa4b5" stroke-width="2"/></g>
       ${kid('aisyah', { x: 126, y: 188, s: .56, pose: 'wave' })}
-      ${flipX(290, leo({ x: 290, y: 184, s: .56, pose: 'point' }))}`, 'The Grade 4 House Relay board shows Red House\'s order (Aung Aung, Mariam, Zaw Zaw) and three blanks for Blue House. Min Thu thinks with a clipboard; Nang Kham and Shwe Zee stand by the trophy and the house tents'),
+      ${flipX(290, leo({ x: 290, y: 184, s: .56, pose: 'point' }))}`, 'The Grade 4 relay board shows the Red team\'s order (Aung Aung, Mariam, Zaw Zaw) and three blanks for the Blue team. Min Thu thinks with a clipboard; Nang Kham and Shwe Zee stand by the trophy and the team tents'),
     steps: [
       { who: 'weiming', mood: 'think', text: 'Our Blue runners are Sai Lin, Su Su and Kyaw Kyaw. Theirs are Aung Aung, Mariam and Zaw Zaw. Each of ours is <b>a little slower</b> than their runner of the same rank. If fastest races fastest, second races second and third races third, we lose every leg!',
         art: () => legTable(['Sai Lin', 'Su Su', 'Kyaw Kyaw'], 'Blue loses 0 – 3.') },
@@ -469,23 +478,23 @@ const S1 = {
       options: ['Sai Lin, 15.6 s', 'Su Su, 16.8 s', 'Aung Aung, 15.2 s', 'Zaw Zaw, 17.6 s', 'Kyaw Kyaw, 18.0 s'], answer: [0, 2],
       hint: 'A faster runner takes <b>less</b> time. Which times are smaller than 16.4?',
       solution: ['Faster means a <b>smaller</b> time, so look for times less than 16.4 s.', '15.6 &lt; 16.4 ✓ and 15.2 &lt; 16.4 ✓', '16.8, 17.6 and 18.0 are all more than 16.4 ✗', 'So <b>Sai Lin and Aung Aung</b> are faster than Mariam.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'How many legs does Blue House win if Sai Lin, Su Su and Kyaw Kyaw run against Aung Aung, Mariam and Zaw Zaw in that order? How many legs does Blue win with Shwe Zee\'s plan (Kyaw Kyaw, Sai Lin, Su Su)?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'How many legs does Blue win if Sai Lin, Su Su and Kyaw Kyaw run against Aung Aung, Mariam and Zaw Zaw in that order? How many legs does Blue win with Shwe Zee\'s plan (Kyaw Kyaw, Sai Lin, Su Su)?',
       template: 'Fastest vs fastest: {0} legs &nbsp;&nbsp; Shwe Zee\'s plan: {1} legs', blanks: [{ answer: 0, size: 'sm' }, { answer: 2, size: 'sm' }],
       hint: 'Compare the two times on each leg. The smaller time wins.',
       solution: ['Fastest vs fastest: 15.6 &gt; 15.2, 16.8 &gt; 16.4, 18.0 &gt; 17.6. Red is faster on every leg, so Blue wins <b>0</b>.', 'Shwe Zee\'s plan: 18.0 &gt; 15.2 (lose), 15.6 &lt; 16.4 (win), 16.8 &lt; 17.6 (win). Blue wins <b>2</b>.'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'Min Thu writes Sai Lin, Su Su and Kyaw Kyaw on three cards and tries every way to line them up for Legs 1, 2 and 3. How many different running orders are there?',
       template: '{0} orders', blanks: [{ answer: 6, size: 'sm' }],
       hint: 'How many runners can he choose for Leg 1? How many are left for Leg 2? And for Leg 3?',
-      solution: ['Leg 1: 3 choices. Leg 2: 2 runners are left. Leg 3: 1 runner is left.', '3 × 2 × 1 = <b>6</b> orders: ACM, AMC, CAM, CMA, MAC, MCA (A = Sai Lin, C = Su Su, M = Kyaw Kyaw).'] },
+      solution: ['Leg 1: 3 choices. Leg 2: 2 runners are left. Leg 3: 1 runner is left.', '3 × 2 × 1 = <b>6</b> orders: LSK, LKS, SLK, SKL, KLS, KSL (L = Sai Lin, S = Su Su, K = Kyaw Kyaw).'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'Red runs Aung Aung (15.2 s), Mariam (16.4 s), Zaw Zaw (17.6 s) in that order. Blue has Sai Lin (15.6 s), Su Su (16.8 s) and Kyaw Kyaw (18.0 s). Of Blue\'s 6 possible orders, in how many does Blue win <b>at least 2</b> legs?',
       template: '{0} orders', blanks: [{ answer: 1, size: 'sm' }],
       hint: 'Make a table of all 6 orders. On each leg, the smaller time wins.',
       solution: ['List every order against Red\'s Aung Aung · Mariam · Zaw Zaw:', ordersTable(), 'Only <b>1</b> order (Kyaw Kyaw, Sai Lin, Su Su) wins 2 legs. Every other order wins at most 1 leg.'] },
     { id: 'e', level: 2, type: 'mcq', prompt: 'Next year, Mi Cho hands in Red\'s order <b>last</b>, after she has seen Blue\'s order on the board. The runners and their times are the same. What is the greatest number of legs Blue can be <b>sure</b> to win?',
       options: ['0', '1', '2', '3'], answer: 0,
-      hint: 'If you could see the other house\'s order first, how would you match your runners?',
+      hint: 'If you could see the other team\'s order first, how would you match your runners?',
       solution: ['Whatever order Blue chooses, Mi Cho can put Aung Aung against Sai Lin, Mariam against Su Su and Zaw Zaw against Kyaw Kyaw.', 'Each Red runner is faster than the Blue runner they meet, so Blue can be sure of only <b>0</b> legs.', 'The trick works only for the side that sees the other side\'s order first!'] },
-    { id: 'f', level: 2, type: 'mcq', prompt: 'At the Water Festival, Saw Htoo visits Thiri\'s family in Bagan and they play "higher card wins". Saw Htoo lays down his cards in this order: <b>7</b>, then <b>4</b>, then <b>11</b>. Thiri holds <b>12</b>, <b>8</b> and <b>5</b>, and plays one card against each of his. In which order should Thiri play to win <b>all three</b> rounds?',
+    { id: 'f', level: 2, type: 'mcq', prompt: 'In the Thingyan holidays, Saw Htoo visits Thiri\'s family in Bagan. They make number cards and play "higher card wins". Saw Htoo lays down his cards in this order: <b>7</b>, then <b>4</b>, then <b>11</b>. Thiri holds <b>12</b>, <b>8</b> and <b>5</b>, and plays one card against each of his. In which order should Thiri play to win <b>all three</b> rounds?',
       art: svg('0 0 300 200', `<text x="0" y="44" ${NUM} font-size="16" fill="${A.ink}">Saw Htoo</text>${[7, 4, 11].map((n, i) => card(84 + i * 74, 4, n, BLU)).join('')}
         ${['round 1', 'round 2', 'round 3'].map((t, i) => `<text x="${110 + i * 74}" y="98" text-anchor="middle" ${NUM} font-size="13" fill="#56627a">${t}</text>`).join('')}
         <text x="0" y="158" ${NUM} font-size="16" fill="${A.ink}">Thiri</text><text x="0" y="178" ${NUM} font-size="12" fill="#56627a">(any order)</text>${[12, 8, 5].map((n, i) => card(84 + i * 74, 116, n, RED)).join('')}`, 'Saw Htoo plays 7, then 4, then 11; Thiri holds 12, 8 and 5', 'style="max-width:300px"'),
@@ -498,17 +507,17 @@ const S1 = {
       solution: ['Against Saw Htoo\'s 7 · 4 · 11:',
         '<table class="tbl"><thead><tr><th>Thiri plays</th><th>Rounds won</th></tr></thead><tbody><tr><td>12 ✓ · 8 ✓ · 5 ✗</td><td class="hl">2</td></tr><tr><td>12 ✓ · 5 ✓ · 8 ✗</td><td class="hl">2</td></tr><tr><td>8 ✓ · 12 ✓ · 5 ✗</td><td class="hl">2</td></tr><tr><td>8 ✓ · 5 ✓ · 12 ✓</td><td class="hl">3</td></tr><tr><td>5 ✗ · 12 ✓ · 8 ✗</td><td>1</td></tr><tr><td>5 ✗ · 8 ✓ · 12 ✓</td><td class="hl">2</td></tr></tbody></table>',
         'So <b>5</b> of the 6 orders win at least 2 rounds. Only the order 5, 12, 8 loses: it wastes the 12 on Saw Htoo\'s 4 and leaves the 8 to face the 11.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'At the inter-school Chess Challenge at the community hall, the team from Riverside Primary School puts its <b>strongest</b> player on Board 1, its second-strongest on Board 2 and its third-strongest on Board 3. A win on Board 1 earns <b>3 points</b>, on Board 2 <b>2 points</b> and on Board 3 <b>1 point</b>.<br>Our school\'s team: Min Zaw is a little weaker than their strongest player but stronger than their second-strongest. Khine is a little weaker than their second-strongest but stronger than their third-strongest. Naing is a little weaker than their third-strongest. The stronger player always wins. What is the <b>greatest</b> number of points our team can earn?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'At a chess competition between schools in Mandalay, the team from the riverside school puts its <b>strongest</b> player on Board 1, its second-strongest on Board 2 and its third-strongest on Board 3. A win on Board 1 earns <b>3 points</b>, on Board 2 <b>2 points</b> and on Board 3 <b>1 point</b>.<br>Our school\'s team: Min Zaw is a little weaker than their strongest player but stronger than their second-strongest. Khine is a little weaker than their second-strongest but stronger than their third-strongest. Nilar is a little weaker than their third-strongest. The stronger player always wins. What is the <b>greatest</b> number of points our team can earn?',
       template: '{0} points', blanks: [{ answer: 3, size: 'sm' }],
       hint: 'Can anyone in our team beat their Board 1 player? If not, who should we "give up" there?',
-      solution: ['No one in our team can beat their strongest player, so the 3 points on Board 1 are lost anyway. Send Naing (our weakest) there.', 'Board 2: Min Zaw beats their second-strongest → 2 points.', 'Board 3: Khine beats their third-strongest → 1 point.', 'Total: 2 + 1 = <b>3 points</b>. That is the most possible, because Board 1 cannot be won and Boards 2 and 3 are both won.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'At the Athletics Club\'s year-end games, the Green team and the Yellow team each send <b>4</b> runners. Each Yellow runner races one Green runner over 80 m, and the faster runner (the <b>smaller</b> time) wins. Green has announced its order (from race 1 to race 4), and Yellow may then choose its own. What is the <b>greatest</b> number of races Yellow can win?',
+      solution: ['No one in our team can beat their strongest player, so the 3 points on Board 1 are lost anyway. Send Nilar (our weakest) there.', 'Board 2: Min Zaw beats their second-strongest → 2 points.', 'Board 3: Khine beats their third-strongest → 1 point.', 'Total: 2 + 1 = <b>3 points</b>. That is the most possible, because Board 1 cannot be won and Boards 2 and 3 are both won.'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'At a cool-season athletics meet in Taunggyi, the Green team and the Yellow team each send <b>4</b> runners. Each Yellow runner races one Green runner over 80 m, and the faster runner (the <b>smaller</b> time) wins. Green has announced its order (from race 1 to race 4), and Yellow may then choose its own. What is the <b>greatest</b> number of races Yellow can win?',
       art: `<table class="tbl"><thead><tr><th>Team</th><th colspan="4">80 m times in seconds</th></tr></thead><tbody><tr><th style="color:#1f8a4c">Green<br><small>(races 1 to 4)</small></th><td>11.8</td><td>12.6</td><td>13.4</td><td>14.5</td></tr><tr><th style="color:#b77a00">Yellow<br><small>(any order)</small></th><td>12.2</td><td>13.0</td><td>13.9</td><td>14.8</td></tr></tbody></table>`,
       template: '{0} races', blanks: [{ answer: 3, size: 'sm' }],
       hint: 'A smaller time is faster. Can any Yellow runner beat 11.8 s? If not, who should run against that Green runner?',
       solution: ['No Yellow runner is faster than 11.8 s, so race 1 is lost whatever happens. Use Yellow\'s slowest runner (14.8 s) there, just like Kyaw Kyaw in Min Thu\'s plan.', 'Race 2 (12.6 s): 12.2 s wins. Race 3 (13.4 s): 13.0 s wins. Race 4 (14.5 s): 13.9 s wins.', 'Yellow wins <b>3</b> races. Winning all 4 is impossible, because nobody can beat 11.8 s.'] },
   ],
-  adult: 'This "Maths Story" is an original Myanmar story built on a classic strategy puzzle: when you know your opponent\'s order, put your weakest player against their strongest, so that each of your other players meets someone just a little weaker. The maths is <b>Enrichment</b>: listing all arrangements systematically (3 × 2 × 1 = 6, often shown as a tree diagram or table) and comparing outcomes. Counting arrangements is not in the MoEYS Grades 1–6 curriculum, but the page practises Grade 4 skills: <b>comparing and ordering decimals</b> (a smaller time is a faster runner), and organised listing. Common mistakes: assuming a bigger time is faster, listing some orders twice or missing some (fix the first runner, then list the rest), and forgetting that the plan depends on seeing the other side\'s order first (question 5). Ask your child: "When is it wise to give up one small thing to win something bigger?" and "Why do real sports days usually collect both houses\' orders at the same time?"',
+  adult: '<b>What it builds:</b> comparing decimals (a smaller time means a faster runner) and listing every case in an organised way. Counting arrangements is enrichment. <b>Common mistakes:</b> thinking a bigger time is faster; listing some orders twice or missing some (fix the first runner, then list the rest); forgetting that the plan depends on seeing the other side\'s order first (question 5). <b>Tip:</b> write the six times on slips of paper and let your child move them around on a mat. Then ask: "When is it wise to give up one small thing to win something bigger?" <b>Where the idea comes from:</b> it is a classic strategy puzzle, retold here as our own story about a Myanmar school sports day.',
 };
 
 // Puzzle specs used by tools/verify/unit4b.py (the explore puzzles; practice puzzles carry their own `puz`).

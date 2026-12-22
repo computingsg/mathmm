@@ -43,9 +43,9 @@ function flowArrow(x, y, len = 44, c = '#1b6fa8') {
   return `<path d="M${x} ${y} h${len}" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 7"/><path d="M${x + len - 4} ${y - 6} l9 6 l-9 6" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 // a boat whose waterline is at y. dir 1 = facing right, -1 = facing left
-function boat(x, y, { kind = 'bumboat', dir = 1, color = '#cf3f2e', s = 1 } = {}) {
+function boat(x, y, { kind = 'passenger', dir = 1, color = '#cf3f2e', s = 1 } = {}) {
   let g = '';
-  if (kind === 'bumboat') g = `
+  if (kind === 'passenger') g = `
     <ellipse cx="0" cy="2" rx="68" ry="5" fill="#fff" opacity=".55"/>
     <path d="M-38 -16 V-40 M30 -16 V-40" ${S}/>
     <path d="M-50 -38 Q-4 -50 44 -38 L46 -34 H-52Z" fill="#e8b341" ${S}/>
@@ -53,15 +53,16 @@ function boat(x, y, { kind = 'bumboat', dir = 1, color = '#cf3f2e', s = 1 } = {}
     <path d="M-54 -11 H58" stroke="#fff" stroke-width="3" opacity=".75"/>
     ${[-38, -14, 10, 34].map(t => `<circle cx="${t}" cy="-5" r="4.5" fill="#3b3f58"/>`).join('')}
     <path d="M52 -18 q6 -6 12 -4" fill="none" ${S} stroke-width="2.4"/>`;
-  else if (kind === 'kayak') g = `
-    <ellipse cx="0" cy="2" rx="64" ry="5" fill="#fff" opacity=".55"/>
-    <path d="M-30 -36 L28 -4" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="-32" cy="-37" rx="4" ry="9" transform="rotate(-60 -32 -37)" fill="#e8b341" ${S} stroke-width="2"/>
-    <ellipse cx="30" cy="-3" rx="4" ry="9" transform="rotate(-60 30 -3)" fill="#e8b341" ${S} stroke-width="2"/>
-    <path d="M-10 -8 q10 -20 20 0z" fill="#3f7fb0" ${S} stroke-width="2.4"/>
-    <circle cx="0" cy="-26" r="8" fill="#e8b48a" ${S} stroke-width="2.4"/>
-    <path d="M-9 -28 q9 -12 18 0" fill="#cf3f2e" ${S} stroke-width="2.4"/>
-    <path d="M-60 -6 Q0 -18 62 -6 Q0 8 -60 -6Z" fill="${color}" ${S}/>`;
+  else if (kind === 'rowboat') g = `
+    <ellipse cx="0" cy="2" rx="68" ry="5" fill="#fff" opacity=".55"/>
+    <path d="M-13 -8 q2 -21 12 -21 q11 0 13 21z" fill="#3f7fb0" ${S} stroke-width="2.4"/>
+    <circle cx="0" cy="-34" r="8" fill="#d9a57a" ${S} stroke-width="2.4"/>
+    <path d="M-17 -37 L0 -52 L17 -37 Q0 -31 -17 -37Z" fill="#ecd08a" ${S} stroke-width="2.4"/>
+    <path d="M14 -36 L-26 4" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>
+    <ellipse cx="-29" cy="7" rx="4.5" ry="10" transform="rotate(45 -29 7)" fill="#c98b55" ${S} stroke-width="2"/>
+    <path d="M2 -23 q10 2 8 -8" fill="none" stroke="#d9a57a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-68 -17 Q-40 -8 0 -8 Q42 -8 70 -19 Q56 4 26 5 H-26 Q-56 4 -68 -17Z" fill="${color}" ${S}/>
+    <path d="M-52 -5 Q0 3 54 -6" fill="none" stroke="#fff" stroke-width="2.4" opacity=".6"/>`;
   else g = `
     <ellipse cx="0" cy="2" rx="78" ry="5" fill="#fff" opacity=".55"/>
     <path d="M-8 -58 v-16" ${S}/><path d="M-8 -74 l12 4 l-12 4z" fill="#cf3f2e" ${S} stroke-width="2"/>
@@ -72,22 +73,23 @@ function boat(x, y, { kind = 'bumboat', dir = 1, color = '#cf3f2e', s = 1 } = {}
     <path d="M-64 -12 H68" stroke="#fff" stroke-width="3" opacity=".75"/>`;
   return `<g transform="translate(${x} ${y}) scale(${dir * s} ${s})">${g}</g>`;
 }
-function bottle(x, y) {
-  return `<g transform="translate(${x} ${y}) rotate(-70)"><rect x="-7" y="-18" width="14" height="28" rx="5" fill="#7a3f7d" ${S} stroke-width="2.4"/><rect x="-4" y="-25" width="8" height="8" rx="2" fill="#e8b341" ${S} stroke-width="2"/></g>`;
+// a farmer's bamboo hat floating on the water
+function hat(x, y) {
+  return `<g transform="translate(${x} ${y}) rotate(-8)"><ellipse cx="0" cy="6" rx="30" ry="5" fill="#fff" opacity=".6"/><path d="M-25 3 L0 -18 L25 3 Q0 12 -25 3Z" fill="#ecd08a" ${S} stroke-width="2.4"/><path d="M-14 -5 Q0 1 14 -5 M-7 -12 Q0 -8 7 -12" fill="none" stroke="#a8763a" stroke-width="2"/></g>`;
 }
-// a cast kid sitting in a kayak (legs hidden by the hull)
-function kayaker(key, x, y, dir = 1, color = '#e8b341') {
+// a cast kid in a life jacket, sitting in a small wooden boat (legs hidden by the hull)
+function rower(key, x, y, dir = 1, color = '#c98b55') {
   const c = nid('kc');
   return `<g transform="translate(${x} ${y})">
     <defs><clipPath id="${c}"><rect x="-60" y="-70" width="120" height="98"/></clipPath></defs>
-    <ellipse cx="0" cy="36" rx="84" ry="8" fill="#fff" opacity=".5"/>
-    <g clip-path="url(#${c})">${kid(key, { x: 0, y: 0, s: .55, flip: dir < 0 })}</g>
+    <ellipse cx="0" cy="38" rx="88" ry="8" fill="#fff" opacity=".5"/>
+    <g clip-path="url(#${c})">${kid(key, { x: 0, y: 0, s: .55, flip: dir < 0 })}
+      <path d="M-13 20 L-5 19 L-3 42 H-14Z M13 20 L5 19 L3 42 H14Z" fill="#f08a2c" ${S} stroke-width="2.2"/></g>
     <g transform="scale(${dir} 1)">
-      <path d="M-46 0 L44 34" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
-      <ellipse cx="-48" cy="-1" rx="5" ry="12" transform="rotate(-70 -48 -1)" fill="#cf3f2e" ${S} stroke-width="2"/>
-      <ellipse cx="46" cy="35" rx="5" ry="12" transform="rotate(-70 46 35)" fill="#cf3f2e" ${S} stroke-width="2"/>
-      <path d="M-80 30 Q0 12 82 28 Q0 46 -80 30Z" fill="${color}" ${S}/>
-      <path d="M-22 25 q22 -6 44 0" fill="none" ${S} stroke-width="2.4"/>
+      <path d="M26 4 L-40 44" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="-46" cy="47" rx="6" ry="13" transform="rotate(58 -46 47)" fill="#e8b341" ${S} stroke-width="2"/>
+      <path d="M-86 14 Q-50 27 0 27 Q52 27 88 12 Q70 45 34 47 H-34 Q-70 45 -86 14Z" fill="${color}" ${S}/>
+      <path d="M-66 31 Q0 40 68 30" fill="none" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>
     </g></g>`;
 }
 // river picture for questions; current flows to the right
@@ -97,15 +99,15 @@ function riverQ({ items = [], current = '2 km/h', W = 420, H = 150, jetties = []
     `<rect y="${wy + wh}" width="${W}" height="${H - wy - wh}" fill="#8edb9f"/>` + currentTag(cx, wy + 22, `current ${current}`);
   for (const j of jetties) g += `<rect x="${j.x - 12}" y="${wy + 2}" width="24" height="${r1(wh * .4)}" rx="3" fill="#c98b55" ${S} stroke-width="2.4"/>` + tx(j.x, 16, j.label, { size: 13 });
   for (const it of items) {
-    g += it.kind === 'bottle' ? bottle(it.x, it.y) : boat(it.x, it.y, it);
+    g += it.kind === 'hat' ? hat(it.x, it.y) : boat(it.x, it.y, it);
     if (it.label) g += tx(it.x + (it.lx || 0), it.y + (it.ly || 20), it.label, { size: 13, fill: it.lc || INK });
   }
   if (dist) g += bracket(jetties[0].x, jetties[1].x, wy + wh + 8, '') + tx((jetties[0].x + jetties[1].x) / 2, wy + wh + 26, dist, { size: 14 });
   return g;
 }
 // how the current adds to / takes away from the boat's own speed
-function flowDiag(b, c, dir = 'down', { kind = 'kayak', unit = 'km/h' } = {}) {
-  const W = 330, H = 214, k = 210 / (b + c), word = kind === 'kayak' ? 'paddling' : 'boat';
+function flowDiag(b, c, dir = 'down', { kind = 'rowboat', unit = 'km/h' } = {}) {
+  const W = 330, H = 214, k = 210 / (b + c), word = kind === 'rowboat' ? 'rowing' : 'boat';
   let g = `<rect width="${W}" height="18" fill="#8edb9f"/>` + water(0, 18, W, 86) + `<rect y="104" width="${W}" height="10" fill="#8edb9f"/>` +
     currentTag(16, 42, `current ${c} ${unit}`);
   if (dir === 'down') {
@@ -253,19 +255,6 @@ function cycleDiag({ T, st, sc, W = 420 }) {
 }
 
 /* ===================== Topic 14 ===================== */
-function shophouses(x0, y, n) {
-  const cols = ['#ffd2cc', '#cdeee0', '#ffe3b3', '#d6ecff', '#f1edff', '#ffe0ef', '#e4f6c8'];
-  let g = '';
-  for (let i = 0; i < n; i++) {
-    const x = x0 + i * 52, c = cols[i % cols.length];
-    g += `<rect x="${x}" y="${y}" width="50" height="70" fill="${c}" ${S} stroke-width="2.4"/>
-      <path d="M${x - 3} ${y} L${x + 6} ${y - 10} H${x + 44} L${x + 53} ${y}Z" fill="#e0794f" ${S} stroke-width="2.4"/>
-      ${[x + 7, x + 29].map(wx => `<rect x="${wx}" y="${y + 10}" width="14" height="18" rx="2" fill="#5fb3a8" ${S} stroke-width="1.8"/><path d="M${wx + 7} ${y + 10} v18" stroke="${INK}" stroke-width="1.6"/>`).join('')}
-      <path d="M${x + 6} ${y + 36} h38" stroke="${INK}" stroke-width="2"/>
-      <path d="M${x + 15} ${y + 70} v-18 q10 -12 20 0 v18" fill="#5d6b88" ${S} stroke-width="2"/>`;
-  }
-  return g;
-}
 const t14 = {
   id: 't14',
   title: 'Boats Going Upstream and Downstream',
@@ -273,35 +262,36 @@ const t14 = {
   skills: ['Speed', 'Add and subtract speeds', 'Bar models'],
   art: () => svg('0 0 360 220', panel(360, 220, `
     <circle cx="322" cy="30" r="16" fill="#ffd45c"/>${A.cloud(24, 12, .7)}${A.cloud(190, 8, .55)}
-    ${shophouses(4, 60, 7)}
-    <rect x="0" y="128" width="360" height="10" fill="#c9cfdc" ${S} stroke-width="2.4"/>
+    <path d="M0 128 V104 q60 -16 130 -6 t120 -4 t110 6 V128z" fill="#a9d08f"/>
+    ${A.palm(30, 126, .62)}${A.stiltHouse(56, 128, .56)}${A.palm(150, 126, .5)}${A.tree(188, 126, .5)}${A.stiltHouse(228, 128, .56)}${A.palm(326, 126, .66)}
+    <rect x="0" y="128" width="360" height="10" fill="#d9b98a" ${S} stroke-width="2.4"/>
     ${water(0, 138, 360, 82)}
     ${currentTag(172, 160, 'current')}
     <path d="M24 178 h18 M14 188 h24 M26 198 h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-    ${boat(108, 196, { kind: 'bumboat', dir: 1, color: '#cf3f2e', s: .8 })}
+    ${boat(108, 196, { kind: 'passenger', dir: 1, color: '#cf3f2e', s: .8 })}
     ${tx(108, 214, 'with the current: faster!', { size: 12, fill: '#1f7a3f' })}
-    ${boat(286, 192, { kind: 'kayak', dir: -1, color: '#e8b341', s: .8 })}
-    ${tx(286, 214, 'against it: slower', { size: 12, fill: '#b8372d' })}`, '#dff3ff'), 'A river cruise boat going downstream past shophouses and a kayak going upstream'),
+    ${boat(286, 190, { kind: 'rowboat', dir: -1, color: '#c98b55', s: .8 })}
+    ${tx(286, 214, 'against it: slower', { size: 12, fill: '#b8372d' })}`, '#dff3ff'), 'A passenger boat going downstream past a riverside village, and a small rowing boat going upstream'),
   explore: {
-    setup: 'The school canoeing club is at a river camp on the Ayeyarwady River near Pathein. In still water (like a calm lake), Min Thu can paddle at <b>6 km/h</b>. But this river flows at a steady <b>2 km/h</b>. The checkpoint is <b>8 km</b> downstream.',
+    setup: 'Min Thu is staying with Thiri\'s uncle in a village beside the Ayeyarwady River, near Bagan. Everyone here travels by boat, and Thiri\'s uncle teaches the friends to row. In still water (like a calm lake), Min Thu can row at <b>6 km/h</b>. But this river flows at a steady <b>2 km/h</b>. The next village is <b>8 km</b> downstream.',
     art: () => svg('0 0 340 300', panel(340, 300, `
       ${A.cloud(20, 10, .6)}${A.cloud(130, 24, .45)}
       <rect y="70" width="340" height="40" fill="#8edb9f"/>
-      ${A.tree(36, 96, .45)}
+      ${A.palm(26, 104, .6)}${A.stiltHouse(48, 106, .5)}
       ${leo({ x: 150, y: 34, s: .38, pose: 'point' })}
       <path d="M260 70 v-44" ${S}/><rect x="196" y="12" width="132" height="34" rx="8" fill="#fff" ${S}/>
       ${tx(262, 34, 'current 2 km/h →', { size: 14, fill: '#1b6fa8' })}
       ${water(0, 108, 340, 192)}
       ${flowArrow(150, 150, 40)}${flowArrow(40, 258, 40)}${flowArrow(250, 286, 40)}
-      ${kayaker('weiming', 100, 172, 1, '#e8b341')}
-      ${kayaker('aisyah', 238, 232, -1, '#cf3f2e')}`, '#e3f4ff'), 'Min Thu and Nang Kham in kayaks on a river, with Shwe Zee pointing at a sign showing the current'),
+      ${rower('weiming', 100, 172, 1, '#c98b55')}
+      ${rower('aisyah', 236, 232, -1, '#a8593a')}`, '#e3f4ff'), 'Min Thu and Nang Kham rowing small wooden boats on a river, with Shwe Zee pointing at a sign showing the current'),
     steps: [
       { who: 'leo', text: '<b>Speed</b> tells us how far you go in each unit of time. <b>6 km/h</b> (say "6 kilometres per hour") means 6 km in every hour. So <b>speed = distance ÷ time</b>, and distance = speed × time.' },
-      { who: 'weiming', text: 'Going <b>downstream</b>, the river carries me along! Every hour I paddle 6 km, and the water carries me another 2 km.', art: () => flowDiag(6, 2, 'down') },
+      { who: 'weiming', text: 'Going <b>downstream</b>, the river carries me along! Every hour I row 6 km, and the water carries me another 2 km.', art: () => flowDiag(6, 2, 'down') },
       { who: 'aisyah', mood: 'think', text: 'Coming back <b>upstream</b>, the river pushes against us. Every hour it pulls us back 2 km.', art: () => flowDiag(6, 2, 'up') },
-      { who: 'arjun', text: 'So the trip to the checkpoint takes 8 ÷ 8 = <b>1 hour</b>, but the trip back takes 8 ÷ 4 = <b>2 hours</b>. Same river, same paddler, very different times!',
+      { who: 'arjun', text: 'So the trip to the next village takes 8 ÷ 8 = <b>1 hour</b>, but the trip back takes 8 ÷ 4 = <b>2 hours</b>. Same river, same rower, very different times!',
         art: () => `<table class="tbl"><thead><tr><th>8 km trip</th><th>Speed (km/h)</th><th>Time (h)</th></tr></thead><tbody><tr><th>Down</th><td>6 + 2 = 8</td><td>8 ÷ 8 = <b>1</b></td></tr><tr><th>Up</th><td>6 − 2 = 4</td><td class="hl">8 ÷ 4 = <b>2</b></td></tr></tbody></table>` },
-      { who: 'chloe', mood: 'think', text: 'Our coach\'s motorboat goes <b>11 km/h</b> downstream and <b>7 km/h</b> upstream. Can we work backwards to find its speed in still water, and the speed of the current?' },
+      { who: 'chloe', mood: 'think', text: 'My uncle\'s motorboat goes <b>11 km/h</b> downstream and <b>7 km/h</b> upstream. Can we work backwards to find its speed in still water, and the speed of the current?' },
       { who: 'leo', mood: 'teach', text: 'Draw a model! The two bars differ by <b>2 lots</b> of the current. 11 − 7 = 4, so the current is 4 ÷ 2 = <b>2 km/h</b>. The boat goes 7 + 2 = <b>9 km/h</b> in still water.', art: () => sdBars(11, 7) },
       { who: 'weiming', text: 'Let me check: 9 + 2 = 11 ✓ and 9 − 2 = 7 ✓. And the current is 2 km/h, the same river as ours. Great!' },
     ],
@@ -313,48 +303,48 @@ const t14 = {
     { title: 'Working backwards', text: 'Downstream − upstream = 2 lots of current. So current = (down − up) ÷ 2, and boat speed = up + current.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Imagine the Sangkae River in Mandalay flows steadily at <b>2 km/h</b>. A river cruise boat travels at <b>9 km/h</b> in still water. What is its speed going downstream? What is its speed going upstream?',
-      art: svg('0 0 420 150', panel(420, 150, riverQ({ current: '2 km/h', items: [{ kind: 'bumboat', x: 210, y: 100, dir: 1, color: '#cf3f2e', s: .85, label: 'cruise boat: 9 km/h in still water', ly: 22 }] })), 'A river cruise boat on a river with a current of 2 km/h', 'style="max-width:440px"'),
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Boats carry visitors from Mandalay up the Ayeyarwady River to Mingun, and back down again. Suppose the river flows steadily at <b>2 km/h</b>, and a boat travels at <b>9 km/h</b> in still water. What is its speed going downstream? What is its speed going upstream?',
+      art: svg('0 0 420 150', panel(420, 150, riverQ({ current: '2 km/h', items: [{ kind: 'passenger', x: 210, y: 100, dir: 1, color: '#cf3f2e', s: .85, label: 'boat: 9 km/h in still water', ly: 22 }] })), 'A passenger boat on a river with a current of 2 km/h', 'style="max-width:440px"'),
       template: 'Downstream: {0} km/h &nbsp;&nbsp; Upstream: {1} km/h', blanks: [{ answer: 11 }, { answer: 7 }],
       hint: 'Downstream, the current helps the boat along. Upstream, the current slows it down.',
       solution: ['Downstream, add the current: 9 + 2 = <b>11 km/h</b>.', 'Upstream, take away the current: 9 − 2 = <b>7 km/h</b>.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'At an adventure camp, Sai Lin kayaks <b>downstream</b> at <b>10 km/h</b>. The river flows at <b>3 km/h</b>. How fast can he paddle in still water? How fast will he go when he paddles back <b>upstream</b>?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'On the river near Hsipaw, Sai Lin\'s uncle rows his boat <b>downstream</b> at <b>10 km/h</b>. The river flows at <b>3 km/h</b>. How fast can he row in still water? How fast will he go when he rows back <b>upstream</b>?',
       template: 'In still water: {0} km/h &nbsp;&nbsp; Upstream: {1} km/h', blanks: [{ answer: 7 }, { answer: 4 }],
-      hint: 'Downstream speed = paddling speed + current. Which number added to 3 makes 10?',
-      solution: ['Downstream speed = paddling speed + current, so 10 = paddling speed + 3.', 'Paddling speed in still water = 10 − 3 = <b>7 km/h</b>.', 'Upstream: 7 − 3 = <b>4 km/h</b>.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'On a holiday in Pathein, Mi Cho\'s family takes a boat trip on the Ayeyarwady River. The boat travels at <b>13 km/h</b> in still water, and the river flows at <b>2 km/h</b>. How long does the boat take to travel <b>45 km</b> downstream?',
+      hint: 'Downstream speed = rowing speed + current. Which number added to 3 makes 10?',
+      solution: ['Downstream speed = rowing speed + current, so 10 = rowing speed + 3.', 'Rowing speed in still water = 10 − 3 = <b>7 km/h</b>.', 'Upstream: 7 − 3 = <b>4 km/h</b>.'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Mi Cho\'s family goes home to Mawlamyine by boat, down the Thanlwin River from Hpa-An. The boat travels at <b>13 km/h</b> in still water, and the river flows at <b>2 km/h</b>. How long does the boat take to travel <b>45 km</b> downstream?',
       template: '{0} hours', blanks: [{ answer: 3 }],
       hint: 'First find the downstream speed. Then use time = distance ÷ speed.',
       solution: ['Downstream speed: 13 + 2 = 15 km/h, so the boat goes 15 km every hour.', 'Time = 45 ÷ 15 = <b>3 hours</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'U Kumar\'s fishing boat travels at <b>14 km/h</b> downstream and <b>8 km/h</b> upstream. Find the speed of the boat in still water and the speed of the current.',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'U Kyaw\'s fishing boat near Pathein travels at <b>14 km/h</b> downstream and <b>8 km/h</b> upstream. Find the speed of the boat in still water and the speed of the current.',
       template: 'Boat in still water: {0} km/h &nbsp;&nbsp; Current: {1} km/h', blanks: [{ answer: 11 }, { answer: 3 }],
       hint: 'Draw two bars: downstream = boat + current, upstream = boat − current. How many lots of the current make up the difference?',
       solution: ['Downstream = boat + current = 14', 'Upstream = boat − current = 8', 'The difference 14 − 8 = 6 is 2 lots of the current, so the current is 6 ÷ 2 = <b>3 km/h</b>.', 'Boat speed in still water = 8 + 3 = <b>11 km/h</b>.', 'Check: 11 + 3 = 14 ✓ and 11 − 3 = 8 ✓'] },
-    { id: 'e', level: 2, type: 'mcq', prompt: 'Two ferries on a river sail <b>towards each other</b>. Ferry A goes downstream and Ferry B goes upstream. In still water, Ferry A goes <b>10 km/h</b> and Ferry B goes <b>8 km/h</b>. The current is <b>2 km/h</b>. By how much does the distance between them shrink every hour?',
+    { id: 'e', level: 2, type: 'mcq', prompt: 'Two ferries on the Ayeyarwady River sail <b>towards each other</b>. Ferry A goes downstream and Ferry B goes upstream. In still water, Ferry A goes <b>10 km/h</b> and Ferry B goes <b>8 km/h</b>. The current is <b>2 km/h</b>. By how much does the distance between them shrink every hour?',
       art: svg('0 0 420 150', panel(420, 150, riverQ({ current: '2 km/h', items: [{ kind: 'ferry', x: 110, y: 108, dir: 1, color: '#3f7fb0', s: .72, label: 'Ferry A →' }, { kind: 'ferry', x: 314, y: 108, dir: -1, color: '#7a3f7d', s: .72, label: '← Ferry B' }] })), 'Two ferries sailing towards each other on a river', 'style="max-width:440px"'),
       options: ['18 km', '22 km', '14 km', '20 km'], answer: 0,
       hint: 'Find each ferry\'s real speed first. How far does each one travel in 1 hour?',
       solution: ['Ferry A goes downstream: 10 + 2 = 12 km/h.', 'Ferry B goes upstream: 8 − 2 = 6 km/h.', 'In 1 hour they travel 12 + 6 = <b>18 km</b> towards each other.', 'Notice: 18 = 10 + 8. The current adds 2 to one ferry and takes 2 away from the other, so it cancels out!'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Auntie Mya\'s tour boat travels between two jetties <b>24 km</b> apart on a river. The boat goes <b>10 km/h</b> in still water, and the current is <b>2 km/h</b>. How long does the trip downstream take? How long does the trip back upstream take?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Auntie Mya\'s boat carries clay water pots to market. It travels between two jetties <b>24 km</b> apart on a river. The boat goes <b>10 km/h</b> in still water, and the current is <b>2 km/h</b>. How long does the trip downstream take? How long does the trip back upstream take?',
       template: 'Downstream: {0} hours &nbsp;&nbsp; Back upstream: {1} hours', blanks: [{ answer: 2 }, { answer: 3 }],
       hint: 'Work out the downstream speed and the upstream speed first.',
       solution: ['Downstream speed: 10 + 2 = 12 km/h. Time: 24 ÷ 12 = <b>2 hours</b>.', 'Upstream speed: 10 − 2 = 8 km/h. Time: 24 ÷ 8 = <b>3 hours</b>.', 'The trip back takes 1 hour longer, because the current is against the boat.'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'A motorboat travels upstream at full speed for <b>3 hours</b> to reach a jetty. In still water it goes <b>15 km/h</b>, and the current is <b>3 km/h</b>. How far did it travel? How long will the trip back downstream take?',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'A nurse\'s motorboat travels upstream at full speed for <b>3 hours</b> to reach a village clinic. In still water it goes <b>15 km/h</b>, and the current is <b>3 km/h</b>. How far did it travel? How long will the trip back downstream take?',
       template: 'Distance: {0} km &nbsp;&nbsp; Trip back: {1} hours', blanks: [{ answer: 36 }, { answer: 2 }],
       hint: 'Upstream speed × time gives the distance. Then use the downstream speed for the trip back.',
       solution: ['Upstream speed: 15 − 3 = 12 km/h.', 'Distance: 12 × 3 = <b>36 km</b>.', 'Downstream speed: 15 + 3 = 18 km/h.', 'Trip back: 36 ÷ 18 = <b>2 hours</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Two jetties are <b>60 km</b> apart on a river. At 9 a.m., Boat A leaves the lower jetty and goes upstream. At the same time, Boat B leaves the upper jetty and goes downstream. They meet at 12 noon. In still water, Boat A goes <b>12 km/h</b>. The current is <b>3 km/h</b>. What is Boat B\'s speed in still water?',
-      art: svg('0 0 420 180', panel(420, 180, riverQ({ current: '3 km/h', H: 180, cx: 150, dist: '60 km', jetties: [{ x: 40, label: 'upper jetty' }, { x: 380, label: 'lower jetty' }], items: [{ kind: 'bumboat', x: 120, y: 104, dir: 1, color: '#5b8f3a', s: .6, label: 'Boat B →', ly: 20 }, { kind: 'bumboat', x: 300, y: 104, dir: -1, color: '#e8b341', s: .6, label: '← Boat A', ly: 20 }] })), 'Boat A and Boat B start 60 km apart and travel towards each other', 'style="max-width:440px"'),
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Two rice boats travel on the same river, between two jetties <b>60 km</b> apart. At 9 a.m., Boat A leaves the lower jetty and goes upstream. At the same time, Boat B leaves the upper jetty and goes downstream. They meet at 12 noon. In still water, Boat A goes <b>12 km/h</b>. The current is <b>3 km/h</b>. What is Boat B\'s speed in still water?',
+      art: svg('0 0 420 180', panel(420, 180, riverQ({ current: '3 km/h', H: 180, cx: 150, dist: '60 km', jetties: [{ x: 40, label: 'upper jetty' }, { x: 380, label: 'lower jetty' }], items: [{ kind: 'passenger', x: 120, y: 104, dir: 1, color: '#5b8f3a', s: .6, label: 'Boat B →', ly: 20 }, { kind: 'passenger', x: 300, y: 104, dir: -1, color: '#e8b341', s: .6, label: '← Boat A', ly: 20 }] })), 'Boat A and Boat B start 60 km apart and travel towards each other', 'style="max-width:440px"'),
       template: 'Boat B: {0} km/h', blanks: [{ answer: 8 }],
       hint: 'How many hours do they travel? How much closer do they get each hour? Then find Boat A\'s real speed.',
       solution: ['From 9 a.m. to 12 noon is 3 hours.', 'Each hour the boats get 60 ÷ 3 = 20 km closer.', 'Boat A goes upstream, so its real speed is 12 − 3 = 9 km/h.', 'Boat B\'s real speed (downstream) must be 20 − 9 = 11 km/h.', 'Boat B in still water: 11 − 3 = <b>8 km/h</b>.', 'Check: in 3 hours, A goes 9 × 3 = 27 km and B goes 11 × 3 = 33 km. 27 + 33 = 60 km ✓'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'Su Su kayaks <b>upstream</b>. In still water she paddles at <b>6 km/h</b>, and the river flows at <b>3 km/h</b>. Her water bottle falls into the river and floats along with the current. She notices <b>10 minutes</b> later, turns round at once and paddles downstream to fetch it. How many minutes after turning round does she reach her bottle?',
-      art: svg('0 0 420 150', panel(420, 150, riverQ({ current: '3 km/h', items: [{ kind: 'kayak', x: 130, y: 98, dir: -1, color: '#cf3f2e', s: .8, label: '← Su Su paddles upstream', ly: 24 }, { kind: 'bottle', x: 316, y: 92, label: 'bottle drifts →', ly: 30, lc: '#5a43d6' }] })), 'Su Su paddling upstream while her bottle drifts downstream', 'style="max-width:440px"'),
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Su Su rows her small boat <b>upstream</b>. In still water she rows at <b>6 km/h</b>, and the river flows at <b>3 km/h</b>. Her bamboo hat falls into the river and floats along with the current. She notices <b>10 minutes</b> later, turns round at once and rows downstream to fetch it. How many minutes after turning round does she reach her hat?',
+      art: svg('0 0 420 150', panel(420, 150, riverQ({ current: '3 km/h', items: [{ kind: 'rowboat', x: 130, y: 98, dir: -1, color: '#c98b55', s: .8, label: '← Su Su rows upstream', ly: 24 }, { kind: 'hat', x: 316, y: 90, label: 'hat drifts →', ly: 32, lc: '#7a3f7d' }] })), 'Su Su rowing upstream while her bamboo hat drifts downstream', 'style="max-width:440px"'),
       template: '{0} minutes', blanks: [{ answer: 10 }],
-      hint: 'Change the speeds into metres per minute: 6 km/h = 6000 m in 60 minutes = 100 m every minute. How far apart are Su Su and the bottle after 10 minutes?',
-      solution: ['In metres per minute: Su Su paddles 100 m/min and the current flows 50 m/min.', 'Upstream, Su Su moves 100 − 50 = 50 m each minute. The bottle drifts 50 m each minute the other way.', 'After 10 minutes, Su Su is 500 m upstream and the bottle is 500 m downstream of where it fell. They are 1000 m apart.', 'Downstream, Su Su moves 100 + 50 = 150 m each minute, and the bottle still drifts 50 m each minute.', 'She gains 150 − 50 = 100 m every minute, so she needs 1000 ÷ 100 = <b>10 minutes</b>.', 'Surprise: the same 10 minutes! The current carries Su Su and the bottle equally, so only her paddling matters.'] },
+      hint: 'Change the speeds into metres per minute: 6 km/h = 6000 m in 60 minutes = 100 m every minute. How far apart are Su Su and the hat after 10 minutes?',
+      solution: ['In metres per minute: Su Su rows 100 m/min and the current flows 50 m/min.', 'Upstream, Su Su moves 100 − 50 = 50 m each minute. The hat drifts 50 m each minute the other way.', 'After 10 minutes, Su Su is 500 m upstream and the hat is 500 m downstream of where it fell. They are 1000 m apart.', 'Downstream, Su Su moves 100 + 50 = 150 m each minute, and the hat still drifts 50 m each minute.', 'She gains 150 − 50 = 100 m every minute, so she needs 1000 ÷ 100 = <b>10 minutes</b>.', 'Surprise: the same 10 minutes! The current carries Su Su and the hat equally, so only her rowing matters.'] },
   ],
-  adult: 'Links to school work: distance, speed and time are taught in <b>Grade 6</b> in the MoEYS curriculum (Measurement), so for Grade 4 this topic is <b>Enrichment</b>: beyond the MoEYS Grade 4 content. Boats with and against a current are not in the Grades 1–6 curriculum at all. It needs only Grade 4 skills: adding, subtracting, multiplying and dividing whole numbers, plus the sum-and-difference bar model. Common mistakes: adding the current in both directions; forgetting that when two boats travel <i>towards</i> each other the current helps one and slows the other by the same amount, so it cancels out. Tip: draw arrows for the boat and the current before calculating. The river currents here are simplified (the real Sangkae and Ayeyarwady River change a lot between the dry season and the rainy season), and every speed is a steady whole number of km/h.',
+  adult: '<b>What it builds:</b> the idea of speed, and seeing how two movements add up or work against each other. It uses only whole-number calculation and a bar model, but the topic is enrichment, and boats in a current go beyond primary school. <b>Common mistakes:</b> adding the current in both directions; forgetting that when two boats travel <i>towards</i> each other, the current helps one and slows the other by the same amount, so it cancels out. <b>Tip:</b> float a leaf in a long tray or a ditch of moving water, then push a toy boat with the flow and against it. The rivers here are simplified: a real river such as the Ayeyarwady flows much faster in the rains than in the hot season.',
 };
 
 /* ===================== Topic 15 ===================== */
@@ -366,31 +356,32 @@ const t15 = {
   art: () => svg('0 0 360 220', panel(360, 220, `
     <circle cx="300" cy="36" r="18" fill="#ffd45c"/>${A.cloud(30, 16, .7)}${A.cloud(170, 30, .5)}
     <path d="M0 132 V96 q30 -14 70 -4 V132z" fill="#8edb9f" ${S} stroke-width="2.4"/>
-    <rect x="12" y="66" width="16" height="30" fill="#c9cfdc" ${S} stroke-width="2"/><rect x="34" y="56" width="18" height="40" fill="#dfe4ee" ${S} stroke-width="2"/>
+    ${A.palm(16, 100, .5)}${A.palm(44, 98, .38)}
     <path d="M290 132 V92 q36 -10 70 0 V132z" fill="#8edb9f" ${S} stroke-width="2.4"/>
-    ${A.shophouse(304, 46, 40, 50, '#ffe3b3', 4)}
+    ${A.stiltHouse(300, 96, .4)}
     ${water(0, 132, 360, 88, '#7cc4ef')}
     <rect x="0" y="122" width="360" height="14" fill="#c9cfdc" ${S} stroke-width="2.4"/>
     ${track(0, 360, 122)}
     <path d="M28 96 h26 M18 106 h34 M34 114 h18" stroke="#9aa6bd" stroke-width="3" stroke-linecap="round"/>
-    ${train(64, 122, 210, { cars: 4, body: '#fff4dd', stripe: '#3b6fd8' })}
+    ${train(64, 122, 210, { cars: 4, body: '#fff4dd', stripe: '#cf3f2e' })}
     ${bracket(64, 274, 80, 'train length counts too!', { up: true, color: '#d6453a', size: 13 })}
     ${tx(180, 200, 'the river bridge', { size: 16, fill: '#fff', b: true })}`, '#e3f4ff'), 'A train crossing a long low bridge over a river'),
   explore: {
-    setup: 'Saw Htoo and Thiri are at a park beside a river. The train to Mandalay, <b>140 m</b> long, is about to cross a bridge <b>160 m</b> long. It travels at <b>20 m/s</b>, which means 20 metres every second. Saw Htoo has his stopwatch ready!',
+    setup: 'Saw Htoo and Thiri are standing by the river near a railway bridge, among the rice fields. The train to Mandalay, <b>140 m</b> long, is about to cross the bridge, which is <b>160 m</b> long. It travels at <b>20 m/s</b>, which means 20 metres every second. Saw Htoo has his stopwatch ready!',
     art: () => svg('0 0 340 300', panel(340, 300, `
       ${A.cloud(16, 14, .6)}${A.cloud(200, 8, .5)}
-      ${A.shophouse(14, 40, 54, 80, '#ffd2cc', 5)}${A.shophouse(270, 30, 56, 90, '#cdeee0', 6)}
+      <path d="M0 120 V84 q50 -30 110 -10 t120 -6 t110 8 V120z" fill="#a9d08f"/>
+      ${A.palm(24, 118, .62)}${A.palm(318, 118, .7)}${A.palm(292, 118, .5)}
       <rect y="120" width="340" height="60" fill="#8edb9f"/>
       ${water(0, 150, 340, 36)}
       ${[50, 170, 290].map(x => `<rect x="${x - 7}" y="112" width="14" height="64" fill="#dfe4ee" ${S} stroke-width="2.4"/>`).join('')}
       <rect x="0" y="104" width="340" height="12" fill="#c9cfdc" ${S} stroke-width="2.4"/>
-      ${A.mrt(70, 76, .62)}
+      ${train(66, 104, 212, { cars: 4, body: '#fff4dd', stripe: '#cf3f2e', h: 26 })}
       <rect y="186" width="340" height="114" fill="#8edb9f"/>
-      ${A.tree(300, 238, .5)}
+      ${[[24, 220], [150, 214], [276, 224], [30, 280], [148, 286], [262, 288], [316, 268]].map(([x, y]) => `<path d="M${x} ${y} q-2 -12 -8 -16 M${x} ${y} v-19 M${x} ${y} q2 -12 8 -16" fill="none" stroke="#4f9a45" stroke-width="3" stroke-linecap="round"/>`).join('')}
       ${kid('arjun', { x: 90, y: 196, s: .72, pose: 'wave' })}
       <g transform="translate(122 196)"><circle r="11" fill="#fff" ${S}/><rect x="-3" y="-17" width="6" height="6" fill="#e8b341" ${S} stroke-width="2"/><path d="M0 0 V-7 M0 0 l5 3" stroke="#d6453a" stroke-width="2.4" stroke-linecap="round"/></g>
-      ${kid('chloe', { x: 210, y: 200, s: .72, pose: 'think', mood: 'think' })}`, '#e3f4ff'), 'Saw Htoo with a stopwatch and Thiri watching a train on a bridge over a river'),
+      ${kid('chloe', { x: 210, y: 200, s: .72, pose: 'think', mood: 'think' })}`, '#e3f4ff'), 'Saw Htoo with a stopwatch and Thiri watching a train on a bridge over a river, with toddy palms and young rice'),
     steps: [
       { who: 'chloe', mood: 'think', text: 'The bridge is 160 m and the train goes 20 m every second. So it takes 160 ÷ 20 = 8 seconds to cross. Easy?' },
       { who: 'leo', text: 'Let\'s check where the train is, second by second. We measure from the start of the bridge. Remember: <b>speed = distance ÷ time</b>, so in 4 s the train goes 20 × 4 = 80 m.',
@@ -415,27 +406,27 @@ const t15 = {
     { title: 'Two things moving', text: 'Moving towards each other: <b>add</b> the speeds. Moving the same way (overtaking): <b>subtract</b> the speeds.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'The train to Chaungtha, <b>135 m</b> long, travels at <b>15 m/s</b>. How long does it take to pass a lamp post, from the moment the front reaches the post to the moment the tail passes it?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'The train to Pyay, <b>135 m</b> long, travels at <b>15 m/s</b>. How long does it take to pass a lamp post, from the moment the front reaches the post to the moment the tail passes it?',
       art: crossDiag({ T: 135, kind: 'post', mode: 'post', Tlab: 'train 135 m', start: 'Start: the front reaches the lamp post', end: 'End: the tail passes the lamp post', label: 'A train passing a lamp post' }),
       template: '{0} seconds', blanks: [{ answer: 9 }],
       hint: 'How far does the front of the train move between the start and the end?',
       solution: ['The front moves one train length: 135 m.', 'Time = 135 ÷ 15 = <b>9 seconds</b>.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'On its way from Yangon to Chaungtha, a train <b>160 m</b> long crosses a long, low railway bridge over a river at <b>15 m/s</b>. Suppose the bridge is <b>1040 m</b> long. How long does the train take to cross it completely, from the front going on to the tail coming off?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'On its way from Yangon to Mawlamyine, a train <b>160 m</b> long crosses a long, low railway bridge over a river at <b>15 m/s</b>. Suppose the bridge is <b>1040 m</b> long. How long does the train take to cross it completely, from the front going on to the tail coming off?',
       art: crossDiag({ L: 1040, T: 160, kind: 'causeway', Llab: 'bridge 1040 m', Tlab: 'train 160 m', start: 'Start: the front reaches the bridge', end: 'End: the tail leaves the bridge', cars: 2, label: 'A train crossing a long low bridge' }),
       template: '{0} seconds', blanks: [{ answer: 80 }],
       hint: 'The front must travel the bridge length plus the train length.',
       solution: ['Distance = 1040 + 160 = 1200 m', 'Time = 1200 ÷ 15 = <b>80 seconds</b> (that is 1 minute 20 seconds).'] },
-    { id: 'c', level: 1, type: 'mcq', prompt: 'A small railcar on the line to Mandalay, <b>25 m</b> long, crosses a bridge <b>95 m</b> long. How far does the front of the train travel, from the moment the front gets onto the bridge to the moment the tail gets off?',
-      art: crossDiag({ L: 95, T: 25, Llab: 'bridge 95 m', Tlab: 'train 25 m', start: 'Start: the front reaches the bridge', end: 'End: the tail leaves the bridge', cars: 2, label: 'A railcar crossing a bridge' }),
+    { id: 'c', level: 1, type: 'mcq', prompt: 'A small rail bus on the hill line to Kalaw, <b>25 m</b> long, crosses a bridge <b>95 m</b> long. How far does the front of the train travel, from the moment the front gets onto the bridge to the moment the tail gets off?',
+      art: crossDiag({ L: 95, T: 25, Llab: 'bridge 95 m', Tlab: 'train 25 m', start: 'Start: the front reaches the bridge', end: 'End: the tail leaves the bridge', cars: 2, label: 'A small rail bus crossing a bridge' }),
       options: ['120 m', '95 m', '70 m', '25 m'], answer: 0,
       hint: 'Look at the red dots. The front has to go over the bridge, and then further, until the tail is off.',
       solution: ['The front travels the length of the bridge, and then one more train length so that the tail gets off.', 'Distance = 95 + 25 = <b>120 m</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'A goods train travels at <b>16 m/s</b>. It takes <b>30 seconds</b> to cross a viaduct <b>380 m</b> long completely, from the front going on to the tail coming off. How long is the train?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'A goods train carries sacks of rice at <b>16 m/s</b>. It takes <b>30 seconds</b> to cross a viaduct (a high bridge over a valley) <b>380 m</b> long completely, from the front going on to the tail coming off. How long is the train?',
       art: crossDiag({ L: 380, T: 100, Llab: 'viaduct 380 m', Tlab: 'train ? m', start: 'Start: the front reaches the viaduct', end: 'End: the tail leaves the viaduct', label: 'A goods train crossing a viaduct' }),
       template: '{0} m', blanks: [{ answer: 100 }],
       hint: 'First find how far the front travels in 30 seconds. That distance is the viaduct plus the train.',
       solution: ['Distance travelled = 16 × 30 = 480 m.', 'This is the viaduct length + the train length.', 'Train length = 480 − 380 = <b>100 m</b>.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'A train <b>140 m</b> long goes through a tunnel <b>500 m</b> long at <b>18 m/s</b>. For how many seconds is the <b>whole</b> train inside the tunnel?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'In the hills, a train <b>140 m</b> long goes through a tunnel <b>500 m</b> long at <b>18 m/s</b>. For how many seconds is the <b>whole</b> train inside the tunnel?',
       art: crossDiag({ L: 500, T: 140, kind: 'tunnel', mode: 'inside', Llab: 'tunnel 500 m', Tlab: 'train 140 m', start: 'Start: the tail has just gone in', end: 'End: the front reaches the far end', label: 'A train completely inside a tunnel: start and end positions' }),
       template: '{0} seconds', blanks: [{ answer: 20 }],
       hint: 'The whole train is inside from the moment the tail goes in until the moment the front reaches the far end. Follow the front: where is it at the start?',
@@ -444,22 +435,22 @@ const t15 = {
       template: 'Speed: {0} m/s &nbsp;&nbsp; Length: {1} m', blanks: [{ answer: 15 }, { answer: 135 }],
       hint: 'Passing the post: the train travels its own length. Crossing the bridge: its own length <b>plus</b> 330 m. What do the extra seconds pay for?',
       solution: ['Passing the post, the train travels 1 train length in 9 s.', 'Crossing the bridge, it travels 1 train length + 330 m in 31 s.', 'So the extra 330 m takes 31 − 9 = 22 s. Speed = 330 ÷ 22 = <b>15 m/s</b>.', 'Length = 15 × 9 = <b>135 m</b>.', 'Check: (330 + 135) ÷ 15 = 465 ÷ 15 = 31 s ✓'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'Two trains on side-by-side tracks travel <b>towards each other</b>. Train A is <b>140 m</b> long and goes at <b>16 m/s</b>. Train B is <b>160 m</b> long and goes at <b>14 m/s</b>. How long is it from the moment their fronts meet to the moment their tails separate?',
+    { id: 'g', level: 3, type: 'blanks', prompt: 'On the line between Yangon and Mandalay, two trains on side-by-side tracks travel <b>towards each other</b>. Train A is <b>140 m</b> long and goes at <b>16 m/s</b>. Train B is <b>160 m</b> long and goes at <b>14 m/s</b>. How long is it from the moment their fronts meet to the moment their tails separate?',
       art: passDiag({ a: 140, b: 160, sa: 16, sb: 14 }),
       template: '{0} seconds', blanks: [{ answer: 10 }],
       hint: 'Each second, the trains move 16 + 14 m past each other. Altogether, how far must they move past each other?',
       solution: ['From fronts meeting to tails separating, the trains move past each other by both lengths: 140 + 160 = 300 m.', 'They are moving towards each other, so each second they pass each other by 16 + 14 = 30 m.', 'Time = 300 ÷ 30 = <b>10 seconds</b>.', 'Check: in 10 s, A goes 160 m and B goes 140 m. 160 + 140 = 300 m ✓'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'U Ba cycles at <b>6 m/s</b> along a riverside cycling path beside a railway. A train <b>180 m</b> long comes up behind him at <b>21 m/s</b>, going the same way. How long does the train take to pass him, from its front reaching him to its tail passing him?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'U Ba cycles to his rice field at <b>6 m/s</b> along a path beside the railway. A train <b>180 m</b> long comes up behind him at <b>21 m/s</b>, going the same way. How long does the train take to pass him, from its front reaching him to its tail passing him?',
       art: cycleDiag({ T: 180, st: 21, sc: 6 }),
       template: '{0} seconds', blanks: [{ answer: 12 }],
       hint: 'U Ba is moving too! Each second, how many metres does the train gain on him?',
       solution: ['Both are going the same way, so each second the train gains 21 − 6 = 15 m on U Ba.', 'The train must gain one whole train length, 180 m, to get its tail past him.', 'Time = 180 ÷ 15 = <b>12 seconds</b>.', 'Check: in 12 s the train goes 252 m and U Ba goes 72 m. 252 − 72 = 180 m ✓'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'Khine sits by the window of Train A, which travels at <b>14 m/s</b>. Train B, <b>150 m</b> long, comes the other way on the next track. From the moment the front of Train B passes Khine\'s window until its tail passes, she counts <b>6 seconds</b>. What is the speed of Train B?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'On her way home for Thingyan, Khine sits by the window of Train A, which travels at <b>14 m/s</b>. Train B, <b>150 m</b> long, comes the other way on the next track. From the moment the front of Train B passes Khine\'s window until its tail passes, she counts <b>6 seconds</b>. What is the speed of Train B?',
       template: 'Train B: {0} m/s', blanks: [{ answer: 11 }],
       hint: 'In those 6 seconds, Train B moves past Khine by its own length. The trains move towards each other, so their speeds add up.',
       solution: ['Train B moves past Khine by its own length, 150 m, in 6 s.', 'So every second Khine and Train B close in by 150 ÷ 6 = 25 m.', 'They move towards each other, so 25 = 14 + speed of B.', 'Speed of Train B = 25 − 14 = <b>11 m/s</b>.'] },
   ],
-  adult: 'Links to school work: distance, speed and time are taught in <b>Grade 6</b> in the MoEYS curriculum (Measurement), and trains crossing bridges are not in the Grades 1–6 curriculum, so for Grade 4 this topic is <b>Enrichment</b>: beyond the MoEYS Grade 4 content. The calculations use only Grade 4 whole-number operations. Common mistakes: using only the bridge length and forgetting the length of the train; adding the train length when the question asks how long the train is <i>completely inside</i> a tunnel (then it is tunnel − train); and adding speeds when the trains move the same way. Tip: act it out with a pencil "train" moving across a ruler "bridge", watching one end of the pencil. The numbers are realistic but simplified: for example, a passenger train of six or seven coaches is roughly 140 m long, and the real trains between Yangon, Chaungtha and Mandalay run much more slowly than these.',
+  adult: '<b>What it builds:</b> picturing a movement carefully, by following one point on the train from start to finish. The sums use only whole numbers, but the topic is enrichment and goes beyond primary school. <b>Common mistakes:</b> using only the bridge length and forgetting the length of the train; adding the train length when the train is <i>completely inside</i> a tunnel (then it is tunnel − train); adding speeds when the trains move the same way. <b>Tip:</b> slide a pencil "train" across a ruler "bridge" and watch one end of the pencil. The speeds here are chosen to give easy numbers: most real trains in Myanmar run more slowly, so time one if you can, from a safe place well away from the track.',
 };
 
 export default { t14, t15 };

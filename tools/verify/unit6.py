@@ -28,7 +28,7 @@ plates = [11, 5, 8]
 ks = [k for k in range(0, 12) if len({plates[0] - k, plates[1] + k, plates[2]}) == 1]
 assert len(ks) == 1
 computed['t16/c'] = [plates[0] - ks[0], ks[0]]
-# d: Daniel's height by search
+# d: Aung Aung's height by search
 d = [h for h in range(100, 220) if avg([150] * 4 + [h]) == 152]
 assert len(d) == 1; computed['t16/d'] = d
 # e: lowest mark by search; also check it really is lowest-possible-consistent (<= every other mark average)
@@ -43,7 +43,7 @@ notes['t16/f'] = f'combined={f}'
 # g: number of boys by search
 g = [b for b in range(1, 100) if F(18 * 14 + b * 9, 18 + b) == 12]
 assert len(g) == 1; computed['t16/g'] = g
-# h: boys/girls by search
+# h: older/younger pupils by search
 h = [(b, b + 6) for b in range(1, 100) if F(b * 32 + (b + 6) * 26, 2 * b + 6) == 28]
 assert len(h) == 1; computed['t16/h'] = list(h[0])
 # i: any class average A and any spread works; check for several A and top-8 scores
@@ -81,9 +81,9 @@ sol = solve([(7, 11), (9, -5)]); assert len(sol) == 1
 n = sol[0][0]
 exprs = [(11 + 5) / (9 - 7), (11 - 5) / (9 - 7), (11 + 5) / (9 + 7), (9 - 7) / (11 + 5)]
 assert sum(x == n for x in exprs) == 1
-computed['t17/d'] = exprs.index(n); notes['t17/d'] = f'children={n} stickers={sol[0][1]}'
+computed['t17/d'] = exprs.index(n); notes['t17/d'] = f'children={n} rice balls={sol[0][1]}'
 sol = solve([(10, 24), (13, 0)]); assert len(sol) == 1; computed['t17/e'] = list(sol[0])
-# f: planned days D, cranes C: C/20 = D+2 and C/30 = D-2 (simulate day by day)
+# f: planned days D, flowers C: C/20 = D+2 and C/30 = D-2 (simulate day by day)
 def days_needed(C, rate):
     d, done = 0, 0
     while done < C:
@@ -94,7 +94,7 @@ assert len(fs) == 1; computed['t17/f'] = list(fs[0])
 # g: plan 1: 5 each, 28 left; plan 2: 4 pupils get 6, the rest get 9, exact
 gs = [(p, t) for p in range(5, 200) for t in range(0, 3000) if plan(t, p, 5) == 28 and t - (4 * 6 + (p - 4) * 9) == 0]
 assert len(gs) == 1; computed['t17/g'] = list(gs[0])
-# h: pencils = 3 * erasers; each member 4 pencils & 1 eraser; 14 pencils and 10 erasers left
+# h: pencils = 3 * erasers; each pupil 4 pencils & 1 eraser; 14 pencils and 10 erasers left
 hs = [(m, 3 * er) for m in range(1, 300) for er in range(1, 1000) if plan(3 * er, m, 4) == 14 and plan(er, m, 1) == 10]
 assert len(hs) == 1; computed['t17/h'] = list(hs[0]); notes['t17/h'] = f'erasers={hs[0][1] // 3}'
 # i: rooms R, pupils P: 6 per room -> 4 without a room; 8 per room -> exactly R-2 full rooms, 2 empty

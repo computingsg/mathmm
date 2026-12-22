@@ -1,0 +1,16 @@
+{
+ "point": "အမှတ်",
+ "line": "မျဉ်း",
+ "face": "မျက်နှာပြင်",
+ "solid": "အတုံးပုံ",
+ "cube": "ကုဗတုံး",
+ "cylinder": "ဆလင်ဒါ",
+ "sphere": "စက်လုံး",
+ "cone": "ကတော့ပုံ",
+ "cuboid": "စတုဂံတုံး",
+ "stays level": "အမြင့်တူ",
+ "bumps up and down": "နိမ့်လိုက်မြင့်လိုက်",
+ "square leans over": "စတုရန်း ယိုင်တယ်",
+ "triangle stays firm": "တြိဂံ ခိုင်တယ်",
+ "square + brace": "စတုရန်း + ထောက်တံ"
+}

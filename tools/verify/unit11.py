@@ -92,7 +92,7 @@ expect('explore', g, dict(A=19, B=14, C=12, AB=8, BC=5, CA=6, ABC=3, total=30))
 print('explore: union', g['union'], 'none', g['none'], '(story: 29 and 1)')
 ok &= g['union'] == 29 and g['none'] == 1
 A2, B2 = s['A'], s['B']
-print('explore two-circle: satay only', len(A2 - B2), 'both', len(A2 & B2), 'mee siam only', len(B2 - A2), 'neither', 30 - len(A2 | B2), '(story: 11, 8, 6, 5)')
+print('explore two-circle: samusas only', len(A2 - B2), 'both', len(A2 & B2), 'noodles only', len(B2 - A2), 'neither', 30 - len(A2 | B2), '(story: 11, 8, 6, 5)')
 ok &= (len(A2 - B2), len(A2 & B2), len(B2 - A2), 30 - len(A2 | B2)) == (11, 8, 6, 5)
 
 # ---------- a: two groups, everyone in at least one ----------
@@ -135,7 +135,7 @@ three('g', dict(a=6, b=6, c=2, ab=11, bc=4, ac=6, abc=3),
       dict(A=26, B=24, C=15, AB=14, BC=7, CA=9, union=38, total=38), ['A', 'B', 'C', 'AB', 'BC', 'CA', 'union', 'total'],
       lambda g, d: [d['abc']])
 
-# ---------- f: tickets 1..100 divisible by 2, 3 or 5 (brute force) ----------
+# ---------- f: lanterns 1..100 with a ribbon (multiples of 2, 3 or 5) (brute force) ----------
 T = set(range(1, 101))
 S2, S3, S5 = {x for x in T if x % 2 == 0}, {x for x in T if x % 3 == 0}, {x for x in T if x % 5 == 0}
 report('f', [len(S2 | S3 | S5)], stored('f'))
@@ -145,7 +145,7 @@ ok &= regs == dict(a=27, b=14, c=7, ab=13, bc=3, ac=7, abc=3, none=26)
 print('   f table counts:', len(S2), len(S3), len(S5), len(S2 & S3), len(S3 & S5), len(S2 & S5), len(S2 & S3 & S5), '(stated 50 33 20 16 6 10 3)')
 ok &= (len(S2), len(S3), len(S5), len(S2 & S3), len(S3 & S5), len(S2 & S5), len(S2 & S3 & S5)) == (50, 33, 20, 16, 6, 10, 3)
 
-# ---------- h: overlapping square cards, count 1 cm grid cells ----------
+# ---------- h: overlapping square sheets, count 1 cm grid cells ----------
 cards = [(0, 0, 10), (6, 4, 8), (4, 8, 6)]
 cells = [{(x, y) for x in range(cx, cx + s_) for y in range(cy, cy + s_)} for cx, cy, s_ in cards]
 report('h', [len(cells[0] | cells[1] | cells[2])], stored('h'))

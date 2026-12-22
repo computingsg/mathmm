@@ -34,21 +34,14 @@ function bus(x, y, w, h, color, { sw = 2.4, label = '' } = {}) {
     <circle cx="${r1(x + w * .22)}" cy="${r1(y + h)}" r="${r1(wr)}" fill="#3b3f58" stroke="${INK}" stroke-width="${sw * .8}"/><circle cx="${r1(x + w * .78)}" cy="${r1(y + h)}" r="${r1(wr)}" fill="#3b3f58" stroke="${INK}" stroke-width="${sw * .8}"/>
     ${label ? tx(x + w / 2, y + h * .8, label, { size: r1(h * .3), fill: '#fff', b: true }) : ''}`;
 }
-// Myanmar flag (simplified: blue, red, blue bands with a white temple outline in the middle)
-function khFlag(x, y, w = 60) {
-  const h = w * 2 / 3, b = h / 4, cx = x + w / 2, by = y + b * 3 - b * .25, tw = w * .36;
-  const temple = `<path d="M${r1(cx - tw / 2)} ${r1(by)} h${r1(tw)} v${r1(-b * .3)} h${r1(-tw * .12)} l${r1(-tw * .06)} ${r1(-b * .5)} l${r1(-tw * .06)} ${r1(b * .5)} h${r1(-tw * .1)} l${r1(-tw * .06)} ${r1(-b * .9)} l${r1(-tw * .06)} ${r1(b * .9)} h${r1(-tw * .1)} l${r1(-tw * .06)} ${r1(-b * .5)} l${r1(-tw * .06)} ${r1(b * .5)} h${r1(-tw * .12)}z" fill="#fff" stroke="${INK}" stroke-width=".8"/>`;
-  return `<rect x="${x}" y="${y}" width="${w}" height="${r1(b)}" fill="#1f3c99"/><rect x="${x}" y="${r1(y + b)}" width="${w}" height="${r1(b * 2)}" fill="#e1282e"/>
-    <rect x="${x}" y="${r1(y + b * 3)}" width="${w}" height="${r1(b)}" fill="#1f3c99"/>${temple}
-    <rect x="${x}" y="${y}" width="${w}" height="${r1(h)}" fill="none" ${S} stroke-width="2"/>`;
-}
-function firework(x, y, r, c) {
-  let g = '';
-  for (let i = 0; i < 12; i++) {
-    const a = i * Math.PI / 6;
-    g += `<path d="M${r1(x + Math.cos(a) * r * .35)} ${r1(y + Math.sin(a) * r * .35)} L${r1(x + Math.cos(a) * r)} ${r1(y + Math.sin(a) * r)}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
-  }
-  return g + `<circle cx="${x}" cy="${y}" r="3" fill="${c}"/>`;
+// a Taunggyi hot-air balloon at night: a glowing paper balloon with bands of small lamps, r = half its width
+function balloon(x, y, r, c, band = SUN) {
+  const p = (a, b) => `${r1(x + a * r)} ${r1(y + b * r)}`;
+  let g = `<circle cx="${x}" cy="${y}" r="${r1(r * 1.35)}" fill="#ffd45c" opacity=".16"/>
+    <path d="M${p(-.3, 1.25)} C${p(-.6, .8)} ${p(-1, .5)} ${p(-1, -.1)} C${p(-1, -.75)} ${p(-.5, -1.1)} ${p(0, -1.1)} C${p(.5, -1.1)} ${p(1, -.75)} ${p(1, -.1)} C${p(1, .5)} ${p(.6, .8)} ${p(.3, 1.25)}Z" fill="${c}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M${p(-.97, -.3)} Q${p(0, .05)} ${p(.97, -.3)} L${p(.99, .1)} Q${p(0, .45)} ${p(-.99, .1)}Z" fill="${band}" opacity=".9"/>`;
+  for (let i = -3; i <= 3; i++) g += `<circle cx="${r1(x + i * r * .27)}" cy="${r1(y + r * (.1 - Math.abs(i) * .035))}" r="${r1(r * .07)}" fill="#fff6d0"/>`;
+  return g + `<path d="M${p(-.3, 1.25)} h${r1(r * .6)}" stroke="${INK}" stroke-width="3"/><path d="M${r1(x)} ${r1(y + r * 1.62)} q${r1(-r * .16)} ${r1(-r * .16)} 0 ${r1(-r * .34)} q${r1(r * .16)} ${r1(r * .18)} 0 ${r1(r * .34)}z" fill="#ff9b2f"/>`;
 }
 
 /* ---------- banner: Mount Popa, four checkpoints to the summit ---------- */
@@ -76,7 +69,7 @@ const banner = () => {
     ${cp.map(([[x, y], n, c]) => `<path d="M${x} ${y} v-32" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M${x} ${y - 32} l22 7 l-22 7z" fill="${c}" ${S} stroke-width="2"/>` +
       `<circle cx="${x}" cy="${y}" r="11" fill="#fff" ${S} stroke-width="2.4"/>` + tx(x, y + 5.5, n, { size: 15, b: true, fill: c })).join('')}
     <rect x="230" y="6" width="120" height="28" rx="8" fill="#7a5a3c" ${S} stroke-width="2.4"/>
-    ${tx(290, 26, 'PHNOM KULEN', { size: 15, fill: '#fff', b: true })}
+    ${tx(290, 26, 'MOUNT POPA', { size: 15, fill: '#fff', b: true })}
     ${leo({ x: 266, y: 50, s: .34, pose: 'wave' })}`, '#dff1ff'),
     'A winding trail up Mount Popa with four numbered checkpoint flags; Shwe Zee waves from the summit and Thiri climbs');
 };
@@ -85,17 +78,14 @@ const banner = () => {
 const exploreScene = () => svg('0 0 340 300', panel(340, 300, `
   <defs><linearGradient id="u13sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f6b"/><stop offset="1" stop-color="#7a3f7d"/></linearGradient></defs>
   <rect width="340" height="300" fill="url(#u13sky)"/>
-  ${firework(70, 50, 30, SUN)}${firework(250, 40, 26, CORAL)}${firework(160, 74, 20, '#8fe3ff')}
-  <g fill="#3a3f78" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round">
-    <path d="M204 180 v-14 h56 v14z M210 166 v-14 h44 v14z M216 152 v-16 h32 v16z M221 136 v-16 h22 v16z M225 120 v-14 h14 v14z M228 106 l4 -30 l4 30z"/>
-    <rect x="20" y="130" width="34" height="50"/><rect x="58" y="112" width="28" height="68"/><rect x="128" y="138" width="40" height="42"/>
-  </g>
+  ${[[24, 24], [120, 18], [148, 96], [214, 26], [318, 92], [30, 112], [270, 104]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.8" fill="#fff6d0"/>`).join('')}
+  ${balloon(76, 66, 32, CORAL)}${balloon(262, 48, 25, TEAL, '#fff1d6')}${balloon(172, 58, 17, SUN, CORAL)}
+  <path d="M0 182 v-34 q40 -26 84 -10 q36 -30 82 -8 q44 -20 78 2 q50 -20 96 6 v44z" fill="#3a3f78" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M0 180 h340 v120 h-340z" fill="#c9cfdc"/>
   <path d="M0 184 h340" stroke="#fff" stroke-width="3" stroke-dasharray="20 14"/>
   ${bus(14, 196, 132, 46, CORAL, { label: '45 seats' })}${bus(176, 206, 92, 36, SKY, { label: '30 seats' })}
-  ${khFlag(278, 110, 48)}<path d="M278 110 v112" stroke="${INK}" stroke-width="3"/>
   ${kid('aisyah', { x: 296, y: 228, s: .42, pose: 'wave' })}`, '#2b2f6b'),
-  'Evening at the Independence Day celebration: fireworks over Yangon and the the clock tower, a big coach with 45 seats and a mini-bus with 30 seats, and Nang Kham waving beside the Myanmar flag');
+  'Night at the Tazaungdaing festival in Taunggyi: lit hot-air balloons rise over the hills, with a big coach with 45 seats, a mini-bus with 30 seats, and Nang Kham waving');
 
 // the four steps of problem solving, as a 2 x 2 card
 const fourSteps = () => {
@@ -111,8 +101,8 @@ const fourSteps = () => {
 };
 const factTable = () => {
   const P = 'style="padding:4px 8px;text-align:left"';
-  const rows = [['Buses', '9, of 2 kinds'], ['Seats', 'coach 45, mini-bus 30'], ['People', '345, all seats taken'], ['Prices', 'coach $320, mini-bus $240'],
-    ['Find', '<b>coaches?</b> <b>total cost?</b>', 'hl'], ['Not needed', '<s style="color:#9aa6bd">6.30 p.m. start</s>']];
+  const rows = [['Buses', '9, of 2 kinds'], ['Seats', 'coach 45, mini-bus 30'], ['People', '345, all seats taken'], ['Prices', 'coach 320,000 kyats,<br>mini-bus 240,000 kyats'],
+    ['Find', '<b>coaches?</b> <b>total cost?</b>', 'hl'], ['Not needed', '<s style="color:#9aa6bd">6.30 p.m. first balloon</s>']];
   return `<table class="tbl" style="font-size:14px"><tbody>${rows.map(([h, d, c]) => `<tr><th ${P}>${h}</th><td ${P} class="${c || ''}">${d}</td></tr>`).join('')}</tbody></table>`;
 };
 const supposeDiag = () => {
@@ -132,11 +122,11 @@ const tryTable = () => `<table class="tbl" style="font-size:15px"><thead><tr><th
 
 /* ---------- question diagrams ---------- */
 const tickets = svg('0 0 320 96', `
-  ${[[6, 'ADULT', '$18', CORAL, CORAL_L, CORAL_D], [166, 'CHILD', '$12', TEAL, TEAL_L, TEAL_D]].map(([x, t, p, c, l, d]) => `<g>
+  ${[[6, 'ADULT', '18,000', CORAL, CORAL_L, CORAL_D], [166, 'CHILD', '12,000', TEAL, TEAL_L, TEAL_D]].map(([x, t, p, c, l, d]) => `<g>
     <path d="M${x} 10 h148 v28 a10 10 0 0 0 0 20 v28 h-148 v-28 a10 10 0 0 0 0 -20z" fill="${l}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M${x + 98} 16 v64" stroke="${c}" stroke-width="2" stroke-dasharray="4 4"/>
-    ${tx(x + 54, 40, 'RIVER BOAT', { size: 12, fill: SOFT })}${tx(x + 54, 64, t, { size: 18, b: true, fill: d })}
-    ${tx(x + 120, 54, p, { size: 18, b: true })}</g>`).join('')}`, 'An adult boat ticket costs 18 dollars and a child ticket costs 12 dollars', 'style="max-width:340px"');
+    <path d="M${x + 92} 16 v64" stroke="${c}" stroke-width="2" stroke-dasharray="4 4"/>
+    ${tx(x + 51, 40, 'BOAT TRIP', { size: 12, fill: SOFT })}${tx(x + 51, 64, t, { size: 18, b: true, fill: d })}
+    ${tx(x + 115, 46, p, { size: 12.5, b: true })}${tx(x + 115, 62, 'kyats', { size: 12, fill: SOFT })}</g>`).join('')}`, 'An adult boat ticket costs 18,000 kyats and a child ticket costs 12,000 kyats', 'style="max-width:340px"');
 
 const scoreboard = () => {
   const rows = [['Dolphin', '?'], ['Hornbill', '?  (3 marks fewer)'], ['Otter', '13 → 21'], ['Pangolin', '?'], ['Kingfisher', '?']];
@@ -193,13 +183,13 @@ const bannerQ = svg('0 0 320 150', `
   ${Object.entries(STRIPE).map(([k, c], i) => `<g transform="translate(${214 + (i % 2) * 56} ${20 + Math.floor(i / 2) * 68})">
     <path d="M-16 0 h32 l-3 34 h-26z" fill="${c}" ${S} stroke-width="2.4"/><rect x="-18" y="-6" width="36" height="8" rx="3" fill="#cfd8e6" ${S} stroke-width="2"/>
     ${tx(0, 50, { R: 'red', W: 'white', B: 'blue', Y: 'yellow' }[k], { size: 13 })}</g>`).join('')}`,
-  'A banner with three blank stripes and four pots of paint: red, white, blue and yellow', 'style="max-width:340px"');
+  'A flag with three blank stripes and four pots of paint: red, white, blue and yellow', 'style="max-width:340px"');
 const bannerSol = svg('0 0 370 120', `
   ${[['4 choices', 'any colour'], ['3 choices', 'not the top colour'], ['3 choices', 'not the middle colour']].map(([a, b], i) => `<rect x="10" y="${8 + i * 34}" width="110" height="34" fill="${[STRIPE.R, STRIPE.W, STRIPE.R][i]}" ${S} stroke-width="2.4"/>
     ${tx(134, 30 + i * 34, `<tspan fill="${CORAL_D}" font-family="Baloo 2, sans-serif">${a}</tspan>  ${b}`, { size: 14, anchor: 'start' })}`).join('')}`,
-  'Top stripe 4 choices, middle stripe 3 choices, bottom stripe 3 choices. Example banner: red, white, red', 'style="max-width:400px"');
+  'Top stripe 4 choices, middle stripe 3 choices, bottom stripe 3 choices. Example flag: red, white, red', 'style="max-width:400px"');
 
-// bar model for the rice cake question
+// bar model for the peanut brittle question
 const kuihBar = svg('0 0 330 112', `
   <rect x="10" y="30" width="100" height="34" fill="${CORAL_L}" ${S} stroke-width="2.4"/>${tx(60, 53, '1 unit', { size: 14, b: true, fill: CORAL_D })}
   <rect x="110" y="30" width="22" height="34" fill="${CORAL_L}" ${S} stroke-width="2.4"/>${tx(121, 53, '2', { size: 14, b: true, fill: CORAL_D })}
@@ -221,18 +211,18 @@ const mulGrid = (vals = ['R', 'I', 'C', 'E'], res = ['E', 'C', 'I', 'R']) => {
 
 // three-circle Venn diagram; nums = [CR only, L only, S only, CR&L, L&S, CR&S, all, none] or null
 const venn = (nums = null) => {
-  const C = [[120, 108, 'Fried rice', CORAL], [210, 108, 'Kuy teav', SUN], [165, 184, 'Num pang', SKY]], rr = 64;
+  const C = [[120, 108, 'Fried rice', CORAL], [210, 108, 'Mohinga', SUN], [165, 184, 'Samusas', SKY]], rr = 64;
   let g = `<rect x="6" y="6" width="318" height="268" rx="12" fill="#fff" ${S} stroke-width="2.4"/>`;
   g += C.map(([x, y, , c]) => `<circle cx="${x}" cy="${y}" r="${rr}" fill="${c}" opacity=".28"/>`).join('');
   g += C.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${rr}" fill="none" ${S} stroke-width="2.4"/>`).join('');
-  g += tx(80, 32, 'Fried rice', { size: 14, b: true, fill: CORAL_D }) + tx(252, 32, 'Kuy teav', { size: 14, b: true, fill: SUN_D }) + tx(165, 266, 'Num pang', { size: 14, b: true, fill: '#1f6fb8' });
+  g += tx(80, 32, 'Fried rice', { size: 14, b: true, fill: CORAL_D }) + tx(252, 32, 'Mohinga', { size: 14, b: true, fill: SUN_D }) + tx(165, 266, 'Samusas', { size: 14, b: true, fill: '#1f6fb8' });
   g += tx(18, 264, '40 pupils', { size: 13, anchor: 'start', fill: SOFT });
   if (nums) {
     const pos = [[94, 96], [236, 96], [165, 222], [165, 86], [206, 158], [124, 158], [165, 130], [292, 238]];
     nums.forEach((n, i) => { g += tx(pos[i][0], pos[i][1] + 7, n, { size: 20, b: true, fill: i === 6 ? GRAPE_D : INK }); });
     g += tx(292, 214, 'none', { size: 12, fill: SOFT });
   } else g += tx(165, 137, '4', { size: 20, b: true, fill: GRAPE_D });
-  return svg('0 0 330 280', g, nums ? 'Completed Venn diagram: fried rice only 7, kuy teav only 6, num pang only 7, fried rice and kuy teav only 5, kuy teav and num pang only 3, fried rice and num pang only 6, all three 4, none 2' : 'Three overlapping circles for fried rice, kuy teav and num pang; 4 pupils are in the middle where all three overlap', 'style="max-width:330px"');
+  return svg('0 0 330 280', g, nums ? 'Completed Venn diagram: fried rice only 7, mohinga only 6, samusas only 7, fried rice and mohinga only 5, mohinga and samusas only 3, fried rice and samusas only 6, all three 4, none 2' : 'Three overlapping circles for fried rice, mohinga and samusas; 4 pupils are in the middle where all three overlap', 'style="max-width:330px"');
 };
 
 const stickBag = () => {
@@ -258,15 +248,15 @@ const CZ = {
   art: banner,
   explore: {
     title: 'How to Tackle a Tough Problem',
-    setup: 'It is <b>Mathematics Week</b>! The "Problem of the Week" board outside the school hall is about the school\'s trip to the <b>Independence Day concert</b> (9 November) at the the clock tower in Yangon, which the Grade 5 pupils go to watch:<br><i>"Our Grade 5 pupils and teachers went to the concert in <b>9</b> buses: coaches with <b>45</b> seats and mini-buses with <b>30</b> seats. There were <b>345</b> people, and every seat was taken. The concert started at 6.30 p.m. A coach cost <b>$320</b> to hire and a mini-bus cost <b>$240</b>. How many coaches were there? How much did all the buses cost?"</i>',
+    setup: 'It is <b>Maths Week</b> at Nang Kham\'s school in Nyaungshwe! The "Problem of the Week" on the board outside the school hall is about a trip over the hill to Taunggyi, to see the giant hot-air balloons of the <b>Tazaungdaing festival</b> in November:<br><i>"Our pupils, parents and teachers went to the festival in <b>9</b> buses: coaches with <b>45</b> seats and mini-buses with <b>30</b> seats. There were <b>345</b> people, and every seat was taken. The first balloon went up at 6.30 p.m. A coach cost <b>320,000 kyats</b> to hire and a mini-bus cost <b>240,000 kyats</b>. How many coaches were there? How much did all the buses cost?"</i>',
     art: exploreScene,
     steps: [
       { who: 'leo', mood: 'teach', text: 'A long problem can look scary. Don\'t panic! Good problem solvers use the same <b>4 steps</b> every time. Let\'s try them on this bus problem.', art: fourSteps },
-      { who: 'aisyah', text: '<b>Step 1: Understand.</b> I read it twice and sort out the facts. One fact is a <b>red herring</b>: the 6.30 p.m. start time doesn\'t help us at all! And the question asks for <b>two</b> things.', art: factTable },
+      { who: 'aisyah', text: '<b>Step 1: Understand.</b> I read it twice and sort out the facts. One fact is only there to distract us: the 6.30 p.m. time doesn\'t help us at all! And the question asks for <b>two</b> things.', art: factTable },
       { who: 'arjun', mood: 'think', text: '<b>Step 2: Make a plan.</b> Which strategy fits? Hmm… two kinds of buses, the number of buses and the number of seats. That\'s just like chickens and rabbits! The buses are the <b>heads</b> and the seats are the <b>legs</b>. That\'s <b>Unit 8: make a supposition</b>.' },
       { who: 'chloe', mood: 'think', text: 'We could also <b>make a table</b> and try 9 coaches, 8 coaches, 7 coaches… That works too, but it may take longer if the numbers are big.' },
       { who: 'weiming', text: '<b>Step 3: Carry it out.</b> Suppose all 9 were coaches: 9 × 45 = 405 seats. That is 405 − 345 = <b>60</b> seats too many. Swapping one coach for a mini-bus takes away 45 − 30 = <b>15</b> seats. So we swap 60 ÷ 15 = <b>4</b> times: 4 mini-buses and 9 − 4 = <b>5</b> coaches.', art: supposeDiag },
-      { who: 'aisyah', text: 'Don\'t stop yet! The question asks for the cost too. 5 coaches cost 5 × $320 = $1600, and 4 mini-buses cost 4 × $240 = $960. Altogether: $1600 + $960 = <b>$2560</b>.' },
+      { who: 'aisyah', text: 'Don\'t stop yet! The question asks for the cost too. 5 coaches cost 5 × 320,000 = 1,600,000 kyats, and 4 mini-buses cost 4 × 240,000 = 960,000 kyats. Altogether: 1,600,000 + 960,000 = <b>2,560,000 kyats</b>.' },
       { who: 'leo', mood: 'teach', text: '<b>Step 4: Check.</b> Check with the <b>question</b>, not just your working: 5 + 4 = 9 buses ✓ and 5 × 45 + 4 × 30 = 225 + 120 = 345 seats ✓. Then look back. Thiri\'s table gives the same answer, and it shows <b>why</b> supposition works: each swap takes away 15 seats.', art: tryTable },
     ],
   },
@@ -277,51 +267,51 @@ const CZ = {
     { title: 'Pattern or worst case', text: 'Something repeats? Look for the <b>pattern</b> and use remainders. (Units 1, 6) "How many to be <b>sure</b>?" Imagine the unluckiest case, then add 1. (Unit 12)' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'On a Grade 4 class trip, <b>37</b> parents and <b>37</b> children take a boat trip to a floating village on the Inle Lake. A ticket costs <b>$18</b> for an adult and <b>$12</b> for a child. How much do they pay altogether?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'On a Grade 4 class trip, <b>37</b> parents and <b>37</b> children take a boat trip to the floating gardens of Inle Lake. A ticket costs <b>18,000 kyats</b> for an adult and <b>12,000 kyats</b> for a child. How much do they pay altogether?',
       art: tickets,
-      template: 'They pay ${0} altogether.', blanks: [{ answer: 1110 }],
+      template: 'They pay {0} kyats altogether.', blanks: [{ answer: 1110000 }],
       hint: 'Think <b>Unit 2 (smart calculation)</b>: put each parent with a child. How much does one pair of tickets cost? How many pairs are there?',
-      solution: ['Put each parent with a child: one pair of tickets costs $18 + $12 = $30.', 'There are 37 pairs, so the total is 37 × $30 = $1110.', 'This is the distributive law: 37 × 18 + 37 × 12 = 37 × (18 + 12). Check: 37 × 18 = 666 and 37 × 12 = 444, and 666 + 444 = 1110 ✓', 'They pay <b>$1110</b> altogether.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Su Su helps to print the school magazine for Mathematics Week. It has <b>64</b> pages. Pages 1 to 7 are the cover and contents pages, and no page number is printed on them. Pages <b>8 to 64</b> each have their page number printed at the bottom. How many digits are printed altogether?',
+      solution: ['Put each parent with a child: one pair of tickets costs 18,000 + 12,000 = 30,000 kyats.', 'There are 37 pairs, so the total is 37 × 30,000 = 1,110,000 kyats.', 'This is the distributive law. In thousands: 37 × 18 + 37 × 12 = 37 × (18 + 12). Check: 37 × 18 = 666 and 37 × 12 = 444, and 666 + 444 = 1110 ✓', 'They pay <b>1,110,000 kyats</b> altogether.'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Su Su helps to print the school magazine for Maths Week. It has <b>64</b> pages. Pages 1 to 7 are the cover and contents pages, and no page number is printed on them. Pages <b>8 to 64</b> each have their page number printed at the bottom. How many digits are printed altogether?',
       template: '{0} digits', blanks: [{ answer: 112 }],
       hint: 'Think <b>Unit 9 (page numbers)</b>: split the pages into those with 1-digit numbers and those with 2-digit numbers. Count each group carefully.',
       solution: ['1-digit page numbers: pages 8 and 9. That is 2 pages × 1 digit = 2 digits.', '2-digit page numbers: pages 10 to 64. That is 64 − 10 + 1 = 55 pages, and 55 × 2 = 110 digits.', 'Total: 2 + 110 = <b>112</b> digits.'] },
-    { id: 'c', level: 2, type: 'blanks', prompt: 'Five teams took part in the Maths Week quiz. Their average score was <b>18</b>. When Teacher Hla Hla re-marked the papers, Team Otter\'s score went <b>up</b> from 13 to 21, and Team Hornbill\'s score went <b>down</b> by 3. The other scores did not change. What is the new average score?',
+    { id: 'c', level: 2, type: 'blanks', prompt: 'Five teams took part in the Maths Week quiz. Their average score was <b>18</b>. When Teacher Khin Khin re-marked the papers, Team Otter\'s score went <b>up</b> from 13 to 21, and Team Hornbill\'s score went <b>down</b> by 3. The other scores did not change. What is the new average score?',
       art: scoreboard(),
       template: 'New average = {0}', blanks: [{ answer: 19 }],
       hint: 'Think <b>Unit 6 (average)</b>: you don\'t need every score. Average × number of teams = total. How much did the <b>total</b> change?',
       solution: ['Total before: 18 × 5 = 90.', 'Team Otter gained 21 − 13 = 8 marks. Team Hornbill lost 3 marks. So the total changed by 8 − 3 = 5 more marks.', 'New total: 90 + 5 = 95. New average: 95 ÷ 5 = 19.', 'Quick way: the extra 5 marks are shared by 5 teams, so the average goes up by 1.', 'The new average is <b>19</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'For the Water Festival, Aung Aung makes a star-shaped paper lantern to hang outside his family\'s house in Mandalay. He draws one big five-pointed star. In its middle is a regular pentagon, and each corner of a regular pentagon is <b>108°</b> (you met this in Unit 3). Each side of the star is a straight line. Find ∠<i>a</i>, the angle at one point of the star. Then find the <b>total</b> of the angles at all five points.',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'For Thadingyut, the festival of lights, Aung Aung makes a star-shaped paper lantern to hang outside his family\'s house in Mandalay. He draws one big five-pointed star. In its middle is a regular pentagon, and each corner of a regular pentagon is <b>108°</b> (you met this in Unit 3). Each side of the star is a straight line. Find ∠<i>a</i>, the angle at one point of the star. Then find the <b>total</b> of the angles at all five points.',
       art: pentagram(),
       template: '∠<i>a</i> = {0}° &nbsp;&nbsp; Total of the 5 points = {1}°', blanks: [{ answer: 36 }, { answer: 180 }],
       hint: 'Think <b>Unit 3 (angles)</b>: ∠<i>b</i> and the 108° corner sit together on a straight line. Find ∠<i>b</i> first. Then use the triangle at the top point.',
       solution: ['∠<i>b</i> and the 108° corner of the pentagon make a straight line, so ∠<i>b</i> = 180° − 108° = 72°.', 'The other bottom angle of the top point\'s triangle (on the left) is also 72°, for the same reason.', 'The angles of a triangle add up to 180°, so ∠<i>a</i> = 180° − 72° − 72° = <b>36°</b>.', pentagram({ ans: true }), 'All 5 points are the same size, so their total is 5 × 36° = <b>180°</b>.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'For Independence Day, Khine paints a banner with <b>3</b> stripes to hang on the gate of her family\'s shophouse in Mawlamyine. She can use <b>red, white, blue</b> and <b>yellow</b> paint. Two stripes that touch must be <b>different</b> colours, but the top and bottom stripes may be the same colour. Each stripe is one colour. How many different banners can she paint?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Khine is painting a class flag with <b>3</b> stripes for school sports day. She can use <b>red, white, blue</b> and <b>yellow</b> paint. Two stripes that touch must be <b>different</b> colours, but the top and bottom stripes may be the same colour. Each stripe is one colour. How many different flags can she paint?',
       art: bannerQ,
-      template: '{0} different banners', blanks: [{ answer: 36 }],
+      template: '{0} different flags', blanks: [{ answer: 36 }],
       hint: 'Think <b>Unit 10 (multiplication principle)</b>: paint from the top down. How many choices are there for each stripe? Careful: the bottom stripe only has to be different from the <b>middle</b> stripe.',
-      solution: ['Top stripe: any of the 4 colours, so 4 choices.', 'Middle stripe: any colour except the top colour, so 3 choices.', 'Bottom stripe: any colour except the middle colour, so 3 choices. (It may match the top stripe.)', bannerSol, 'Multiply the choices: 4 × 3 × 3 = <b>36</b> banners.', 'A common mistake is 4 × 3 × 2 = 24. That wrongly stops the bottom stripe from matching the top stripe.'] },
-    { id: 'f', level: 3, type: 'blanks', prompt: 'After the Thingyan family gathering, Grandma Khin has some rice cake (little rice cakes) left in a tin. Her neighbour Daw Mya takes home <b>[[f:1/3]]</b> of the cakes and <b>2</b> more. Then Zaw Zaw takes <b>half</b> of the cakes left and <b>3</b> more. Now there are <b>7</b> cakes left in the tin. How many were in the tin at first?',
-      template: '{0} cakes', blanks: [{ answer: 33 }],
+      solution: ['Top stripe: any of the 4 colours, so 4 choices.', 'Middle stripe: any colour except the top colour, so 3 choices.', 'Bottom stripe: any colour except the middle colour, so 3 choices. (It may match the top stripe.)', bannerSol, 'Multiply the choices: 4 × 3 × 3 = <b>36</b> flags.', 'A common mistake is 4 × 3 × 2 = 24. That wrongly stops the bottom stripe from matching the top stripe.'] },
+    { id: 'f', level: 3, type: 'blanks', prompt: 'After the Thingyan holidays, Grandma Khin has some pieces of peanut brittle left in a tin. Her neighbour Daw Mya takes home <b>[[f:1/3]]</b> of the pieces and <b>2</b> more. Then Zaw Zaw takes <b>half</b> of the pieces left and <b>3</b> more. Now there are <b>7</b> pieces left in the tin. How many were in the tin at first?',
+      template: '{0} pieces', blanks: [{ answer: 33 }],
       hint: 'Think <b>Unit 7 (working backwards)</b>: start from the 7 at the end and undo Zaw Zaw first. For Daw Mya\'s step, draw a model with 3 units (Unit 6).',
-      solution: ['Undo Zaw Zaw: before his "3 more", there were 7 + 3 = 10 left. That was half of what he found, so he found 10 × 2 = <b>20</b> in the tin.', 'Undo Daw Mya: she took 1 unit and 2 more, leaving 20. So the other 2 units = 2 + 20 = 22.', kuihBar, '1 unit = 22 ÷ 2 = 11, so the tin had 3 × 11 = 33 at first.', 'Check forwards: Daw Mya takes 11 + 2 = 13, leaving 20. Zaw Zaw takes 10 + 3 = 13, leaving 7 ✓', 'There were <b>33</b> rice cake at first.'] },
+      solution: ['Undo Zaw Zaw: before his "3 more", there were 7 + 3 = 10 left. That was half of what he found, so he found 10 × 2 = <b>20</b> in the tin.', 'Undo Daw Mya: she took 1 unit and 2 more, leaving 20. So the other 2 units = 2 + 20 = 22.', kuihBar, '1 unit = 22 ÷ 2 = 11, so the tin had 3 × 11 = 33 at first.', 'Check forwards: Daw Mya takes 11 + 2 = 13, leaving 20. Zaw Zaw takes 10 + 3 = 13, leaving 7 ✓', 'There were <b>33</b> pieces at first.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'A puzzle on the Maths Week trail: in the multiplication below, each letter stands for a digit. The same letter is always the same digit, and different letters are different digits. Multiplying <b>RICE</b> by 4 turns it back to front! Find the digits.',
       art: mulGrid(),
       template: 'R = {0} &nbsp; I = {1} &nbsp; C = {2} &nbsp; E = {3}', blanks: [{ answer: 2, size: 'sm' }, { answer: 1, size: 'sm' }, { answer: 7, size: 'sm' }, { answer: 8, size: 'sm' }],
       hint: 'Think <b>Unit 4 (digit puzzles)</b>: start with R. RICE × 4 is still a 4-digit number, so R is small. ECIR ends in R, and 4 × E is always even. Then find E.',
       solution: ['RICE × 4 is still a 4-digit number, so R × 4 is less than 10: R is 1 or 2.', 'The answer ECIR ends in R, and anything × 4 is even, so R is even. So <b>R = 2</b>.', 'E × 4 ends in 2, so E is 3 or 8. But E is the first digit of the answer and 2 × 4 = 8, so E is at least 8. So <b>E = 8</b>.', 'Since 2 × 4 = 8 exactly, nothing can be carried into the thousands, so I × 4 plus the carry is less than 10. I is 0 or 1 (2 is taken).', 'Ones: 8 × 4 = 32. Write 2, carry 3. Tens: C × 4 + 3 must end in I. C × 4 + 3 is odd, so I is odd: <b>I = 1</b>.', 'C × 4 + 3 ends in 1, so C × 4 ends in 8: C is 2 or 7. 2 is taken, so <b>C = 7</b>. Check: 2178 × 4 = 8712 ✓', mulGrid(['2', '1', '7', '8'], ['8', '7', '1', '2']), 'So <b>R = 2, I = 1, C = 7, E = 8</b>: 2178 × 4 = 8712.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Daw Lin asks the <b>40</b> pupils in her class which stall foods they like. <b>22</b> like fried rice, <b>18</b> like kuy teav (noodle soup) and <b>20</b> like num pang (Khmer baguette sandwich). <b>9</b> like both fried rice and kuy teav, <b>7</b> like both kuy teav and num pang, and <b>10</b> like both fried rice and num pang. <b>4</b> pupils like all three. How many pupils like <b>none</b> of the three? How many like <b>exactly one</b> of them?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Daw Lin asks the <b>40</b> pupils in her class which snack-time foods they like. <b>22</b> like fried rice, <b>18</b> like mohinga and <b>20</b> like samusas. <b>9</b> like both fried rice and mohinga, <b>7</b> like both mohinga and samusas, and <b>10</b> like both fried rice and samusas. <b>4</b> pupils like all three. How many pupils like <b>none</b> of the three? How many like <b>exactly one</b> of them?',
       art: venn(),
       template: 'None: {0} pupils &nbsp;&nbsp; Exactly one: {1} pupils', blanks: [{ answer: 2 }, { answer: 20 }],
-      hint: 'Think <b>Unit 11 (Venn diagrams)</b>: fill in the diagram from the <b>middle</b> outwards. "9 like fried rice and kuy teav" includes the 4 who like all three.',
-      solution: ['Middle: 4 like all three.', 'Two foods only: fried rice and kuy teav 9 − 4 = 5; kuy teav and num pang 7 − 4 = 3; fried rice and num pang 10 − 4 = 6.', 'One food only: fried rice 22 − 5 − 6 − 4 = 7; kuy teav 18 − 5 − 3 − 4 = 6; num pang 20 − 3 − 6 − 4 = 7.', venn([7, 6, 7, 5, 3, 6, 4, 2]), 'Pupils in the circles: 7 + 6 + 7 + 5 + 3 + 6 + 4 = 38. So <b>2</b> pupils like none of them (40 − 38).', 'Exactly one food: 7 + 6 + 7 = <b>20</b> pupils.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'At the Water Festival concert on the Botahtaung riverside, Lian hands out light sticks from a dark bag. The bag has <b>10 red</b>, <b>8 white</b>, <b>6 blue</b> and <b>3 green</b> light sticks. Without looking, what is the <b>smallest</b> number he must take out to be <b>sure</b> of getting:<br>(1) at least <b>3</b> light sticks of the <b>same</b> colour?<br>(2) at least <b>one</b> light stick of <b>every</b> colour?',
+      hint: 'Think <b>Unit 11 (Venn diagrams)</b>: fill in the diagram from the <b>middle</b> outwards. "9 like fried rice and mohinga" includes the 4 who like all three.',
+      solution: ['Middle: 4 like all three.', 'Two foods only: fried rice and mohinga 9 − 4 = 5; mohinga and samusas 7 − 4 = 3; fried rice and samusas 10 − 4 = 6.', 'One food only: fried rice 22 − 5 − 6 − 4 = 7; mohinga 18 − 5 − 3 − 4 = 6; samusas 20 − 3 − 6 − 4 = 7.', venn([7, 6, 7, 5, 3, 6, 4, 2]), 'Pupils in the circles: 7 + 6 + 7 + 5 + 3 + 6 + 4 = 38. So <b>2</b> pupils like none of them (40 − 38).', 'Exactly one food: 7 + 6 + 7 = <b>20</b> pupils.'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'At a Christmas singing evening in Hakha, Lian hands out light sticks from a dark bag. The bag has <b>10 red</b>, <b>8 white</b>, <b>6 blue</b> and <b>3 green</b> light sticks. Without looking, what is the <b>smallest</b> number he must take out to be <b>sure</b> of getting:<br>(1) at least <b>3</b> light sticks of the <b>same</b> colour?<br>(2) at least <b>one</b> light stick of <b>every</b> colour?',
       art: stickBag(),
       template: '(1) {0} light sticks &nbsp;&nbsp; (2) {1} light sticks', blanks: [{ answer: 9 }, { answer: 25 }],
       hint: 'Think <b>Unit 12 (the worst case)</b>: imagine Lian is as unlucky as possible. In (1), how many can he take <b>without</b> 3 of one colour? In (2), which colour would he get last?',
       solution: ['(1) Worst case: he takes 2 of each colour first, with no 3 the same. That is 2 × 4 = 8 light sticks.', 'The next light stick must make 3 of some colour, so he needs 8 + 1 = <b>9</b>.', '(2) Worst case: the green ones come last, because there are fewest of them. He could take all 10 red, 8 white and 6 blue first: 10 + 8 + 6 = 24 light sticks, with no green.', 'The next one must be green, so he needs 24 + 1 = <b>25</b>.'] },
   ],
-  adult: 'This <b>Challenge Zone</b> is the capstone of the course. Unlike the earlier topics, the questions do not say which method to use: choosing the strategy <i>is</i> the skill. The explore models four problem-solving steps (understand, make a plan, carry it out, check), based on George Pólya\'s well-known problem-solving process. The MoEYS mathematics curriculum also asks pupils to explain their methods and check their answers when solving problems.<br><br><b>Where each question comes from:</b> Explore: supposition (Unit 8, Chickens and Rabbits). Q1: distributive law (Unit 2). Q2: page numbers (Unit 9). Q3: average (Unit 6). Q4: angles on a straight line and in a triangle, with the pentagon from tessellations (Unit 3). Q5: multiplication principle (Unit 10). Q6: working backwards (Unit 7) with a bar model in units and parts (Unit 6). Q7: digit puzzles (Unit 4). Q8: three-circle Venn diagrams (Unit 11). Q9: worst case, the pigeonhole principle (Unit 12).<br><br><b>Curriculum link:</b> the skills inside the questions come from MoEYS Grade 4 to Grade 6 work (for example, kinds of angles and triangles are met in Grade 5, the angle sum of a triangle in Grade 6, and the mean in Grade 5), but the problems themselves are <b>enrichment</b>, beyond the MoEYS Grade 4 content and at Maths Olympiad level (counting arrangements, Venn diagrams with three sets and the pigeonhole principle are not in the Grades 1 to 6 curriculum). <b>Tips:</b> use this page for revision at the end of the course. Ask your child to name a strategy <i>before</i> opening the hint, then compare with the hint. If a question goes wrong, go back to the unit named in its hint and redo one or two questions there. Insist on the check step: many lost marks come from answering only half the question (like forgetting the cost in the bus problem) rather than from wrong calculations.',
+  adult: '<b>What it builds:</b> choosing a strategy. Unlike earlier topics, these questions do not say which method to use, and choosing <i>is</i> the skill. The problems are at maths olympiad level and go beyond primary school work, so one or two at a time is plenty.<br><br><b>Common mistakes:</b> starting to calculate before understanding the question, and answering only half of it (like forgetting the cost in the bus problem). Insist on the check step.<br><br><b>Tip:</b> ask your child to name a strategy <i>before</i> opening the hint, then compare. Take one problem and talk it over at the table with a cup of tea and a pencil. If it goes wrong, go back to the unit named in the hint and redo a question or two there.<br><br><b>Where the idea comes from:</b> the four steps (understand, make a plan, carry it out, check) follow the mathematician George Pólya. <b>Where each question comes from:</b> Explore: supposition (Unit 8). Q1: distributive law (Unit 2). Q2: page numbers (Unit 9). Q3: average (Unit 6). Q4: angles (Unit 3). Q5: multiplication principle (Unit 10). Q6: working backwards (Unit 7) with a bar model (Unit 6). Q7: digit puzzles (Unit 4). Q8: Venn diagrams (Unit 11). Q9: worst case, the pigeonhole principle (Unit 12).',
 };
 
 export default { CZ };

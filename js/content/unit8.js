@@ -64,10 +64,13 @@ function fence(x, y, w, h = 56) {
 }
 function bike(x, y, s = 1, three = false, c = '#3f7fb0') {
   const wh = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${INK}" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="3" fill="${INK}"/>`;
+  // three: a trishaw (sai-kar), a bicycle with a side car: two seats back to back on a third wheel
+  const side = `<path d="M-27 2 h54 l-5 -18 h-44z" fill="#e8b341" ${S} stroke-width="2.6"/><path d="M-3 -34 h6 v18 h-6z" fill="#c98b55" ${S} stroke-width="2.4"/><path d="M-20 -16 h16 M4 -16 h16" stroke="#cf3f2e" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="0" cy="8" r="12" fill="#fffdf6"/>${wh(0, 8, 12)}`;
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    ${three ? `${wh(-30, 0, 15)}<circle cx="-38" cy="-2" r="14" fill="none" stroke="#5d6b88" stroke-width="3.5"/>` : wh(-30, 0, 15)}${wh(30, 0, 15)}
-    <path d="M-30 0 L-6 0 L14 -26 L-14 -26 Z M-6 0 L-18 -34 M30 0 L18 -36" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M-26 -36 h16 M12 -38 l12 -4" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/></g>`;
+    ${wh(-34, 0, 15)}${wh(34, 0, 15)}
+    <path d="M-34 0 L-6 0 L18 -30 L-18 -30 Z M-6 0 L-21 -39 M34 0 L21 -41" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-29 -41 h16 M15 -43 l12 -4" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>${three ? side : ''}</g>`;
 }
 
 /* ===================== Topic 21 ===================== */
@@ -84,7 +87,7 @@ const t21 = {
     <text x="180" y="150" text-anchor="middle" ${HF} font-size="56" fill="#7a3f7d">?</text>
     <text x="180" y="206" text-anchor="middle" ${NF} font-size="15" fill="#2c7a3e">How many of each?</text>`, 'A chicken and a rabbit under a sign saying 10 heads and 28 legs'),
   explore: {
-    setup: 'On a school trip to a farm near <b>Mawlamyine</b>, the class stops at a pen of chickens and rabbits. Saw Htoo counts <b>10 heads</b>. Thiri crouches down and counts <b>28 legs</b>.',
+    setup: 'In the cool season, the friends visit Mi Cho\'s grandparents in a village near <b>Mawlamyine</b>. Behind their wooden house, chickens and rabbits share one bamboo pen. Everything keeps running about! Saw Htoo counts <b>10 heads</b>. Thiri crouches down and counts <b>28 legs</b>.',
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e8f6ff"/>
       ${A.cloud(14, 16, .7)}${A.cloud(236, 30, .6)}
       <path d="M0 150 q170 -18 340 0 v130 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#bde6a8"/>
@@ -92,8 +95,8 @@ const t21 = {
       ${kid('arjun', { x: 70, y: 92, s: .74, pose: 'think', mood: 'think' })}${kid('chloe', { x: 270, y: 92, s: .74, pose: 'wave', flip: true })}
       ${fence(12, 146, 316, 60)}
       ${chicken(52, 262, .62)}${rabbit(118, 258, .62)}${chicken(178, 266, .62, true)}${rabbit(236, 262, .62, true)}${chicken(296, 258, .62, true)}
-      <rect x="124" y="26" width="92" height="34" rx="8" fill="#fff" ${S} stroke-width="2.4"/>
-      <text x="170" y="49" text-anchor="middle" ${HF} font-size="15" fill="#2c7a3e">Farm visit</text>`, 'Saw Htoo and Thiri at a farm pen with chickens and rabbits'),
+      <rect x="108" y="26" width="124" height="34" rx="8" fill="#fff" ${S} stroke-width="2.4"/>
+      <text x="170" y="49" text-anchor="middle" ${HF} font-size="15" fill="#2c7a3e">Mi Cho\'s farm</text>`, 'Saw Htoo and Thiri beside a village pen with chickens and rabbits'),
     steps: [
       { who: 'arjun', mood: 'think', text: 'How many chickens and how many rabbits are there? I could guess and check… but that might take ages.' },
       { who: 'leo', text: 'Let\'s make a <b>supposition</b>. Suppose all 10 animals were chickens. Each chicken has 2 legs, so there would be 10 × 2 = <b>20 legs</b>.', art: () => legsPic(10, 0, 'Ten heads, each with 2 legs: 20 legs') },
@@ -102,7 +105,7 @@ const t21 = {
         art: () => tbl(['Rabbits', 'Chickens', 'Legs'], [['0', '10', '20'], ['1', '9', '22'], ['2', '8', '24'], ['3', '7', '26'], [H('4'), H('6'), H('<b>28</b>')]], 'Every swap adds 2 legs.', true) },
       { who: 'weiming', text: 'We are 8 legs short, and each swap adds 2 legs. 8 ÷ 2 = 4 swaps. So there are <b>4 rabbits</b> and 10 − 4 = <b>6 chickens</b>!', art: () => legsPic(10, 4, 'Four of the animals get 2 extra legs each: 28 legs') },
       { who: 'aisyah', text: 'Check: 6 × 2 + 4 × 4 = 12 + 16 = 28 legs ✓. We can also suppose they were <b>all rabbits</b>: 10 × 4 = 40 legs. That is 12 legs too many. 12 ÷ 2 = 6 chickens. Same answer!' },
-      { who: 'leo', text: 'The supposition method works whenever two kinds of things are counted together: 2,000-kyats and 5,000-kyats gifts, bicycles and tricycles, 2-point and 3-point baskets… <b>Suppose</b> they are all one kind, find the <b>difference</b>, then <b>divide</b> by the change for each swap.' },
+      { who: 'leo', text: 'The supposition method works whenever two kinds of things are counted together: bicycles and trishaws, small boats and big boats, 2-point and 3-point baskets… <b>Suppose</b> they are all one kind, find the <b>difference</b>, then <b>divide</b> by the change for each swap.' },
     ],
   },
   keys: [
@@ -112,46 +115,46 @@ const t21 = {
     { title: 'Check both facts', text: 'Your answer must give the right number of heads <b>and</b> the right number of legs. Careful: supposing "all chickens" finds the <b>rabbits</b> first.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Another pen at the Mawlamyine farm has chickens and rabbits. There are <b>12 heads</b> and <b>32 legs</b>. Fill in the steps.',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Mi Cho\'s uncle next door also keeps chickens and rabbits in one pen. There are <b>12 heads</b> and <b>32 legs</b>. Fill in the steps.',
       template: 'If all 12 animals were chickens, there would be {0} legs.<br>That is {1} legs fewer than the real number.<br>So there are {2} rabbits and {3} chickens.',
       blanks: [{ answer: 24, size: 'sm' }, { answer: 8, size: 'sm' }, { answer: 4, size: 'sm' }, { answer: 8, size: 'sm' }],
       hint: 'All chickens: 12 × 2 legs. Each rabbit has 2 more legs than a chicken.',
       solution: ['Suppose all were chickens: 12 × 2 = 24 legs.', 'Legs short: 32 − 24 = 8.', 'Each swap from a chicken to a rabbit adds 2 legs: 8 ÷ 2 = <b>4 rabbits</b>.', 'Chickens: 12 − 4 = <b>8</b>. Check: 8 × 2 + 4 × 4 = 16 + 16 = 32 ✓'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'A bicycle rental kiosk by the beach at <b>Kep</b> has 20 bicycles and tricycles. Altogether they have <b>47 wheels</b>. How many of each are there?',
-      art: svg('0 0 340 104', `${bike(84, 62, 1.05, false, '#3f7fb0')}${bike(250, 62, 1.05, true, '#cf3f2e')}<text x="84" y="98" text-anchor="middle" ${NF} font-size="15" fill="${INK}">bicycle: 2 wheels</text><text x="250" y="98" text-anchor="middle" ${NF} font-size="15" fill="${INK}">tricycle: 3 wheels</text>`, 'A bicycle with 2 wheels and a tricycle with 3 wheels', 'style="max-width:340px"'),
-      template: '{0} bicycles and {1} tricycles', blanks: [{ answer: 13, size: 'sm' }, { answer: 7, size: 'sm' }],
-      hint: 'Suppose all 20 were bicycles. How many wheels would that be? Each tricycle has 1 more wheel than a bicycle.',
-      solution: ['Suppose all 20 were bicycles: 20 × 2 = 40 wheels.', 'Wheels short: 47 − 40 = 7.', 'Each tricycle has 3 − 2 = 1 more wheel, so there are 7 ÷ 1 = <b>7 tricycles</b>.', 'Bicycles: 20 − 7 = <b>13</b>. Check: 13 × 2 + 7 × 3 = 26 + 21 = 47 ✓'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'At a Chinese New Year market in Yangon, Grandma Mya buys <b>15</b> small gifts for her grandchildren. Some gifts cost <b>2,000 kyats</b> each and the rest cost <b>5,000 kyats</b> each. She pays <b>51,000 kyats</b> altogether. How many of each gift does she buy?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'U Kyaw has a repair shop in <b>Pathein</b>. Today 20 bicycles and trishaws are waiting to be mended. Altogether they have <b>47 wheels</b>. How many of each are there?',
+      art: svg('0 0 340 108', `${bike(84, 62, 1.05, false, '#3f7fb0')}${bike(250, 62, 1.05, true, '#cf3f2e')}<text x="84" y="101" text-anchor="middle" ${NF} font-size="15" fill="${INK}">bicycle: 2 wheels</text><text x="250" y="101" text-anchor="middle" ${NF} font-size="15" fill="${INK}">trishaw: 3 wheels</text>`, 'A bicycle with 2 wheels and a trishaw with 3 wheels', 'style="max-width:340px"'),
+      template: '{0} bicycles and {1} trishaws', blanks: [{ answer: 13, size: 'sm' }, { answer: 7, size: 'sm' }],
+      hint: 'Suppose all 20 were bicycles. How many wheels would that be? Each trishaw has 1 more wheel than a bicycle.',
+      solution: ['Suppose all 20 were bicycles: 20 × 2 = 40 wheels.', 'Wheels short: 47 − 40 = 7.', 'Each trishaw has 3 − 2 = 1 more wheel, so there are 7 ÷ 1 = <b>7 trishaws</b>.', 'Bicycles: 20 − 7 = <b>13</b>. Check: 13 × 2 + 7 × 3 = 26 + 21 = 47 ✓'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Before <b>Thadingyut</b>, when young people pay respect to their elders, Min Thu\'s mother buys <b>15</b> gifts for the older people in the family. Some gifts cost <b>2,000 kyats</b> each and the rest cost <b>5,000 kyats</b> each. She pays <b>51,000 kyats</b> altogether. How many of each gift does she buy?',
       template: '{0} gifts at 2,000 kyats and {1} gifts at 5,000 kyats', blanks: [{ answer: 8, size: 'sm' }, { answer: 7, size: 'sm' }],
-      hint: 'Suppose all 15 gifts cost 2,000 kyats. How much money is missing? Each 5,000-kyats gift costs 3,000 kyats more than a 2,000-kyats gift.',
-      solution: ['Suppose all 15 gifts cost 2,000 kyats: 15 × 2,000 = 30,000 kyats.', 'Missing: 51,000 − 30,000 = 21,000 kyats.', 'Swapping a 2,000-kyats gift for a 5,000-kyats gift adds 3,000 kyats: 21,000 ÷ 3,000 = <b>7</b> gifts at 5,000 kyats.', 'Gifts at 2,000 kyats: 15 − 7 = <b>8</b>. Check: 8 × 2,000 + 7 × 5,000 = 16,000 + 35,000 = 51,000 kyats ✓'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'On a school camp at <b>Mount Popa</b>, 72 pupils sleep in 15 tents. Some tents sleep <b>4</b> pupils and the rest sleep <b>6</b> pupils. Every tent is full. How many 6-person tents are there?',
-      template: '{0} tents for 6 pupils', blanks: [{ answer: 6, size: 'sm' }],
-      hint: 'Suppose all 15 tents were 4-person tents. How many pupils would have no place to sleep?',
-      solution: ['Suppose all 15 tents were 4-person tents: 15 × 4 = 60 places.', 'Pupils without a place: 72 − 60 = 12.', 'Changing a 4-person tent into a 6-person tent gives 2 more places: 12 ÷ 2 = <b>6</b> tents for 6 pupils.', 'Check: 9 tents × 4 + 6 tents × 6 = 36 + 36 = 72 ✓'] },
-    { id: 'e', level: 2, type: 'mcq', prompt: 'In an inter-class basketball match, Zaw Zaw scores <b>33 points</b> from <b>14 baskets</b>. Each basket is worth either 2 points or 3 points. How many <b>3-point</b> baskets does he score?',
+      hint: 'Suppose all 15 gifts cost 2,000 kyats. How much money is missing? Each 5,000-kyat gift costs 3,000 kyats more than a 2,000-kyat gift.',
+      solution: ['Suppose all 15 gifts cost 2,000 kyats: 15 × 2,000 = 30,000 kyats.', 'Missing: 51,000 − 30,000 = 21,000 kyats.', 'Swapping a 2,000-kyat gift for a 5,000-kyat gift adds 3,000 kyats: 21,000 ÷ 3,000 = <b>7</b> gifts at 5,000 kyats.', 'Gifts at 2,000 kyats: 15 − 7 = <b>8</b>. Check: 8 × 2,000 + 7 × 5,000 = 16,000 + 35,000 = 51,000 kyats ✓'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'At <b>Inle Lake</b>, 72 people set off in 15 boats to watch the leg-rowing races. Some boats carry <b>4</b> passengers and the rest carry <b>6</b> passengers. Every boat is full. How many of the boats carry 6 passengers?',
+      template: '{0} boats with 6 passengers', blanks: [{ answer: 6, size: 'sm' }],
+      hint: 'Suppose all 15 boats carried 4 passengers. How many people would be left on the jetty?',
+      solution: ['Suppose all 15 boats carried 4 passengers: 15 × 4 = 60 seats.', 'People without a seat: 72 − 60 = 12.', 'Changing a 4-passenger boat into a 6-passenger boat gives 2 more seats: 12 ÷ 2 = <b>6</b> boats with 6 passengers.', 'Check: 9 boats × 4 + 6 boats × 6 = 36 + 36 = 72 ✓'] },
+    { id: 'e', level: 2, type: 'mcq', prompt: 'In a basketball match between two classes, Zaw Zaw scores <b>33 points</b> from <b>14 baskets</b>. Each basket is worth either 2 points or 3 points. How many <b>3-point</b> baskets does he score?',
       options: ['5', '7', '9', '11'], answer: 0,
       hint: 'Suppose all 14 baskets were 2-pointers. How many points short is that?',
       solution: ['Suppose all 14 baskets were 2-pointers: 14 × 2 = 28 points.', 'Points short: 33 − 28 = 5.', 'Each 3-pointer is worth 1 point more, so there are 5 ÷ 1 = <b>5</b> three-point baskets (and 9 two-point baskets).', 'Check: 9 × 2 + 5 × 3 = 18 + 15 = 33 ✓ (9 is the number of 2-point baskets, a common slip!)'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'An <b>Independence Day quiz</b> at the commune hall has 20 questions. A correct answer earns <b>5 points</b>. A wrong answer <b>loses 2 points</b>. Mi Cho answers every question and scores <b>72 points</b>. How many questions does she get right?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'A <b>quiz contest</b> in the school hall in Mawlamyine has 20 questions. A correct answer earns <b>5 points</b>. A wrong answer <b>loses 2 points</b>. Mi Cho answers every question and scores <b>72 points</b>. How many questions does she get right?',
       template: '{0} correct answers', blanks: [{ answer: 16, size: 'sm' }],
       hint: 'Suppose she got all 20 right. Each wrong answer does not just miss 5 points; it also takes away 2. How much does one wrong answer cost her?',
       solution: ['Suppose all 20 answers were correct: 20 × 5 = 100 points.', 'Points short: 100 − 72 = 28.', 'Each wrong answer loses the 5 points <b>and</b> takes away 2 more: it costs 5 + 2 = 7 points.', 'Wrong answers: 28 ÷ 7 = 4. Correct answers: 20 − 4 = <b>16</b>.', 'Check: 16 × 5 − 4 × 2 = 80 − 8 = 72 ✓'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'Uncle Aung Aung delivers <b>300</b> glass bottles of soy milk to a coffee shop. He is paid <b>20 cents</b> for each bottle delivered safely, but he must pay <b>$1</b> for each bottle that breaks. He receives <b>$54</b> altogether. How many bottles broke?',
-      template: '{0} bottles broke', blanks: [{ answer: 5, size: 'sm' }],
-      hint: 'Suppose no bottles broke. How much would he get? Work in cents. One broken bottle loses the 20 cents and costs another 100 cents.',
-      solution: ['Suppose all 300 bottles arrived safely: 300 × 20 cents = 6000 cents = $60.', 'He is short by $60 − $54 = $6 = 600 cents.', 'Each broken bottle: he misses 20 cents and pays 100 cents, so it costs him 120 cents.', 'Broken bottles: 600 ÷ 120 = <b>5</b>.', 'Check: 295 × 20 cents = $59, and $59 − 5 × $1 = $54 ✓'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'The Kep kiosk now rents out <b>bicycles</b> (2 wheels), <b>tricycles</b> (3 wheels) and <b>family bikes</b> (4 wheels). There are 30 of them with <b>78 wheels</b> altogether. There are as many tricycles as family bikes. How many <b>bicycles</b> are there?',
+    { id: 'g', level: 3, type: 'blanks', prompt: 'Uncle Aung Aung takes <b>300</b> small clay pots by boat from the potters of <b>Twante</b> to a shop in Yangon. He is paid <b>200 kyats</b> for each pot that arrives safely, but he must pay <b>1,000 kyats</b> for each pot that breaks. He receives <b>54,000 kyats</b> altogether. How many pots broke?',
+      template: '{0} pots broke', blanks: [{ answer: 5, size: 'sm' }],
+      hint: 'Suppose no pots broke. How much would he get? With one broken pot he misses the 200 kyats and also pays 1,000 kyats.',
+      solution: ['Suppose all 300 pots arrived safely: 300 × 200 = 60,000 kyats.', 'He is short by 60,000 − 54,000 = 6,000 kyats.', 'Each broken pot: he misses 200 kyats and pays 1,000 kyats, so it costs him 1,200 kyats.', 'Broken pots: 6,000 ÷ 1,200 = <b>5</b>.', 'Check: 295 × 200 = 59,000, and 59,000 − 5 × 1,000 = 54,000 kyats ✓'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'In the busy month before Thingyan, U Kyaw\'s repair shop mends <b>bicycles</b> (2 wheels), <b>trishaws</b> (3 wheels) and <b>snack carts</b> (4 wheels). He mends 30 of them, with <b>78 wheels</b> altogether. There are as many trishaws as snack carts. How many <b>bicycles</b> are there?',
       template: '{0} bicycles', blanks: [{ answer: 18, size: 'sm' }],
-      hint: 'Group one tricycle with one family bike: that pair is 2 vehicles with 7 wheels. Suppose all 30 were bicycles, then swap 2 bicycles for one pair at a time.',
-      solution: ['Tricycles and family bikes come in pairs: 1 tricycle + 1 family bike = 2 vehicles with 3 + 4 = 7 wheels.', 'Suppose all 30 were bicycles: 30 × 2 = 60 wheels. Short: 78 − 60 = 18 wheels.', 'Swapping 2 bicycles (4 wheels) for one pair (7 wheels) adds 3 wheels.', 'Number of pairs: 18 ÷ 3 = 6. So 6 tricycles and 6 family bikes.', 'Bicycles: 30 − 6 − 6 = <b>18</b>. Check: 18 × 2 + 6 × 3 + 6 × 4 = 36 + 18 + 24 = 78 ✓'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'A Maths Olympiad practice round at school has 15 questions. A correct answer earns <b>6 points</b>, a wrong answer <b>loses 2 points</b> and a blank earns <b>0 points</b>. Khine scores <b>62 points</b>. She left exactly as many questions blank as she got wrong. How many did she get right?',
+      hint: 'Group one trishaw with one snack cart: that pair has 7 wheels. Suppose all 30 were bicycles, then swap 2 bicycles for one pair at a time.',
+      solution: ['Trishaws and snack carts come in pairs: 1 trishaw + 1 snack cart have 3 + 4 = 7 wheels.', 'Suppose all 30 were bicycles: 30 × 2 = 60 wheels. Short: 78 − 60 = 18 wheels.', 'Swapping 2 bicycles (4 wheels) for one pair (7 wheels) adds 3 wheels.', 'Number of pairs: 18 ÷ 3 = 6. So 6 trishaws and 6 snack carts.', 'Bicycles: 30 − 6 − 6 = <b>18</b>. Check: 18 × 2 + 6 × 3 + 6 × 4 = 36 + 18 + 24 = 78 ✓'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'A practice round for a maths contest has 15 questions. A correct answer earns <b>6 points</b>, a wrong answer <b>loses 2 points</b> and a blank earns <b>0 points</b>. Khine scores <b>62 points</b>. She left exactly as many questions blank as she got wrong. How many did she get right?',
       template: '{0} correct answers', blanks: [{ answer: 11, size: 'sm' }],
       hint: 'Wrong answers and blanks come in pairs. Suppose all 15 were correct. How many points does it cost to change 2 correct answers into 1 wrong answer and 1 blank?',
       solution: ['Suppose all 15 answers were correct: 15 × 6 = 90 points. Short: 90 − 62 = 28 points.', 'Change 2 correct answers (12 points) into 1 wrong (−2) and 1 blank (0). That costs 12 + 2 = 14 points.', 'Number of such pairs: 28 ÷ 14 = 2. So 2 wrong answers and 2 blanks.', 'Correct answers: 15 − 2 − 2 = <b>11</b>.', 'Check: 11 × 6 − 2 × 2 = 66 − 4 = 62 ✓'] },
   ],
-  adult: 'Links to school work: the MoEYS Grade 4 curriculum (Number: whole-number operations; Measurement: money in kyats and dollars). "Make a supposition" is a classic problem-solving strategy, but chickens-and-rabbits (supposition) problems are not in the MoEYS Grades 1–6 curriculum, so this topic is <b>Enrichment: beyond the MoEYS Grade 4 content</b>. Common mistakes: dividing the difference by 4 (legs per rabbit) instead of by 2 (the <i>difference</i> per swap); forgetting that supposing "all chickens" finds the number of <b>rabbits</b> first; in marks-deduction problems, using 2 instead of 5 + 2 = 7 for the cost of one wrong answer. Tip: if your child is stuck, build a small swap table (0, 1, 2, … swaps) until the pattern is clear, then let them jump straight to the answer by dividing.',
+  adult: '<b>What it builds:</b> making a sensible supposition, seeing how far it is from the facts, and correcting it step by step. This goes beyond what most Grade 4 classes meet, so take it slowly. <b>Where the idea comes from:</b> a puzzle about pheasants and rabbits in one cage appears in a Chinese maths book more than 1,500 years old. <b>Common mistakes:</b> dividing the difference by 4 (the legs of a rabbit) instead of by 2 (the <i>difference</i> for each swap); forgetting that supposing "all chickens" finds the number of <b>rabbits</b> first; in quiz-score problems, using 2 instead of 5 + 2 = 7 for the cost of one wrong answer. <b>Tip:</b> lay out 10 bottle caps as animals and give each one 2 beans for legs. Then add 2 more beans to one cap at a time until there are 28 beans. After that, let your child find the same answer by dividing.',
 };
 
 /* ---------- t22 helpers ---------- */
@@ -192,17 +195,17 @@ const t22 = {
     <g transform="rotate(6 312 132)"><rect x="268" y="92" width="88" height="82" rx="4" fill="#fff3b0" ${S} stroke-width="2.4"/>
       <text x="312" y="120" text-anchor="middle" ${HF} font-size="16" fill="#7a3f7d">Suppose</text><text x="312" y="140" text-anchor="middle" ${HF} font-size="16" fill="#7a3f7d">it holds</text><text x="312" y="162" text-anchor="middle" ${HF} font-size="20" fill="#d6453a">12 L!</text></g>`, 'Two taps filling a tank of unknown size, with a note saying suppose it holds 12 litres'),
   explore: {
-    setup: 'For Independence Day on 9 November, the neighbours in a village near Taunggyi need a batch of paper stars to decorate the open space under Grandma Khin\'s stilt house. <b>Nang Kham</b> can fold the whole batch by herself in <b>3 hours</b>. <b>Saw Htoo</b> needs <b>6 hours</b>. Nobody has said how many stars are in the batch!',
+    setup: '<b>Thadingyut</b>, the festival of lights, is coming. The neighbours in Nyaungshwe want a batch of paper stars to hang among the lanterns, so everyone gathers in the shady space under Grandma Khin\'s house on posts. <b>Nang Kham</b> can fold the whole batch by herself in <b>3 hours</b>. <b>Saw Htoo</b> needs <b>6 hours</b>. Nobody has said how many stars are in the batch!',
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef4fb"/>
       <rect x="0" y="0" width="340" height="40" rx="20" fill="#d9e3f2"/>
       <rect x="18" y="40" width="26" height="250" fill="#f3e3c8" ${S} stroke-width="2.4"/><rect x="296" y="40" width="26" height="250" fill="#f3e3c8" ${S} stroke-width="2.4"/>
       <path d="M44 52 q126 40 252 0" fill="none" stroke="${INK}" stroke-width="2"/>
-      ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => { const x = 62 + i * 29, y = 52 + 40 * (1 - Math.pow((x - 170) / 126, 2)) * .5; return `<path d="M${x - 10} ${y} h20 l-10 18z" fill="${i % 2 ? '#fff' : '#e1484b'}" ${S} stroke-width="2"/>`; }).join('')}
+      ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => { const x = 62 + i * 29, y = 52 + 40 * (1 - Math.pow((x - 170) / 126, 2)) * .5; return `<path d="M${x - 10} ${y} h20 l-10 18z" fill="${['#e8b341', '#7a3f7d', '#5b8f3a', '#cf3f2e'][i % 4]}" ${S} stroke-width="2"/>`; }).join('')}
       ${kid('aisyah', { x: 100, y: 112, s: .8, pose: 'wave' })}${kid('arjun', { x: 242, y: 112, s: .8, pose: 'think', mood: 'think', flip: true })}
       ${A.table(40, 184, 260)}
-      <path d="M44 196 h252 v44 q-126 10 -252 0z" fill="#fff" ${S}/><path d="M44 196 h252 v14 h-252z" fill="#e1484b" ${S} stroke-width="2.4"/>
+      <path d="M44 196 h252 v44 q-126 10 -252 0z" fill="#fff" ${S}/><path d="M44 196 h252 v14 h-252z" fill="#1f7a74" ${S} stroke-width="2.4"/>
       ${star(96, 174, 11, '#e8b341', 10)}${star(124, 176, 9, '#cf3f2e', -8)}${star(150, 173, 11, '#7a3f7d', 4)}${star(212, 175, 10, '#5b8f3a', -12)}${star(240, 173, 11, '#3f7fb0', 6)}
-      <text x="170" y="282" text-anchor="middle" ${HF} font-size="18" fill="${INK}">How many stars?</text>`, 'Nang Kham and Saw Htoo folding paper stars under a stilt house'),
+      <text x="170" y="282" text-anchor="middle" ${HF} font-size="18" fill="${INK}">How many stars?</text>`, 'Nang Kham and Saw Htoo folding paper stars under a house on posts'),
     steps: [
       { who: 'arjun', mood: 'think', text: 'If we fold together, how long will it take? We don\'t even know how many stars there are!' },
       { who: 'leo', text: 'When a number is missing, <b>suppose</b> one! Choose a number that divides nicely by both 3 and 6. Let\'s suppose the batch has <b>12 stars</b>.' },
@@ -222,57 +225,57 @@ const t22 = {
     { title: 'Same answer every time', text: 'The answer does not depend on the number you chose. Try a second number to check!' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Daw Lin spends [[f:1/3]] of her money at the wet market and [[f:1/4]] of her money at the bakery. What fraction of her money is left? Give your answer in its simplest form.',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'At the <b>five-day market</b> near Inle Lake, Daw Lin spends [[f:1/3]] of her money on rice and [[f:1/4]] of her money on fish. What fraction of her money is left? Give your answer in its simplest form.',
       template: '{f:0,1} of her money is left', blanks: [{ answer: 5, label: 'numerator' }, { answer: 12, label: 'denominator' }],
-      hint: 'Suppose she has 12,000 kyats (12 can be divided by 3 and by 4). How many kyats does she spend at each place?',
-      solution: ['Suppose Daw Lin has 12,000 kyats.', 'Wet market: [[f:1/3]] of 12,000 kyats = 4,000 kyats. Bakery: [[f:1/4]] of 12,000 kyats = 3,000 kyats.',
+      hint: 'Suppose she has 12,000 kyats (12 can be divided by 3 and by 4). How many kyats does she spend on each thing?',
+      solution: ['Suppose Daw Lin has 12,000 kyats.', 'Rice: [[f:1/3]] of 12,000 kyats = 4,000 kyats. Fish: [[f:1/4]] of 12,000 kyats = 3,000 kyats.',
         unitBar(12, [{ k: 4, c: '#c9bdff', t: '4,000' }, { k: 3, c: '#ffd2cc', t: '3,000' }, { k: 5, c: '#fff', t: '5,000 left' }], { label: 'A bar of 12,000 kyats split into 4,000, 3,000 and 5,000 kyats' }),
         'Left: 12,000 − 4,000 − 3,000 = 5,000 kyats, which is [[f:5/12]] of 12,000 kyats.', 'So <b>[[f:5/12]]</b> of her money is left. (Try supposing 24,000 kyats: 8,000 + 6,000 spent, 10,000 left, and [[f:10/24]] = [[f:5/12]] ✓)'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'At the shop by the school gate, a file costs <b>3 times</b> as much as a pencil. A school bag costs <b>5 times</b> as much as a file. With the money for <b>2 school bags</b>, how many pencils can you buy?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'At the shop by the school gate, an exercise book costs <b>3 times</b> as much as a pencil. A woven <b>Shan bag</b> costs <b>5 times</b> as much as an exercise book. With the money for <b>2 Shan bags</b>, how many pencils can you buy?',
       template: '{0} pencils', blanks: [{ answer: 30 }],
-      hint: 'No prices are given, so suppose a pencil costs 1,000 kyats. Then work out the file and the school bag.',
-      solution: ['Suppose a pencil costs 1,000 kyats.', 'A file costs 3 × 1,000 = 3,000 kyats. A school bag costs 5 × 3,000 = 15,000 kyats.', '2 school bags cost 2 × 15,000 = 30,000 kyats.', '30,000 kyats buys 30,000 ÷ 1,000 = <b>30 pencils</b>. (Supposing the pencil costs 500 kyats gives the same answer!)'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Zaw Zaw walks the whole length of the riverside path at <b>the Botahtaung riverside</b> in Yangon in <b>12 minutes</b>. Khine cycles the same path in <b>4 minutes</b>. They start from opposite ends at the same time. After how many minutes do they meet?',
+      hint: 'No prices are given, so suppose a pencil costs 1,000 kyats. Then work out the exercise book and the Shan bag.',
+      solution: ['Suppose a pencil costs 1,000 kyats.', 'An exercise book costs 3 × 1,000 = 3,000 kyats. A Shan bag costs 5 × 3,000 = 15,000 kyats.', '2 Shan bags cost 2 × 15,000 = 30,000 kyats.', '30,000 kyats buys 30,000 ÷ 1,000 = <b>30 pencils</b>. (Supposing the pencil costs 500 kyats gives the same answer!)'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'A sandy road lined with toddy palms joins two villages near <b>Bagan</b>. Zaw Zaw walks the whole road in <b>12 minutes</b>. Khine cycles it in <b>4 minutes</b>. They start from opposite ends at the same time. After how many minutes do they meet?',
       template: 'They meet after {0} minutes', blanks: [{ answer: 3, size: 'sm' }],
-      hint: 'Suppose the path is 1200 m long. How many metres does each of them cover in 1 minute? How much of the gap closes every minute?',
-      solution: ['Suppose the path is 1200 m long.', 'In 1 minute, Zaw Zaw walks 1200 ÷ 12 = 100 m and Khine cycles 1200 ÷ 4 = 300 m.', 'Together they close 100 + 300 = 400 m of the gap every minute.', 'Time to meet: 1200 ÷ 400 = <b>3 minutes</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'The school\'s community garden has a water tank. <b>Tap A</b> alone fills it in <b>4 hours</b>. <b>Tap B</b> alone fills it in <b>12 hours</b>. How long do the two taps take to fill the empty tank together?',
+      hint: 'Suppose the road is 1,200 m long. How many metres does each of them cover in 1 minute? How much of the gap closes every minute?',
+      solution: ['Suppose the road is 1,200 m long.', 'In 1 minute, Zaw Zaw walks 1,200 ÷ 12 = 100 m and Khine cycles 1,200 ÷ 4 = 300 m.', 'Together they close 100 + 300 = 400 m of the gap every minute.', 'Time to meet: 1,200 ÷ 400 = <b>3 minutes</b>.'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'In the hot season, a school near <b>Mandalay</b> stores water in a big tank. <b>Tap A</b> alone fills it in <b>4 hours</b>. <b>Tap B</b> alone fills it in <b>12 hours</b>. How long do the two taps take to fill the empty tank together?',
       template: '{0} hours', blanks: [{ answer: 3, size: 'sm' }],
       hint: 'Suppose the tank holds 12 litres. How many litres does each tap pour in 1 hour?',
       solution: ['Suppose the tank holds 12 L (a multiple of both 4 and 12).', 'In 1 hour: Tap A pours 12 ÷ 4 = 3 L and Tap B pours 12 ÷ 12 = 1 L.', 'Together: 3 + 1 = 4 L every hour.', 'Time: 12 ÷ 4 = <b>3 hours</b>.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: `For Thingyan, Su Su\'s mother fills three jars, A, B and C, with the <b>same number</b> of rice cake (little rice cakes). Then Su Su moves <b>12</b> pieces from Jar A to Jar B, then <b>7</b> pieces from Jar B to Jar C, and then <b>10</b> pieces from Jar C to Jar A. Which jar now has the most, which has the fewest, and how many more does the fullest jar have than the emptiest?`,
-      template: 'Most: Jar {0} &nbsp; Fewest: Jar {1} &nbsp; Difference: {2} pieces', blanks: [{ answer: ['B', 'Jar B', 'ពាង B'], kind: 'text', size: 'sm' }, { answer: ['C', 'Jar C', 'ពាង C'], kind: 'text', size: 'sm' }, { answer: 8, size: 'sm' }],
+    { id: 'e', level: 2, type: 'blanks', prompt: `Guests are coming for Thingyan. Su Su\'s mother fills three jars, A, B and C, with the <b>same number</b> of <b>jaggery</b> pieces to serve with green tea. Then Su Su moves <b>12</b> pieces from Jar A to Jar B, then <b>7</b> pieces from Jar B to Jar C, and then <b>10</b> pieces from Jar C to Jar A. Which jar now has the most, which has the fewest, and how many more does the fullest jar have than the emptiest?`,
+      template: 'Most: Jar {0} &nbsp; Fewest: Jar {1} &nbsp; Difference: {2} pieces', blanks: [{ answer: ['B', 'Jar B', 'ဘူး B', 'အိုး B'], kind: 'text', size: 'sm' }, { answer: ['C', 'Jar C', 'ဘူး C', 'အိုး C'], kind: 'text', size: 'sm' }, { answer: 8, size: 'sm' }],
       hint: 'We are not told how many pieces each jar had. Suppose each jar started with 50 pieces, then follow the moves one by one.',
       solution: ['Suppose each jar started with 50 pieces.',
         tbl(['', 'Jar A', 'Jar B', 'Jar C'], [['Start', '50', '50', '50'], ['A→B&nbsp;12', '38', '62', '50'], ['B→C&nbsp;7', '38', '55', '57'], ['C→A&nbsp;10', H('48'), H('55'), H('47')]], '', true),
         'Jar B has the most (55) and Jar C has the fewest (47).', 'Difference: 55 − 47 = <b>8 pieces</b>. Supposing a different starting number changes every jar by the same amount, so the answer stays the same.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Ja Seng, her brother and her sister save up for a family trip. Her brother saves <b>half</b> as much as Ja Seng. Her sister saves <b>3 times</b> as much as Ja Seng. On average, the three of them save <b>$30</b> each. How much does her sister save?',
-      template: '${0}', blanks: [{ answer: 60 }],
-      hint: 'Suppose her brother saves $1 (so there are no halves). Find what the others save and their average. How many times bigger is the real average?',
-      solution: ['Suppose her brother saves $1. Then Ja Seng saves $2 and her sister saves 3 × $2 = $6.', 'Total: $1 + $2 + $6 = $9. Average: $9 ÷ 3 = $3.', 'The real average is $30, which is 10 times as much as $3.', 'So everything is 10 times as much: her sister saves 10 × $6 = <b>$60</b>.', 'Check: $10 + $20 + $60 = $90, and $90 ÷ 3 = $30 ✓'] },
-    { id: 'g', level: 3, type: 'mcq', prompt: 'Before Chinese New Year, a shop <b>raises</b> the price of a tin of pineapple tarts by [[f:1/5]]. After the festival, the shop <b>lowers</b> the new price by [[f:1/5]]. Compared with the original price, the final price is…',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Ja Seng, her brother and her sister save up for the bus trip to their grandparents\' home at Christmas. Her brother saves <b>half</b> as much as Ja Seng. Her sister saves <b>3 times</b> as much as Ja Seng. On average, the three of them save <b>30,000 kyats</b> each. How much does her sister save?',
+      template: '{0} kyats', blanks: [{ answer: 60000 }],
+      hint: 'Suppose her brother saves 1,000 kyats. Find what the others save and their average. How many times bigger is the real average?',
+      solution: ['Suppose her brother saves 1,000 kyats. Then Ja Seng saves 2,000 kyats and her sister saves 3 × 2,000 = 6,000 kyats.', 'Total: 1,000 + 2,000 + 6,000 = 9,000 kyats. Average: 9,000 ÷ 3 = 3,000 kyats.', 'The real average is 30,000 kyats, which is 10 times as much as 3,000 kyats.', 'So everything is 10 times as much: her sister saves 10 × 6,000 = <b>60,000 kyats</b>.', 'Check: 10,000 + 20,000 + 60,000 = 90,000, and 90,000 ÷ 3 = 30,000 kyats ✓'] },
+    { id: 'g', level: 3, type: 'mcq', prompt: 'In <b>Pathein</b>, a shop sells big gift boxes of <b>halawa</b>, the town\'s famous sticky-rice sweet. Before a festival, the shop <b>raises</b> the price by [[f:1/5]]. After the festival, it <b>lowers</b> the new price by [[f:1/5]]. Compared with the original price, the final price is…',
       options: ['the same as the original price', 'higher by [[f:1/25]] of the original price', 'lower by [[f:1/25]] of the original price', 'lower by [[f:1/5]] of the original price'], answer: 2,
-      hint: 'Suppose the original price is $25 (divisible by 5, and the new price will be too). Work out the price after each change.',
-      solution: ['Suppose the original price is $25.', 'Raise by [[f:1/5]]: [[f:1/5]] of $25 = $5, so the new price is $30.', 'Lower by [[f:1/5]]: [[f:1/5]] of $30 = $6, so the final price is $24.', 'The final price is $1 lower, and $1 is [[f:1/25]] of $25.', 'So it is <b>lower by [[f:1/25]] of the original price</b>. It is not the same, because the second [[f:1/5]] is taken from a <i>bigger</i> price.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Zaw Zaw and Mi Cho paint a mural on the school wall for Independence Day. Zaw Zaw alone would take <b>6 days</b>. Mi Cho alone would take <b>9 days</b>. They take turns: Zaw Zaw paints on Day 1, Mi Cho on Day 2, Zaw Zaw on Day 3, and so on. On which day is the mural finished?',
+      hint: 'Suppose the original price is 25,000 kyats (divisible by 5, and the new price will be too). Work out the price after each change.',
+      solution: ['Suppose the original price is 25,000 kyats.', 'Raise by [[f:1/5]]: [[f:1/5]] of 25,000 = 5,000, so the new price is 30,000 kyats.', 'Lower by [[f:1/5]]: [[f:1/5]] of 30,000 = 6,000, so the final price is 24,000 kyats.', 'The final price is 1,000 kyats lower, and 1,000 is [[f:1/25]] of 25,000.', 'So it is <b>lower by [[f:1/25]] of the original price</b>. It is not the same, because the second [[f:1/5]] is taken from a <i>bigger</i> price.'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Zaw Zaw and Mi Cho paint a mural of Ayeyarwady dolphins on the school wall. Zaw Zaw alone would take <b>6 days</b>. Mi Cho alone would take <b>9 days</b>. They take turns: Zaw Zaw paints on Day 1, Mi Cho on Day 2, Zaw Zaw on Day 3, and so on. On which day is the mural finished?',
       template: 'On Day {0}', blanks: [{ answer: 7, size: 'sm' }],
       hint: 'Suppose the mural has 18 equal parts (18 is a multiple of 6 and 9). How many parts does each of them paint in a day?',
       solution: ['Suppose the mural has 18 parts. Zaw Zaw paints 18 ÷ 6 = 3 parts a day; Mi Cho paints 18 ÷ 9 = 2 parts a day.', 'Every 2 days (Zaw Zaw + Mi Cho), 3 + 2 = 5 parts are painted.',
         tbl(['Day', 'Painter', 'Parts done'], [['1', 'Zaw Zaw', '3'], ['2', 'Mi Cho', '5'], ['3', 'Zaw Zaw', '8'], ['4', 'Mi Cho', '10'], ['5', 'Zaw Zaw', '13'], ['6', 'Mi Cho', '15'], [H('7'), H('Zaw Zaw'), H('<b>18</b>')]], '', true),
         'After Day 6, 15 parts are done and 3 are left. Zaw Zaw paints exactly 3 parts on Day 7.', 'The mural is finished on <b>Day 7</b>.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'Uncle Tun can paint the corridor of the school building by himself in <b>6 hours</b>. When Uncle Tun and Uncle Aye work together, they take <b>4 hours</b>. How long would <b>Uncle Aye</b> take to paint the corridor by himself?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'The rains have come, and it is time to plant rice. <b>Auntie Tin</b> can plant the seedlings in a small field by herself in <b>6 hours</b>. When Auntie Tin and Auntie Aye work together, they take <b>4 hours</b>. How long would <b>Auntie Aye</b> take to plant the field by herself?',
       template: '{0} hours', blanks: [{ answer: 12 }],
-      hint: 'Suppose the corridor has 12 sections. How many sections does Uncle Tun paint in 1 hour? How many do the two of them paint in 1 hour?',
-      solution: ['Suppose the corridor has 12 sections (12 is a multiple of 6 and 4).', 'Uncle Tun paints 12 ÷ 6 = 2 sections an hour.', 'Together they paint 12 ÷ 4 = 3 sections an hour.', 'So Uncle Aye paints 3 − 2 = 1 section an hour.', 'By himself he needs 12 ÷ 1 = <b>12 hours</b>.'] },
+      hint: 'Suppose the field has 12 strips. How many strips does Auntie Tin plant in 1 hour? How many do the two of them plant in 1 hour?',
+      solution: ['Suppose the field has 12 strips (12 is a multiple of 6 and 4).', 'Auntie Tin plants 12 ÷ 6 = 2 strips an hour.', 'Together they plant 12 ÷ 4 = 3 strips an hour.', 'So Auntie Aye plants 3 − 2 = 1 strip an hour.', 'By herself she needs 12 ÷ 1 = <b>12 hours</b>.'] },
   ],
-  adult: 'Links to school work: the MoEYS Grade 4 curriculum (Number: whole-number operations; fractions of a whole number, met from Grade 3). Choosing a convenient number is a classic problem-solving heuristic ("make a supposition") that pupils use later in Grade 5–6 fraction, ratio and percentage problems. Work-rate and meeting problems are not in the MoEYS Grades 1–6 curriculum, so this topic is <b>Enrichment: beyond the MoEYS Grade 4 content</b>. Note that question 1 needs [[f:1/3]] + [[f:1/4]]; in Myanmar, adding fractions with different denominators is taught in Grade 6, so supposing 12,000 kyats lets Grade 4 pupils solve it with whole numbers instead. Question 7 (up by [[f:1/5]], then down by [[f:1/5]]) previews Grade 5–6 percentage and profit-and-loss work. Common mistakes: adding the times (3 h + 6 h) instead of the amounts done per hour; thinking "up by [[f:1/5]] then down by [[f:1/5]]" returns to the same price. Tip: ask your child to solve the problem twice with two different supposed numbers. Getting the same answer is a powerful check.',
+  adult: '<b>What it builds:</b> the confidence to choose a friendly number when a problem leaves one out. Problems about sharing work and meeting on a road go beyond everyday Grade 4 work. Supposing 12,000 kyats in the first question also lets your child use whole numbers before learning to add [[f:1/3]] + [[f:1/4]]. <b>Common mistakes:</b> adding the times (3 h + 6 h) instead of the amounts done in one hour; thinking that "up by [[f:1/5]], then down by [[f:1/5]]" brings back the same price. <b>Tip:</b> try one while cooking: if one person peels a bowl of garlic in 3 hours and another in 6 hours, how long would they take together? Ask your child to solve it twice, with two different supposed numbers. Getting the same answer both times is a powerful check.',
 };
 
 /* ---------- S3 helpers: market stall plans and grid maps ---------- */
 const pad2 = n => String(n).padStart(2, '0');
 const AWNING = ['#ffb86b', '#8fdcd3', '#ffd9e2', '#c9e7a5', '#cfe0ff'];
 // One section of a pretend market seen from above: rows rw[0]..rw[1] from the front aisle to the back, stalls st[0]..st[1] from left to right.
-// hi: [{r, s, c, lc}] highlighted stalls (fill c, row/stall labels in colour lc). zone: {r0, r1, s0, s1, c, flag} a shaded rectangle of stalls.
+// hi: [{r, s, c, lc}] highlighted stalls (fill c, row/stall labels in colour lc). zone: {r0, r1, s0, s1, c, lamp} a shaded rectangle of stalls.
 function stallPlan({ x = 0, y = 0, rw = [2, 8], st = [9, 13], cw = 32, ch = 19, front = 22, hi = [], zone = null, fs = 14, caps = true } = {}) {
   const nR = rw[1] - rw[0] + 1, nS = st[1] - st[0] + 1, W = nS * cw, Hb = nR * ch;
   const cx = s => x + (s - st[0]) * cw, cy = r => y + (rw[1] - r) * ch;
@@ -282,10 +285,10 @@ function stallPlan({ x = 0, y = 0, rw = [2, 8], st = [9, 13], cw = 32, ch = 19, 
     const X0 = cx(s) + 2.5, Y0 = cy(r) + 2.5, w = cw - 5, hh = ch - 5, h = hi.find(p => p.r === r && p.s === s), z = inZone(r, s);
     const c = h ? h.c : z ? zone.c : AWNING[(r * 2 + s) % AWNING.length];
     g += `<rect x="${X0}" y="${Y0}" width="${w}" height="${hh}" rx="2.5" fill="${c}"/>`; // the awning, with white stripes
-    if (!(z && zone.flag)) g += [.2, .6].map(k => `<rect x="${X0 + w * k}" y="${Y0}" width="${w * .2}" height="${hh}" fill="#fff" opacity=".55"/>`).join('');
-    else { const fw = cw * .5, fh = ch - 8, fx = X0 + (w - fw) / 2, fy = Y0 + (hh - fh) / 2; // Myanmar flag: blue, a red band twice as tall, blue; a small white temple in the middle
-      g += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="#1f3c99"/><rect x="${fx}" y="${fy + fh / 4}" width="${fw}" height="${fh / 2}" fill="#e1484b"/>`;
-      g += `<path d="M${fx + fw * .3} ${fy + fh * .7} h${fw * .4} l${-fw * .06} ${-fh * .22} l${-fw * .14} ${-fh * .12} l${-fw * .14} ${fh * .12}z" fill="#fff"/><rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="none" stroke="${INK}" stroke-width="1"/>`; }
+    if (!(z && zone.lamp)) g += [.2, .6].map(k => `<rect x="${X0 + w * k}" y="${Y0}" width="${w * .2}" height="${hh}" fill="#fff" opacity=".55"/>`).join('');
+    else { // a round paper lantern with a gold cap, base and tassel
+      const lx = X0 + w / 2, ly = Y0 + hh / 2 - .5;
+      g += `<path d="M${lx} ${ly + 3} v4" stroke="#7a3f7d" stroke-width="1.6"/><ellipse cx="${lx}" cy="${ly}" rx="6" ry="4.2" fill="#cf3f2e" stroke="${INK}" stroke-width="1"/><path d="M${lx - 2.2} ${ly - 3.6} q-2 3.6 0 7.2 M${lx + 2.2} ${ly - 3.6} q2 3.6 0 7.2" fill="none" stroke="#ffe08a" stroke-width=".9"/><path d="M${lx - 2.5} ${ly - 4.4} h5 M${lx - 2.5} ${ly + 4.2} h5" stroke="#8a5a12" stroke-width="1.6"/>`; }
     g += `<rect x="${X0}" y="${Y0}" width="${w}" height="${hh}" rx="2.5" fill="none" stroke="#b08a4e" stroke-width="1.2"/>`;
   }
   if (zone) g += `<rect x="${cx(zone.s0) - 2}" y="${cy(zone.r1) - 2}" width="${(zone.s1 - zone.s0 + 1) * cw + 4}" height="${(zone.r1 - zone.r0 + 1) * ch + 4}" rx="4" fill="none" stroke="#7a3f7d" stroke-width="2.6" stroke-dasharray="7 4"/>`;
@@ -338,17 +341,17 @@ function grid(W, Hh, { u = 38, pts = [], rects = [], path = null, guides = [], l
   const VW = L + W * u + R, VH = T + Hh * u + B;
   return svg(`0 0 ${VW} ${VH}`, g, label, `style="max-width:${maxw || VW}px"`);
 }
-const ZOO = [{ x: 2, y: 5, t: 'Gibbons', c: '#c98a1b' }, { x: 3, y: 6, t: 'Tigers', c: '#cf3f2e' }, { x: 6, y: 3, t: 'Elephants', c: '#9aa7c2', at: 't' }, { x: 5, y: 1, t: 'Sun bears', c: '#e8b341' }, { x: 1, y: 2, t: 'Kiosk', c: '#5b8f3a' }];
-const zooMap = () => grid(8, 6, { pts: ZOO, bg: '#f2fbef', label: 'Yangon Zoo map: Gibbons (2, 5), Tigers (3, 6), Elephants (6, 3), Sun bears (5, 1), Kiosk (1, 2)', maxw: 420 });
+const ZOO = [{ x: 2, y: 5, t: 'Gibbons', c: '#c98a1b' }, { x: 3, y: 6, t: 'Tigers', c: '#cf3f2e' }, { x: 6, y: 3, t: 'Elephants', c: '#9aa7c2', at: 't' }, { x: 5, y: 1, t: 'Sun bears', c: '#e8b341' }, { x: 1, y: 2, t: 'Tea stall', c: '#5b8f3a' }];
+const zooMap = () => grid(8, 6, { pts: ZOO, bg: '#f2fbef', label: 'Yangon Zoo map: Gibbons (2, 5), Tigers (3, 6), Elephants (6, 3), Sun bears (5, 1), Tea stall (1, 2)', maxw: 420 });
 // A big city park in Yangon: a simplified, not-to-scale grid map
-const PARK = [{ x: 1, y: 1, t: 'Main Gate', c: '#7a3f7d' }, { x: 1, y: 6, t: 'Bird Park', c: '#a86f3f' }, { x: 4, y: 4, t: 'Deer Park', c: '#cf3f2e', at: 't' }, { x: 6, y: 6, t: 'Butterfly Park', c: '#3f7fb0' }, { x: 5, y: 1, t: 'Orchid Garden', c: '#e8b341', at: 'b' }, { x: 8, y: 2, t: 'Hibiscus Garden', c: '#5b8f3a', at: 'l' }];
-const parkMap = (opts = {}) => grid(9, 7, { u: 38, pts: PARK, bg: '#eef9ff', label: 'Grid map of a city park: Main Gate (1, 1), Bird Park (1, 6), Deer Park (4, 4), Butterfly Park (6, 6), Orchid Garden (5, 1), Hibiscus Garden (8, 2)', maxw: 460, ...opts });
+const PARK = [{ x: 1, y: 1, t: 'Main Gate', c: '#7a3f7d' }, { x: 1, y: 6, t: 'Boat Jetty', c: '#a86f3f' }, { x: 4, y: 4, t: 'Padauk Tree', c: '#cf3f2e', at: 't' }, { x: 6, y: 6, t: 'Lotus Pond', c: '#3f7fb0' }, { x: 5, y: 1, t: 'Orchid Garden', c: '#e8b341', at: 'b' }, { x: 8, y: 2, t: 'Tea Garden', c: '#5b8f3a', at: 'l' }];
+const parkMap = (opts = {}) => grid(9, 7, { u: 38, pts: PARK, bg: '#eef9ff', label: 'Grid map of a city park: Main Gate (1, 1), Boat Jetty (1, 6), Padauk Tree (4, 4), Lotus Pond (6, 6), Orchid Garden (5, 1), Tea Garden (8, 2)', maxw: 460, ...opts });
 // Map of the streets around the market in the explore: market (1, 1), playground (4, 3), noodle stalls (3, 4)
 const ESTATE = [{ x: 1, y: 1, t: 'Market', c: '#e8b341', at: 't' }, { x: 4, y: 3, t: 'Playground', c: '#cf3f2e' }, { x: 3, y: 4, t: 'Noodle stalls', c: '#3f7fb0', at: 't' }];
 const estateMap = (opts = {}) => grid(6, 5, { pts: ESTATE, bg: '#f2fbef', label: 'Map of the streets round the market: market (1, 1), playground (4, 3), noodle stalls (3, 4)', maxw: 320, ...opts });
 
-const COUSIN = { name: 'Khun Aung', skin: '#9c6a4c', hair: 'ponytail', hairC: '#1d1716', shirt: '#7a3f7d', bottom: '#dc7a93' };
-// Explore scene: Saw Htoo's cousin Khun Aung in Row 12, at stall B-12-05 (fish) instead of B-05-12 (kramas)
+const COUSIN = { name: 'Eh Wah', skin: '#9c6a4c', hair: 'ponytail', hairC: '#1d1716', shirt: '#7a3f7d', bottom: '#dc7a93' };
+// Explore scene: Saw Htoo's cousin Eh Wah in Row 12, at stall B-12-05 (fish) instead of B-05-12 (longyis)
 function marketScene() {
   const fish = (x, y, c) => `<g transform="translate(${x} ${y})"><path d="M-16 0 q14 -11 28 0 q-14 11 -28 0z M10 0 l10 -7 v14z" fill="${c}" ${S} stroke-width="2"/><circle cx="-9" cy="-1.5" r="1.6" fill="${INK}"/></g>`;
   return svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fbf1de"/>
@@ -369,7 +372,7 @@ function marketScene() {
       <circle cx="186" cy="76" r="5" fill="#fff" ${S} stroke-width="2"/><circle cx="191" cy="88" r="3" fill="#fff" ${S} stroke-width="2"/>
       <text x="186" y="33" text-anchor="middle" ${NF} font-size="13" fill="${INK}">Saw Htoo said 5 and 12…</text>
       <text x="186" y="54" text-anchor="middle" ${HF} font-size="15" fill="#7a3f7d">but this stall sells fish!</text>
-    </g>`, 'Saw Htoo\'s cousin Khun Aung in Row 12 of a market, puzzled at stall B-12-05, which sells fish');
+    </g>`, 'Saw Htoo\'s cousin Eh Wah in Row 12 of a market, puzzled at stall B-12-05, which sells fish');
 }
 
 /* ===================== Maths Story: Two Numbers, One Place ===================== */
@@ -377,7 +380,7 @@ const TEAL = { c: '#8fdcd3', lc: '#0f7a73' }, CORAL = { c: '#ffb0a6', lc: '#d645
 const S3 = {
   id: 'S3',
   title: 'Two Numbers, One Place',
-  intro: 'Saw Htoo\'s aunt sells kramas (checked scarves) at a big market in Yangon, at stall <b>B-05-12</b>. His cousin went to <b>B-12-05</b> instead and found a table full of fish! Find out why one place needs <b>two numbers</b>, and why their <b>order</b> matters so much.',
+  intro: 'Saw Htoo\'s aunt sells handwoven Kayin longyis at a big market in Yangon, at stall <b>B-05-12</b>. His cousin went to <b>B-12-05</b> instead and found a table full of fish! Find out why one place needs <b>two numbers</b>, and why their <b>order</b> matters so much.',
   skills: ['Order matters', 'Grids and coordinates', 'Area on a grid'],
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#dff1ff"/>
     ${A.cloud(250, 70, .55)}${A.cloud(150, 2, .45)}
@@ -392,23 +395,23 @@ const S3 = {
     ${leo({ x: 300, y: 122, s: .58, pose: 'wave' })}`, 'Section B of a market from above, with numbered rows and stalls; stall B-05-12 (row 5, stall 12) is highlighted'),
   explore: {
     title: 'The Story: The Wrong Stall',
-    setup: 'Saw Htoo\'s cousin <b>Khun Aung</b> comes from Hpa-An to Yangon to watch the Water Festival boat races. It is her first visit. Saw Htoo is helping at his aunt\'s krama stall in the big market, and he texts Khun Aung the stall number: <b>B-05-12</b>. A few minutes later, she calls him… from <b>Row 12</b>!',
+    setup: 'Saw Htoo\'s cousin <b>Eh Wah</b> comes from Hpa-An to Yangon to celebrate Kayin New Year with the family. It is her first visit. Saw Htoo is helping at his aunt\'s longyi stall in a big market, and he texts Eh Wah the stall number: <b>B-05-12</b>. A few minutes later, she calls him… from <b>Row 12</b>!',
     art: marketScene,
     steps: [
-      { who: 'arjun', mood: 'think', text: 'Khun Aung remembered the numbers 5 and 12, but she went to <b>B-12-05</b>, and that is a fish stall! The fish seller there was very kind and showed her the way to Row 5.' },
+      { who: 'arjun', mood: 'think', text: 'Eh Wah remembered the numbers 5 and 12, but she went to <b>B-12-05</b>, and that is a fish stall! The fish seller there was very kind and showed her the way to Row 5.' },
       { who: 'leo', text: 'Same two numbers, but a <b>different stall</b>! In a number like B-05-12, the letter is the <b>section</b> of the market, the first number is the <b>row</b> and the second is the <b>stall</b>. B-05-12 means Section B, row 5, stall 12. B-12-05 means Section B, row 12, stall 5.',
         art: () => svg('0 0 300 296', `${stallPlan({ x: 50, y: 28, rw: [2, 12], st: [5, 12], cw: 30, ch: 16, front: 18, hi: [{ r: 5, s: 12, ...TEAL }, { r: 12, s: 5, ...CORAL }] })}
-          <rect x="22" y="258" width="16" height="12" rx="3" fill="${TEAL.c}" stroke="${TEAL.lc}" stroke-width="2.4"/><text x="44" y="269" ${NF} font-size="13" fill="${INK}"><tspan fill="${TEAL.lc}">B-05-12</tspan> row 5, stall 12: kramas ✓</text>
+          <rect x="22" y="258" width="16" height="12" rx="3" fill="${TEAL.c}" stroke="${TEAL.lc}" stroke-width="2.4"/><text x="44" y="269" ${NF} font-size="13" fill="${INK}"><tspan fill="${TEAL.lc}">B-05-12</tspan> row 5, stall 12: longyis ✓</text>
           <rect x="22" y="278" width="16" height="12" rx="3" fill="${CORAL.c}" stroke="${CORAL.lc}" stroke-width="2.4"/><text x="44" y="289" ${NF} font-size="13" fill="${INK}"><tspan fill="${CORAL.lc}">B-12-05</tspan> row 12, stall 5: fish!</text>`,
         'A market section from above, with rows 2 to 12 and stalls 5 to 12. Stall B-05-12 (row 5, stall 12) and stall B-12-05 (row 12, stall 5) are in different places', 'style="max-width:300px"') },
-      { who: 'chloe', text: 'So <b>one place needs two numbers</b>, and everybody must agree which number comes <b>first</b>. Swap them and you end up somewhere else. It\'s like Yangon street addresses: house No. 12, Street 63 and house No. 63, Street 12 are in different parts of the city!' },
+      { who: 'chloe', text: 'So <b>one place needs two numbers</b>, and everybody must agree which number comes <b>first</b>. Swap them and you end up somewhere else. It\'s like addresses in downtown Yangon: No. 12, 35th Street and No. 35, 12th Street are in different places!' },
       { who: 'leo', text: 'On a <b>grid map</b>, maths has one fixed rule: <b>ACROSS first, then UP</b>. Careful! Our market\'s stall numbers are written the other way round: after the section letter, they give the row (the <b>up</b> number on the plan) first.',
         art: () => tbl(['', '1st', '2nd'], [['Stall<br>B&#8209;05&#8209;12', 'row&nbsp;5<br>(up)', 'stall&nbsp;12<br>(along)'], ['Grid<br>(4,&nbsp;3)', H('4<br>across'), H('3<br>up')]], 'On a maths grid, always say across first, then up.', true) },
-      { who: 'weiming', text: 'Here\'s a grid map of the streets around the market. Start at the corner <b>(0, 0)</b>. Go <b>4 squares across</b>, then <b>3 squares up</b>: that\'s the playground, at <b>(4, 3)</b>. The noodle stalls are at <b>(3, 4)</b>. Same numbers swapped, different place, just like Khun Aung\'s mix-up!',
+      { who: 'weiming', text: 'Here\'s a grid map of the streets around the market. Start at the corner <b>(0, 0)</b>. Go <b>4 squares across</b>, then <b>3 squares up</b>: that\'s the playground, at <b>(4, 3)</b>. The noodle stalls are at <b>(3, 4)</b>. Same numbers swapped, different place, just like Eh Wah\'s mix-up!',
         art: () => estateMap({ guides: [[4, 3]] }) },
-      { who: 'aisyah', text: 'To walk from the market at (1, 1) to the playground at (4, 3) along the streets, Khun Aung goes 4 − 1 = <b>3 squares across</b> and 3 − 1 = <b>2 squares up</b>. The shortest walk is 3 + 2 = <b>5 squares</b>. Any route that never turns back is just as short.',
+      { who: 'aisyah', text: 'To walk from the market at (1, 1) to the playground at (4, 3) along the streets, Eh Wah goes 4 − 1 = <b>3 squares across</b> and 3 − 1 = <b>2 squares up</b>. The shortest walk is 3 + 2 = <b>5 squares</b>. Any route that never turns back is just as short.',
         art: () => estateMap({ path: [[1, 1], [4, 1], [4, 3]] }) },
-      { who: 'leo', mood: 'teach', text: 'Grids help with shapes too. A new fitness corner from (2, 1) to (5, 3) is 5 − 2 = 3 squares long and 3 − 1 = 2 squares wide, so it covers 3 × 2 = <b>6 squares</b>. Pairs of numbers like (4, 3) are called <b>coordinates</b>. You will meet them again in secondary school!',
+      { who: 'leo', mood: 'teach', text: 'Grids help with shapes too. A new chinlone court from (2, 1) to (5, 3) is 5 − 2 = 3 squares long and 3 − 1 = 2 squares wide, so it covers 3 × 2 = <b>6 squares</b>. Pairs of numbers like (4, 3) are called <b>coordinates</b>. You will meet them again when you are older!',
         art: () => grid(6, 4, { rects: [{ p: [[2, 1], [5, 1], [5, 3], [2, 3]], c: '#e8b341' }], pts: [{ x: 2, y: 1, t: '(2, 1)', at: 'b', c: INK }, { x: 5, y: 3, t: '(5, 3)', at: 't', c: INK }], bg: '#f2fbef', label: 'A rectangle from (2, 1) to (5, 3) covering 6 squares', maxw: 320 }) },
     ],
   },
@@ -424,7 +427,7 @@ const S3 = {
       options: ['C-05-16', 'C-04-17', 'C-16-05', 'C-03-16'], answer: 0,
       hint: 'Directly behind means the next row, with the same place in the row. Which number in C-04-16 is the row?',
       solution: ['In C-04-16, C is the section, the first number is the <b>row</b> (4) and the second is the <b>stall</b> (16).', 'Directly behind: go back one row and keep the same place. Row 4 + 1 = 5, stall 16.', 'Uncle Tun is at <b>C-05-16</b>.', 'C-04-17 is next door in the same row, C-03-16 is directly in front, and C-16-05 swaps the numbers (there is no row 16 on this plan!).'] },
-    { id: 'b', level: 1, type: 'mcq', prompt: 'Here is a simple grid map of some animals at <b>Yangon Zoo</b> wildlife centre. What is at <b>(6, 3)</b>?',
+    { id: 'b', level: 1, type: 'mcq', prompt: 'Here is a simple grid map of some animals at <b>Yangon Zoo</b>. What is at <b>(6, 3)</b>?',
       art: zooMap(),
       options: ['Tigers', 'Elephants', 'Sun bears', 'Gibbons'], answer: 1,
       hint: 'Start at (0, 0). Go 6 squares across first, then 3 squares up.',
@@ -434,41 +437,41 @@ const S3 = {
       template: 'Sun bears: ( {0} , {1} )', blanks: [{ answer: 5, size: 'sm' }, { answer: 1, size: 'sm' }],
       hint: 'From the Sun bears, look straight down to read the across number, then straight left to read the up number.',
       solution: ['Straight down from the Sun bears, the across number is 5.', 'Straight left, the up number is 1.', 'The Sun bears are at <b>(5, 1)</b>. Across first, then up.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Here is a simple grid map of a big park in <b>Yangon</b> (not to scale). Su Su starts at the <b>Main Gate</b>. She moves <b>3 squares right</b> and then <b>3 squares up</b>. What are the coordinates of the place she reaches?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Here is a made-up grid map of a lakeside park in <b>Yangon</b>. Su Su starts at the <b>Main Gate</b>. She moves <b>3 squares right</b> and then <b>3 squares up</b>. What are the coordinates of the place she reaches?',
       art: parkMap(),
       template: 'She reaches ( {0} , {1} )', blanks: [{ answer: 4, size: 'sm' }, { answer: 4, size: 'sm' }],
       hint: 'The Main Gate is at (1, 1). Moving right adds to the first number; moving up adds to the second.',
-      solution: ['The Main Gate is at (1, 1).', '3 squares right: 1 + 3 = 4. 3 squares up: 1 + 3 = 4.', 'She reaches <b>(4, 4)</b>, which is the Deer Park.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'On the same park map, each square is <b>100 m</b> wide. Paths run only along the grid lines. What is the <b>shortest</b> walking distance from the <b>Bird Park</b> to the <b>Hibiscus Garden</b>?',
+      solution: ['The Main Gate is at (1, 1).', '3 squares right: 1 + 3 = 4. 3 squares up: 1 + 3 = 4.', 'She reaches <b>(4, 4)</b>, which is the Padauk Tree.'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'On the same park map, each square is <b>100 m</b> wide. Paths run only along the grid lines. What is the <b>shortest</b> walking distance from the <b>Boat Jetty</b> to the <b>Tea Garden</b>?',
       art: parkMap(),
       template: '{0} m', blanks: [{ answer: 1100 }],
       hint: 'Find the coordinates of both places. How many squares across and how many squares down?',
-      solution: ['The Bird Park is at (1, 6) and the Hibiscus Garden is at (8, 2).', 'Across: 8 − 1 = 7 squares. Down: 6 − 2 = 4 squares.', 'Any shortest path along the grid lines has 7 + 4 = 11 squares (the purple path is one of them).', parkMap({ path: [[1, 6], [1, 3], [8, 3], [8, 2]] }), '11 × 100 m = <b>1100 m</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A new vegetable plot at a community garden is the rectangle PQRS on this grid. Each square is <b>1 m</b> by <b>1 m</b>. Find the <b>area</b> and the <b>perimeter</b> of the plot.',
+      solution: ['The Boat Jetty is at (1, 6) and the Tea Garden is at (8, 2).', 'Across: 8 − 1 = 7 squares. Down: 6 − 2 = 4 squares.', 'Any shortest path along the grid lines has 7 + 4 = 11 squares (the purple path is one of them).', parkMap({ path: [[1, 6], [1, 3], [8, 3], [8, 2]] }), '11 × 100 m = <b>1,100 m</b>.'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Pupils at a school in <b>Kalaw</b> are digging a new vegetable plot. It is the rectangle PQRS on this grid. Each square is <b>1 m</b> by <b>1 m</b>. Find the <b>area</b> and the <b>perimeter</b> of the plot.',
       art: grid(8, 5, { rects: [{ p: [[2, 1], [7, 1], [7, 4], [2, 4]], c: '#9edcaa' }], pts: [{ x: 2, y: 1, t: 'P (2, 1)', at: 'b', c: INK }, { x: 7, y: 1, t: 'Q (7, 1)', at: 'b', c: INK }, { x: 7, y: 4, t: 'R (7, 4)', at: 't', c: INK }, { x: 2, y: 4, t: 'S (2, 4)', at: 't', c: INK }], label: 'Rectangle P (2, 1), Q (7, 1), R (7, 4), S (2, 4)', maxw: 400 }),
       template: 'Area = {0} m² &nbsp;&nbsp; Perimeter = {1} m', blanks: [{ answer: 15, size: 'sm' }, { answer: 16, size: 'sm' }],
       hint: 'Length = difference of the across numbers of P and Q. Width = difference of the up numbers of Q and R.',
       solution: ['Length PQ: 7 − 2 = 5 m. Width QR: 4 − 1 = 3 m.', 'Area = 5 × 3 = <b>15 m²</b> (count the squares to check!).', 'Perimeter = 5 + 3 + 5 + 3 = <b>16 m</b>.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: '<b>Section D</b> of the market has rows 02 to 12. In every row, the stalls are numbered <b>41 to 46</b> from left to right. For <b>Independence Day</b>, the market office gives a Myanmar flag to every stall in a rectangle of the plan. One corner of the rectangle is <b>D-03-42</b>, and the opposite corner is <b>D-10-45</b>. How many rows and how many stalls in each row does the rectangle cover? How many flags are needed?',
-      template: '{0} rows &nbsp;&nbsp; {1} stalls in each row &nbsp;&nbsp; {2} flags', blanks: [{ answer: 8, size: 'sm' }, { answer: 4, size: 'sm' }, { answer: 32 }],
+    { id: 'g', level: 3, type: 'blanks', prompt: '<b>Section D</b> of the market has rows 02 to 12. In every row, the stalls are numbered <b>41 to 46</b> from left to right. For <b>Thadingyut</b>, the festival of lights, the market office gives a paper lantern to every stall in a rectangle of the plan. One corner of the rectangle is <b>D-03-42</b>, and the opposite corner is <b>D-10-45</b>. How many rows and how many stalls in each row does the rectangle cover? How many lanterns are needed?',
+      template: '{0} rows &nbsp;&nbsp; {1} stalls in each row &nbsp;&nbsp; {2} lanterns', blanks: [{ answer: 8, size: 'sm' }, { answer: 4, size: 'sm' }, { answer: 32 }],
       hint: 'Write out the rows from 3 to 10 and count them. Do the same for the stalls from 42 to 45. Careful: 10 − 3 does not count the rows!',
       solution: ['In D-03-42 and D-10-45, the first numbers are rows and the second numbers are stalls.', 'Rows: 3, 4, 5, 6, 7, 8, 9, 10. That is 10 − 3 + 1 = <b>8 rows</b>. (10 − 3 = 7 only counts the steps <i>between</i> row 3 and row 10.)', 'Stalls: 42, 43, 44, 45. That is 45 − 42 + 1 = <b>4 stalls</b> in each row.',
-        svg('0 0 300 254', stallPlan({ x: 50, y: 28, rw: [2, 12], st: [41, 46], cw: 34, ch: 16, front: 18, zone: { r0: 3, r1: 10, s0: 42, s1: 45, c: '#ffe08a', flag: true }, hi: [{ r: 3, s: 42, ...CORAL }, { r: 10, s: 45, ...CORAL }] }), 'Section D: the stalls from D-03-42 to D-10-45 form a rectangle 4 stalls wide and 8 rows deep, each with a Myanmar flag', 'style="max-width:300px"'),
-        'Flags: 8 × 4 = <b>32</b>.', 'On a market plan, every stall has its own number, so we count the numbers from one end to the other, including both ends.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'A cleaning robot at <b>Yangon airport</b> starts at (0, 0) on the floor grid. It moves <b>3 right</b>, <b>4 up</b>, <b>2 right</b>, <b>1 down</b> and then <b>4 left</b>. Where does it stop? Then it must go back to (0, 0) along the grid lines. What is the shortest distance back, in squares?',
-      art: grid(6, 5, { pts: [{ x: 0, y: 0, t: 'Start', at: 'r', dy: -14, c: '#5b8f3a' }], bg: '#f4f6fb', label: 'A floor grid with the robot starting at (0, 0)', maxw: 320 }),
-      template: 'It stops at ( {0} , {1} ). Shortest way back: {2} squares.', blanks: [{ answer: 1, size: 'sm' }, { answer: 3, size: 'sm' }, { answer: 4, size: 'sm' }],
+        svg('0 0 300 254', stallPlan({ x: 50, y: 28, rw: [2, 12], st: [41, 46], cw: 34, ch: 16, front: 18, zone: { r0: 3, r1: 10, s0: 42, s1: 45, c: '#ffe08a', lamp: true }, hi: [{ r: 3, s: 42, ...CORAL }, { r: 10, s: 45, ...CORAL }] }), 'Section D: the stalls from D-03-42 to D-10-45 form a rectangle 4 stalls wide and 8 rows deep, each with a paper lantern', 'style="max-width:300px"'),
+        'Lanterns: 8 × 4 = <b>32</b>.', 'On a market plan, every stall has its own number, so we count the numbers from one end to the other, including both ends.'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'On <b>Inle Lake</b>, straight water channels run between the floating gardens like the lines of a grid. Nang Kham\'s uncle rows out from the jetty at (0, 0). He goes <b>3 right</b>, <b>4 up</b>, <b>2 right</b>, <b>1 down</b> and then <b>4 left</b>, and stops to pick tomatoes. Where does he stop? What is the shortest way back to the jetty along the channels, in squares?',
+      art: grid(6, 5, { pts: [{ x: 0, y: 0, t: 'Jetty', at: 'r', dy: -14, c: '#5b8f3a' }], bg: '#e3f4fb', label: 'A grid of water channels with the jetty at (0, 0)', maxw: 320 }),
+      template: 'He stops at ( {0} , {1} ). Shortest way back: {2} squares.', blanks: [{ answer: 1, size: 'sm' }, { answer: 3, size: 'sm' }, { answer: 4, size: 'sm' }],
       hint: 'Keep track of both numbers after each move. Right and left change the first number; up and down change the second.',
       solution: ['(0, 0) → 3 right → (3, 0) → 4 up → (3, 4) → 2 right → (5, 4) → 1 down → (5, 3) → 4 left → <b>(1, 3)</b>.',
-        grid(6, 5, { path: [[0, 0], [3, 0], [3, 4], [5, 4], [5, 3], [1, 3]], pts: [{ x: 0, y: 0, t: 'Start', at: 'r', dy: -14, c: '#5b8f3a' }, { x: 1, y: 3, t: 'Stop (1, 3)', at: 't', c: '#cf3f2e' }], bg: '#f4f6fb', label: 'The robot\'s path ends at (1, 3)', maxw: 320 }),
+        grid(6, 5, { path: [[0, 0], [3, 0], [3, 4], [5, 4], [5, 3], [1, 3]], pts: [{ x: 0, y: 0, t: 'Jetty', at: 'r', dy: -14, c: '#5b8f3a' }, { x: 1, y: 3, t: 'Stop (1, 3)', at: 't', c: '#cf3f2e' }], bg: '#e3f4fb', label: 'The boat\'s path ends at (1, 3)', maxw: 320 }),
         'To get back from (1, 3): 1 square left and 3 squares down.', 'Shortest distance back = 1 + 3 = <b>4 squares</b>.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'In a park by the riverside in <b>Yangon</b>, a rectangular lawn (green) has opposite corners at (1, 1) and (7, 5). A square pond (blue) with corners (3, 2), (5, 2), (5, 4) and (3, 4) sits inside the lawn. Each square is <b>10 m</b> by <b>10 m</b>. What is the area of the <b>grass</b> (the lawn without the pond)?',
-      art: grid(8, 6, { rects: [{ p: [[1, 1], [7, 1], [7, 5], [1, 5]], c: '#9edcaa' }, { p: [[3, 2], [5, 2], [5, 4], [3, 4]], c: '#8cc9ff', o: 1 }], label: 'A lawn from (1, 1) to (7, 5) with a square pond from (3, 2) to (5, 4)', maxw: 400 }),
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Near <b>Bago</b>, a farmer grows rice and keeps fish in the same field. His rectangular rice field (green) has opposite corners at (1, 1) and (7, 5). A square fish pond (blue) with corners (3, 2), (5, 2), (5, 4) and (3, 4) sits inside the field. Each square is <b>10 m</b> by <b>10 m</b>. What is the area left for <b>rice</b> (the field without the pond)?',
+      art: grid(8, 6, { rects: [{ p: [[1, 1], [7, 1], [7, 5], [1, 5]], c: '#9edcaa' }, { p: [[3, 2], [5, 2], [5, 4], [3, 4]], c: '#8cc9ff', o: 1 }], label: 'A rice field from (1, 1) to (7, 5) with a square fish pond from (3, 2) to (5, 4)', maxw: 400 }),
       template: '{0} m²', blanks: [{ answer: 2000 }],
-      hint: 'First count the grid squares: lawn squares minus pond squares. Then remember each square is 10 m × 10 m = 100 m².',
-      solution: ['Lawn: (7 − 1) × (5 − 1) = 6 × 4 = 24 squares.', 'Pond: (5 − 3) × (4 − 2) = 2 × 2 = 4 squares.', 'Grass: 24 − 4 = 20 squares.', 'Each square is 10 m × 10 m = 100 m², so the grass covers 20 × 100 = <b>2000 m²</b>.'] },
+      hint: 'First count the grid squares: field squares minus pond squares. Then remember each square is 10 m × 10 m = 100 m².',
+      solution: ['Field: (7 − 1) × (5 − 1) = 6 × 4 = 24 squares.', 'Pond: (5 − 3) × (4 − 2) = 2 × 2 = 4 squares.', 'Rice: 24 − 4 = 20 squares.', 'Each square is 10 m × 10 m = 100 m², so the rice covers 20 × 100 = <b>2,000 m²</b>.'] },
   ],
-  adult: 'This Maths Story is an original Myanmar story built on two things children here meet in daily life: finding a stall in a big market, and street addresses such as house No. 12, Street 63. In our story, a stall number such as <b>B-05-12</b> has a section letter and then a pair of numbers in a fixed order (row, then stall), and swapping them gives a different stall. The story then moves to grid maps, where the fixed order is <b>across first, then up</b>. These number pairs are called <b>coordinates</b>. Coordinates are not listed in the MoEYS Grades 1–6 curriculum (they come in lower secondary), so the grid work is <b>Enrichment</b>. The <b>area and perimeter</b> of rectangles (questions f and i) are within the MoEYS curriculum (area by counting squares from Grade 3; perimeter and area of rectangles in Grades 3 to 6). The shortest-path and robot questions (e and h) and the counting in question g are stretch questions. Please point out the one trap on purpose: a stall number names the row (the <i>up</i> number on the plan) first, while a maths grid always names the <i>across</i> number first. Real markets number their stalls in many different ways, so the questions use a tidy pretend market. Common mistakes: writing the up number first, e.g. (3, 6) for (6, 3); counting dots instead of squares when finding lengths; and in question g, using 10 − 3 = 7 for the number of rows from 3 to 10 (there are 8, because both ends count). Tip: when you visit a market or walk along a numbered street, ask your child how they would tell a friend where one stall (or house) is, using only two numbers. Then sketch it as a grid together.',
+  adult: '<b>What it builds:</b> using an ordered pair of numbers to name one place, then measuring distance and area on a grid. <b>Where the idea comes from:</b> the story starts with a stall number such as <b>B-05-12</b> (section, row, stall) and moves on to <b>coordinates</b>, where the fixed order is <b>across first, then up</b>. Real markets number their stalls in many ways, so ours is a tidy made-up one. Coordinates go beyond what many Grade 4 pupils have met; questions g, h and i are there to stretch. <b>Common mistakes:</b> writing the up number first, e.g. (3, 6) for (6, 3); expecting stall numbers and grids to follow the same order (the stall number names the row, the <i>up</i> number, first); in question g, using 10 − 3 = 7 for the rows from 3 to 10 (there are 8, because both ends count). <b>Tip:</b> put a button on a checked longyi or a woven mat, and ask your child to tell you where it is with only two numbers. Then swap the two numbers and see where you land.',
 };
 
 // Keep stall numbers such as "B-05-12" and points such as (4, 3) on one line in S3's text (SVG pictures and MCQ options are left alone).

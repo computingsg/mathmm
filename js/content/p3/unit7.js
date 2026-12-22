@@ -26,7 +26,7 @@ function bars(rows, { u = 22, braces = [], label = 'bar model', maxw = 440, name
     const a = x0 + b.from * u, c = x0 + b.to * u, y = b.top ? tops[b.row] - 6 : tops[b.row] + rh + 6, d = b.top ? -6 : 6;
     g += `<path d="M${a} ${y} V${y + d} H${c} V${y}" fill="none" stroke="#cf3f2e" stroke-width="2"/>` + T((a + c) / 2, y + d + (b.top ? -5 : 16), b.text, { size: 13, fill: '#cf3f2e' });
   });
-  const W = Math.max(maxX, ...braces.map(b => x0 + b.to * u)) + 14, H = tops[rows.length - 1] + rh + 30;
+  const W = Math.max(maxX, ...braces.map(b => x0 + b.to * u)) + 14, H = tops[rows.length - 1] + rh + 34;
   return svg(`0 0 ${W.toFixed(0)} ${H}`, g, label, `style="max-width:${Math.min(maxw, W).toFixed(0)}px"`);
 }
 const parts = (n, text = '', fill) => Array.from({ length: n }, () => ({ n: 1, text, fill }));
@@ -43,13 +43,15 @@ function beads(seq, n, { label = '', mark = null } = {}) {
   if (mark) g += T(W - 16, 27, '…', { size: 20 });
   return svg(`0 0 ${W} 46`, g, label, `style="max-width:${Math.min(W, 460)}px"`);
 }
-// trees along a road: n trees, gap label; ends: whether trees at both ends
-function trees(n, { gap = '', label = '' } = {}) {
+// trees (or lamp posts, lamp: true) along a road, one at each end; gap: label between neighbours
+function trees(n, { gap = '', label = '', lamp = false } = {}) {
   const s = 52, W = (n - 1) * s + 48;
   let g = `<line x1="14" y1="58" x2="${W - 14}" y2="58" stroke="#8a95a8" stroke-width="3"/>`;
   for (let i = 0; i < n; i++) {
     const x = 24 + i * s;
-    g += `<rect x="${x - 3}" y="40" width="6" height="18" fill="#8b5a2b"/><circle cx="${x}" cy="32" r="13" fill="#5b8f3a" stroke="${INK}" stroke-width="1.5"/>`;
+    g += lamp
+      ? `<rect x="${x - 2}" y="22" width="4" height="36" fill="${INK}"/><circle cx="${x}" cy="17" r="8" fill="#e8b341" stroke="${INK}" stroke-width="1.5"/>`
+      : `<rect x="${x - 3}" y="40" width="6" height="18" fill="#8b5a2b"/><circle cx="${x}" cy="32" r="13" fill="#5b8f3a" stroke="${INK}" stroke-width="1.5"/>`;
     if (i < n - 1 && gap) g += T(x + s / 2, 78, gap, { size: 12, fill: '#4a5670' });
   }
   return svg(`0 0 ${W} 86`, g, label || `${n} trees in a row`, `style="max-width:${Math.min(W, 460)}px"`);
@@ -62,7 +64,7 @@ const t17 = {
   intro: 'What if a mystery number is multiplied <b>and</b> divided in the same sum, like □ × 5 − □ ÷ 3 = 42? Draw □ as a bar cut into <b>equal parts</b>, enough parts that every ÷ comes out exactly. Then turn each piece of the sum into "how many parts", and you can find one part.',
   skills: ['Cut □ into equal parts', 'Count parts for × and ÷', 'Find one part, then □'],
   explore: {
-    setup: 'Thiri finds a puzzle on the class noticeboard: <b>□ × 2 + □ ÷ 3 = 35</b>. What number is □?',
+    setup: 'At home in Bagan, Thiri\'s grandpa writes a puzzle on the back of an old calendar page: <b>□ × 2 + □ ÷ 3 = 35</b>. What number is □?',
     art: () => bars([{ name: '□', segs: parts(3) }, { name: '□ × 2', segs: parts(6) }, { name: '□ ÷ 3', segs: parts(1) }], { braces: [{ row: 0, from: 0, to: 3, text: '3 parts' }], label: 'A bar for the mystery number cut into 3 equal parts; □ × 2 is 6 parts and □ ÷ 3 is 1 part' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'I can\'t divide by 3 if I don\'t know the number…' },
@@ -105,11 +107,11 @@ const t17 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'Find ○.<br>○ × 4 + ○ ÷ 2 − ○ ÷ 3 − ○ ÷ 4 = 141',
       template: '○ = {0}', blanks: [{ answer: 36 }],
       hint: '2, 3 and 4 all divide 12. Cut ○ into 12 parts.', solution: ['○ = 12 parts. ○ × 4 = 48, ○ ÷ 2 = 6, ○ ÷ 3 = 4, ○ ÷ 4 = 3 parts.', '48 + 6 − 4 − 3 = 47 parts = 141, so one part = 3.', '○ = 12 × 3 = <b>36</b>.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'Auntie Mya spends a third of her money on vegetables and fish at the phsar (market) and a sixth of it on a gift. She spends <b>45,000 kyats</b> altogether. How much money did she have?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Auntie Mya goes to the morning market. She spends a third of her money on fish and vegetables, and a sixth of it on a new longyi for her mother. She spends <b>45,000 kyats</b> altogether. How much money did she have?',
       template: '{0} kyats', blanks: [{ answer: 90000 }],
       hint: 'Cut her money into 6 parts.', solution: ['Money = 6 parts. A third = 2 parts, a sixth = 1 part: 3 parts = 45,000 kyats.', 'One part = 15,000 kyats, so she had 6 × 15,000 = <b>90,000 kyats</b>.'] },
   ],
-  adult: '<b>MoEYS link:</b> Enrichment: beyond the MoEYS Grade 3 content. It uses Grade 3 multiplication and division (Number) and the bar model, and builds towards missing numbers (3 + □ = 7, 3 × □ = 21) in Grades 4 to 5 and fraction-of-a-quantity problems. A single unknown is cut into equal units so × and ÷ both turn into unit counts, a gentle start to letters for numbers (Grade 6) and algebra (Grade 7).<br><b>Common mistakes:</b> choosing too few parts, so a ÷ does not come out whole; forgetting to multiply back to the whole bar at the end.<br><b>Tip:</b> always draw the □ bar first and label the parts.',
+  adult: '<b>What it builds:</b> cutting a mystery number into equal parts, so that × and ÷ both become a simple count of parts. This is a gentle first step towards algebra, and it stretches beyond everyday Grade 3 sums.<br><b>Common mistakes:</b> choosing too few parts, so that a ÷ does not come out whole; forgetting to multiply back to the whole bar at the end.<br><b>Tip:</b> fold a strip of newspaper into equal parts to be the □ bar, and write the value of one part on each fold.',
 };
 
 // ---------- t18 · Sum, difference and times ----------
@@ -119,13 +121,13 @@ const t18 = {
   intro: 'When one amount is a number of <b>times</b> another, draw the smaller amount as <b>1 unit</b> and the bigger one as that many units. If you know the <b>total</b>, divide by the number of units altogether. If you know the <b>difference</b>, divide by the difference in units.',
   skills: ['Smaller = 1 unit', 'Total ÷ units altogether', 'Difference ÷ units more'],
   explore: {
-    setup: 'Nang Kham and Min Thu collect <b>96</b> cans for recycling altogether. Min Thu collects <b>3 times</b> as many as Nang Kham. How many cans does each of them collect?',
-    art: () => bars([{ name: 'Nang Kham', segs: parts(1, '', '#f0c56b') }, { name: 'Min Thu', segs: parts(3, '', '#9fd8ff') }], { u: 46, braces: [{ row: 1, from: 0, to: 3, text: '96 cans altogether' }], label: 'Bar model: Nang Kham has 1 unit and Min Thu has 3 units; together 96 cans' }),
+    setup: 'Nang Kham takes Min Thu by boat to her family\'s floating garden on Inle Lake. Together they pick <b>96</b> tomatoes. Min Thu picks <b>3 times</b> as many as Nang Kham. How many tomatoes does each of them pick?',
+    art: () => bars([{ name: 'Nang Kham', segs: parts(1, '', '#f0c56b') }, { name: 'Min Thu', segs: parts(3, '', '#9fd8ff') }], { u: 46, braces: [{ row: 1, from: 0, to: 3, text: '96 tomatoes altogether' }], label: 'Bar model: Nang Kham has 1 unit and Min Thu has 3 units; together 96 tomatoes' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'I have the smaller amount, so I\'m <b>1 unit</b>. Min Thu is 3 units.' },
-      { who: 'leo', mood: 'teach', text: 'Altogether that is 1 + 3 = <b>4 units = 96 cans</b>. One unit = 96 ÷ 4 = 24.' },
+      { who: 'leo', mood: 'teach', text: 'Altogether that is 1 + 3 = <b>4 units = 96 tomatoes</b>. One unit = 96 ÷ 4 = 24.' },
       { who: 'weiming', mood: 'happy', text: 'So Nang Kham has <b>24</b> and I have 3 × 24 = <b>72</b>. 24 + 72 = 96 ✓' },
-      { who: 'chloe', mood: 'think', text: 'What if we only knew Min Thu has 48 more than Nang Kham?' },
+      { who: 'chloe', mood: 'think', text: 'What if we only knew that Min Thu picked 48 more than Nang Kham?' },
       { who: 'leo', mood: 'teach', text: 'Then the <b>difference</b> is 3 − 1 = 2 units = 48, so 1 unit = 24 again. Same answer!' },
     ],
   },
@@ -136,38 +138,38 @@ const t18 = {
     { title: 'Something moves', text: 'If some are given away, draw the bars after the change.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'A cake stall by the school gate sells <b>60</b> num kom and rice cake cakes altogether. It sells <b>4 times</b> as many num kom as rice cake. How many rice cake does it sell?',
-      art: bars([{ name: 'rice cake', segs: parts(1) }, { name: 'num kom', segs: parts(4) }], { u: 36, braces: [{ row: 1, from: 0, to: 4, text: '60 altogether' }], label: 'Rice cake 1 unit, num kom 4 units, total 60' }),
-      template: '{0} rice cake', blanks: [{ answer: 12 }],
+    { id: 'a', level: 1, type: 'blanks', prompt: 'At break time, a stall by the school gate sells <b>60</b> samusas and banana fritters altogether. It sells <b>4 times</b> as many samusas as banana fritters. How many banana fritters does it sell?',
+      art: bars([{ name: 'fritters', segs: parts(1) }, { name: 'samusas', segs: parts(4) }], { u: 36, braces: [{ row: 1, from: 0, to: 4, text: '60 altogether' }], label: 'Banana fritters 1 unit, samusas 4 units, total 60' }),
+      template: '{0} banana fritters', blanks: [{ answer: 12 }],
       hint: 'How many units altogether?', solution: ['5 units = 60, so 1 unit = <b>12</b>.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Thiri has <b>5 times</b> as many stickers as Saw Htoo. She has <b>36</b> more than he does. How many stickers does Saw Htoo have?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Thiri and Saw Htoo save rubber bands to knot into a long skipping rope. Thiri has <b>5 times</b> as many rubber bands as Saw Htoo. She has <b>36</b> more than he does. How many rubber bands does Saw Htoo have?',
       template: '{0}', blanks: [{ answer: 9 }],
       hint: 'The difference is 5 − 1 units.', solution: ['4 units = 36, so 1 unit = <b>9</b>.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'A rope <b>84 cm</b> long is cut into two pieces. The longer piece is <b>twice</b> as long as the shorter. How long is the longer piece?',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'To make a kite, Zaw Zaw cuts a thin bamboo stick <b>84 cm</b> long into two pieces. The longer piece is <b>twice</b> as long as the shorter. How long is the longer piece?',
       template: '{0} cm', blanks: [{ answer: 56 }],
       hint: '3 units = 84.', solution: ['3 units = 84 cm, 1 unit = 28 cm.', 'Longer piece: 2 × 28 = <b>56 cm</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'A school has <b>3 times</b> as many pupils in the choir as in the drama club. The choir has <b>34</b> more pupils. How many are in each?',
-      template: 'drama: {0} &nbsp;&nbsp; choir: {1}', blanks: [{ answer: 17, label: 'drama' }, { answer: 51, label: 'choir' }],
-      hint: '2 units = 34.', solution: ['Difference: 3 − 1 = 2 units = 34, so 1 unit = 17.', 'Drama <b>17</b>, choir 3 × 17 = <b>51</b>.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Box A has <b>4 times</b> as many marbles as Box B. After <b>15</b> marbles are moved from Box A to Box B, the two boxes have the same number. How many marbles were in Box B at first?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'For the end-of-year school concert, <b>3 times</b> as many pupils sing as dance. There are <b>34</b> more singers than dancers. How many are in each group?',
+      template: 'dancers: {0} &nbsp;&nbsp; singers: {1}', blanks: [{ answer: 17, label: 'dancers' }, { answer: 51, label: 'singers' }],
+      hint: '2 units = 34.', solution: ['Difference: 3 − 1 = 2 units = 34, so 1 unit = 17.', 'Dancers <b>17</b>, singers 3 × 17 = <b>51</b>.'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Aung Aung keeps his marbles in two boxes. Box A has <b>4 times</b> as many marbles as Box B. After <b>15</b> marbles are moved from Box A to Box B, the two boxes have the same number. How many marbles were in Box B at first?',
       art: bars([{ name: 'Box A', segs: parts(4) }, { name: 'Box B', segs: parts(1) }], { u: 36, braces: [{ row: 0, from: 1, to: 4, text: 'difference: 3 units' }], label: 'Box A 4 units, Box B 1 unit; the difference is 3 units' }),
       template: '{0}', blanks: [{ answer: 10 }],
       hint: 'Moving 15 makes them equal, so the difference was 2 × 15.', solution: ['Moving 15 closes a gap of 30, so the difference was 30.', '3 units = 30, 1 unit = <b>10</b>.', 'Check: A 40, B 10. After: 25 and 25 ✓'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Saw Htoo and his father together weigh <b>108 kg</b>. His father weighs <b>3 times</b> as much as Saw Htoo. How much more does his father weigh than Saw Htoo?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Saw Htoo and his father stand together on the big scale at the rice shop. Together they weigh <b>108 kg</b>. His father weighs <b>3 times</b> as much as Saw Htoo. How much more does his father weigh than Saw Htoo?',
       template: '{0} kg', blanks: [{ answer: 54 }],
       hint: '4 units = 108. The difference is 2 units.', solution: ['1 unit = 108 ÷ 4 = 27 kg.', 'Difference: 2 units = <b>54 kg</b>'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'There are <b>56</b> pupils in the hall. The number of girls is <b>8 more</b> than <b>twice</b> the number of boys. How many boys are there?',
+    { id: 'g', level: 3, type: 'blanks', prompt: '<b>56</b> pupils come to practise a Thingyan dance. The number of girls is <b>8 more</b> than <b>twice</b> the number of boys. How many boys are there?',
       art: bars([{ name: 'boys', segs: parts(1) }, { name: 'girls', segs: [...parts(2), { n: 0.8, text: '8', fill: '#fff' }] }], { u: 44, braces: [{ row: 1, from: 0, to: 2.8, text: '56 pupils altogether' }], label: 'Boys 1 unit; girls 2 units plus 8; total 56' }),
       template: '{0} boys', blanks: [{ answer: 16 }],
       hint: 'Take away the extra 8 first. Then 3 units are left.', solution: ['56 − 8 = 48 = 3 units, so 1 unit = <b>16</b> boys.', 'Girls: 2 × 16 + 8 = 40. Check: 16 + 40 = 56 ✓'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Thiri has <b>3 times</b> as much money as Nang Kham. After Thiri spends <b>18,000 kyats</b>, she has the <b>same</b> amount as Nang Kham. How much does Nang Kham have?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Thiri has <b>3 times</b> as much money as Nang Kham. After Thiri spends <b>18,000 kyats</b> on Thadingyut gifts for her grandparents, she has the <b>same</b> amount as Nang Kham. How much does Nang Kham have?',
       template: '{0} kyats', blanks: [{ answer: 9000 }],
       hint: 'The 18,000 kyats Thiri spends is the difference.', solution: ['Difference: 2 units = 18,000 kyats, 1 unit = <b>9,000 kyats</b>.', 'Check: Thiri 27,000 − 18,000 = 9,000 kyats ✓'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'A tank has <b>5 times</b> as much water as a pail. After <b>12 L</b> is poured from the tank into the pail, the tank has <b>twice</b> as much as the pail. How much water was in the pail at first?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'On a rainy day, a big clay jar and a small clay jar outside Eh Wah\'s house catch water from the roof. The big jar has <b>5 times</b> as much water as the small jar. After <b>12 L</b> is poured from the big jar into the small jar, the big jar has <b>twice</b> as much as the small jar. How much water was in the small jar at first?',
       template: '{0} L', blanks: [{ answer: 12 }],
-      hint: 'The total stays the same: 6 units. After pouring, the pail has a third of the total.', solution: ['Total = 5 + 1 = 6 units. After pouring, the pail has 6 ÷ 3 = 2 units.', 'The 12 L turned the pail\'s 1 unit into 2 units, so 1 unit = <b>12 L</b>.', 'Check: pail 12, tank 60. After: tank 48, pail 24, and 48 = 2 × 24 ✓'] },
+      hint: 'The total stays the same: 6 units. After pouring, the small jar has a third of the total.', solution: ['Total = 5 + 1 = 6 units. After pouring, the small jar has 6 ÷ 3 = 2 units.', 'The 12 L turned the small jar\'s 1 unit into 2 units, so 1 unit = <b>12 L</b>.', 'Check: small jar 12, big jar 60. After: big jar 48, small jar 24, and 48 = 2 × 24 ✓'] },
   ],
-  adult: '<b>MoEYS link:</b> Within the MoEYS <b>Grade 3</b> curriculum (Number: multiplication and division, two-step problems). "Sum and multiple" and "difference and multiple" problems with the bar model fit Grades 3 to 4; the "transfer" problems (e, h, i) are Enrichment.<br><b>Common mistakes:</b> using "times" as the total number of units (forgetting the +1); moving 15 and thinking the difference was 15.<br><b>Tip:</b> always label which bar is 1 unit.',
+  adult: '<b>What it builds:</b> using a bar model to find two amounts when you know their total or their difference, and how many times bigger one is. The problems where something moves (e, h and i) are the hardest.<br><b>Common mistakes:</b> using the "times" number as the total number of units (forgetting the +1); in question e, moving 15 marbles and thinking the difference was 15.<br><b>Tip:</b> act it out with beans or tamarind seeds in two bowls, and ask which bowl is "1 unit".',
 };
 
 // ---------- t19 · Age problems ----------
@@ -177,7 +179,7 @@ const t19 = {
   intro: 'The big secret of age problems: the <b>difference</b> between two people\'s ages <b>never changes</b>. Every year both get 1 year older. So draw the difference as a fixed gap and slide both bars together.',
   skills: ['The age gap stays the same', 'Both grow by the same years', 'Times + gap together'],
   explore: {
-    setup: 'Thiri is <b>9</b>. Her aunt laughs: "When you are as old as I am now, I will be <b>51</b>!" How old is her aunt now?',
+    setup: 'Thiri is <b>9</b>. She sits beside her aunt, who is painting a lacquer bowl. "How old are you, Auntie?" asks Thiri. Her aunt laughs: "When you are as old as I am now, I will be <b>51</b>!" How old is her aunt now?',
     art: () => bars([{ name: 'ages', segs: [{ n: 3, text: '9', fill: '#fff' }, { n: 6, text: 'gap', fill: '#f0c56b' }, { n: 6, text: 'gap', fill: '#9fd8ff' }] }], { u: 18, braces: [{ row: 0, from: 0, to: 15, text: '51' }, { row: 0, from: 3, to: 15, text: '2 gaps = 42', top: true }], label: 'A bar from 0 to 51: Thiri\'s age 9, then two equal age gaps' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Two different times, two different ages… this is confusing.' },
@@ -200,30 +202,30 @@ const t19 = {
     { id: 'b', level: 1, type: 'blanks', prompt: 'Nang Kham is <b>9</b> and her mother is <b>37</b>. In how many years will her mother be <b>3 times</b> as old as Nang Kham?',
       template: 'in {0} years', blanks: [{ answer: 5 }],
       hint: 'The gap is 28. When mother is 3 times as old, the gap is 2 units.', solution: ['Gap = 28 = 2 units, so Nang Kham will be 14.', '14 − 9 = <b>5</b> years from now.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'This year, Saw Htoo and his sister Ny\'s ages add up to <b>20</b>. What will their ages add up to in <b>4 years</b>?',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'This year, the ages of Saw Htoo and his big sister add up to <b>20</b>. What will their ages add up to in <b>4 years</b>?',
       template: '{0}', blanks: [{ answer: 28 }],
       hint: 'Both of them get 4 years older.', solution: ['20 + 4 + 4 = <b>28</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'A father is <b>4 times</b> as old as his son. The father is <b>30</b> years older. How old is the son?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'U Kyaw is <b>4 times</b> as old as his son. U Kyaw is <b>30</b> years older. How old is the son?',
       template: '{0}', blanks: [{ answer: 10 }],
-      hint: 'The gap is 3 units.', solution: ['3 units = 30, so 1 unit = <b>10</b>.', 'Father: 40 ✓'] },
+      hint: 'The gap is 3 units.', solution: ['3 units = 30, so 1 unit = <b>10</b>.', 'U Kyaw: 40 ✓'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Thiri\'s mother is <b>28</b> years older than Thiri. This year their ages add up to <b>46</b>. How old is Thiri?',
       art: bars([{ name: 'Thiri', segs: [{ n: 4, text: '?' }] }, { name: 'Mother', segs: [{ n: 4, text: '?' }, { n: 7, text: '28', fill: '#ffb3a8' }] }], { u: 18, label: 'Thiri\'s bar and her mother\'s bar, which is the same plus 28 more; together 46' }),
       template: '{0}', blanks: [{ answer: 9 }],
       hint: 'Take away the 28 first, then share equally.', solution: ['46 − 28 = 18, shared by 2: Thiri is <b>9</b>.', 'Mother: 37 ✓'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Grandma (Yeay) Kim is <b>59</b> and Min Thu is <b>9</b>. How many years ago was Grandma <b>11 times</b> as old as Min Thu?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Grandma Khin is <b>59</b> and Min Thu is <b>9</b>. How many years ago was Grandma Khin <b>11 times</b> as old as Min Thu?',
       template: '{0} years ago', blanks: [{ answer: 4 }],
       hint: 'The gap of 50 is 10 units.', solution: ['10 units = 50, so Min Thu was 5.', '9 − 5 = <b>4</b> years ago (Grandma was 55 = 11 × 5 ✓).'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'In <b>3 years</b>, a mother will be <b>3 times</b> as old as her daughter. Their ages <b>now</b> add up to <b>42</b>. How old is the daughter now?',
       template: '{0}', blanks: [{ answer: 9 }],
       hint: 'In 3 years their ages add up to 42 + 6 = 48.', solution: ['In 3 years: total 48 = 4 units, daughter 12.', 'Now: 12 − 3 = <b>9</b>. (Mother 33, in 3 years 36 = 3 × 12 ✓)'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Saw Htoo\'s big cousin Khun Aung says to their uncle: "When you were my age, I was <b>2</b>." Their uncle replies: "When you are my age, I will be <b>44</b>." How old is Khun Aung now?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Saw Htoo\'s big cousin Eh Wah says to their uncle: "When you were my age, I was <b>2</b>." Their uncle replies: "When you are my age, I will be <b>44</b>." How old is Eh Wah now?',
       template: '{0}', blanks: [{ answer: 16 }],
-      hint: 'From 2 to 44 is three equal gaps.', solution: ['44 − 2 = 42 = 3 gaps, so a gap is 14.', 'Khun Aung: 2 + 14 = <b>16</b> (uncle 30).'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'Three cousins are <b>2</b> years apart from each other. In <b>5 years</b>, their ages will add up to <b>45</b>. How old is the <b>youngest</b> now?',
+      hint: 'From 2 to 44 is three equal gaps.', solution: ['44 − 2 = 42 = 3 gaps, so a gap is 14.', 'Eh Wah: 2 + 14 = <b>16</b> (uncle 30).'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'At Thadingyut, three cousins visit Grandma to pay their respects. Each cousin is <b>2</b> years older than the next one. In <b>5 years</b>, their ages will add up to <b>45</b>. How old is the <b>youngest</b> now?',
       template: '{0}', blanks: [{ answer: 8 }],
       hint: 'Their ages now add up to 45 − 15.', solution: ['Now: 45 − 3 × 5 = 30.', 'Youngest + (youngest + 2) + (youngest + 4) = 30, so 3 × youngest = 24.', 'Youngest: <b>8</b> (8, 10, 12).'] },
   ],
-  adult: '<b>MoEYS link:</b> Enrichment: age problems are not a separate topic in the MoEYS curriculum, but they use Grade 3 addition, subtraction, multiplication and division with the bar model. The invariant ("the age gap never changes") is the key idea.<br><b>Common mistakes:</b> adding years to only one person; forgetting that a total of two ages grows by 2 each year.<br><b>Tip:</b> ask your child: how old were you when I was your age? Draw it on a number line.',
+  adult: '<b>What it builds:</b> finding the thing that never changes. The years go by, but the gap between two people\'s ages stays the same, and that fixed gap solves the problem.<br><b>Common mistakes:</b> adding years to only one person; forgetting that the total of two ages grows by 2 each year.<br><b>Tip:</b> when the family is together, ask: "How old was Grandma when Mum was as old as you are now?" Draw both ages on one line.',
 };
 
 // ---------- t20 · Repeating patterns ----------
@@ -233,9 +235,9 @@ const t20 = {
   title: 'Repeating Patterns',
   intro: 'In a pattern that <b>repeats</b>, find one <b>group</b> (one full repeat). Then divide by the size of the group: the <b>remainder</b> tells you where you are inside the next group.',
   skills: ['Find one repeat', 'Divide and look at the remainder', 'Remainder 0 means the end of a group'],
-  art: () => beads(['#032ea1', '#e00025', '#ffffff'], 12, { mark: true, label: 'A string of beads repeating blue, red, white, the colours of the Myanmar flag' }),
+  art: () => beads(['#7a3f7d', '#e8b341', '#1f7a74'], 12, { mark: true, label: 'A string of beads repeating plum, gold, teal, with dashed lines after every group of 3' }),
   explore: {
-    setup: 'For Independence Day, Nang Kham strings beads in the pattern <b>red, yellow, blue, red, yellow, blue, …</b> What colour is the <b>50th</b> bead?',
+    setup: 'Nang Kham sews a string of beads along the edge of her Shan shoulder bag, in the pattern <b>red, yellow, blue, red, yellow, blue, …</b> What colour is the <b>50th</b> bead?',
     art: () => beads(RYB, 12, { mark: true, label: 'A string of beads repeating red, yellow, blue, with dashed lines after every group of 3' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'Do I have to draw 50 beads?' },
@@ -252,7 +254,7 @@ const t20 = {
     { title: 'Days of the week', text: 'Days repeat every 7: use the same trick for "what day will it be?"' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'mcq', prompt: 'Flags repeat <b>red, white, red, white, …</b> What colour is the <b>15th</b> flag?',
+    { id: 'a', level: 1, type: 'mcq', prompt: 'For Thadingyut, the festival of lights, paper lanterns hang along the street: <b>red, white, red, white, …</b> What colour is the <b>15th</b> lantern?',
       options: ['Red', 'White'], answer: [0],
       hint: '15 ÷ 2 = ? remainder ?', solution: ['15 ÷ 2 = 7 remainder 1.', 'Remainder 1: the first in the group, <b>red</b>.'] },
     { id: 'b', level: 1, type: 'mcq', prompt: 'Beads repeat <b>red, yellow, blue</b>. What colour is the <b>30th</b> bead?',
@@ -262,13 +264,13 @@ const t20 = {
     { id: 'c', level: 1, type: 'mcq', prompt: 'Today is <b>Monday</b>. What day of the week will it be in <b>20 days</b>?',
       options: ['Monday', 'Thursday', 'Saturday', 'Sunday'], answer: [3],
       hint: '20 = 2 weeks + ? days.', solution: ['20 ÷ 7 = 2 remainder 6.', 'Monday + 6 days = <b>Sunday</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Thiri writes the pattern <b>1, 2, 3, 4, 1, 2, 3, 4, …</b> What is the <b>43rd</b> number?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Thiri counts her dance steps aloud: <b>1, 2, 3, 4, 1, 2, 3, 4, …</b> What is the <b>43rd</b> number she says?',
       template: '{0}', blanks: [{ answer: 3 }],
       hint: '43 ÷ 4 = ? remainder ?', solution: ['43 ÷ 4 = 10 remainder 3.', 'The 3rd number of a group: <b>3</b>'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'In the pattern <b>1, 2, 3, 4, 1, 2, 3, 4, …</b>, what is the <b>total</b> of the first <b>30</b> numbers?',
       template: '{0}', blanks: [{ answer: 73 }],
       hint: 'Each group of 4 adds up to 10.', solution: ['30 ÷ 4 = 7 groups remainder 2.', '7 × 10 + (1 + 2) = 70 + 3 = <b>73</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A row of flower pots outside the pagoda goes <b>orchid, orchid, jasmine, cactus</b>, then repeats. In the first <b>26</b> pots, how many are <b>orchids</b>?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'A row of flower pots in front of the school goes <b>orchid, orchid, jasmine, rose</b>, then repeats. In the first <b>26</b> pots, how many are <b>orchids</b>?',
       template: '{0} orchids', blanks: [{ answer: 14 }],
       hint: 'Each group of 4 has 2 orchids. What about the remainder?', solution: ['26 ÷ 4 = 6 groups remainder 2.', '6 × 2 = 12 orchids, plus the 2 left over (both orchids): <b>14</b>'] },
     { id: 'g', level: 3, type: 'mcq', prompt: '1 January is a <b>Thursday</b>. What day of the week is <b>1 March</b>? (It is not a leap year: February has 28 days.)',
@@ -277,21 +279,21 @@ const t20 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'What is the <b>ones digit</b> of 2 × 2 × 2 × … × 2, with <b>21</b> twos?',
       template: '{0}', blanks: [{ answer: 2 }],
       hint: 'Ones digits of 2, 4, 8, 16, 32, 64, … repeat every 4.', solution: ['Ones digits: 2, 4, 8, 6, 2, 4, 8, 6, …', '21 ÷ 4 = 5 remainder 1: the first in the group, <b>2</b>'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'The letters <b>P H N O M P E N H</b> are written again and again: PHNOMPENHPHNOMPENH… What is the <b>100th</b> letter? Type it.',
-      template: '{0}', blanks: [{ answer: 'P', kind: 'text', label: 'letter' }],
-      hint: 'The group has 9 letters.', solution: ['100 ÷ 9 = 11 remainder 1.', 'Remainder 1 means the 1st letter of the group: <b>P</b>'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Ja Seng comes from Myitkyina. She writes its name in English letters again and again, with no spaces: <b>M Y I T K Y I N A</b> M Y I T K Y I N A … What is the <b>100th</b> letter? Type it.',
+      template: '{0}', blanks: [{ answer: 'M', kind: 'text', label: 'letter' }],
+      hint: 'The group has 9 letters.', solution: ['100 ÷ 9 = 11 remainder 1.', 'Remainder 1 means the 1st letter of the group: <b>M</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> Within the MoEYS <b>Grade 3</b> curriculum (Number: division with remainders; Patterns and Algebra: repeating patterns); repeating patterns use the remainder in a natural way. Days of the week link to Measurement (time and the calendar, Grades 1 to 3); ones-digit cycles are Enrichment.<br><b>Common mistakes:</b> reading remainder 0 as the first item; forgetting to count the leftover items in a total.<br><b>Tip:</b> make a short pattern with Lego bricks and ask "what is the 30th brick?"',
+  adult: '<b>What it builds:</b> giving a remainder a real meaning. It tells you how far you are into the next group, whether the groups are beads or days of the week.<br><b>Common mistakes:</b> reading remainder 0 as the first item, when it is the last; forgetting to count the leftover items in a total.<br><b>Tip:</b> make a short pattern with beans, seeds and bottle caps, and ask "What would the 30th one be?" Weaving on a longyi or a Shan bag has repeating patterns to look for too.',
 };
 
 // ---------- t21 · Gaps and intervals ----------
 const t21 = {
   id: 'p3t21',
   title: 'Gaps and Intervals',
-  intro: 'Trees along a path, posts in a fence, floors in a block: count the <b>gaps</b>, not just the things. In a line with things at <b>both ends</b>, there is <b>one more thing than gaps</b>. In a <b>ring</b>, things and gaps are equal.',
-  skills: ['Things = gaps + 1 (both ends)', 'Things = gaps (a ring)', 'Floors and clock chimes'],
+  intro: 'Trees along a path, posts in a fence, landings on a long stairway: count the <b>gaps</b>, not just the things. In a line with things at <b>both ends</b>, there is <b>one more thing than gaps</b>. In a <b>ring</b>, things and gaps are equal.',
+  skills: ['Things = gaps + 1 (both ends)', 'Things = gaps (a ring)', 'Stairs and clock chimes'],
   explore: {
-    setup: 'Workers from the Bagan town hall plant trees along one side of a <b>60 m</b> path in a park. There is a tree at <b>both ends</b>, and the trees are <b>10 m</b> apart. How many trees are planted?',
+    setup: 'At the start of the rains, the families of a village near Bagan plant neem trees along one side of a <b>60 m</b> path, to give shade in the hot season. There is a tree at <b>both ends</b>, and the trees are <b>10 m</b> apart. How many trees are planted?',
     art: () => trees(7, { gap: '10 m', label: '7 trees along a path with a 10 m gap between each pair' }),
     steps: [
       { who: 'arjun', mood: 'think', text: '60 ÷ 10 = 6. So 6 trees?' },
@@ -305,39 +307,39 @@ const t21 = {
     { title: 'Count the gaps', text: 'Length ÷ gap = number of gaps.' },
     { title: 'Both ends', text: 'Things = gaps + 1.' },
     { title: 'A ring', text: 'Things = gaps.' },
-    { title: 'Floors and chimes', text: 'From level 1 to level 5 is 4 flights of stairs. A clock striking 4 times has 3 gaps.' },
+    { title: 'Stairs and chimes', text: 'From landing 1 to landing 5 is 4 flights of stairs. A clock striking 4 times has 3 gaps.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Lamp posts stand along a <b>100 m</b> road, <b>20 m</b> apart, with a post at both ends. How many lamp posts are there?',
-      art: trees(6, { gap: '20 m', label: 'Six posts along a road, 20 m apart' }),
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Lamp posts stand along <b>100 m</b> of a lakeside road at Kandawgyi, <b>20 m</b> apart, with a post at both ends. How many lamp posts are there?',
+      art: trees(6, { gap: '20 m', lamp: true, label: 'Six lamp posts along a road, 20 m apart' }),
       template: '{0}', blanks: [{ answer: 6 }],
       hint: 'Gaps = 100 ÷ 20.', solution: ['5 gaps, so 5 + 1 = <b>6</b> posts.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'A log is sawn into <b>5</b> pieces. Each cut takes <b>3 minutes</b>. How long does it take altogether?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'The village needs firewood to cook a big pan of <i>htamanè</i> (sticky rice). U Ba saws a log into <b>5</b> pieces. Each cut takes <b>3 minutes</b>. How long does it take altogether?',
       template: '{0} minutes', blanks: [{ answer: 12 }],
       hint: '5 pieces need how many cuts?', solution: ['5 pieces need 4 cuts.', '4 × 3 = <b>12 minutes</b>'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Flower pots are placed all the way round a circular pond <b>48 m</b> round, every <b>4 m</b>. How many pots are there?',
-      template: '{0} pots', blanks: [{ answer: 12 }],
-      hint: 'In a ring, things = gaps.', solution: ['48 ÷ 4 = 12 gaps = <b>12</b> pots.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Min Thu climbs from <b>level 1</b> to <b>level 4</b> of his block of flats in Yangon in <b>36 seconds</b>. At the same speed, how long does he take from level 1 to <b>level 10</b>?',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'For Thadingyut, lanterns are placed all the way round a circular pond. It is <b>48 m</b> round, and there is a lantern every <b>4 m</b>. How many lanterns are there?',
+      template: '{0} lanterns', blanks: [{ answer: 12 }],
+      hint: 'In a ring, things = gaps.', solution: ['48 ÷ 4 = 12 gaps = <b>12</b> lanterns.'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'A long stairway climbs a hill near Hpa-An. It has numbered landings to rest on, with the same number of steps between them. Saw Htoo climbs from <b>landing 1</b> to <b>landing 4</b> in <b>36 seconds</b>. At the same speed, how long does he take from landing 1 to <b>landing 10</b>?',
       template: '{0} seconds', blanks: [{ answer: 108 }],
-      hint: 'Level 1 to 4 is 3 flights of stairs.', solution: ['3 flights take 36 s, so 1 flight takes 12 s.', 'Level 1 to 10 is 9 flights: 9 × 12 = <b>108 seconds</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'A clock strikes <b>5</b> times at 5 o\'clock, taking <b>8 seconds</b> from the first strike to the last. How long does it take to strike <b>12</b> times at 12 o\'clock?',
+      hint: 'Landing 1 to landing 4 is 3 flights of stairs.', solution: ['3 flights take 36 s, so 1 flight takes 12 s.', 'Landing 1 to landing 10 is 9 flights: 9 × 12 = <b>108 seconds</b>'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'The old wall clock at Grandpa\'s house strikes <b>5</b> times at 5 o\'clock, taking <b>8 seconds</b> from the first strike to the last. How long does it take to strike <b>12</b> times at 12 o\'clock?',
       template: '{0} seconds', blanks: [{ answer: 22 }],
       hint: '5 strikes have 4 gaps.', solution: ['4 gaps take 8 s, so 1 gap is 2 s.', '12 strikes have 11 gaps: 11 × 2 = <b>22 seconds</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Pupils stand in a line for the Monday flag ceremony, <b>2 m</b> apart. The line is <b>38 m</b> from the first pupil to the last. How many pupils are in the line?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Pupils practise marching for school sports day. They walk in one long line, <b>2 m</b> apart. The line is <b>38 m</b> from the first pupil to the last. How many pupils are in the line?',
       template: '{0} pupils', blanks: [{ answer: 20 }],
       hint: 'Gaps = 38 ÷ 2.', solution: ['19 gaps, so 19 + 1 = <b>20</b> pupils.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'Trees are planted along <b>both sides</b> of a <b>90 m</b> path, <b>9 m</b> apart, with trees at both ends of each side. How many trees altogether?',
+    { id: 'g', level: 3, type: 'blanks', prompt: 'Young teak trees are planted along <b>both sides</b> of a <b>90 m</b> path, <b>9 m</b> apart, with trees at both ends of each side. How many trees altogether?',
       template: '{0} trees', blanks: [{ answer: 22 }],
       hint: 'One side first.', solution: ['One side: 90 ÷ 9 = 10 gaps, 11 trees.', 'Both sides: 2 × 11 = <b>22</b> trees'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'A square garden has <b>5 posts on each side</b>, counting the corner posts. How many posts are there altogether?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'A square vegetable garden has a bamboo fence round it, with <b>5 posts on each side</b>, counting the corner posts. How many posts are there altogether?',
       template: '{0} posts', blanks: [{ answer: 16 }],
       hint: 'Each corner post belongs to two sides.', solution: ['4 × 5 = 20 counts each corner twice.', '20 − 4 = <b>16</b> posts', 'Or: round the square is a ring of 4 × 4 = 16 gaps.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'Thiri walks along a row of sugar palm trees. From the <b>1st</b> tree to the <b>6th</b> tree takes her <b>40 seconds</b>. How long does she take from the 1st tree to the <b>15th</b>?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Thiri walks along a row of toddy palms. From the <b>1st</b> tree to the <b>6th</b> tree takes her <b>40 seconds</b>. How long does she take from the 1st tree to the <b>15th</b>?',
       template: '{0} seconds', blanks: [{ answer: 112 }],
       hint: '1st to 6th is 5 gaps.', solution: ['5 gaps take 40 s, 1 gap takes 8 s.', '1st to 15th is 14 gaps: 14 × 8 = <b>112 seconds</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> Enrichment: not a separate topic in the MoEYS curriculum, but these "fence-post" problems appear often in problem-solving contests and in coding (counting loops). They need only Grade 3 multiplication and division.<br><b>Common mistakes:</b> answering with the number of gaps; counting corner posts twice; using 4 flights for level 1 to level 4.<br><b>Tip:</b> draw small cases (2 trees, 3 trees) before the big one.',
+  adult: '<b>What it builds:</b> seeing the difference between counting things and counting the gaps between them. The same idea helps later with number lines, rulers and time.<br><b>Common mistakes:</b> answering with the number of gaps; counting corner posts twice; using 4 flights for landing 1 to landing 4.<br><b>Tip:</b> try small cases first. Put 2, then 3, then 4 chopsticks or beans in a row and count the gaps each time.',
 };
 
 export default { p3t17: t17, p3t18: t18, p3t19: t19, p3t20: t20, p3t21: t21 };

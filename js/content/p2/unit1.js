@@ -14,6 +14,16 @@ export function sticks(n, { label = '' } = {}) {
   if (left) g += `<rect x="${12 + pairs * gw + 5}" y="10" width="6" height="54" rx="3" fill="#cf3f2e" stroke="${INK}" stroke-width="1.4"/>`;
   return svg(`0 0 ${W} 82`, g, label || `${n} chopsticks put into ${pairs} pairs${left ? ' with 1 left over' : ''}`, `style="max-width:${Math.min(W, 420)}px"`);
 }
+// half cakes of mont lin maya joined two by two into whole round cakes; an odd half left over is shown in coral
+function halfCakes(n, { label = '' } = {}) {
+  const pairs = Math.floor(n / 2), left = n % 2, gw = 46, W = (pairs + left) * gw + 12;
+  const top = (x, c) => `<path d="M${x} 32 a18 18 0 0 1 36 0 z" fill="${c}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
+  const bottom = x => `<path d="M${x} 36 a18 18 0 0 0 36 0 z" fill="#f0c56b" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
+  let g = '';
+  for (let p = 0; p < pairs; p++) g += top(10 + p * gw, '#f0c56b') + bottom(10 + p * gw);
+  if (left) g += top(10 + pairs * gw, '#cf3f2e');
+  return svg(`0 0 ${W} 66`, g, label, `style="max-width:${Math.min(W, 420)}px"`);
+}
 // a cup that is turned over k times: shows start and end positions
 function cupFlip(k, { label = '' } = {}) {
   const cup = (x, up) => up
@@ -32,12 +42,12 @@ const t01 = {
   intro: 'A number is <b>even</b> if you can put that many things into <b>pairs</b> with none left over: 2, 4, 6, 8, 10, … A number is <b>odd</b> if there is always <b>1 left over</b>: 1, 3, 5, 7, 9, … To check a big number, look at its <b>ones digit</b>.',
   skills: ['Pair them up', 'Look at the ones digit', 'Odd and even rules'],
   explore: {
-    setup: 'Min Thu is setting the table for dinner. He finds <b>11</b> chopsticks in the drawer. Can he give every person a <b>pair</b>?',
+    setup: 'Min Thu is helping at his aunt\'s tea shop in Yangon. He washes and dries <b>11</b> chopsticks for people who order Shan noodles. Can he put them all into <b>pairs</b>?',
     art: () => sticks(11, { label: '11 chopsticks: 5 pairs with 1 chopstick left over' }),
     steps: [
-      { who: 'weiming', mood: 'think', text: '11 is a lot of chopsticks. Surely that\'s enough?' },
+      { who: 'weiming', mood: 'think', text: '11 is a lot of chopsticks. Surely every one has a partner?' },
       { who: 'leo', mood: 'teach', text: 'Let\'s pair them up, two by two. 2, 4, 6, 8, 10… that\'s <b>5 pairs</b>, and there is <b>1</b> chopstick left over.' },
-      { who: 'aisyah', text: 'So 11 is an <b>odd</b> number. Five people get a pair, but the last chopstick has no partner.' },
+      { who: 'aisyah', text: 'So 11 is an <b>odd</b> number. Five people can eat their noodles, but the last chopstick has no partner.' },
       { who: 'leo', mood: 'teach', text: 'Even numbers end in <b>0, 2, 4, 6 or 8</b>. Odd numbers end in <b>1, 3, 5, 7 or 9</b>. So 46 is even and 83 is odd. You only need the ones digit!' },
       { who: 'chloe', mood: 'happy', text: 'And here\'s a trick: <b>odd + odd = even</b>. Two left-over chopsticks make a new pair!' },
     ],
@@ -53,10 +63,10 @@ const t01 = {
       options: ['24', '37', '50', '63', '88'], answer: [0, 2, 4],
       hint: 'Look at the ones digit. Is it 0, 2, 4, 6 or 8?',
       solution: ['24 ends in 4, 50 ends in 0 and 88 ends in 8: they are even.', '37 and 63 end in 7 and 3: they are odd.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Saw Htoo has <b>15</b> socks. He puts them into pairs.',
-      art: sticks(15, { label: '15 sticks standing for socks: 7 pairs with 1 left over' }),
-      template: '{0} pairs and {1} left over', blanks: [{ answer: 7 }, { answer: 1 }],
-      hint: 'Count in twos: 2, 4, 6, … up to 14.', solution: ['14 socks make 7 pairs.', '15 − 14 = 1 sock is left over. So 15 is odd.'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: '<i>Mont lin maya</i> are little round rice cakes. The seller cooks half cakes, then joins <b>2</b> halves to make <b>1</b> whole cake. She has cooked <b>15</b> halves. How many whole cakes can she make, and how many halves are left over?',
+      art: halfCakes(15, { label: '15 half cakes joined into 7 whole cakes, with 1 half left over' }),
+      template: '{0} whole cakes and {1} half left over', blanks: [{ answer: 7 }, { answer: 1 }],
+      hint: 'Count in twos: 2, 4, 6, … up to 14.', solution: ['14 halves make 7 whole cakes.', '15 − 14 = 1 half is left over. So 15 is odd.'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'What is the <b>biggest</b> 2-digit odd number?',
       template: '{0}', blanks: [{ answer: 99 }],
       hint: 'The biggest 2-digit number is 99. Is it odd?', solution: ['99 ends in 9, so it is odd. It is the biggest 2-digit number, so the answer is <b>99</b>.'] },
@@ -68,11 +78,11 @@ const t01 = {
       template: '{0}', blanks: [{ answer: 13 }],
       hint: '1, 3, 5, … 25. Pair each odd number with the even number just after it.',
       solution: ['1 to 24 has 12 odd and 12 even numbers.', '25 is odd too, so there are 12 + 1 = <b>13</b>.'] },
-    { id: 'f', level: 2, type: 'mcq', prompt: 'The hall lights are <b>off</b>. Thiri presses the switch <b>9</b> times. Are the lights on or off now?',
+    { id: 'f', level: 2, type: 'mcq', prompt: 'For the Thadingyut festival of lights, Thiri\'s family hangs a string of lights along the fence. The lights are <b>off</b>. Thiri presses the switch <b>9</b> times. Are the lights on or off now?',
       options: ['On', 'Off'], answer: 0,
       hint: 'Press 1: on. Press 2: off. Press 3: on. What happens on odd presses?',
       solution: ['After an odd number of presses the lights are on; after an even number they are off.', '9 is odd, so the lights are <b>on</b>.'] },
-    { id: 'g', level: 3, type: 'mcq', prompt: 'A cup stands <b>upside down</b> on the table. <b>27</b> pupils each turn it over once. How is the cup at the end?',
+    { id: 'g', level: 3, type: 'mcq', prompt: 'A clean green-tea cup stands <b>upside down</b> on the table. <b>27</b> pupils play a game: each one turns it over once. How is the cup at the end?',
       art: cupFlip(27),
       options: ['Upside down', 'The right way up'], answer: 1,
       hint: 'After 1 turn it is the right way up. After 2 turns it is upside down again.',
@@ -86,7 +96,7 @@ const t01 = {
       hint: 'Two equal totals add up to an even number. What do all five cards add up to?',
       solution: ['1 + 2 + 3 + 4 + 5 = 15.', 'Two equal totals would make an even number (like 7 + 7 or 8 + 8). 15 is odd, so it is <b>not possible</b>.'] },
   ],
-  adult: '<b>Syllabus link:</b> odd and even numbers are named in the MoEYS Grade 2 curriculum (Number: numbers to 1,000, odd and even, skip counting by 2), so this is core Grade 2 work. The flipping and switching puzzles and the odd/even sum rules are enrichment.<br><b>Common mistakes:</b> looking at the tens digit instead of the ones digit; thinking that adding two odd numbers gives an odd number.<br><b>Tip:</b> pair up real objects (socks, chopsticks, shoes) before moving to the ones-digit rule.',
+  adult: '<b>What it builds:</b> children see odd and even as a question about pairs, then use the ones digit as a shortcut. The switch and cup puzzles use the same idea.<br><b>Common mistakes:</b> looking at the tens digit instead of the ones digit; thinking that two odd numbers add up to an odd number.<br><b>Tip:</b> pair up real things first, such as the slippers by the door, chopsticks or spoons and forks. Ask "Does anything have no partner?" before you teach the ones-digit rule.',
 };
 
 export default { p2t01: t01 };

@@ -24,13 +24,13 @@ const t23 = {
   intro: 'When something is <b>halved</b> again and again and you only know the <b>end</b>, work <b>backwards</b>. The opposite of "take half away" is "<b>double</b>". The opposite of "give away 2 more" is "<b>add 2 back</b>". Undo the steps in the <b>reverse order</b>.',
   skills: ['Start from the end', 'Halve ↔ double', 'Undo in reverse order'],
   explore: {
-    setup: 'At the night market, Auntie Mya sells <b>half</b> of her rice cakes (rice cake) in the first hour. In the second hour she sells <b>half</b> of what is left. Now she has <b>4</b> rice cakes. How many did she start with?',
+    setup: 'At the five-day market by Inle Lake, Auntie Mya sells sticky rice steamed in bamboo. She sells <b>half</b> of her bamboo sticks in the first hour. In the second hour she sells <b>half</b> of what is left. Now she has <b>4</b> sticks. How many did she start with?',
     art: () => flow([['sells half', '× 2'], ['sells half', '× 2']], 4, { label: 'Flow chart: a number, sell half, sell half again, gives 4; undo by doubling twice' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Do I take half of 4? That gives 2… that can\'t be right, she had more at the start.' },
       { who: 'leo', mood: 'teach', text: 'Start at the <b>end</b> and go backwards. After the second hour she had 4. That was <b>half</b> of what she had before.' },
       { who: 'arjun', text: 'So before the second hour she had 4 × 2 = <b>8</b>.' },
-      { who: 'leo', mood: 'teach', text: 'And 8 was half of what she started with: 8 × 2 = <b>16</b> rice cakes.' },
+      { who: 'leo', mood: 'teach', text: 'And 8 was half of what she started with: 8 × 2 = <b>16</b> sticks.' },
       { who: 'aisyah', mood: 'happy', text: 'Check forwards: 16 → sells 8, leaves 8 → sells 4, leaves 4 ✓' },
     ],
   },
@@ -43,25 +43,25 @@ const t23 = {
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: 'Saw Htoo gives away <b>half</b> of his marbles. He has <b>9</b> left. How many did he have?',
       template: '{0}', blanks: [{ answer: 18 }], hint: 'Double 9.', solution: ['9 × 2 = <b>18</b>.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'A rope is cut in half, then one piece is cut in half again. The shortest piece is <b>5 m</b>. How long was the rope?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'At the jetty, a boatman cuts a rope in half, then cuts one piece in half again. The shortest piece is <b>5 m</b>. How long was the rope?',
       template: '{0} m', blanks: [{ answer: 20 }], hint: 'Double twice.', solution: ['5 × 2 = 10, 10 × 2 = <b>20 m</b>.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Thiri eats <b>half</b> of a packet of biscuits, then <b>half</b> of what is left. <b>3</b> biscuits are left. How many were in the packet?',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Thiri\'s family likes a lump of jaggery after a meal. They eat <b>half</b> of the lumps in the jar after lunch, then <b>half</b> of what is left after dinner. <b>3</b> lumps are left. How many were in the jar at first?',
       template: '{0}', blanks: [{ answer: 12 }], hint: '3 × 2 × 2.', solution: ['3 × 2 = 6, 6 × 2 = <b>12</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Min Thu spends <b>half</b> of his pocket money, and then <b>200 kyats</b> more. He has <b>500 kyats</b> left. How much did he have?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Min Thu spends <b>half</b> of his pocket money on a notebook, and then <b>200 kyats</b> on a bus ride. He has <b>500 kyats</b> left. How much did he have?',
       art: flow([['half', '× 2'], ['− 200', '+ 200']], '500', { label: 'Flow chart: money in kyats, spend half, spend 200 kyats more, gives 500 kyats; undo by adding 200 then doubling' }),
       template: '{0} kyats', blanks: [{ answer: 1400 }], hint: 'Undo the last step first: + 200 kyats.', solution: ['500 + 200 = 700 kyats (that was half).', '700 × 2 = <b>1,400 kyats</b>.', 'Check: 1,400 kyats → spends 700 → 700 kyats → spends 200 → 500 kyats ✓'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Nang Kham gives <b>half</b> of her stickers plus <b>1</b> to her brother. She has <b>6</b> left. How many did she have?',
       template: '{0}', blanks: [{ answer: 14 }], hint: 'She gave half + 1, so half − 1 is left. Half = 6 + 1.', solution: ['If she had kept the 1 sticker, she would have 7, which is half.', '7 × 2 = <b>14</b>. Check: gives 7 + 1 = 8, 14 − 8 = 6 ✓'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A tank of water loses <b>half</b> its water each day. After <b>3</b> days, it has <b>4 L</b>. How much water was there at first?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'It is the hot season. Each day, a family uses <b>half</b> of the water that is left in their big water tank. After <b>3</b> days, it has <b>4 L</b>. How much water was there at first?',
       template: '{0} L', blanks: [{ answer: 32 }], hint: 'Double three times.', solution: ['4 → 8 → 16 → <b>32 L</b>.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'A Yangon city bus leaves the bus terminal. At the first stop, <b>half</b> the passengers get off. At the second stop, <b>half</b> of the rest get off and <b>3</b> get on. Now there are <b>10</b> passengers. How many were on the bus at the start?',
+    { id: 'g', level: 3, type: 'blanks', prompt: 'A YBS city bus sets off through Yangon. At the first stop, <b>half</b> the passengers get off. At the second stop, <b>half</b> of the rest get off and <b>3</b> get on. Now there are <b>10</b> passengers. How many were on the bus at the start?',
       template: '{0}', blanks: [{ answer: 28 }], hint: 'Undo: − 3, × 2, × 2.', solution: ['10 − 3 = 7, 7 × 2 = 14, 14 × 2 = <b>28</b>.', 'Check: 28 → 14 → 7 + 3 = 10 ✓'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Grandpa gives <b>half</b> of his oranges and <b>1</b> more to each visitor in turn. After <b>2</b> visitors, he has <b>1</b> orange left. How many did he have?',
-      template: '{0}', blanks: [{ answer: 10 }], hint: 'Before the second visitor: (1 + 1) × 2.', solution: ['Before visitor 2: (1 + 1) × 2 = 4.', 'Before visitor 1: (4 + 1) × 2 = <b>10</b>.', 'Check: 10 → gives 6, leaves 4 → gives 3, leaves 1 ✓'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'A snail climbs up a wall. Each day it climbs <b>half</b> of the distance that is still left to the top. After <b>3</b> days, it is <b>2 m</b> from the top. How tall is the wall?',
-      template: '{0} m', blanks: [{ answer: 16 }], hint: 'Each day the distance left is halved. Double 2 three times.', solution: ['Distance left: after day 3, 2 m; after day 2, 4 m; after day 1, 8 m; at the start, 16 m.', 'The wall is <b>16 m</b> tall.'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Grandpa has picked the pomelos from his tree. He gives <b>half</b> of them and <b>1</b> more to the first neighbour, then <b>half</b> of the rest and <b>1</b> more to the second. He has <b>1</b> pomelo left. How many did he pick?',
+      template: '{0}', blanks: [{ answer: 10 }], hint: 'Before the second neighbour: (1 + 1) × 2.', solution: ['Before neighbour 2: (1 + 1) × 2 = 4.', 'Before neighbour 1: (4 + 1) × 2 = <b>10</b>.', 'Check: 10 → gives 6, leaves 4 → gives 3, leaves 1 ✓'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'A snail climbs up a toddy palm. Each day it climbs <b>half</b> of the distance that is still left to the top. After <b>3</b> days, it is <b>2 m</b> from the top. How tall is the palm?',
+      template: '{0} m', blanks: [{ answer: 16 }], hint: 'Each day the distance left is halved. Double 2 three times.', solution: ['Distance left: after day 3, 2 m; after day 2, 4 m; after day 1, 8 m; at the start, 16 m.', 'The palm is <b>16 m</b> tall.'] },
   ],
-  adult: '<b>Syllabus link:</b> "work backwards" is a problem-solving strategy; halving and doubling use MoEYS <b>Grade 2</b> × and ÷ by 2 (division as sharing). Multi-step undoing like this is Enrichment.<br><b>Common mistakes:</b> halving instead of doubling when going backwards; undoing "+ 2" and "half" in the wrong order.<br><b>Tip:</b> draw a flow chart with arrows forwards, then write the undo steps underneath going backwards.',
+  adult: '<b>What it builds:</b> working backwards, with halving and doubling. Undoing several steps in a row goes a little beyond the usual work for this age.<br><b>Common mistakes:</b> halving instead of doubling when going backwards; undoing "+ 2" and "half" in the wrong order.<br><b>Tip:</b> play it with a bowl of peanuts: secretly eat half, then half again, show what is left, and ask how many there were.',
 };
 
 // ---------- t24 · Fixing mistakes in + and − ----------
@@ -71,7 +71,7 @@ const t24 = {
   intro: 'If someone copies a number <b>wrongly</b>, their answer is wrong by the <b>same amount</b> as the number. If 68 is copied as 86, the number is 18 too big, so the sum is 18 too big. Find how much the mistake changed the answer, then <b>fix</b> it.',
   skills: ['How big was the mistake?', 'Fix the answer', 'Work backwards to the number'],
   explore: {
-    setup: 'Thiri adds two numbers and gets <b>100</b>. When she checks her work, she sees that she copied <b>36</b> wrongly as <b>63</b>. She tells Teacher Khin Khin and sets out to fix it. What is the correct answer?',
+    setup: 'Thiri helps her mother with the workshop notebook. She adds the lacquer bowls made in two months and gets <b>100</b>. When she checks, she sees that she copied <b>36</b> wrongly as <b>63</b>. She tells her mother and sets out to fix it. What is the correct answer?',
     art: () => svg('0 0 340 220', `<rect x="20" y="14" width="300" height="192" rx="10" fill="#fff" stroke="${INK}" stroke-width="2.5"/>${[54, 94, 134, 174].map(y => `<line x1="34" y1="${y}" x2="306" y2="${y}" stroke="#cfe3ff" stroke-width="2"/>`).join('')}<line x1="60" y1="14" x2="60" y2="206" stroke="#ffb3a8" stroke-width="2"/>` + T(150, 84, '63 + ? = 100', { size: 26 }) + `<line x1="76" y1="88" x2="108" y2="62" stroke="#cf3f2e" stroke-width="4" stroke-linecap="round"/>` + T(92, 120, '36', { size: 22, fill: '#1a9e5a' }), 'An exercise book page: 63 + ? = 100, with 63 crossed out in red and the correct number 36 written underneath'),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Oh no! Do I need to find the other number first?' },
@@ -90,8 +90,8 @@ const t24 = {
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: 'Saw Htoo adds a number to <b>25</b>, but he copies 25 as <b>52</b>. He gets <b>70</b>. What is the correct answer?',
       template: '{0}', blanks: [{ answer: 43 }], hint: '52 is 27 more than 25.', solution: ['70 − 27 = <b>43</b>.', 'Or: the other number is 70 − 52 = 18, and 18 + 25 = 43.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Nang Kham adds <b>40</b> instead of <b>4</b> to a number and gets <b>90</b>. What is the correct answer?',
-      template: '{0}', blanks: [{ answer: 54 }], hint: 'She added 36 too much.', solution: ['90 − 36 = <b>54</b>.'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Nang Kham wants the total mass of a sack of rice and a <b>4 kg</b> basket of tomatoes. She adds <b>40</b> instead of <b>4</b> and gets <b>90 kg</b>. What is the correct total?',
+      template: '{0} kg', blanks: [{ answer: 54 }], hint: 'She added 36 too much.', solution: ['90 − 36 = <b>54</b>.'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'Min Thu should add <b>9</b>, but he takes away 9 instead. He gets <b>21</b>. What is the correct answer?',
       template: '{0}', blanks: [{ answer: 39 }], hint: 'First undo: 21 + 9 is the number.', solution: ['The number: 21 + 9 = 30.', 'Correct: 30 + 9 = <b>39</b>.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'In a subtraction, Thiri copies the number being taken away, <b>17</b>, as <b>71</b>. She gets <b>20</b>. What is the correct answer?',
@@ -104,10 +104,10 @@ const t24 = {
       template: '{0}', blanks: [{ answer: 71 }], hint: 'He took away 92 − 29 = 63 too much, so his answer is too small.', solution: ['92 − 29 = 63 too much taken away.', '8 + 63 = <b>71</b>. (The number was 100: 100 − 29 = 71 ✓)'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'Saw Htoo should have <b>subtracted</b> 15 from a number, but he <b>added</b> 15 and got <b>62</b>. How much bigger is his answer than the correct one?',
       template: '{0}', blanks: [{ answer: 30 }], hint: 'Find the number, then the correct answer.', solution: ['Number: 62 − 15 = 47. Correct: 47 − 15 = 32.', '62 − 32 = <b>30</b> (that is 2 × 15).'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'Two numbers add up to <b>64</b>. Thiri accidentally drops the <b>0</b> from one of them, writing <b>3</b> instead of <b>30</b>, and gets a new total. What is her new total?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Thiri\'s family sold lacquer cups on two days, <b>64</b> cups altogether. When Thiri writes down the two numbers, she drops the <b>0</b> from one of them by accident and writes <b>3</b> instead of <b>30</b>. What total does she get?',
       template: '{0}', blanks: [{ answer: 37 }], hint: '30 became 3: 27 less.', solution: ['64 − 27 = <b>37</b>.'] },
   ],
-  adult: '<b>Syllabus link:</b> within the MoEYS <b>Grade 2</b> curriculum (Number: addition and subtraction within 1,000, with and without carrying). "Work backwards" is a problem-solving strategy; error-correction problems are Enrichment.<br><b>Common mistakes:</b> fixing in the wrong direction, especially in subtraction.<br><b>Tip:</b> ask "did the mistake make the answer bigger or smaller?" before fixing.',
+  adult: '<b>What it builds:</b> adding and subtracting with care, and seeing how a change in one number changes the answer.<br><b>Common mistakes:</b> fixing in the wrong direction, especially in subtraction.<br><b>Tip:</b> ask "did the mistake make the answer bigger or smaller?" before fixing. Checking a shopping list together is good practice.',
 };
 
 export default { p2t23: t23, p2t24: t24 };

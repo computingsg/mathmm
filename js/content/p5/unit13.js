@@ -3,7 +3,7 @@ import { T, INK, svg } from './draw.js';
 
 function stairs(n) {
   let g = '', s = 30;
-  for (let i = 0; i < n; i++) g += `<rect x="${10 + i * s}" y="${10 + (n - 1 - i) * 22}" width="${s}" height="${(i + 1) * 22}" fill="#ffe9c9" stroke="${INK}" stroke-width="2"/>` + T(25 + i * s, 6 + (n - 1 - i) * 22 + 22, String(i + 1), { size: 12 });
+  for (let i = 0; i < n; i++) g += `<rect x="${10 + i * s}" y="${10 + (n - 1 - i) * 22}" width="${s}" height="${(i + 1) * 22}" fill="#e9c79a" stroke="${INK}" stroke-width="2"/>` + T(25 + i * s, 6 + (n - 1 - i) * 22 + 22, String(i + 1), { size: 12 });
   return svg(`0 0 ${20 + n * s} ${20 + n * 22}`, g, `A staircase of ${n} steps`, `style="max-width:${Math.min(300, 30 + n * s)}px"`);
 }
 function ringWheel() {
@@ -19,7 +19,7 @@ const cz = {
   skills: ['Choosing a strategy', 'Spotting patterns', 'Checking'],
   explore: {
     title: 'How to Tackle a Tough Problem',
-    setup: 'Nang Kham climbs the <b>5</b> steps from the boat landing up to the riverside road in Taunggyi. Each time she climbs <b>1</b> step or <b>2</b> steps. In how many different ways can she reach the top?',
+    setup: 'Grandma\'s house stands on posts over the water of Inle Lake. Nang Kham steps out of the boat and climbs the <b>5</b> wooden steps up to the door. Each time she climbs <b>1</b> step or <b>2</b> steps. In how many different ways can she reach the top?',
     art: () => stairs(5),
     steps: [
       { who: 'leo', text: '<b>1. Understand.</b> "1, 2, 2" and "2, 2, 1" are different ways (the order matters). We need every possible order.' },
@@ -36,11 +36,11 @@ const cz = {
     { title: 'Check', text: 'Does the answer make sense? Test it in the story.' },
   ],
   practice: [
-    { id: 'a', level: 2, type: 'blanks', prompt: 'Nang Kham\'s friend Khun Aung, from a Jarai family in Myitkyina, Kachin State, lives in a wooden stilt house with <b>8</b> steps up to the door. Climbing 1 or 2 steps at a time, in how many ways can he reach the top?',
+    { id: 'a', level: 2, type: 'blanks', prompt: 'Khun Aung lives in the hills near Taunggyi, in a wooden house on posts with <b>8</b> steps up to the door. Climbing 1 or 2 steps at a time, in how many ways can he reach the top?',
       art: stairs(8), template: '{0} ways', blanks: [{ answer: 34 }],
       hint: 'Continue the pattern 1, 2, 3, 5, 8, …',
       solution: '1, 2, 3, 5, 8, 13, 21, <b>34</b> (each number is the sum of the two before).' },
-    { id: 'b', level: 3, type: 'blanks', prompt: 'Same <b>8</b> steps, 1 or 2 at a time, but he never takes two 2-steps <b>in a row</b>. How many ways now?',
+    { id: 'b', level: 3, type: 'blanks', prompt: 'Khun Aung climbs the same <b>8</b> steps, 1 or 2 at a time, but now he never takes two 2-steps <b>in a row</b>. How many ways now?',
       template: '{0} ways', blanks: [{ answer: 19 }],
       hint: 'Count by the number of 2-steps: 0, 1, 2, 3 or 4. The 2-steps must be separated by 1-steps.',
       solution: ['0 twos: 1 way. 1 two (with six 1s): 7 positions → 7 ways.', '2 twos and four 1s: place the 2s in the 5 gaps around the 1s, not together: 10 ways.', '3 twos and two 1s: the 2s need 1s between them: 2 1 2 1 2 → 1 way. 4 twos: impossible.', '1 + 7 + 10 + 1 = <b>19</b> ways.'] },
@@ -56,7 +56,7 @@ const cz = {
       template: '{0}', blanks: [{ answer: 27 }],
       hint: 'Make a table: 1 has 1 factor, 2 has 2, 3 has 2, 4 has 3, …',
       solution: ['1, 2, 2, 3, 2, 4, 2, 4, 3, 4.', 'Total: <b>27</b>. (Another way: 1 is a factor of 10 numbers, 2 of 5, 3 of 3, 4 of 2, 5 of 2, and 6–10 of 1 each: 10 + 5 + 3 + 2 + 2 + 5 = 27.)'] },
-    { id: 'f', level: 3, type: 'blanks', prompt: 'A badge has a centre circle and a ring of <b>5</b> parts. Touching parts must be different colours. With <b>4</b> colours, how many ways?',
+    { id: 'f', level: 3, type: 'blanks', prompt: 'An artist in Pathein plans the colours for a small parasol. The top has a centre circle and a ring of <b>5</b> parts. Parts that touch along a line must be different colours. With <b>4</b> colours to choose from, in how many ways can the parasol be painted? (Two patterns count as different even if turning the parasol would make them match.)',
       art: ringWheel(), template: '{0} ways', blanks: [{ answer: 120 }],
       hint: 'Centre first: 4 choices. The ring of 5 then uses 3 colours. In a row of 5 there are 3 × 2⁴ ways, but the last part also touches the first…',
       solution: ['Centre: 4 ways. Ring with 3 colours, neighbours different:', 'As a row: 3 × 2 × 2 × 2 × 2 = 48. Rows whose ends match are like a ring of 4: 18. So the ring has 48 − 18 = 30 ways.', '4 × 30 = <b>120</b> ways.'] },
@@ -64,16 +64,16 @@ const cz = {
       template: '{0} pupils', blanks: [{ answer: 3 }],
       hint: 'Like at least one = 25 + 22 − 10.',
       solution: ['Like at least one: 25 + 22 − 10 = 37.', 'Neither: 40 − 37 = <b>3</b>.'] },
-    { id: 'h', level: 2, type: 'blanks', prompt: 'On a 4 by 4 grid of paths, how many shortest routes from the bottom-left corner to the top-right corner pass through the <b>centre</b> point?',
+    { id: 'h', level: 2, type: 'blanks', prompt: 'Narrow earth banks run between square rice fields and make a <b>4 by 4</b> grid of paths. How many shortest routes along the banks from the bottom-left corner to the top-right corner pass through the <b>centre</b> point?',
       template: '{0} routes', blanks: [{ answer: 36 }],
       hint: 'Corner to centre is a 2 by 2 grid. Centre to corner is another.',
       solution: '6 routes to the centre × 6 routes on = <b>36</b>.' },
-    { id: 'i', level: 1, type: 'blanks', prompt: 'If each pupil gets <b>3</b> rice cake (little rice cakes), <b>8</b> are left. If each gets <b>5</b>, there are <b>4</b> too few. How many pupils and how many cakes?',
-      template: '{0} pupils, {1} cakes', blanks: [{ answer: 6, label: 'pupils' }, { answer: 26, label: 'cakes' }],
-      hint: 'Giving 2 more to each pupil needs 8 + 4 = 12 more cakes.',
-      solution: ['12 ÷ 2 = <b>6</b> pupils.', '6 × 3 + 8 = <b>26</b> cakes. Check: 6 × 5 = 30 = 26 + 4 ✓'] },
+    { id: 'i', level: 1, type: 'blanks', prompt: 'At Thingyan, some pupils share a tray of <i>mont lone yay paw</i> (rice balls with jaggery inside). If each pupil gets <b>3</b>, <b>8</b> are left. If each gets <b>5</b>, there are <b>4</b> too few. How many pupils and how many rice balls?',
+      template: '{0} pupils, {1} rice balls', blanks: [{ answer: 6, label: 'pupils' }, { answer: 26, label: 'rice balls' }],
+      hint: 'Giving 2 more to each pupil needs 8 + 4 = 12 more rice balls.',
+      solution: ['12 ÷ 2 = <b>6</b> pupils.', '6 × 3 + 8 = <b>26</b> rice balls. Check: 6 × 5 = 30 = 26 + 4 ✓'] },
   ],
-  adult: '<b>About the Challenge Zone:</b> mixed problems ask your child to <b>choose</b> the strategy, which is the real skill behind challenge questions in school assessments and enrichment competitions. Encourage the 4 steps: Understand, Plan, Do, Check (Pólya\'s problem-solving process; the MoEYS curriculum also asks pupils to explain their methods).<br><b>Curriculum link:</b> mixed review of the Grade 5 enrichment topics. Factors (Q4, Q5) are MoEYS Grade 3 to 6 content; the questions on remainders of powers, counting routes and colouring a ring go beyond the MoEYS Grades 1 to 6 curriculum.<br><b>Tip:</b> if your child is stuck, ask "Which topic does this remind you of?" rather than giving the method.',
+  adult: '<b>What it builds:</b> choosing a method, because these mixed problems do not say which one to use. Encourage the 4 steps: Understand, Plan, Do, Check (from the mathematician George Pólya). Remainders of powers, counting routes and colouring a ring go beyond primary school.<br><b>Common mistakes:</b> starting to calculate before reading the question twice; stopping without checking; in counting questions, listing in no order and missing some.<br><b>Tip:</b> let your child try question a on real steps with small numbers first: 2, 3, then 4 steps. If your child is stuck, ask "Which topic does this remind you of?" instead of giving the method.',
 };
 
 export default { p5CZ: cz };

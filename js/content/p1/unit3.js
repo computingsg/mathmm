@@ -29,14 +29,14 @@ const t07 = {
   intro: '<b>+</b> means put together, so the answer gets <b>bigger</b>. <b>−</b> means take away, so the answer gets <b>smaller</b>. <b>&gt;</b> means "is greater than", <b>&lt;</b> means "is less than" and <b>=</b> means "is the same as". To choose a sign, ask: did the number go <b>up</b> or <b>down</b>?',
   skills: ['Up means +, down means −', 'Work out both sides first', 'Try and check'],
   explore: {
-    setup: 'In class, Teacher Hla Hla holds up two missing-sign cards: <b>4 ○ 5 = 9</b> and <b>7 ○ 2 = 5</b>. Then she writes <b>7 + 5 ○ 11</b>. Which signs go in the circles?',
+    setup: 'In class, Teacher Hla Hla writes two number sentences on the blackboard. Each has a missing sign: <b>4 ○ 5 = 9</b> and <b>7 ○ 2 = 5</b>. Then she writes <b>7 + 5 ○ 11</b>. Which signs go in the circles?',
     art: () => cards([4, '○', 5, '=', 9]) + cards([7, '○', 2, '=', 5]),
     steps: [
       { who: 'arjun', mood: 'think', text: '4 and 5 make 9. The answer is bigger than both numbers…' },
       { who: 'leo', mood: 'teach', text: 'Yes! When the answer goes <b>up</b>, we put things together: <b>4 + 5 = 9</b>.' },
       { who: 'chloe', text: '7 went <b>down</b> to 5. So we took 2 away: <b>7 − 2 = 5</b>.' },
       { who: 'leo', mood: 'teach', text: 'Now 7 + 5 ○ 11. Work out the left side first: 7 + 5 = 12. Is 12 bigger or smaller than 11?' },
-      { who: 'aisyah', mood: 'happy', text: '12 is bigger, so <b>7 + 5 &gt; 11</b>. The open mouth eats the bigger number!' },
+      { who: 'aisyah', mood: 'happy', text: '12 is bigger, so <b>7 + 5 &gt; 11</b>. The sign is like a hungry fish: its open mouth faces the bigger number!' },
     ],
   },
   keys: [
@@ -71,7 +71,7 @@ const t07 = {
     { id: 'i', level: 3, type: 'blanks', prompt: 'What is the <b>biggest</b> number that makes this true?', template: '9 + {0} &lt; 15',
       blanks: [{ answer: 5 }], hint: '9 + 6 = 15, which is not less than 15.', solution: ['9 + 6 = 15 is too big.', '9 + 5 = 14 &lt; 15, so the biggest is <b>5</b>.'] },
   ],
-  adult: '<b>MoEYS link:</b> Within the MoEYS Grade 1 curriculum (Number: comparing numbers with &lt;, &gt; and =; adding with sums to 20 and subtracting within 20). Sums such as 20 − 9 stay inside Grade 1; multi-sign puzzles (d, e, g, h) are Enrichment.<br><b>Common mistakes:</b> comparing only the first numbers instead of working out each side; choosing a sign from the first two numbers without checking the whole sentence.<br><b>Tip:</b> make sign cards (+, −, &gt;, &lt;, =) and let your child slot them into number sentences built from playing cards.',
+  adult: '<b>What it builds:</b> reading +, −, &gt;, &lt; and = as ideas, not just marks. The puzzles with two or three signs (d, e, g, h) are extra thinking practice.<br><b>Common mistakes:</b> comparing only the first numbers instead of working out each side; choosing a sign from the first two numbers without checking the whole sentence.<br><b>Tip:</b> cut the numbers out of an old wall calendar and write +, −, &gt;, &lt; and = on scraps of paper. Let your child build number sentences on the mat.',
 };
 
 // ---------- t08 · Filling in with > and < ----------
@@ -81,7 +81,7 @@ const t08 = {
   intro: 'In <b>3 + □ &lt; 8</b>, many numbers could go in the box. Find the number that makes the two sides <b>equal</b> first: 3 + 5 = 8. To be <b>less than</b> 8, the box must be <b>smaller</b> than 5. Then list the numbers that work.',
   skills: ['Find the "equal" number first', 'Then go smaller or bigger', 'Count the numbers that work'],
   explore: {
-    setup: 'Min Thu plays a card game. He needs <b>3 + □ &lt; 8</b>. Which cards from <b>1</b> to <b>9</b> can he put in the box? What is the <b>biggest</b> card he can use?',
+    setup: 'It is a rainy afternoon, so the friends play a number-card game on the mat. Min Thu needs <b>3 + □ &lt; 8</b>. Which cards from <b>1</b> to <b>9</b> can he put in the box? What is the <b>biggest</b> card he can use?',
     art: () => numberLine(0, 10, { points: [1, 2, 3, 4].map(v => ({ v, color: '#5b8f3a' })).concat([{ v: 5, color: '#cf3f2e', label: '= 8' }]), label: 'Number line from 0 to 10: 1, 2, 3 and 4 marked green, 5 marked red because 3 + 5 = 8' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'I\'ll just try cards one by one…' },
@@ -98,7 +98,7 @@ const t08 = {
     { title: 'Equal is not enough', text: 'The "equal" number itself does not make &lt; or &gt; true.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'What is the <b>biggest</b> number that makes this true?', template: '6 + {0} &lt; 10',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'A small boat at the Nyaungshwe jetty must carry <b>fewer than 10</b> people. <b>6</b> people are already in it. What is the <b>biggest</b> number of people who can still get in?', template: '6 + {0} &lt; 10',
       blanks: [{ answer: 3 }], hint: '6 + 4 = 10 is equal.', solution: ['6 + 4 = 10 is equal, so the box must be smaller than 4.', 'The biggest is <b>3</b>: 6 + 3 = 9 &lt; 10.'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'What is the <b>smallest</b> number that makes this true?', template: '{0} − 4 &gt; 5',
       blanks: [{ answer: 10 }], hint: '9 − 4 = 5 is equal.', solution: ['9 − 4 = 5 is equal, so the box must be bigger than 9.', 'The smallest is <b>10</b>: 10 − 4 = 6 &gt; 5.'] },
@@ -115,7 +115,7 @@ const t08 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'The <b>same</b> number goes in both boxes: <b>15 − □ &gt; 6 + □</b>. What is the <b>biggest</b> number that works?', template: '{0}',
       blanks: [{ answer: 4 }], hint: 'Try 4: 15 − 4 and 6 + 4. Then try 5.', solution: ['4: 11 &gt; 10 ✓. 5: 10 &gt; 11 ✗.', 'The biggest is <b>4</b>.'] },
   ],
-  adult: '<b>MoEYS link:</b> MoEYS Grade 1 (Number: comparing numbers with &lt;, &gt; and =; addition and subtraction within 20). Missing-number boxes (3 + □ = 7) are listed in Grade 4; finding all solutions to a simple inequality is Enrichment, as inequalities are not in the Grades 1–6 curriculum.<br><b>Common mistakes:</b> including the number that makes both sides equal; forgetting that a 2-digit number like □5 cannot start with 0.<br><b>Tip:</b> always say "find the equal one first, then step up or down".',
+  adult: '<b>What it builds:</b> finding every number that makes a &gt; or &lt; sentence true, an early taste of inequalities. This is extra thinking practice beyond everyday sums.<br><b>Common mistakes:</b> including the number that makes both sides equal; forgetting that a 2-digit number like □5 cannot start with 0.<br><b>Tip:</b> say "find the equal one first, then step up or down". Try it with cups: "The tray holds fewer than 8 cups and 3 are on it. How many more could we add?"',
 };
 
 export default { p1t07: t07, p1t08: t08 };

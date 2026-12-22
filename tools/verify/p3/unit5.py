@@ -23,24 +23,24 @@ chk('t10 i', {p[0]+p[1]+p[2] for p in fills(range(1,10),TRI9,17)}, {6})
 P=['WM','Ai','Ar','Ch']
 def sols(items, clues, people):
     return [dict(zip(people,perm)) for perm in permutations(items) if all(c(dict(zip(people,perm))) for c in clues)]
-s=sols(['Milo','bandung','soya'],[lambda a:a['Ch']!='soya',lambda a:a['Ar']!='bandung',lambda a:a['WM']!='bandung',lambda a:a['Ar']!='soya'],['Ar','Ch','WM'])
-chk('t11 explore', s, [{'Ar':'Milo','Ch':'bandung','WM':'soya'}])
-s=sols(['bad','foot','swim'],[lambda a:a['Ai'] not in('bad','foot'),lambda a:a['Ar']!='bad'],['Ai','Ar','WM']); chk('t11 a', [x['WM'] for x in s], ['bad'])
-s=sols(['cat','dog','ham'],[lambda a:a['Ch']!='dog',lambda a:a['Ar'] not in('dog','cat')],['Ch','Ar','WM']); chk('t11 b', [k for x in s for k in x if x[k]=='cat'], ['Ch'])
+s=sols(['milk tea','sugarcane','shwe yin aye'],[lambda a:a['Ch']!='shwe yin aye',lambda a:a['Ar']!='sugarcane',lambda a:a['WM']!='sugarcane',lambda a:a['Ar']!='shwe yin aye'],['Ar','Ch','WM'])
+chk('t11 explore', s, [{'Ar':'milk tea','Ch':'sugarcane','WM':'shwe yin aye'}])
+s=sols(['chinlone','foot','swim'],[lambda a:a['Ai'] not in('chinlone','foot'),lambda a:a['Ar']!='chinlone'],['Ai','Ar','WM']); chk('t11 a', [x['WM'] for x in s], ['chinlone'])
+s=sols(['cat','dog','hen'],[lambda a:a['Ch']!='dog',lambda a:a['Ar'] not in('dog','cat')],['Ch','Ar','WM']); chk('t11 b', [k for x in s for k in x if x[k]=='cat'], ['Ch'])
 s=sols(['durian','mango','rambutan'],[lambda a:a['Ai']!='durian',lambda a:a['Ch'] not in('mango','durian'),lambda a:a['Ar']!='rambutan'],['Ar','Ai','Ch']); chk('t11 c', [x['Ai'] for x in s], ['mango'])
-s=sols(['Chess','Choir','Robotics','Wushu'],[lambda a:a['Ai'] not in('Choir','Chess'),lambda a:a['WM'] not in('Chess','Robotics'),lambda a:a['Ch'] not in('Robotics','Wushu'),lambda a:a['Ar']!='Choir',lambda a:a['WM']!='Choir'],P)
-chk('t11 d', [k for x in s for k in x if x[k]=='Wushu'], ['WM'])
-s=sols([8,9,10],[lambda a:a['Ch']>a['Ar'],lambda a:a['WM']!=10,lambda a:a['Ar']!=8],['Ch','Ar','WM']); chk('t11 e', [x['WM'] for x in s], [8])
+s=sols(['Chess','Choir','Drawing','Thaing'],[lambda a:a['Ai'] not in('Choir','Chess'),lambda a:a['WM'] not in('Chess','Drawing'),lambda a:a['Ch'] not in('Drawing','Thaing'),lambda a:a['Ar']!='Choir',lambda a:a['WM']!='Choir'],P)
+chk('t11 d', [k for x in s for k in x if x[k]=='Thaing'], ['WM'])
+s=sols([8,9,10],[lambda a:a['EhWah']>a['KhunAung'],lambda a:a['NiNi']!=10,lambda a:a['KhunAung']!=8],['EhWah','KhunAung','NiNi']); chk('t11 e', [x['NiNi'] for x in s], [8])
 s=[]
-for subj in permutations(['M','E','S']):
+for subj in permutations(['Maths','Burmese','Science']):
     for age in permutations([1,2,3]):
-        t=dict(zip(['Tan','Lin','Kumar'],subj)); g=dict(zip(['Tan','Lin','Kumar'],age)); eng=[k for k in t if t[k]=='E'][0]
-        if t['Tan']!='M' and g['Lin']>g[eng] and g[eng]>g['Tan']: s.append(eng)
-chk('t11 f', set(s), {'Kumar'})
+        t=dict(zip(['SaiLin','DawLin','MiCho'],subj)); g=dict(zip(['SaiLin','DawLin','MiCho'],age)); bur=[k for k in t if t[k]=='Burmese'][0]
+        if t['SaiLin']!='Maths' and g['DawLin']>g[bur] and g[bur]>g['SaiLin']: s.append(bur)
+chk('t11 f', set(s), {'MiCho'})
 s=[o for o in permutations(['Ch','WM','Ai','Ar']) if o.index('Ai')<o.index('Ar') and o.index('WM')<o.index('Ai') and o.index('Ch')<o.index('WM')]
 chk('t11 g', [o[1] for o in s], ['WM'])
-s=sols(['curry','kaya','popiah','putu'],[lambda a:a['Ar']!='curry' and a['Ch']!='curry',lambda a:a['Ai']!='curry',lambda a:a['Ai']!='kaya' and a['Ch']!='kaya',lambda a:a['Ai']!='popiah'],P)
-chk('t11 h', [x['Ch'] for x in s], ['popiah'])
+s=sols(['gourd','nanbya','noodles','stickyrice'],[lambda a:a['Ar']!='gourd' and a['Ch']!='gourd',lambda a:a['Ai']!='gourd',lambda a:a['Ai']!='nanbya' and a['Ch']!='nanbya',lambda a:a['Ai']!='noodles'],P)
+chk('t11 h', [x['Ch'] for x in s], ['noodles'])
 s=sols(['red','blue','green'],[lambda a:a['Ch']!='red',lambda a:a['Ar']!='blue',lambda a:a['WM'] not in('red','green')],['Ch','Ar','WM']); chk('t11 i', [k for x in s for k in x if x[k]=='red'], ['Ar'])
 # t12
 def nxt_add(l,n):

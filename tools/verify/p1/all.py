@@ -46,8 +46,8 @@ chk('t04 d', 9 - 2, 7)
 chk('t04 e', {o[-1] for o in order([('C', 'Ai'), ('Ar', 'C'), ('W', 'Ar')], ['Ai', 'C', 'Ar', 'W'])}, {'Ai'})
 chk('t04 f', 8 * 2, 16); chk('t04 g hand-span: fewer spans means longer span', 8 < 10, True)
 chk('t04 h', 4 + 2 + 3, 9)
-ap = {'apple': 1}; ap['pine'] = 3 * ap['apple']; ap['durian'] = 2 * ap['pine']
-chk('t05 explore', ap['durian'], 6); chk('t05 b', 2 * ap['pine'], 6); chk('t05 c', 1000 == 1000, True)
+ap = {'mango': 1}; ap['pine'] = 3 * ap['mango']; ap['durian'] = 2 * ap['pine']
+chk('t05 explore', ap['durian'], 6); chk('t05 b', 2 * ap['pine'], 6); chk('t05 c (1 viss each)', 1 == 1, True)
 chk('t05 d', [m * 3 for m in range(1, 10) if 2 * m == 4][0], 6)
 chk('t05 e', {o[-1] for o in order([('R', 'B'), ('G', 'R')], ['R', 'B', 'G'])}, {'B'})
 chk('t05 f', 2 * 3, 6); chk('t05 g', [p for p in range(1, 20) if p + 2 == 6], [4])
@@ -115,7 +115,7 @@ def fewest(amount, denoms=(1, 2, 5)):
         for d in denoms:
             if d <= a: best[a] = min(best[a], best[a - d] + 1)
     return best[amount]
-R = (100, 200, 500)  # kyats notes (Myanmar edition: amounts x100)
+R = (100, 200, 500)  # kyat notes named in the topic (real notes: 50, 100, 200, 500, 1,000, 5,000, 10,000)
 chk('L1 explore', (fewest(300, R), max(fewest(a, R) for a in range(100, 1001, 100))), (2, 3))
 chk('L1 a', 500 + 200 + 100, 800); chk('L1 b', fewest(700, R), 2); chk('L1 c', 500 - 400, 100); chk('L1 d', fewest(900, R), 3)
 chk('L1 e', len([(a, b) for a in range(6) for b in range(3) if 100 * a + 200 * b == 500]), 3); chk('L1 f', 2 * 500 + 3 * 200, 1600)
@@ -142,7 +142,7 @@ def truss_tris(k):
 chk('L3 e (5 triangles drawn)', truss_tris(5)[0], 5); chk('L3 g (3 triangles: triangles, sticks)', truss_tris(3), (3, 7))
 # ---- Unit 6
 def nxt_jumps(seq): return [b - a for a, b in zip(seq, seq[1:])]
-chk('t16 explore', 10 + nxt_jumps([1, 4, 7, 10])[-1], 13)
+chk('t16 explore', (nxt_jumps([3, 8, 13, 18]), 18 + 5, 23 + 5), ([5, 5, 5], 23, 28))
 chk('t16 a,b,c', [20 + 5, 21 - 3, 8 + 2], [25, 18, 10])
 chk('t16 d', nxt_jumps([1, 2, 4, 7, 11]), [1, 2, 3, 4]); chk('t16 d next', 11 + 5, 16)
 chk('t16 e', [4, 40], [4, 40]); chk('t16 f', 8 * 2, 16); chk('t16 g', nxt_jumps([3, 4, 6, 9, 13]) + [13 + 5], [1, 2, 3, 4, 18])

@@ -1,0 +1,22 @@
+{
+ "# square → # identical pieces": "စတုရန်း # ခု → ထပ်တူညီ # ပိုင်း",
+ "strips": "အချောင်း",
+ "squares": "စတုရန်း",
+ "triangles": "တြိဂံ",
+ "L shapes": "L ပုံ",
+ "Same shape, same size!": "ပုံစံတူ၊ အရွယ်တူ",
+ "straight": "အဖြောင့်",
+ "L (the same piece, turned)": "L (လှည့်ထားတဲ့ ပုံတူ)",
+ "Piece A": "အပိုင်း A",
+ "Piece B": "အပိုင်း B",
+ "Piece C": "အပိုင်း C",
+ "# o'clock: #°": "# နာရီ – #°",
+ "Opposite angles": "ထိပ်ဆိုင်ထောင့်များ",
+ "are equal!": "ညီမျှတယ်",
+ "# o'clock": "# နာရီ",
+ "No gaps, no overlaps!": "ကွက်လပ်မရှိ၊ မထပ်",
+ "gap: #° − #° = #°": "ကွက်လပ် – #° − #° = #°",
+ "hexagons": "ဆဋ္ဌဂံ",
+ "gap = ?": "ကွက်လပ် = ?",
+ "? triangles here": "ဒီမှာ တြိဂံ ? ခု"
+}

@@ -52,7 +52,7 @@ const t19 = {
   intro: 'A picture can hide shapes made of <b>more than one piece</b>. Count in an <b>order</b> so you don\'t miss any: first the shapes made of 1 piece, then 2 pieces, then 3 pieces, and so on. Add up all your counts.',
   skills: ['Count 1-piece, 2-piece, 3-piece shapes', 'Don\'t forget the biggest one', 'Use a pattern'],
   explore: {
-    setup: 'Min Thu draws a big triangle and two lines from the top. "I see 3 triangles," he says. Nang Kham says there are more. How many triangles are there?',
+    setup: 'Min Thu draws the pointed roof of a village house: a big triangle, with two bamboo poles coming down from the top. "I see 3 triangles," he says. Nang Kham says there are more. How many triangles are there?',
     art: () => fan(4, { label: 'A big triangle split by 2 lines from the top into 3 small triangles side by side' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'I can see 3 small triangles. That\'s all, isn\'t it?' },
@@ -71,22 +71,22 @@ const t19 = {
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: 'How many triangles?', art: fan(3, { label: 'A triangle split by 1 line from the top into 2 small triangles' }),
       template: '{0} triangles', blanks: [{ answer: 3 }], hint: '2 small ones and 1 big one.', solution: ['1-piece: 2. 2-piece: 1.', '2 + 1 = <b>3</b> triangles.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'How many squares?', art: grid(2, 2),
+    { id: 'b', level: 1, type: 'blanks', prompt: 'This window has four square panes. How many squares can you find, big and small?', art: grid(2, 2),
       template: '{0} squares', blanks: [{ answer: 5 }], hint: '4 small squares and …', solution: ['4 small squares + 1 big square.', '<b>5</b> squares.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'How many rectangles of any size? (A square is a rectangle too.)', art: grid(3, 1),
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Three square mats lie in a row. How many rectangles of any size can you find? (A square is a rectangle too.)', art: grid(3, 1),
       template: '{0} rectangles', blanks: [{ answer: 6 }], hint: '1-piece, 2-piece and 3-piece.', solution: ['1-piece: 3. 2-piece: 2. 3-piece: 1.', '3 + 2 + 1 = <b>6</b> rectangles.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'How many triangles?', art: fan(5, { label: 'A triangle split by 3 lines from the top into 4 small triangles' }),
       template: '{0} triangles', blanks: [{ answer: 10 }], hint: '4 + 3 + 2 + 1.', solution: ['1-piece: 4, 2-piece: 3, 3-piece: 2, 4-piece: 1.', '4 + 3 + 2 + 1 = <b>10</b> triangles.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'How many squares?', art: grid(3, 2),
+    { id: 'e', level: 2, type: 'blanks', prompt: 'A bamboo lattice has 2 rows of 3 squares. How many squares of any size can you find?', art: grid(3, 2),
       template: '{0} squares', blanks: [{ answer: 8 }], hint: 'Small squares, then 2 by 2 squares.', solution: ['Small squares: 6. Squares 2 by 2: 2.', '6 + 2 = <b>8</b> squares.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'How many rectangles of any size?', art: grid(4, 1),
       template: '{0} rectangles', blanks: [{ answer: 10 }], hint: '4 + 3 + 2 + 1.', solution: ['1-piece: 4, 2-piece: 3, 3-piece: 2, 4-piece: 1.', '4 + 3 + 2 + 1 = <b>10</b>.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'How many triangles?', art: squareX(),
+    { id: 'g', level: 3, type: 'blanks', prompt: 'Aung Aung makes a square kite with two bamboo sticks from corner to corner. How many triangles can you find?', art: squareX(),
       template: '{0} triangles', blanks: [{ answer: 8 }], hint: '4 small ones. Then 2 small ones together make bigger ones.', solution: ['1-piece: 4 small triangles.', '2-piece: each half of the square cut by one line, 4 of them. 4 + 4 = <b>8</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'How many squares?', art: grid(3, 3),
+    { id: 'h', level: 3, type: 'blanks', prompt: 'A floor has 3 rows of 3 square tiles. How many squares of any size can you find?', art: grid(3, 3),
       template: '{0} squares', blanks: [{ answer: 14 }], hint: 'Small, 2 by 2 and 3 by 3.', solution: ['Small: 9. 2 by 2: 4. 3 by 3: 1.', '9 + 4 + 1 = <b>14</b> squares.'] },
   ],
-  adult: '<b>Syllabus link:</b> Within the MoEYS Grade 1 curriculum (Geometry: 2D shapes, identifying triangles, squares and rectangles). Systematic counting of shapes in a figure is enrichment and leads to later work on combinations.<br><b>Common mistakes:</b> counting only the small pieces; counting the same shape twice.<br><b>Tip:</b> trace each shape with a different coloured pencil as you count it.',
+  adult: '<b>What it builds:</b> counting in a fixed order, so that nothing is missed and nothing is counted twice.<br><b>Common mistakes:</b> counting only the small pieces; counting the same shape twice.<br><b>Tip:</b> look for shapes in a window grille, a tiled floor or a woven bamboo wall. Trace each shape with a different coloured pencil as you count it.',
 };
 
 // ---------- t20 · Counting line segments ----------
@@ -96,8 +96,8 @@ const t20 = {
   intro: 'A <b>line segment</b> is a straight piece of line between two points. With points A, B, C on a line, the segments are AB, AC and BC. Count in order: all the segments that start at A, then all that start at B, and so on.',
   skills: ['Start at each point', 'Count in order', 'Spot the pattern 1 + 2 + 3 …'],
   explore: {
-    setup: 'A shuttle bus runs along a straight road in Taunggyi with <b>4</b> stops: A, B, C and D. The driver needs one fare card for every trip <b>between two stops</b> (A to B is the same as B to A). How many different trips are there?',
-    art: () => pointsLine(4, { label: '4 bus stops A, B, C, D on a straight road' }),
+    setup: 'A line car (a pick-up truck with benches) runs along a straight road near Taunggyi. It has <b>4</b> stops: A, B, C and D. The conductor must learn the fare for every trip <b>between two stops</b> (A to B costs the same as B to A). How many different trips are there?',
+    art: () => pointsLine(4, { label: '4 stops A, B, C, D on a straight road' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'A to B, B to C, C to D… only 3 trips?' },
       { who: 'leo', mood: 'teach', text: 'Those are just the short ones. Count <b>in order</b>, starting from A: AB, AC, AD. That\'s <b>3</b>.' },
@@ -121,16 +121,16 @@ const t20 = {
       template: '{0} segments', blanks: [{ answer: 6 }], hint: '3 + 2 + 1.', solution: ['From A: 3. From B: 2. From C: 1.', '3 + 2 + 1 = <b>6</b>.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'How many line segments?', art: pointsLine(5),
       template: '{0} segments', blanks: [{ answer: 10 }], hint: '4 + 3 + 2 + 1.', solution: ['From A: 4, B: 3, C: 2, D: 1.', '4 + 3 + 2 + 1 = <b>10</b>.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'A straight road has <b>6</b> lamp posts. How many line segments join two lamp posts?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'A fence has <b>6</b> bamboo posts in a straight line. Each post is a point. How many line segments join two posts?',
       template: '{0} segments', blanks: [{ answer: 15 }], hint: '5 + 4 + 3 + 2 + 1.', solution: ['5 + 4 + 3 + 2 + 1 = <b>15</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A short train line has <b>4</b> stations. A ticket from A to B is <b>different</b> from a ticket from B to A. How many kinds of tickets are needed?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'A slow country train stops at <b>4</b> stations. A ticket from A to B is <b>different</b> from a ticket from B to A. How many kinds of tickets are needed?',
       template: '{0} tickets', blanks: [{ answer: 12 }], hint: 'There are 6 trips. Each trip goes two ways.', solution: ['4 stations make 3 + 2 + 1 = 6 trips.', 'Each trip has 2 directions: 6 + 6 = <b>12</b> tickets.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'AB is 2 cm, BC is 3 cm and CD is 4 cm. Add up the lengths of <b>all</b> the line segments.', art: pointsLine(4, { gaps: [2, 3, 4], label: 'Points A, B, C, D: AB 2 cm, BC 3 cm, CD 4 cm' }),
       template: '{0} cm', blanks: [{ answer: 30 }], hint: 'List all 6: AB, AC, AD, BC, BD, CD.', solution: ['AB 2, AC 5, AD 9, BC 3, BD 7, CD 4.', '2 + 5 + 9 + 3 + 7 + 4 = <b>30</b> cm.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'A broken ruler only has marks at <b>0</b>, <b>1</b>, <b>3</b> and <b>7</b> cm. Measuring from one mark to another, how many <b>different</b> lengths can you measure?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Saw Htoo finds an old wooden ruler. Most marks are rubbed off. Only <b>0</b>, <b>1</b>, <b>3</b> and <b>7</b> cm can still be read. Measuring from one mark to another, how many <b>different</b> lengths can he measure?',
       template: '{0} lengths', blanks: [{ answer: 6 }], hint: 'List all pairs of marks and work out each length.', solution: ['0–1: 1, 0–3: 3, 0–7: 7, 1–3: 2, 1–7: 6, 3–7: 4.', 'All 6 lengths are different: <b>6</b> lengths.'] },
   ],
-  adult: '<b>Syllabus link:</b> Enrichment: beyond the MoEYS Grade 1 content. Lines are met in Grade 1 Geometry; counting all segments systematically builds on addition (the triangle numbers 1, 3, 6, 10, 15), which goes beyond the Grade 1 sums to 20.<br><b>Common mistakes:</b> counting only neighbouring points; counting AB and BA as two segments.<br><b>Tip:</b> list segments in a neat table, one row for each starting point.',
+  adult: '<b>What it builds:</b> listing every pair in order, and seeing the pattern 1 + 2 + 3 + …<br><b>Common mistakes:</b> counting only points that are next to each other; counting AB and BA as two segments.<br><b>Tip:</b> stretch a string across the table, clip on clothes pegs as the points, and write one row of segments for each starting peg.',
 };
 
 // ---------- t21 · Making numbers with cards ----------
@@ -140,7 +140,7 @@ const t21 = {
   intro: 'To make every number from some digit cards, fill the places <b>in order</b>. Choose the <b>tens</b> digit first (it can\'t be 0!), then the ones digit from the cards that are left. Making a list in order means you never miss one or count one twice.',
   skills: ['Fill the biggest place first', 'Zero can\'t go first', 'List in order'],
   explore: {
-    setup: 'Nang Kham has three digit cards: <b>0</b>, <b>4</b> and <b>5</b>. How many different <b>3-digit</b> numbers can she make, using each card once?',
+    setup: 'It is the number game at the class competition. Nang Kham has three digit cards: <b>0</b>, <b>4</b> and <b>5</b>. How many different <b>3-digit</b> numbers can she make, using each card once?',
     art: () => cards([0, 4, 5], { label: 'Three digit cards: 0, 4 and 5' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'Can 0 go first? 045 is just 45, not a 3-digit number.' },
@@ -163,7 +163,7 @@ const t21 = {
       template: '{0}', blanks: [{ answer: 97 }], hint: 'Put the biggest digit in the tens place.', solution: ['Tens: 9 (the biggest). Ones: 7 (the next biggest).', 'The biggest is <b>97</b>.'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'Using the cards <b>0</b>, <b>3</b> and <b>6</b>, what is the <b>smallest</b> 2-digit number you can make? (Use 2 different cards.)', art: cards([0, 3, 6]),
       template: '{0}', blanks: [{ answer: 30 }], hint: 'The tens digit can\'t be 0.', solution: ['The smallest tens digit allowed is 3. Then the smallest ones digit is 0.', 'The smallest is <b>30</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Using two of the cards <b>3</b>, <b>5</b> and <b>8</b> (different cards), how many 2-digit numbers can you make?', art: cards([3, 5, 8]),
+    { id: 'd', level: 2, type: 'blanks', prompt: 'On school sports day, each runner wears a 2-digit number made from two of the cards <b>3</b>, <b>5</b> and <b>8</b> (different cards). How many different numbers can be made?', art: cards([3, 5, 8]),
       template: '{0} numbers', blanks: [{ answer: 6 }], hint: 'Tens 3: 35, 38. Tens 5: …', solution: ['Tens 3: 35, 38. Tens 5: 53, 58. Tens 8: 83, 85.', '<b>6</b> numbers.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Using two of the cards <b>0</b>, <b>1</b> and <b>2</b> (different cards), how many 2-digit numbers can you make?', art: cards([0, 1, 2]),
       template: '{0} numbers', blanks: [{ answer: 4 }], hint: 'The tens digit can be 1 or 2 only.', solution: ['Tens 1: 10, 12. Tens 2: 20, 21.', '<b>4</b> numbers.'] },
@@ -174,7 +174,7 @@ const t21 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'Using two of the cards <b>1</b>, <b>2</b>, <b>3</b> and <b>4</b> (different cards), how many 2-digit numbers are <b>bigger than 30</b>?', art: cards([1, 2, 3, 4]),
       template: '{0} numbers', blanks: [{ answer: 6 }], hint: 'The tens digit must be 3 or 4.', solution: ['Tens 3: 31, 32, 34. Tens 4: 41, 42, 43.', '<b>6</b> numbers.'] },
   ],
-  adult: '<b>Syllabus link:</b> Within the MoEYS Grade 1 curriculum (Number: whole numbers to 100, tens and ones, comparing). 3-digit numbers and odd/even are Grade 2 in Myanmar, and listing all arrangements systematically is enrichment that prepares for later counting work.<br><b>Common mistakes:</b> putting 0 in the first place; missing or repeating numbers because the list is not in order.<br><b>Tip:</b> use real cards and physically swap them while your child writes the list.',
+  adult: '<b>What it builds:</b> using place value and an orderly list to find every possible number.<br><b>Common mistakes:</b> putting 0 in the first place; missing or repeating numbers because the list is not in order.<br><b>Tip:</b> write digits on pieces of an old carton and let your child move them about while making the list. Swap jobs and check each other.',
 };
 
 // ---------- L4 · How many games? ----------
@@ -184,7 +184,7 @@ const L4 = {
   intro: 'In a <b>round robin</b>, every player plays every other player <b>once</b>. To count the games, draw each player as a dot and join every pair with a line. Each line is one game. It is the same as counting line segments: 1 + 2 + 3 + …',
   skills: ['Draw dots and lines', 'Each pair plays once', 'Spot the pattern'],
   explore: {
-    setup: 'At the community hall near their borey (housing estate), <b>6</b> children enter a carrom competition. Every pair of children plays each other <b>once</b>. How many games will be played?',
+    setup: 'It is the hot-season holiday. <b>6</b> children on Min Thu\'s street in Yangon hold a carrom competition in the shade. Every pair of children plays <b>once</b>. How many games will be played?',
     art: () => roundRobin(6, { label: '6 players in a circle, every pair joined by a line: 15 lines' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Each child plays 5 others. So is it 6 × 5 = 30 games?' },
@@ -201,7 +201,7 @@ const L4 = {
     { title: 'Each player', text: 'Each player plays everyone except themselves.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: '<b>3</b> friends play a round robin. How many games?', art: roundRobin(3),
+    { id: 'a', level: 1, type: 'blanks', prompt: '<b>3</b> friends play marbles as a round robin. How many games?', art: roundRobin(3),
       template: '{0} games', blanks: [{ answer: 3 }], hint: '2 + 1.', solution: ['1 v 2, 1 v 3, 2 v 3.', '<b>3</b> games.'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'In a round robin of <b>5</b> players, how many games does <b>each</b> player play?', art: roundRobin(5, { from: 0, label: '5 players; player 1 is joined to the other 4' }),
       template: '{0} games', blanks: [{ answer: 4 }], hint: 'Everyone except themselves.', solution: ['Each player meets the other 4 players.', '<b>4</b> games each.'] },
@@ -209,16 +209,16 @@ const L4 = {
       template: '{0} games', blanks: [{ answer: 6 }], hint: '3 + 2 + 1.', solution: ['3 + 2 + 1 = <b>6</b> games.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: '<b>5</b> classes play a round robin in football. How many matches?',
       template: '{0} matches', blanks: [{ answer: 10 }], hint: '4 + 3 + 2 + 1.', solution: ['4 + 3 + 2 + 1 = <b>10</b> matches.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: '<b>4</b> friends meet, and every two of them shake hands once. How many handshakes?',
-      template: '{0} handshakes', blanks: [{ answer: 6 }], hint: 'It is the same as a round robin of 4.', solution: ['3 + 2 + 1 = <b>6</b> handshakes.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: '<b>4</b> friends send each other a Thingyan card. Each friend sends one card to <b>every</b> other friend. How many cards are sent?',
-      template: '{0} cards', blanks: [{ answer: 12 }], hint: 'This time A to B and B to A are two different cards.', solution: ['Each friend sends 3 cards.', '3 + 3 + 3 + 3 = <b>12</b> cards.'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: '<b>4</b> friends visit U Bein Bridge. Every two of them take one photo together. How many photos do they take?',
+      template: '{0} photos', blanks: [{ answer: 6 }], hint: 'It is the same as a round robin of 4.', solution: ['3 + 2 + 1 = <b>6</b> photos.'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'It is Thingyan, the water festival! <b>4</b> friends play together. Each friend pours one cup of water over <b>every</b> other friend. How many cups of water are poured?',
+      template: '{0} cups', blanks: [{ answer: 12 }], hint: 'This time, A pouring on B and B pouring on A are two different cups.', solution: ['Each friend pours 3 cups.', '3 + 3 + 3 + 3 = <b>12</b> cups.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'A round robin has <b>10</b> games. How many players are there?',
       template: '{0} players', blanks: [{ answer: 5 }], hint: 'Try 4 players, then 5 players.', solution: ['4 players: 6 games. 5 players: 4 + 3 + 2 + 1 = 10 games.', 'So there are <b>5</b> players.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'In a <b>knock-out</b> game, the loser of each game goes out. <b>8</b> players start. How many games until there is one winner?',
-      template: '{0} games', blanks: [{ answer: 7 }], hint: 'Each game knocks out exactly 1 player.', solution: ['7 players must be knocked out, and each game knocks out 1.', 'So <b>7</b> games. (4 + 2 + 1 = 7 ✓)'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: '<b>8</b> leg-rowing boats race on Inle Lake, two boats at a time. It is a <b>knock-out</b>: the loser of each race goes out. How many races until there is one winner?',
+      template: '{0} races', blanks: [{ answer: 7 }], hint: 'Each race knocks out exactly 1 boat.', solution: ['7 boats must be knocked out, and each race knocks out 1.', 'So <b>7</b> races. (4 + 2 + 1 = 7 ✓)'] },
   ],
-  adult: '<b>About this page:</b> in a round robin of n players there are 1 + 2 + … + (n − 1) games. A knock-out needs one game fewer than the number of players.<br><b>Syllabus link:</b> addition (MoEYS Grade 1 Number, with sums beyond 20 taken from Grade 2); counting pairs is enrichment.<br><b>Tip:</b> draw the dots-and-lines picture for a real family games night.',
+  adult: '<b>What it builds:</b> turning a real question into a drawing of dots and lines, then counting the lines in order.<br><b>Common mistakes:</b> counting A against B and B against A as two games; thinking a player also plays against themselves.<br><b>Tip:</b> plan a real family competition of marbles, carrom or noughts and crosses. Draw the dots and tick off each line as the game is played.<br><b>Where the idea comes from:</b> sports leagues use this count. A round robin of 6 needs 1 + 2 + 3 + 4 + 5 games, but a knock-out always needs one game fewer than the number of players.',
 };
 
 export default { p1t19: t19, p1t20: t20, p1t21: t21, p1L4: L4 };

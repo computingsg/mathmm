@@ -51,7 +51,7 @@ def best_wall(hs, height=None):
         padded = hs + [0] * (width - len(hs))
         opts.append(wall_moves(padded, ln, hgt))
     return min(opts)
-chk('t11 explore', best_wall([2, 2, 1, 1]), 1)
+chk('t11 explore', [best_wall([2, 2, 1, 1]), best_wall([2, 2, 1, 1], 1)], [1, 2])
 chk('t11 a', best_wall([2, 1, 1], 1), 1)
 chk('t11 b', [sum([2, 1, 2, 3]), sum([2, 1, 2, 3]) // 2], [8, 4]); chk('t11 c', best_wall([2, 1, 2, 3], 2), 1)
 chk('t11 d', best_wall([3, 1, 1, 3]), 2)
@@ -150,14 +150,14 @@ chk('t20', [6 + 4 - 1, 7 - 1, 4 + 1 + 5, 3 + 3 - 1, 12 - 5 + 1, 10 - 4 - 1, 7 + 
 def find(f, hi=200): return [x for x in range(1, hi) if f(x)]
 chk('t21 explore', [(a, 3 * a) for a in find(lambda a: a + 3 * a == 24)], [(6, 18)])
 chk('t21', [find(lambda c: 3 * c == 15)[0], 4 * find(lambda r: 5 * r == 20)[0], find(lambda d: 6 * d == 30)[0], 2 * find(lambda a: 4 * a == 40)[0],
-            2 * find(lambda c: 3 * c == 36)[0], 2 * find(lambda a: 4 * a == 80)[0], find(lambda w: 4 * w - 6 == w + 6)[0], 2 * 3 * find(lambda r: 4 * r == 12)[0],
+            2 * find(lambda c: 3 * c == 36000, 20000)[0], 2 * find(lambda a: 4 * a == 80)[0], find(lambda w: 4 * w - 6 == w + 6)[0], 2 * 3 * find(lambda r: 4 * r == 12000, 20000)[0],
             find(lambda a: 5 * a == 40)[0] + 5],
-    [5, 16, 5, 20, 24, 40, 4, 18, 13])
+    [5, 16, 5, 20, 24000, 40, 4, 18000, 13])
 chk('t22 explore', [(w, 4 * w) for w in find(lambda w: 4 * w - w == 9)], [(3, 12)])
 chk('t22', [find(lambda p: 2 * p - p == 3)[0], find(lambda a: 4 * a - a == 15)[0], 5 * find(lambda b: 5 * b - b == 8)[0], 4 * find(lambda b: 3 * b - b == 16)[0],
-            4 * find(lambda c: 4 * c - c == 24)[0], 4 * find(lambda p: 3 * p - p == 400, 2000)[0], 2 * find(lambda b: 2 * b - 10 == b + 10)[0], find(lambda a: 5 * a - 12 == a)[0],
+            4 * find(lambda c: 4 * c - c == 24)[0], 4 * find(lambda p: 3 * p - p == 400, 2000)[0], 2 * find(lambda b: 2 * b - 10 == b + 10)[0], find(lambda a: 5 * a - 12000 == a, 20000)[0],
             3 * find(lambda b: 3 * b - (b + 6) == 10)[0]],
-    [3, 5, 10, 32, 32, 800, 40, 3, 24])
+    [3, 5, 10, 32, 32, 800, 40, 3000, 24])
 # ---- S3: degrees
 def degs(edges):
     d = {}
@@ -199,7 +199,7 @@ chk('t24', [(70 - 52) + 25, (90 - 40) + 4, (21 + 9) + 9, (20 + 71) - 17, 95 - 5,
 # ---- CZ
 chk('CZ explore', 7 * 6 + 7 * 6 // 2, 63)
 chk('CZ a-f', [2 + 4 + 6 + 8 + 10, 100 // 20 - 1, (25 - 5) // 4 + 3 * 2, 36 // 3 + 6, 8 // 4 * 9, 31 * 2 + 1], [30, 4, 11, 18, 18, 63])
-chk('CZ g', find(lambda n: fwd(n, ['half', -3, 'half']) == 4), [22]); chk('CZ h', 2 * (6 * 250 // 3), 1000)
+chk('CZ g', find(lambda n: fwd(n, ['half', -3000, 'half']) == 4000, 40000), [22000]); chk('CZ h', 2 * (6 * 250 // 3), 1000)
 tot = sorted({eval('1' + ''.join(s + str(n) for s, n in zip(signs, range(2, 7)))) for signs in product('+-', repeat=5)})
 chk('CZ i', min(t for t in tot if t >= 0), 1)
 print('ALL OK' if ok else 'PROBLEMS FOUND')

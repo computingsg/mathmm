@@ -37,12 +37,12 @@ const t05 = {
   intro: 'Long sums get easy when you look for <b>friendly numbers</b>: numbers that add up to a round ten or hundred. You can move a number around a sum, as long as it keeps its own <b>+</b> or <b>−</b> sign.',
   skills: ['Friendly numbers', 'Move a number with its sign', 'Pair up a pattern'],
   explore: {
-    setup: 'At the class charity sale, Saw Htoo adds up the money from five stalls: <b>$37 + $26 + $63 + $74 + $45</b>. His calculator is flat. Can he do it in his head?',
+    setup: 'It is Thingyan, and five groups of neighbours are rolling <b>mont lone yay paw</b>, the sticky rice balls with jaggery inside. They make <b>37, 26, 63, 74</b> and <b>45</b> balls to share with everyone in the street. Saw Htoo wants to know how many there are altogether. Can he do it in his head?',
     art: () => pairArcs([37, 26, 63, 74, 45], [[0, 2], [1, 3]], { ops: ['+', '+', '+', '+'], label: '37 + 26 + 63 + 74 + 45 with arcs joining 37 with 63 and 26 with 74' }),
     steps: [
       { who: 'arjun', mood: 'think', text: '37 + 26 = 63, then 63 + 63 = 126… This is slow.' },
       { who: 'leo', mood: 'teach', text: 'Look for <b>friendly numbers</b>. 37 and 63 make 100! 26 and 74 also make 100!' },
-      { who: 'aisyah', text: 'So (37 + 63) + (26 + 74) + 45 = 100 + 100 + 45 = <b>$245</b>.' },
+      { who: 'aisyah', text: 'So (37 + 63) + (26 + 74) + 45 = 100 + 100 + 45 = <b>245</b> rice balls.' },
       { who: 'weiming', mood: 'think', text: 'Can we do it with minus too? Like 85 − 27 + 15 − 13?' },
       { who: 'leo', mood: 'think', text: 'Yes, but each number keeps its own sign as it moves. (85 + 15) − (27 + 13) = 100 − 40 = <b>60</b>. Taking away 27 and then 13 is the same as taking away 40.' },
     ],
@@ -71,11 +71,11 @@ const t05 = {
       template: '{0}', blanks: [{ answer: 5 }],
       hint: 'Pair them: (15 − 14), (13 − 12), …',
       solution: ['Each pair (15 − 14), (13 − 12), (11 − 10), (9 − 8), (7 − 6) equals 1.', '5 pairs: <b>5</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Class 3B starts its charity sale with <b>$452</b>. It sells stationery for <b>$189</b>, spends <b>$97</b> on materials, sells crafts for <b>$211</b>, and spends <b>$103</b> on decorations. How much does it have at the end?',
-      template: '${0}', blanks: [{ answer: 652 }],
-      hint: '452 + 189 + 211 − 97 − 103. Look for friendly pairs.',
-      solution: ['189 + 211 = 400, and 97 + 103 = 200', '452 + 400 − 200 = <b>$652</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A library corner lends and gets back books over a week.<br>Lent: 24, 32, 28, 35, 26<br>Returned: 16, 25, 14, 28, 22<br>How many <b>more</b> books were lent than returned?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Khin Khin\'s class runs a food stall on school fun day. The cash box starts with <b>45,200 kyats</b>. The class sells samusas for <b>18,900 kyats</b>, spends <b>9,700 kyats</b> on oil, sells sugarcane juice for <b>21,100 kyats</b>, and spends <b>10,300 kyats</b> on ice and sugarcane. How much is in the box at the end?',
+      template: '{0} kyats', blanks: [{ answer: 65200 }],
+      hint: '45,200 + 18,900 + 21,100 − 9,700 − 10,300. Look for friendly pairs.',
+      solution: ['18,900 + 21,100 = 40,000, and 9,700 + 10,300 = 20,000', '45,200 + 40,000 − 20,000 = <b>65,200 kyats</b>'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Thida looks after the village library. She writes down the books lent and returned on five days.<br>Lent: 24, 32, 28, 35, 26<br>Returned: 16, 25, 14, 28, 22<br>How many <b>more</b> books were lent than returned?',
       template: '{0} books', blanks: [{ answer: 40 }],
       hint: 'Subtract day by day: 24 − 16, 32 − 25, …',
       solution: ['Day by day: 8 + 7 + 14 + 7 + 4 = <b>40</b>', 'Or: 145 lent − 105 returned = 40'] },
@@ -92,7 +92,7 @@ const t05 = {
       hint: 'Group in threes: (1 + 2 − 3), (4 + 5 − 6), …',
       solution: ['(1 + 2 − 3) = 0, (4 + 5 − 6) = 3, (7 + 8 − 9) = 6, (10 + 11 − 12) = 9', '0 + 3 + 6 + 9 = <b>18</b>'] },
   ],
-  adult: '<b>Syllabus link:</b> within the MoEYS Grade 3 curriculum (Number: written addition and subtraction within 10,000). Regrouping and reordering (the commutative and associative properties, and a − b − c = a − (b + c)) are mental-calculation strategies, taken further here as enrichment.<br><b>Common mistakes:</b> moving a number without its minus sign; grouping 85 − 27 + 15 as 85 − (27 + 15).<br><b>Tip:</b> before calculating, ask "can any two numbers make a round number?"',
+  adult: '<b>What it builds:</b> looking at the whole sum first and choosing an easy order, instead of always working from left to right.<br><b>Common mistakes:</b> moving a number without its minus sign; changing 85 − 27 + 15 into 85 − (27 + 15).<br><b>Tip:</b> on a trip to the market, ask your child to add three or four prices by finding two that make a round number, such as 700 kyats and 300 kyats.',
 };
 
 // ---------- t06 · Group to multiply and divide ----------
@@ -102,10 +102,10 @@ const t06 = {
   intro: 'In multiplication, some numbers are best friends: <b>2 × 5 = 10</b>, <b>4 × 25 = 100</b>, <b>8 × 125 = 1000</b>. Find them, group them, and the rest is easy. You can also <b>split</b> a number to make a friend appear.',
   skills: ['Multiplying friends', 'Split to make a friend', 'Dividing in steps'],
   explore: {
-    setup: 'Uncle Tun packs eggs for his small grocery shop in Mandalay, and Min Thu drops by after school to help him count. There are <b>25</b> trays, each with <b>4</b> rows of <b>17</b> eggs. How many eggs are there?',
+    setup: 'Min Thu is visiting Thiri\'s family workshop in Bagan. Lacquer cups are drying in the cool, dark cellar before they get their next thin coat. There are <b>25</b> shelves, each with <b>4</b> rows of <b>17</b> cups. How many cups are there?',
     steps: [
       { who: 'weiming', mood: 'think', text: '25 × 4 × 17… 25 × 4 first? Or 4 × 17?' },
-      { who: 'leo', mood: 'teach', text: 'Look for friends! <b>25 × 4 = 100</b>. So 25 × 4 × 17 = 100 × 17 = <b>1700</b> eggs. Easy!' },
+      { who: 'leo', mood: 'teach', text: 'Look for friends! <b>25 × 4 = 100</b>. So 25 × 4 × 17 = 100 × 17 = <b>1700</b> cups. Easy!' },
       { who: 'chloe', mood: 'think', text: 'What about 25 × 28? There\'s no 4.' },
       { who: 'leo', mood: 'think', text: 'Make one! <b>28 = 4 × 7</b>. So 25 × 28 = 25 × 4 × 7 = 100 × 7 = <b>700</b>.' },
       { who: 'aisyah', text: 'And dividing in steps: 360 ÷ 15… 15 = 3 × 5, so 360 ÷ 3 = 120, then 120 ÷ 5 = <b>24</b>.' },
@@ -142,7 +142,7 @@ const t06 = {
       template: '{0}', blanks: [{ answer: 30 }],
       hint: '14 = 2 × 7. Divide by 2, then by 7.',
       solution: ['420 ÷ 2 = 210, then 210 ÷ 7 = <b>30</b>'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'A school orders <b>25</b> boxes of pencils. Each box has <b>16</b> packets, and each packet has <b>5</b> pencils. How many pencils are there?',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'School starts again in June, so a shop in Pyay orders <b>25</b> boxes of pencils. Each box has <b>16</b> packets, and each packet has <b>5</b> pencils. How many pencils are there?',
       template: '{0} pencils', blanks: [{ answer: 2000 }],
       hint: '16 = 4 × 4. Pair 25 with a 4, and 5 with … ?',
       solution: ['25 × 16 × 5 = 25 × 4 × 4 × 5 = (25 × 4) × (4 × 5) = 100 × 20 = <b>2000</b>'] },
@@ -153,9 +153,9 @@ const t06 = {
     { id: 'i', level: 3, type: 'blanks', prompt: 'Calculate cleverly.<br>125 × 25 × 32',
       template: '{0}', blanks: [{ answer: 100000 }],
       hint: '32 = 8 × 4.',
-      solution: ['125 × 25 × 8 × 4 = (125 × 8) × (25 × 4) = 1000 × 100 = <b>100 000</b>'] },
+      solution: ['125 × 25 × 8 × 4 = (125 × 8) × (25 × 4) = 1000 × 100 = <b>100,000</b>'] },
   ],
-  adult: '<b>Syllabus link:</b> within the MoEYS Grade 3 curriculum (Number: multiplication tables to 10 × 10, 3-digit by 1-digit multiplication, division with remainders); grouping to make friendly products, and the larger products here, are Enrichment. These "friendly products" use the commutative and associative properties of multiplication and are a classic mental-maths extension.<br><b>Common mistakes:</b> moving a ÷ number as if it were ×; in 48 × 5 ÷ 8, dividing 5 by 8.<br><b>Tip:</b> learn the "big three" by heart: 2 × 5, 4 × 25, 8 × 125.',
+  adult: '<b>What it builds:</b> using the order and the parts of a multiplication to make 10, 100 or 1000. The larger products here are an extra challenge.<br><b>Common mistakes:</b> moving a ÷ number as if it were ×; in 48 × 5 ÷ 8, trying to divide 5 by 8.<br><b>Tip:</b> learn the "big three" by heart: 2 × 5, 4 × 25, 8 × 125. Beans or tamarind seeds in 4 rows of 25 show clearly why the answer is 100.',
 };
 
 // ---------- t07 · Pick a base number ----------
@@ -165,12 +165,12 @@ const t07 = {
   intro: 'When numbers are all <b>close to one round number</b>, pick that number as a <b>base</b>. Add up the base many times, then fix the small differences above and below it.',
   skills: ['Choose a base', 'Ups and downs', 'Finding an average'],
   explore: {
-    setup: 'Zaw Zaw skips rope every day for a week. His counts are <b>152, 148, 151, 149, 153, 147</b> and <b>150</b>. He writes down every count honestly, even on the days he did fewer. How many skips is that altogether?',
+    setup: 'Min Thu\'s aunt writes down how many cups of milk tea her tea shop sells each day. This week the numbers are <b>152, 148, 151, 149, 153, 147</b> and <b>150</b>. Saw Htoo and the others help her find the total. How many cups is that altogether?',
     steps: [
       { who: 'arjun', mood: 'think', text: 'Seven three-digit numbers. That\'s a lot of carrying!' },
       { who: 'leo', mood: 'teach', text: 'They are all <b>close to 150</b>. Use 150 as the base. 7 days × 150 = 1050.' },
       { who: 'aisyah', text: 'Now the differences: +2, −2, +1, −1, +3, −3, 0. They add up to <b>0</b>!' },
-      { who: 'leo', mood: 'think', text: 'So the total is just <b>1050</b>. And the average each day is 1050 ÷ 7 = <b>150</b>.' },
+      { who: 'leo', mood: 'think', text: 'So the total is just <b>1050</b> cups. And the average each day is 1050 ÷ 7 = <b>150</b>.' },
       { who: 'chloe', mood: 'happy', text: 'With a base number, the hard sum becomes "base × how many, plus the ups and downs".' },
     ],
   },
@@ -197,11 +197,11 @@ const t07 = {
       template: '{0}', blanks: [{ answer: 1611 }],
       hint: 'Use 400 as the base.',
       solution: ['4 × 400 = 1600', 'Differences: −4 + 9 − 1 + 7 = 11', '1600 + 11 = <b>1611</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'The masses of five durians are <b>1980 g, 2015 g, 1995 g, 2020 g</b> and <b>1990 g</b>. What is their total mass?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'A fruit seller in Mawlamyine weighs five durians: <b>1980 g, 2015 g, 1995 g, 2020 g</b> and <b>1990 g</b>. What is their total mass?',
       template: '{0} g', blanks: [{ answer: 10000 }],
       hint: 'Use 2000 g as the base.',
-      solution: ['5 × 2000 = 10 000', 'Differences: −20 + 15 − 5 + 20 − 10 = 0', 'Total: <b>10 000 g</b> (that\'s 10 kg)'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Class 3A\'s five test scores are <b>92, 88, 91, 89</b> and <b>95</b>. What is the average score?',
+      solution: ['5 × 2000 = 10,000', 'Differences: −20 + 15 − 5 + 20 − 10 = 0', 'Total: <b>10,000 g</b> (that\'s 10 kg)'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Su Su\'s marks in five class tests are <b>92, 88, 91, 89</b> and <b>95</b>. What is her average mark?',
       template: '{0}', blanks: [{ answer: 91 }],
       hint: 'Use 90 as the base. Average = base + (ups and downs) ÷ 5.',
       solution: ['Differences from 90: +2 −2 +1 −1 +5 = +5', 'Average: 90 + 5 ÷ 5 = <b>91</b>'] },
@@ -218,7 +218,7 @@ const t07 = {
       hint: 'Use 500 as the base. There are 4 plus-numbers and 1 minus-number, so the bases give 4 × 500 − 500.',
       solution: ['Bases: 500 − 500 + 500 + 500 + 500 = 1500', 'Differences: +7 − (−5) + 6 − 11 + 5 = 7 + 5 + 6 − 11 + 5 = 12', 'Total: <b>1512</b>'] },
   ],
-  adult: '<b>Syllabus link:</b> within the MoEYS Grade 3 curriculum (Number: addition within 10,000); the average (mean) is <b>Grade 5</b> in the MoEYS curriculum, so question f is a gentle preview (Enrichment). Choosing a base number is a powerful estimation and mental-maths habit.<br><b>Common mistakes:</b> forgetting to count how many numbers there are; adding a "below" difference instead of taking it away; in question i, forgetting that −495 is 5 below 500, so it <i>adds</i> 5.<br><b>Tip:</b> write the ups and downs under each number before adding them.',
+  adult: '<b>What it builds:</b> quick, sensible estimates and a first idea of an average. Question f is a gentle preview of averages.<br><b>Common mistakes:</b> forgetting to count how many numbers there are; adding a "below" difference instead of taking it away; in question i, forgetting that −495 takes away 5 less than 500, so it <i>adds</i> 5 back.<br><b>Tip:</b> write the ups and downs under each number before adding them. Try it with a week of real numbers from home, such as the minutes it takes to walk to school.',
 };
 
 // ---------- S2 · The Sudoku corner ----------
@@ -228,7 +228,7 @@ const S2 = {
   intro: 'In a <b>Sudoku</b>, each row, each column and each box must contain every number exactly once. There\'s no adding or taking away, just careful reasoning. Shwe Zee shows the class two clever tricks.',
   skills: ['Only one gap left', 'Rule out a row, column or box', 'Careful reasoning'],
   explore: {
-    setup: 'In the library, Min Thu finds a 4 × 4 Sudoku in the class newsletter: every row, every column and each 2 × 2 box must have the numbers <b>1, 2, 3</b> and <b>4</b> exactly once. Where should he start?',
+    setup: 'On a rainy afternoon in his aunt\'s tea shop, Min Thu finds a 4 × 4 Sudoku in a children\'s magazine. Every row, every column and each 2 × 2 box must have the numbers <b>1, 2, 3</b> and <b>4</b> exactly once. Where should he start?',
     art: () => sudoku(['1..3', '.2..', '43..', '...4'], { mark: [{ r: 0, c: 1, label: 'A' }, { r: 1, c: 3, label: 'B' }], label: 'A 4 by 4 Sudoku. Row 1: 1, A, blank, 3. Row 2: blank, 2, blank, B. Row 3: 4, 3, blank, blank. Row 4: blank, blank, blank, 4' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'There are so many gaps. Where do I start?' },
@@ -290,7 +290,7 @@ const S2 = {
       hint: 'Row 5 is missing 4 and 5. Column 5 already has a 6 and a 3…',
       solution: ['Solved grid: 316245 / 542613 / 253164 / 164352 / 421536 / 635421', 'Bottom row: <b>635421</b>'] },
   ],
-  adult: '<b>Syllabus link:</b> Enrichment: Sudoku is not in the MoEYS Grades 1–6 content; it trains <b>logical reasoning</b> and explaining methods, which the MoEYS curriculum values. No arithmetic is needed, so every pupil can join in.<br><b>Where the idea comes from:</b> the puzzle grew from the "Latin squares" studied by the Swiss mathematician Leonhard Euler in the 1700s (his famous "36 officers" problem). The modern Sudoku was published in 1979 and named in Japan in the 1980s.<br><b>Common mistakes:</b> guessing instead of ruling out; forgetting to check the box as well as the row and column.<br><b>Tip:</b> solve one together and say each reason out loud: "this can\'t be 3 because there\'s a 3 in this column".',
+  adult: '<b>What it builds:</b> careful reasoning, and giving a reason for every step. No arithmetic is needed, so everyone in the family can join in.<br><b>Where the idea comes from:</b> the puzzle grew from the "Latin squares" studied by the Swiss mathematician Leonhard Euler in the 1700s. The modern Sudoku was published in 1979 and got its name in Japan in the 1980s.<br><b>Common mistakes:</b> guessing instead of ruling out; forgetting to check the box as well as the row and column.<br><b>Tip:</b> draw a 4 × 4 grid on paper and use four kinds of seeds or buttons instead of numbers. Say each reason out loud: "this can\'t be a bean, because there is a bean in this column".',
 };
 
 export default { p3t05: t05, p3t06: t06, p3t07: t07, p3S2: S2 };

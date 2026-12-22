@@ -40,7 +40,7 @@ def one_worker(hand, machine, deps):
     return best
 
 def pan_min(n, cap, side):
-    """BFS: each round, choose up to cap prata (each at most once) with <2 sides done."""
+    """BFS: each round, choose up to cap palatas (each at most once) with <2 sides done."""
     from itertools import combinations
     start = tuple([0]*n); goal = tuple([2]*n)
     frontier = {start}; rounds = 0
@@ -86,8 +86,8 @@ def bridge(times):
             st = (nl, 1 - side); nd = d + cost
             if nd < dist.get(st, 1e9): dist[st] = nd; heapq.heappush(pq, (nd, nl, 1 - side))
 
-# t09 explore check (not a question): Chloe's breakfast
-ex = one_worker({'fill':1, 'cups':2, 'milo':1, 'kaya':3, 'pour':1}, {'boil': (8, 'fill')}, {'pour': ['boil', 'milo', 'cups']})
+# t09 explore check (not a question): Thiri's breakfast
+ex = one_worker({'fill':1, 'cups':2, 'tea':1, 'plates':3, 'pour':1}, {'boil': (8, 'fill')}, {'pour': ['boil', 'tea', 'cups']})
 print('explore t09 breakfast least time =', ex, '(text says 10); one at a time =', 1+8+2+1+3+1)
 assert ex == 10
 print('explore t09 sink totals: longest first', queue_total([5,3,1]), 'shortest first', queue_total([1,3,5]), 'min', min(queue_total(p) for p in permutations([1,3,5])))
@@ -101,7 +101,7 @@ best = min(queue_total(p) for p in permutations(names.values()))
 check('t09', 'c', [i for i, t in enumerate(tots) if t == best][0], f'option totals {tots}, best over all orders {best}')
 check('t09', 'd', [min(queue_total(p) for p in permutations([15,10,20,5]))])
 check('t09', 'e', [pan_min(3, 2, 2)])
-check('t09', 'f', [one_worker({'wash':3, 'sambal':8, 'ikan':6, 'eggs':3, 'cuc':2, 'plate':2}, {'cook': (25, 'wash')}, {'plate': ['cook', 'sambal', 'ikan', 'eggs', 'cuc']})], f'(one at a time = {3+25+8+6+3+2+2})')
+check('t09', 'f', [one_worker({'wash':3, 'dip':8, 'fish':6, 'eggs':3, 'cuc':2, 'pack':2}, {'cook': (25, 'wash')}, {'pack': ['cook', 'dip', 'fish', 'eggs', 'cuc']})], f'(one at a time = {3+25+8+6+3+2+2})')
 check('t09', 'g', [multi_server([1,2,3,4,5], 2)])
 check('t09', 'h', [pan_min(4, 3, 2)])
 check('t09', 'i', [bridge([1,2,6,8])], f'(escort-by-fastest = {2+1+6+1+8})')
@@ -154,12 +154,12 @@ SUS = ['Musa', 'Su Su', 'Zaw Zaw', 'Khine']
 def stmts(c):
     h = c == 'Khine'
     return [h, c != 'Su Su', h, c != 'Khine']
-uniq([c for c in SUS if stmts(c).count(False) == 1], 'explore layer cake')
+uniq([c for c in SUS if stmts(c).count(False) == 1], 'explore semolina cake')
 
 # a
-P3 = ['Sai Lin', 'Ni Ni', 'Mi Cho']; F3 = ['fried rice', 'kuy teav', 'skewers']
-s = uniq([d for d in (dict(zip(P3, p)) for p in permutations(F3)) if d['Sai Lin'] != 'skewers' and d['Mi Cho'] == 'kuy teav'], 't11/a')
-check('t11', 'a', ['Fried rice', 'Kuy teav', 'Skewers'].index(s['Ni Ni'].capitalize()))
+P3 = ['Sai Lin', 'Ni Ni', 'Mi Cho']; F3 = ['mohinga', 'Shan noodles', 'tea-leaf salad']
+s = uniq([d for d in (dict(zip(P3, p)) for p in permutations(F3)) if d['Sai Lin'] != 'tea-leaf salad' and d['Mi Cho'] == 'Shan noodles'], 't11/a')
+check('t11', 'a', ['Mohinga', 'Shan noodles', 'Tea-leaf salad'].index(s['Ni Ni'].capitalize()))
 # b: exactly one truth
 def bsay(c):
     k = c == 'Mariam'
@@ -175,12 +175,12 @@ for p in permutations(Q):
 s = uniq(sols, 't11/c')
 check('t11', 'c', ['Kyaw Kyaw', 'Aung Aung', 'Zaw Zaw', 'Mariam'].index(s[2]))
 # d
-P4 = ['Thida', 'Kyaw Kyaw', 'Min Zaw', 'Aung Aung']; F4 = ['layer cake', 'rice cake', 'spring rolls', 'chive cakes']
-sweet = {'layer cake', 'rice cake'}
+P4 = ['Thida', 'Kyaw Kyaw', 'Min Zaw', 'Aung Aung']; F4 = ['coconut jelly', 'rice balls', 'samusas', 'gourd fritters']
+sweet = {'coconut jelly', 'rice balls'}
 sols = [d for d in (dict(zip(P4, p)) for p in permutations(F4))
-        if d['Thida'] in sweet and d['Aung Aung'] not in sweet and d['Aung Aung'] != 'spring rolls' and d['Kyaw Kyaw'] not in ('rice cake', 'spring rolls')]
+        if d['Thida'] in sweet and d['Aung Aung'] not in sweet and d['Aung Aung'] != 'samusas' and d['Kyaw Kyaw'] not in ('rice balls', 'samusas')]
 s = uniq(sols, 't11/d')
-check('t11', 'd', P4.index([k for k, v in s.items() if v == 'spring rolls'][0]))
+check('t11', 'd', P4.index([k for k, v in s.items() if v == 'samusas'][0]))
 # e: code with distinct digits
 def fb(g, c):
     r = sum(a == b for a, b in zip(g, c)); return (r, len(set(g) & set(c)) - r)

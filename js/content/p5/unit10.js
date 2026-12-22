@@ -38,7 +38,7 @@ function hexagon() {
   return svg('0 0 180 180', g, 'A hexagon cut into 6 triangles', 'style="max-width:180px"');
 }
 const garden = () => blocks([[0, 0, 1, 2, 'A'], [1, 1, 2, 1, 'B'], [1, 0, 1, 1, 'C'], [2, 0, 1, 1, 'D']], { label: 'Garden plan: bed A on the left, B across the top right, C and D below B', maxw: 260 });
-const sgMap = () => blocks([[0, 0, 1, 2, 'W'], [1, 1, 1, 1, 'N'], [2, 1, 1, 1, 'NE'], [3, 0, 1, 2, 'E'], [1, 0, 2, 1, 'C']], { label: 'A simple map of five regions: West, North, North-East, East and Central', maxw: 300 });
+const townMap = () => blocks([[0, 0, 1, 2, 'W'], [1, 1, 1, 1, 'N'], [2, 1, 1, 1, 'NE'], [3, 0, 1, 2, 'E'], [1, 0, 2, 1, 'C']], { label: 'A simple map of five regions: West, North, North-East, East and Central', maxw: 300 });
 
 /* ===================== Topic 24: Colouring Maps ===================== */
 const t24 = {
@@ -47,7 +47,7 @@ const t24 = {
   intro: 'Colour a map so that neighbouring regions are always different colours. How many ways can you do it? Colour one region at a time, count the choices at each step, and <b>multiply</b>.',
   skills: ['Multiplication principle', 'Order of colouring', 'Splitting into cases'],
   explore: {
-    setup: 'The school Green Club is planting the school garden on a Saturday morning when everyone helps out. It has four beds, A, B, C and D. Beds that share a border must have <b>different</b> flower colours. There are <b>4</b> colours to choose from. In how many ways can the club choose the colours?',
+    setup: 'Pyin Oo Lwin is famous for its flowers. On a cool Saturday morning, the pupils of a school there are planting their garden. It has four beds, A, B, C and D, and each bed gets flowers of one colour. Beds that share a border must have <b>different</b> flower colours. There are <b>4</b> colours to choose from. In how many ways can the pupils choose the colours?',
     art: garden,
     steps: [
       { who: 'chloe', mood: 'think', text: 'Which bed should I start with?' },
@@ -64,7 +64,7 @@ const t24 = {
     { title: 'Split into cases', text: 'If two earlier regions might be the SAME or DIFFERENT colour, count each case and add.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'A banner has 3 stripes in a row. Neighbouring stripes must be different colours. With <b>4</b> colours, how many ways?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Nang Kham\'s grandma is weaving a Shan bag with 3 stripes in a row. Neighbouring stripes must be different colours. With <b>4</b> colours of thread, how many ways?',
       art: stripes(3), template: '{0} ways', blanks: [{ answer: 36 }],
       hint: 'A: 4 choices. B must differ from A. C must differ from B (but may match A).',
       solution: '4 × 3 × 3 = <b>36</b> ways.' },
@@ -72,36 +72,36 @@ const t24 = {
       art: stripes(3), template: '{0} ways', blanks: [{ answer: 60 }],
       hint: 'Now C must differ from both A and B.',
       solution: '5 × 4 × 3 = <b>60</b> ways.' },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Four lockers in a row are painted with <b>3</b> colours. Neighbouring lockers must be different. How many ways?',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Four small shops stand in a row beside a market. Their owners paint them, choosing from <b>3</b> colours. Shops next to each other must be different. How many ways?',
       art: stripes(4), template: '{0} ways', blanks: [{ answer: 24 }],
-      hint: 'The first locker has 3 choices. Each next one only has to differ from the one before.',
+      hint: 'The first shop has 3 choices. Each next one only has to differ from the one before.',
       solution: '3 × 2 × 2 × 2 = <b>24</b> ways.' },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Khine paints the 4 sides of a picture frame. Sides that meet at a corner must be different colours. She has <b>4</b> colours. How many ways?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Khine makes a wooden frame for a photo of her grandparents and paints its 4 sides. Sides that meet at a corner must be different colours. She has <b>4</b> colours. How many ways?',
       art: frame(), template: '{0} ways', blanks: [{ answer: 84 }],
       hint: 'Top and bottom don\'t touch. Split into two cases: top and bottom the SAME colour, or DIFFERENT.',
       solution: ['Top: 4 choices.', 'Case 1, bottom = top: 1 way. Then left and right each avoid one colour: 3 × 3 = 9. Total 4 × 1 × 9 = 36.', 'Case 2, bottom ≠ top: 3 ways. Then left and right each avoid two colours: 2 × 2 = 4. Total 4 × 3 × 4 = 48.', '36 + 48 = <b>84</b> ways.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'A square tile is cut by its diagonals into 4 triangles. Triangles that share a side must be different colours. With <b>5</b> colours, how many ways?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Aung Aung makes a square kite. Its two diagonals split it into 4 paper triangles. Triangles that share a side must be different colours. With <b>5</b> colours, how many ways?',
       art: squareDiag(), template: '{0} ways', blanks: [{ answer: 260 }],
       hint: 'A and C don\'t share a side. Split into A = C and A ≠ C.',
       solution: ['A = C: 5 × 1, then B and D each avoid 1 colour: 4 × 4. 5 × 16 = 80.', 'A ≠ C: 5 × 4, then B and D each avoid 2 colours: 3 × 3. 20 × 9 = 180.', '80 + 180 = <b>260</b> ways.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A round badge has a centre E and a ring of 4 parts A, B, C, D. Parts that touch must be different colours. With <b>5</b> colours, how many ways?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Thiri paints the round lid of a lacquer box. It has a centre E and a ring of 4 parts A, B, C, D. Parts that touch must be different colours. With <b>5</b> colours, how many ways?',
       art: wheel(4), template: '{0} ways', blanks: [{ answer: 420 }],
       hint: 'Colour E first (it touches everything). The ring then has only 4 colours left, and it works like the picture frame.',
       solution: ['E: 5 choices. The ring of 4 uses the other 4 colours with neighbours different.', 'Like the frame: 4 × (1 × 3 × 3) + 4 × (3 × 2 × 2) = 36 + 48 = 84.', '5 × 84 = <b>420</b> ways.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'A hexagon is cut into 6 triangles. Neighbouring triangles must be different colours. With <b>3</b> colours, how many ways?',
+    { id: 'g', level: 3, type: 'blanks', prompt: 'Seen from above, a little paper parasol from Pathein is a hexagon made of 6 triangles. Neighbouring triangles must be different colours. With <b>3</b> colours, how many ways?',
       art: hexagon(), template: '{0} ways', blanks: [{ answer: 66 }],
       hint: 'Go round the ring: A, B, C, D, E, F. Every triangle has 2 choices except… the last one, F, which touches both E and A.',
       solution: ['Count rows of 6 colours where each differs from the one before: 3 × 2⁵ = 96.', 'Some of these have F = A, which is not allowed. Joining F to A makes a ring of 5 where each differs from the next: that is 30 of the 96 (worked out the same way).', '96 − 30 = <b>66</b> ways.'] },
-    { id: 'h', level: 2, type: 'blanks', prompt: 'A storage box has 4 compartments in a 2 by 2 square. Compartments sharing a side must be different colours, and <b>all 3</b> colours (pink, yellow, blue) must be used. How many ways?',
+    { id: 'h', level: 2, type: 'blanks', prompt: 'A square lacquer box for tea-leaf salad has 4 compartments in a 2 by 2 square, for the tea leaves, peanuts, sesame and fried beans. Compartments sharing a side must be painted different colours, and <b>all 3</b> colours (red, gold and black) must be used. How many ways?',
       art: blocks([[0, 0, 1, 1, 'A'], [1, 0, 1, 1, 'B'], [1, 1, 1, 1, 'C'], [0, 1, 1, 1, 'D']], { label: 'A 2 by 2 box of compartments', maxw: 150 }), template: '{0} ways', blanks: [{ answer: 12 }],
       hint: 'Opposite corners don\'t touch. Exactly one pair of opposite corners must share a colour.',
       solution: ['If both pairs of opposite corners match, only 2 colours are used. Not allowed.', 'So one diagonal pair matches (2 choices of which pair) and gets one of 3 colours; the other two compartments get the 2 remaining colours in 2 orders.', '2 × 3 × 2 = <b>12</b> ways.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'A simple map of a new borey (housing estate) in Taunggyi shows five zones: West, North, North-East, East and Central. With <b>4</b> colours and touching regions different, how many ways can it be coloured?',
-      art: sgMap(), template: '{0} ways', blanks: [{ answer: 96 }],
+    { id: 'i', level: 3, type: 'blanks', prompt: 'A simple map of a small town in Shan State shows five parts: West, North, North-East, East and Central. With <b>4</b> colours and touching parts different, how many ways can it be coloured?',
+      art: townMap(), template: '{0} ways', blanks: [{ answer: 96 }],
       hint: 'Central touches all four others. Colour it first, then go W, N, NE, E.',
       solution: ['C: 4. W (touches C): 3. N (touches C and W): 2. NE (touches C and N): 2. E (touches C and NE): 2.', '4 × 3 × 2 × 2 × 2 = <b>96</b> ways.'] },
   ],
-  adult: '<b>Curriculum link:</b> Enrichment: beyond the MoEYS Grade 5 content. The multiplication principle (counting choices step by step) is not taught in the MoEYS Grades 1 to 6 curriculum; it uses only Grade 5 multiplication skills. Map colouring builds careful, step-by-step reasoning.<br><b>Common mistakes:</b> multiplying when a region might match an earlier non-neighbour (you must split into cases); forgetting the last region in a ring touches the first.<br><b>Fun fact:</b> mathematicians proved that <b>4 colours are always enough</b> for any flat map (the Four Colour Theorem, 1976, one of the first proofs to need a computer).',
+  adult: '<b>What it builds:</b> counting choices one step at a time and multiplying them. This goes beyond primary school, but the calculations are simple multiplication.<br><b>Common mistakes:</b> multiplying when a region might match an earlier non-neighbour (you must split into cases); forgetting the last region in a ring touches the first.<br><b>Tip:</b> start with a two-step choice from daily life: 3 tops and 2 longyis make how many outfits? Lay them out and count. Then draw 3 stripes and colour them with pencils.<br><b>Where the idea comes from:</b> people who coloured maps noticed that they never needed more than four colours. Mathematicians later proved that <b>4 colours are always enough</b> for any flat map (the Four Colour Theorem, 1976). It was one of the first big proofs to use a computer.',
 };
 
 export default { p5t24: t24 };

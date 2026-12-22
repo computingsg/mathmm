@@ -14,20 +14,21 @@ const P = {
   hafiz: { name: 'Sai Lin', skin: '#c9946c', hair: 'short', hairC: '#231a17' },
   junjie: { name: 'Kyaw Kyaw', skin: '#f6d6b6', hair: 'short', hairC: '#2b2321' },
   kumar: { name: 'Aung Aung', skin: '#8d5a3b', hair: 'curly', hairC: '#1d1716' },
-  nurul: { name: 'Ja Seng', skin: '#d2a07a', hair: 'tudung', hairC: GRAPE },
+  nurul: { name: 'Ja Seng', skin: '#d2a07a', hair: 'ponytail', hairC: '#1f1714' },
   farah: { name: 'Mariam', skin: '#d9a77d', hair: 'tudung', hairC: LEAF },
   siti: { name: 'Khine', skin: '#c99a72', hair: 'ponytail', hairC: '#231a17' },
   meiling: { name: 'Su Su', skin: '#f3cfae', hair: 'ponytail', hairC: '#2b2321' },
   priya: { name: 'Mi Cho', skin: '#a8714f', hair: 'ponytail', hairC: '#1d1716' },
 };
 const who = (key, shirt, bottom) => ({ k: { ...P[key], shirt, bottom }, name: P[key].name });
-const cast = key => ({ k: key, name: A.KIDS[key].name });
+const CAST = { weiming: 'Min Thu', aisyah: 'Nang Kham', arjun: 'Saw Htoo', chloe: 'Thiri' };
+const cast = key => ({ k: key, name: CAST[key] });
 
 /* ---------- unit helpers (same flat style as art.js) ---------- */
 
 // A row of children standing for a photo. glue: [i, i+1] draws a "block" round two neighbours;
 // ends: true highlights the two end places.
-function lineUp(list, { glue = null, ends = false, gap = 64, label = 'Children standing in a row', max = 360, blockText = 'one block' } = {}) {
+function lineUp(list, { glue = null, ends = false, gap = 74, label = 'Children standing in a row', max = 400, blockText = 'one block' } = {}) {
   const s = .5, hy = 58, x0 = 42, feet = hy + 115 * s, W = x0 * 2 + (list.length - 1) * gap;
   const X = i => x0 + i * gap;
   let g = '';
@@ -133,25 +134,13 @@ function gapsArt(names, { label = 'People in a row with numbered gaps between an
 }
 
 /* ---------- Myanmar scenery bits ---------- */
-function flyer(cx, cy, r = 40) {
-  let g = `<path d="M${cx} ${cy} L${cx - 20} ${cy + r + 34} M${cx} ${cy} L${cx + 20} ${cy + r + 34}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${INK}" stroke-width="3.5"/>`;
-  for (let i = 0; i < 12; i++) {
-    const a = i * Math.PI / 6, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
-    g += `<path d="M${cx} ${cy} L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#9aa4b5" stroke-width="1.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#cfe9ff" stroke="${INK}" stroke-width="1.8"/>`;
-  }
-  return g + `<circle cx="${cx}" cy="${cy}" r="5" fill="${INK}"/>`;
-}
-function monument(x, y, s = 1) {   // the clock tower, Yangon: a lotus-bud tower of stepped tiers
-  let tiers = '';
-  for (let i = 0; i < 5; i++) {
-    const w = 52 - i * 8, ty = 64 - i * 15, l = 55 - w / 2;
-    tiers += `<rect x="${l}" y="${ty}" width="${w}" height="15" fill="${i % 2 ? '#e9c79a' : '#dcae74'}" ${S}/>
-      <path d="M${l} ${ty} l-6 -7 l8 3z M${l + w} ${ty} l6 -7 l-8 3z" fill="#dcae74" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
-  }
+function ferry(x, y, s = 1) {   // a double-decker river ferry; (x, y) is the left end of the waterline
+  const posts = [18, 44, 70, 96, 122].map(p => `<path d="M${p} -20 v-34" stroke="${INK}" stroke-width="2.5"/>`).join('');
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="10" y="94" width="90" height="12" rx="2" fill="#e9c79a" ${S}/><rect x="20" y="79" width="70" height="15" fill="#dcae74" ${S}/>
-    ${tiers}<path d="M55 -22 L46 4 H64z" fill="#e9c79a" ${S}/></g>`;
+    <rect x="12" y="-56" width="116" height="38" fill="#fff6e4"/>${posts}
+    <path d="M10 -38 h120" stroke="${CORAL}" stroke-width="6"/><path d="M10 -38 h120" stroke="${INK}" stroke-width="1.5"/>
+    <path d="M6 -56 h128 l-6 -9 h-116z" fill="${TEAL}" ${S}/><rect x="96" y="-78" width="24" height="14" fill="#fff6e4" ${S}/>
+    <path d="M-8 -20 h160 l-14 20 h-130z" fill="${SUN}" ${S}/><path d="M-3 -10 h148" stroke="${CORAL}" stroke-width="4"/></g>`;
 }
 function camera(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
@@ -161,17 +150,17 @@ function camera(x, y, s = 1) {
 }
 
 /* ===================== Topic 24 ===================== */
-const EX_MAINS = ['Chicken rice', 'Fried rice', 'Kuy teav'], EX_DRINKS = ['Iced tea', 'Sugarcane'];
+const EX_MAINS = ['Mohinga', 'Fried rice', 'Shan noodles'], EX_DRINKS = ['Milk tea', 'Sugarcane'];
 const t24 = {
   id: 't24',
   title: 'Lining Up with Special Conditions',
-  intro: 'How many ways can you pick a meal set, or line up for a photo? When a job is done in steps, <b>multiply</b> the choices at each step. Then learn the tricks for friends who must (or must not!) stand together.',
+  intro: 'How many ways can you choose lunch at a tea shop, or line up for a photo? When a job is done in steps, <b>multiply</b> the choices at each step. Then learn the tricks for friends who must (or must not!) stand together.',
   skills: ['Multiplication principle', 'Slots and tree diagrams', 'Arrangements with conditions'],
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e6f4ff"/>
-    ${A.cloud(140, 14, .7)}
-    ${flyer(66, 64, 38)}
-    ${monument(240, 34, .92)}
+    ${A.cloud(150, 14, .7)}${A.cloud(262, 30, .55)}
+    <path d="M0 128 v-10 q60 -12 130 -5 q110 -10 230 1 v14z" fill="${LEAF}"/>${A.palm(214, 120, .42)}${A.palm(334, 122, .5)}
     <rect x="0" y="128" width="360" height="22" fill="#9fd3f5"/><path d="M20 138 q10 -4 20 0 M200 136 q10 -4 20 0 M300 140 q10 -4 20 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    ${ferry(16, 140, .56)}
     <path d="M0 150 h360 v70 h-360z" fill="#f3e3c3"/><path d="M0 150 h360" stroke="${INK}" stroke-width="3"/>
     ${camera(36, 150, .9)}
     <rect x="147" y="86" width="112" height="118" rx="14" fill="${CORAL}" fill-opacity=".14" stroke="${CORAL}" stroke-width="3" stroke-dasharray="7 5"/>
@@ -180,55 +169,55 @@ const t24 = {
     ${kid('weiming', { x: 116, y: 128, s: .55, pose: 'wave' })}
     ${kid('aisyah', { x: 176, y: 128, s: .55 })}
     ${kid('arjun', { x: 230, y: 128, s: .55, pose: 'cheer' })}
-    ${kid('chloe', { x: 296, y: 128, s: .55, pose: 'wave', flip: true })}`, 'Four friends lining up for a photo by the river in Yangon, in front of the the clock tower and a big wheel, with Nang Kham and Saw Htoo glued together in one block'),
+    ${kid('chloe', { x: 296, y: 128, s: .55, pose: 'wave', flip: true })}`, 'Four friends lining up for a photo by the river in Yangon, with a ferry passing behind them and Nang Kham and Saw Htoo glued together in one block'),
   explore: {
-    setup: 'After a morning at People\'s Park in Yangon, Min Thu, Nang Kham, Saw Htoo and Thiri stop at a <b>food court</b> near the riverside. One stall sells a <b>5,000-kyats lunch set</b>: choose 1 main (chicken rice, fried rice or kuy teav noodle soup) and 1 drink (iced tea or sugarcane juice).',
+    setup: 'After a morning at People\'s Park in Yangon, Min Thu, Nang Kham, Saw Htoo and Thiri walk to a <b>tea shop</b> near the Botahtaung riverside. It has a <b>5,000-kyat lunch set</b>: choose 1 main (mohinga, fried rice or Shan noodles) and 1 drink (milk tea or sugarcane juice).',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
       <path d="M0 20 q0 -20 20 -20 h300 q20 0 20 20 v34 h-340z" fill="${TEAL}"/><path d="M0 54 h340" stroke="${INK}" stroke-width="3"/>
       ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${i * 44 + 4} 54 q22 18 44 0" fill="#fff" ${S} stroke-width="2.5"/>`).join('')}
-      <text x="170" y="38" text-anchor="middle" ${HEAD} font-size="20" fill="#fff">FOOD COURT · STALL 12</text>
+      <text x="170" y="38" text-anchor="middle" ${HEAD} font-size="20" fill="#fff">TEA SHOP</text>
       <rect x="26" y="78" width="288" height="78" rx="10" fill="#fff" ${S}/>
       <text x="170" y="102" text-anchor="middle" ${HEAD} font-size="17" fill="#d6453a">LUNCH SET 5,000 KYATS</text>
-      <text x="170" y="122" text-anchor="middle" ${BODY} font-size="13.5" fill="${INK}">Chicken rice · Fried rice · Kuy teav</text>
-      <text x="170" y="142" text-anchor="middle" ${BODY} font-size="13.5" fill="${TEAL}">+ 1 drink: Iced tea or Sugarcane juice</text>
+      <text x="170" y="122" text-anchor="middle" ${BODY} font-size="13.5" fill="${INK}">Mohinga · Fried rice · Shan noodles</text>
+      <text x="170" y="142" text-anchor="middle" ${BODY} font-size="13.5" fill="${TEAL}">+ 1 drink: milk tea or sugarcane juice</text>
       ${kid('weiming', { x: 62, y: 196, s: .72, mood: 'think', pose: 'think' })}
       ${leo({ x: 170, y: 204, s: .56, pose: 'point' })}
       ${kid('chloe', { x: 284, y: 196, s: .72, pose: 'wave', flip: true })}
       ${A.table(24, 248, 292)}
-      <ellipse cx="96" cy="244" rx="26" ry="7" fill="#fff" ${S} stroke-width="2.5"/><path d="M78 242 q18 -16 36 0z" fill="#fff8e6" ${S} stroke-width="2"/><path d="M98 232 l12 6" stroke="#f2b65a" stroke-width="5" stroke-linecap="round"/>
-      ${A.kopi(218, 206, .66)}`, 'Min Thu, Shwe Zee and Thiri at a food court stall with a lunch-set menu'),
+      <path d="M68 226 h56 q-3 22 -20 22 h-16 q-17 0 -20 -22z" fill="#fff" ${S} stroke-width="2.5"/><ellipse cx="96" cy="226" rx="28" ry="7" fill="#e0a040" ${S} stroke-width="2.5"/><path d="M80 226 q6 -5 12 0 t12 0 t10 0" fill="none" stroke="#fff6e4" stroke-width="2.5" stroke-linecap="round"/><path d="M104 224 l26 -20" stroke="#8a5a3c" stroke-width="3.5" stroke-linecap="round"/>
+      ${A.kopi(218, 206, .66)}`, 'Min Thu, Shwe Zee and Thiri at a tea shop with a lunch-set menu'),
     steps: [
-      { who: 'weiming', mood: 'think', text: 'There are 3 mains and 2 drinks. How many <b>different</b> lunch sets can I choose? Chicken rice with iced tea, chicken rice with sugarcane juice, fried rice with…' },
+      { who: 'weiming', mood: 'think', text: 'There are 3 mains and 2 drinks. How many <b>different</b> lunch sets can I choose? Mohinga with milk tea, mohinga with sugarcane juice, fried rice with…' },
       { who: 'leo', text: 'Let\'s draw a <b>tree diagram</b> so we don\'t miss any. First a main: 3 branches. From <b>each</b> main, a drink: 2 more branches. Then count the ends.',
         art: () => treeArt(EX_MAINS, EX_DRINKS, { label: 'Tree diagram: 3 mains, each branching into 2 drinks, making 6 lunch sets' }) },
       { who: 'aisyah', text: 'Every main has the <b>same</b> 2 drinks, so there are 3 lots of 2: <b>3 × 2 = 6</b> sets. This is the <b>multiplication principle</b>: when a job is done in steps, multiply the number of choices at each step.' },
-      { who: 'chloe', text: 'Trays returned! Now let\'s take a photo in a row with the river behind us! In how many different orders can the <b>4</b> of us stand? Draw a <b>slot</b> for each place and write the choices under it:',
+      { who: 'chloe', text: 'That was delicious! Now let\'s take a photo in a row with the river behind us. In how many different orders can the <b>4</b> of us stand? Draw a <b>slot</b> for each place and write the choices under it:',
         art: () => slotArt([{ t: '1st', n: 4 }, { t: '2nd', n: 3 }, { t: '3rd', n: 2 }, { t: '4th', n: 1 }], { total: 24, label: 'Four slots with 4, 3, 2 and 1 choices: 4 × 3 × 2 × 1 = 24' }) + '<small>Any of the 4 can stand first. Then 3 are left, then 2, then 1.</small>' },
       { who: 'arjun', mood: 'think', text: 'But Nang Kham and I want to stand <b>next to each other</b>. How many orders now?' },
       { who: 'leo', text: '<b>Glue</b> Nang Kham and Saw Htoo into one block! Now there are only <b>3</b> "things" to line up: the block, Min Thu and Thiri. That is 3 × 2 × 1 = 6 ways. Inside the block they can stand Nang Kham–Saw Htoo or Saw Htoo–Nang Kham: <b>2</b> ways. So 6 × 2 = <b>12</b> orders.',
-        art: () => lineUp([cast('weiming'), cast('aisyah'), cast('arjun'), cast('chloe')], { glue: [1, 2], label: 'Min Thu, then Nang Kham and Saw Htoo glued into one block, then Thiri', max: 340 })
+        art: () => lineUp([cast('weiming'), cast('aisyah'), cast('arjun'), cast('chloe')], { glue: [1, 2], label: 'Min Thu, then Nang Kham and Saw Htoo glued into one block, then Thiri', max: 360 })
           + slotArt([{ t: 'thing', n: 3 }, { t: 'thing', n: 2 }, { t: 'thing', n: 1 }, { t: 'inside', n: 2, hi: true }], { total: 12, label: '3 × 2 × 1 for the three things, times 2 orders inside the block, equals 12', max: 360 }) },
       { who: 'weiming', text: 'Forget the glue now. Thiri and I keep making each other laugh, so we must <b>NOT</b> stand together. Easy: count <b>all</b> the orders, then take away the ones where we <b>are</b> together. Together is 12 (glue us, just like before), so apart is 24 − 12 = <b>12</b>.',
         art: () => splitBar(24, 12, { label: 'All 24 orders: 12 with Min Thu and Thiri together, 12 with them apart' }) },
     ],
   },
   keys: [
-    { title: 'Multiply the steps', text: 'If a job is done in steps, multiply the choices at each step. 3 T-shirts and 2 pairs of shorts make 3 × 2 = <b>6</b> outfits.' },
+    { title: 'Multiply the steps', text: 'If a job is done in steps, multiply the choices at each step. 3 shirts and 2 longyis make 3 × 2 = <b>6</b> outfits.' },
     { title: 'Fill the slots', text: 'Draw a box for each place and write the number of choices under it. 4 people in a row: 4 × 3 × 2 × 1 = <b>24</b>. Fill the <b>fussy</b> places first (an end, or a first digit that cannot be 0).' },
     { title: 'Must be together', text: '<b>Glue</b> them into one block. Line up the block with everyone else, then multiply by the number of orders <b>inside</b> the block.' },
     { title: 'Must NOT be together', text: 'Count all the orders, then take away the orders where they <b>are</b> together. All − together = apart.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Auntie Mya\'s food stall by the school gate sells a <b>3,000-kyats meal set</b>: any 1 main and any 1 drink from the board. How many different meal sets can Kyaw Kyaw choose from?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Auntie Mya\'s food stall by the school gate sells a <b>3,000-kyat meal set</b>: any 1 main and any 1 drink from the board. How many different meal sets can Kyaw Kyaw choose from?',
       art: svg('0 0 340 182', `<rect x="4" y="4" width="332" height="174" rx="12" fill="#c98b55" ${S}/><rect x="14" y="14" width="312" height="154" rx="6" fill="#2f6f5e"/>
-        <text x="170" y="40" text-anchor="middle" ${HEAD} font-size="16" fill="#ffe27a">AUNTIE HENG · 3,000-KYATS MEAL SET</text>
+        <text x="170" y="40" text-anchor="middle" ${HEAD} font-size="16" fill="#ffe27a">AUNTIE MYA · MEAL SET 3,000 KYATS</text>
         <text x="30" y="66" ${HEAD} font-size="15" fill="#9fe6c7">MAINS</text><text x="206" y="66" ${HEAD} font-size="15" fill="#9fe6c7">DRINKS</text>
-        ${['Chicken rice', 'Fried rice', 'Kuy teav', 'Nom banh chok', 'Num pang'].map((t, i) => `<text x="30" y="${88 + i * 18}" ${BODY} font-size="14" fill="#fff">• ${t}</text>`).join('')}
-        ${['Iced coffee', 'Lime juice', 'Soya milk'].map((t, i) => `<text x="206" y="${88 + i * 18}" ${BODY} font-size="13.5" fill="#fff">• ${t}</text>`).join('')}`, 'Canteen menu board: 5 mains and 3 drinks', 'style="max-width:360px"'),
+        ${['Mohinga', 'Fried rice', 'Shan noodles', 'Coconut noodles', 'Tea-leaf rice'].map((t, i) => `<text x="30" y="${88 + i * 18}" ${BODY} font-size="14" fill="#fff">• ${t}</text>`).join('')}
+        ${['Sugarcane juice', 'Lime juice', 'Soya milk'].map((t, i) => `<text x="206" y="${88 + i * 18}" ${BODY} font-size="13.5" fill="#fff">• ${t}</text>`).join('')}`, 'Stall menu board: 5 mains and 3 drinks', 'style="max-width:360px"'),
       template: '{0} different meal sets', blanks: [{ answer: 15 }],
       hint: 'Pick a main first. How many drinks can go with <b>each</b> main?',
       solution: ['Step 1: choose a main. There are 5 choices.', 'Step 2: choose a drink. Each main can go with any of the 3 drinks.', 'So there are 5 lots of 3: 5 × 3 = <b>15</b> meal sets.'] },
-    { id: 'b', level: 1, type: 'mcq', prompt: 'Khine is going from her flat in Tuol Kork to the riverside park in front of the Royal Palace, stopping at Bogyoke Market (Bogyoke Market) on the way. From her home to the market she can travel in <b>3</b> ways (A, B or C). From the market to the park she can travel in <b>2</b> ways (1 or 2). How many different ways can she make the whole trip?',
+    { id: 'b', level: 1, type: 'mcq', prompt: 'Khine is visiting her aunt in Yangon. She goes from her aunt\'s home to the park by the river, stopping at Bogyoke Market on the way. From home to the market she can go in <b>3</b> ways (A by bus, B by train or C on foot). From the market to the park she can go in <b>2</b> ways (1 by bus or 2 by trishaw). How many different ways can she make the whole trip?',
       art: svg('0 0 400 170', `${A.shophouse(14, 50, 52, 76, '#ffe3b3', 4)}
         <path d="M68 88 Q119 30 170 88" fill="none" stroke="${CORAL}" stroke-width="5" stroke-linecap="round"/><path d="M68 88 H170" fill="none" stroke="${SUN}" stroke-width="5" stroke-linecap="round"/><path d="M68 88 Q119 146 170 88" fill="none" stroke="${GRAPE}" stroke-width="5" stroke-linecap="round"/>
         ${[['A', 59, CORAL], ['B', 88, SUN], ['C', 117, GRAPE]].map(([t, y, c]) => `<circle cx="119" cy="${y}" r="12" fill="#fff" stroke="${c}" stroke-width="3"/><text x="119" y="${y + 5}" text-anchor="middle" ${BODY} font-size="14" fill="${INK}">${t}</text>`).join('')}
@@ -256,25 +245,25 @@ const t24 = {
       solution: ['Hundreds (the fussy slot): 3, 6 or 8, but not 0. So <b>3</b> choices.', 'Tens: the 0 is now allowed, and 3 cards are left. So <b>3</b> choices.', 'Ones: 2 cards are left.',
         slotArt([{ t: 'H', n: 3, hi: true }, { t: 'T', n: 3 }, { t: 'O', n: 2 }], { total: 18, label: 'Hundreds 3 (not 0), tens 3, ones 2: 18 numbers', max: 300 }),
         '3 × 3 × 2 = <b>18</b> numbers. (4 × 3 × 2 = 24 would wrongly count numbers such as 036.)'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Five members of the school Scouts club line up for a photo at camp near Mawlamyine. Teacher Khin Khin wants the two patrol leaders, <b>Eh Wah</b> and <b>Lian</b>, to stand at the <b>two ends</b> of the row. Sai Lin, Kyaw Kyaw and Aung Aung stand in between. How many different ways can the five line up?',
-      art: lineUp([who('jalong', '#b9975b', '#3b3f58'), who('hafiz', '#b9975b', '#3b3f58'), who('junjie', '#b9975b', '#3b3f58'), who('kumar', '#b9975b', '#3b3f58'), who('ravi', '#b9975b', '#3b3f58')], { ends: true, label: 'Five Scouts in a row, with Eh Wah and Lian at the two ends', max: 360 }) + `<p style="text-align:center;margin:4px 0 0"><small>One possible photo</small></p>`,
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Five members of the school nature club line up for a photo on a trip to the hills near Mawlamyine. Teacher Khin Khin wants the two group leaders, <b>Eh Wah</b> and <b>Lian</b>, to stand at the <b>two ends</b> of the row. Sai Lin, Kyaw Kyaw and Aung Aung stand in between. How many different ways can the five line up?',
+      art: lineUp([who('jalong', '#b9975b', '#3b3f58'), who('hafiz', '#b9975b', '#3b3f58'), who('junjie', '#b9975b', '#3b3f58'), who('kumar', '#b9975b', '#3b3f58'), who('ravi', '#b9975b', '#3b3f58')], { ends: true, label: 'Five nature club members in a row, with Eh Wah and Lian at the two ends', max: 400 }) + `<p style="text-align:center;margin:4px 0 0"><small>One possible photo</small></p>`,
       template: '{0} ways', blanks: [{ answer: 12 }],
       hint: 'Fill the two end slots first. Who can stand at the left end? Once that is chosen, who stands at the right end?',
       solution: ['Left end: Eh Wah or Lian, so 2 choices. Right end: the other leader, so 1 choice.', 'The 3 middle places: 3 × 2 × 1 = 6 ways for Sai Lin, Kyaw Kyaw and Aung Aung.',
         slotArt([{ t: 'end', n: 2, hi: true }, { t: '2nd', n: 3 }, { t: '3rd', n: 2 }, { t: '4th', n: 1 }, { t: 'end', n: 1, hi: true }], { total: 12, label: 'End 2, middle 3, 2, 1, end 1: 12 ways', max: 440 }),
         '2 × 3 × 2 × 1 × 1 = <b>12</b> ways.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'At the school\'s friendship day show, five girls from the dance club take a bow in a row. Ja Seng and Mariam are sisters and must stand <b>next to each other</b>. Khine, Mi Cho and Su Su can stand anywhere. Fill in the steps.',
-      art: lineUp([who('siti', '#e8b341', '#e0282e'), who('nurul', '#e8b341', '#e0282e'), who('farah', '#e8b341', '#e0282e'), who('priya', '#e8b341', '#e0282e'), who('meiling', '#e8b341', '#e0282e')], { glue: [1, 2], label: 'Five dancers in a row, with Ja Seng and Mariam glued together', max: 360 }),
+    { id: 'f', level: 2, type: 'blanks', prompt: 'At the end-of-year school concert, five girls from the dance group take a bow in a row. Ja Seng and Mariam dance as a pair, so they must stand <b>next to each other</b>. Khine, Mi Cho and Su Su can stand anywhere. Fill in the steps.',
+      art: lineUp([who('siti', '#e8b341', '#e0282e'), who('nurul', '#e8b341', '#e0282e'), who('farah', '#e8b341', '#e0282e'), who('priya', '#e8b341', '#e0282e'), who('meiling', '#e8b341', '#e0282e')], { glue: [1, 2], label: 'Five dancers in a row, with Ja Seng and Mariam glued together', max: 400 }),
       template: 'Line up the block and the 3 other girls: {0} ways<br>Orders inside the block: {1} ways<br>Total: {2} ways', blanks: [{ answer: 24 }, { answer: 2, size: 'sm' }, { answer: 48 }],
-      hint: 'After gluing Ja Seng and Mariam, how many "things" are there to line up? Don\'t forget that the sisters can swap places inside the block.',
+      hint: 'After gluing Ja Seng and Mariam, how many "things" are there to line up? Don\'t forget that the two partners can swap places inside the block.',
       solution: ['Glue Ja Seng and Mariam into one block. Now there are 4 things: the block, Khine, Mi Cho and Su Su.', 'Line up the 4 things: 4 × 3 × 2 × 1 = <b>24</b> ways.', 'Inside the block: Ja Seng–Mariam or Mariam–Ja Seng, so <b>2</b> ways.', 'Total: 24 × 2 = <b>48</b> ways.'] },
     { id: 'g', level: 3, type: 'mcq', prompt: 'At Yangon Zoo, Kyaw Kyaw, Sai Lin, Su Su, Mi Cho and Eh Wah line up in a row for a photo. Kyaw Kyaw and Sai Lin keep pulling silly faces at each other, so they must <b>NOT</b> stand next to each other. How many different ways can the five line up?',
-      art: lineUp([who('junjie', SKY, '#2f4a7a'), who('meiling', CORAL, TEAL), who('hafiz', LEAF, '#3b3f58'), who('priya', SUN, GRAPE), who('jalong', GRAPE, '#3b3f58')], { label: 'One allowed photo: Kyaw Kyaw, Su Su, Sai Lin, Mi Cho, Eh Wah', max: 360 }) + `<p style="text-align:center;margin:4px 0 0"><small>One allowed photo: Kyaw Kyaw and Sai Lin are not side by side</small></p>`,
+      art: lineUp([who('junjie', SKY, '#2f4a7a'), who('meiling', CORAL, TEAL), who('hafiz', LEAF, '#3b3f58'), who('priya', SUN, GRAPE), who('jalong', GRAPE, '#3b3f58')], { label: 'One allowed photo: Kyaw Kyaw, Su Su, Sai Lin, Mi Cho, Eh Wah', max: 400 }) + `<p style="text-align:center;margin:4px 0 0"><small>One allowed photo: Kyaw Kyaw and Sai Lin are not side by side</small></p>`,
       options: ['48', '72', '96', '120'], answer: 1,
       hint: 'First find the number of ways with no rule at all. Then find the number of ways where Kyaw Kyaw and Sai Lin <b>are</b> together (glue them!). What should you do with these two numbers?',
       solution: ['All the ways, with no rule: 5 × 4 × 3 × 2 × 1 = 120.', 'Ways with Kyaw Kyaw and Sai Lin <b>together</b>: glue them, so 4 things: 4 × 3 × 2 × 1 = 24, times 2 inside the block = 48.', 'NOT together = all − together = 120 − 48 = <b>72</b>.',
         '<b>Another way (gaps):</b> first line up Su Su, Mi Cho and Eh Wah: 3 × 2 × 1 = 6 ways. That leaves 4 gaps. Kyaw Kyaw picks a gap (4 choices), then Sai Lin picks a different gap (3 choices). Different gaps means they are never side by side.',
-        gapsArt(['C', 'L', 'P'], { label: 'Su Su, Mi Cho and Eh Wah in a row with 4 gaps around them', max: 330 }),
+        gapsArt(['S', 'M', 'E'], { label: 'Su Su, Mi Cho and Eh Wah in a row with 4 gaps around them', max: 330 }),
         '6 × 4 × 3 = <b>72</b> ✓. (48 counts the "together" photos, and 120 ignores the rule.)'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'Daw Mya arranges 6 different books in a row on the class library shelf: <b>2</b> Maths books, <b>3</b> Science books and <b>1</b> dictionary. The Maths books must be together, and the Science books must be together. How many different ways can she arrange the books?',
       art: svg('0 0 330 150', `<rect x="10" y="118" width="310" height="14" rx="4" fill="#c98b55" ${S}/>
@@ -301,7 +290,7 @@ const t24 = {
         '<table class="tbl"><thead><tr><th>Pair of seats</th><th>Next to each other?</th></tr></thead><tbody><tr><td>2 and 3</td><td class="hl">✓</td></tr><tr><td>3 and 4</td><td class="hl">✓</td></tr><tr><td>4 and 5</td><td class="hl">✓</td></tr><tr><td>5 and 2</td><td>✗ (seat 1 is between)</td></tr></tbody></table>',
         'So the cousins\' block can go in <b>3</b> places, and inside the block they can sit in <b>2</b> orders.', 'Mother and father fill the 2 seats left: 2 × 1 = 2 ways.', 'Total: 3 × 2 × 2 = <b>12</b> ways.'] },
   ],
-  adult: 'Links to school work: the MoEYS Grade 4 curriculum (Number: multiplication of whole numbers) and systematic listing in tables. Counting arrangements with the multiplication principle (permutations) is <b>not</b> in the MoEYS Grades 1–6 curriculum, so this topic is <b>enrichment</b>, beyond the Grade 4 content (Maths Olympiad style; arrangements are met formally only in upper secondary). It pairs with the addition principle in Unit 9: use <b>+</b> when you choose <i>one way or another</i>, and <b>×</b> when a job happens <i>in steps</i>. Common mistakes: adding instead of multiplying (3 + 2 instead of 3 × 2); forgetting to multiply by the orders <b>inside</b> a glued block; letting 0 be the first digit of a number; and, at a round table, treating the two seats beside a fixed person as neighbours. Tip: draw slots (boxes) and fill the fussy places first, and check small cases by listing them all, as in the tree diagram.',
+  adult: '<b>What it builds:</b> counting choices in an orderly way, without listing every one. Use <b>+</b> when you choose <i>one way or another</i>, and <b>×</b> when a job happens <i>in steps</i>. The harder questions go well beyond primary school and are here for children who enjoy a challenge.<br><b>Common mistakes:</b> adding instead of multiplying (3 + 2 instead of 3 × 2); forgetting to multiply by the orders <b>inside</b> a glued block; letting 0 be the first digit of a number; at a round table, treating the two seats beside a fixed person as neighbours.<br><b>Tip:</b> lay out 3 shirts and 2 longyis and match them in every way. For line-ups, move spoons or slippers about in a row, and fill the fussy places first.',
 };
 
 export default { t24 };

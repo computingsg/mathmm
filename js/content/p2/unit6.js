@@ -55,7 +55,7 @@ const t12 = {
   intro: 'In a <b>digit puzzle</b>, some digits of a written sum are hidden. Find them one at a time. Start with the <b>ones</b>: the ones digit of the answer comes from the ones digits being multiplied. Then use the tens, and always <b>check</b> at the end.',
   skills: ['Start with the ones', 'Think about carrying', 'Check by multiplying'],
   explore: {
-    setup: 'Min Thu spilled pandan coconut jam on his homework! In this multiplication, two digits are hidden. What are A and B?',
+    setup: 'Min Thu is doing his homework at his aunt\'s tea shop. Splash! Drops of milk tea land on the page and hide two digits of this multiplication. What are A and B?',
     art: () => column(['2A', '3', 'B9'], '×', { label: 'Column multiplication: 2 A times 3 equals B 9' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'A × 3 must end in 9. Which number times 3 ends in 9?' },
@@ -78,7 +78,7 @@ const t12 = {
     { id: 'b', level: 1, type: 'blanks', prompt: 'Find the missing digit.',
       art: column(['32', '3', 'A6'], '×', { label: '32 times 3 equals A 6' }),
       template: 'A = {0}', blanks: [{ answer: 9 }], hint: '3 tens × 3.', solution: ['32 × 3 = 96, so A = <b>9</b>.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Find the missing digit.',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'A boat brings <b>5</b> baskets to the market at Nampan. Each basket holds the same number of tomatoes, and there are <b>205</b> tomatoes altogether. Find the missing digit.',
       art: column(['A1', '5', '205'], '×', { label: 'A 1 times 5 equals 205' }),
       template: 'A = {0}', blanks: [{ answer: 4 }], hint: 'A tens × 5 = 20 tens.', solution: ['A × 5 = 20, so A = <b>4</b>.', 'Check: 41 × 5 = 205 ✓'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'Find the missing digits.',
@@ -90,7 +90,7 @@ const t12 = {
       template: 'A = {0}', blanks: [{ answer: 5 }],
       hint: '2 tens × 3 = 6 tens, but the answer has 7 tens. So A × 3 carried 1 ten: A × 3 is in the teens.',
       solution: ['A × 3 in the teens: 4 × 3 = 12, 5 × 3 = 15 or 6 × 3 = 18.', 'The ones digit must be A itself: only 5 × 3 = 15 ends in 5.', '25 × 3 = 75, so A = <b>5</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Find the missing digit.',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Two ferries on the Ayeyarwady carry the same number of passengers, <b>150</b> altogether. Find the missing digit.',
       art: column(['A5', '2', '150'], '×', { label: 'A 5 times 2 equals 150' }),
       template: 'A = {0}', blanks: [{ answer: 7 }], hint: '5 × 2 = 10: write 0, carry 1.', solution: ['A × 2 + 1 = 15, so A × 2 = 14 and A = <b>7</b>.', 'Check: 75 × 2 = 150 ✓'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'The same letter is the same digit. Find A.',
@@ -105,7 +105,7 @@ const t12 = {
       template: '{0}', blanks: [{ answer: 128 }], hint: 'Put the biggest digit as the number you multiply by? Try 32 × 4 and 42 × 3.',
       solution: ['42 × 3 = 126, 43 × 2 = 86, 32 × 4 = 128, 34 × 2 = 68, 23 × 4 = 92, 24 × 3 = 72.', 'The biggest is 32 × 4 = <b>128</b>.'] },
   ],
-  adult: '<b>MoEYS link:</b> partly within the MoEYS <b>Grade 2</b> curriculum (multiplication, tables to 5 × 10); multiplying a 2-digit number by a 1-digit number is <b>Grade 3</b> work. Digit puzzles are enrichment that use the 2, 3, 4 and 5 times tables and logical reasoning.<br><b>Common mistakes:</b> forgetting the carried digit; stopping at the first digit that fits without checking.<br><b>Tip:</b> write the times-table row next to the puzzle and look for the right ones digit.',
+  adult: '<b>What it builds:</b> the 2, 3, 4 and 5 times tables, carrying, and careful step-by-step reasoning.<br><b>Common mistakes:</b> forgetting the carried digit; stopping at the first digit that fits without checking.<br><b>Tip:</b> write the times-table row next to the puzzle and look for the right ones digit. You can make new puzzles by covering a digit with a tamarind seed.',
 };
 
 // ---------- t13 · Missing digits in division ----------
@@ -115,7 +115,7 @@ const t13 = {
   intro: 'Every division has a matching multiplication: if <b>□ ÷ 4 = 12</b>, then <b>□ = 12 × 4</b>. Use this to find missing numbers. When digits are missing, try the times table and check each one.',
   skills: ['Turn ÷ into ×', 'Try the times table', 'Check by dividing'],
   explore: {
-    setup: 'Nang Kham\'s teacher, Teacher Fatima, writes a puzzle on the board: <b>4A ÷ 3 = 1B</b>. A and B are digits. What could they be? There is more than one answer!',
+    setup: 'At Nang Kham\'s school in Nyaungshwe, the teacher writes a puzzle on the blackboard: <b>4A ÷ 3 = 1B</b>. A and B are digits. What could they be? There is more than one answer!',
     steps: [
       { who: 'aisyah', mood: 'think', text: '4A is a number in the 40s. It must divide exactly by 3.' },
       { who: 'leo', mood: 'teach', text: 'Turn it round: <b>1B × 3 = 4A</b>. Which numbers from 10 to 19, times 3, land in the 40s?' },
@@ -142,16 +142,16 @@ const t13 = {
     { id: 'e', level: 2, type: 'blanks', prompt: 'Find the missing digit.',
       template: 'A6 ÷ 4 = 14 &nbsp;&nbsp; A = {0}', blanks: [{ answer: 5 }], hint: 'Turn it into a multiplication: 14 × 4.',
       solution: ['14 × 4 = 40 + 16 = 56.', 'So A6 = 56 and A = <b>5</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: '<b>3</b> friends share some marbles equally. Each gets <b>15</b>, and <b>none</b> are left. How many marbles were there?',
+    { id: 'f', level: 2, type: 'blanks', prompt: '<b>3</b> friends share some rubber bands equally to make skipping ropes for <i>phan khone</i>. Each gets <b>15</b>, and <b>none</b> are left. How many rubber bands were there?',
       template: '{0}', blanks: [{ answer: 45 }], hint: '□ ÷ 3 = 15.', solution: ['15 × 3 = <b>45</b>.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'A 2-digit number divided by <b>4</b> gives <b>2A</b>, with nothing left over. The number ends in <b>2</b>. Find the number.',
       template: '{0}', blanks: [{ answer: 92 }], hint: 'List 20 × 4, 21 × 4, 22 × 4, … and stop at 2 digits.', solution: ['20 × 4 = 80, 21 × 4 = 84, 22 × 4 = 88, 23 × 4 = 92, 24 × 4 = 96. 25 × 4 = 100 has 3 digits.', 'Only <b>92</b> ends in 2.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Find the missing digits.',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'A seller at the market puts all her limes into <b>5</b> equal heaps, with <b>9</b> limes in each heap. Find the missing digits.',
       template: '□□ ÷ 5 = 9 &nbsp;&nbsp; □□ = {0}', blanks: [{ answer: 45 }], hint: '9 × 5.', solution: ['9 × 5 = <b>45</b>.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'Thiri thinks of a number. She divides it by <b>2</b>, then divides the answer by <b>5</b>, and gets <b>3</b>. What was her number?',
       template: '{0}', blanks: [{ answer: 30 }], hint: 'Work backwards: 3 × 5, then × 2.', solution: ['3 × 5 = 15, then 15 × 2 = <b>30</b>.', 'Check: 30 ÷ 2 = 15, 15 ÷ 5 = 3 ✓'] },
   ],
-  adult: '<b>MoEYS link:</b> partly within the MoEYS <b>Grade 2</b> curriculum (division as sharing, and the link between × and ÷); dividing 2-digit numbers is <b>Grade 3</b> work. Digit puzzles are enrichment.<br><b>Common mistakes:</b> multiplying when the missing number is the divisor (35 ÷ □ = 7); not checking every possible digit.<br><b>Tip:</b> turn every division puzzle into a multiplication first.',
+  adult: '<b>What it builds:</b> the link between × and ÷, which helps with every later division.<br><b>Common mistakes:</b> multiplying when the missing number is the divisor (35 ÷ □ = 7); not checking every possible digit.<br><b>Tip:</b> turn every division puzzle into a multiplication first. Sharing beans or tamarind seeds into equal heaps shows why it works.',
 };
 
 // ---------- t14 · Fill in the signs ----------
@@ -161,7 +161,7 @@ const t14 = {
   intro: 'In these puzzles, the numbers are given but the <b>signs</b> are missing. Decide where to put <b>+</b>, <b>−</b>, <b>×</b> or <b>÷</b> to make the answer right. Look at the size of the answer first: a big answer may need ×, a small one may need −.',
   skills: ['Look at the size of the answer', 'Try and adjust', 'Use the odd/even rule'],
   explore: {
-    setup: 'Saw Htoo writes <b>1 2 3 4 5</b> on the whiteboard and asks: "Put + or − between the numbers to make <b>5</b>." How can it be done?',
+    setup: 'At break time in Hpa-An, Saw Htoo takes a stick and writes <b>1 2 3 4 5</b> on the sandy ground of the school yard. He asks: "Put + or − between the numbers to make <b>5</b>." How can it be done?',
     steps: [
       { who: 'chloe', mood: 'think', text: 'If I put + everywhere: 1 + 2 + 3 + 4 + 5 = 15. That\'s 10 too much.' },
       { who: 'leo', mood: 'teach', text: 'Changing a + into a − takes that number away <b>twice</b> (once to remove it, once to subtract it). We need to lose 10, so change the sign in front of a number, or numbers, adding up to <b>5</b>.' },
@@ -177,13 +177,13 @@ const t14 = {
     { title: 'Big answers', text: 'If the answer is much bigger than the numbers, try ×.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Fill in + or −.',
+    { id: 'a', level: 1, type: 'blanks', prompt: '<b>9</b> people are riding on a line car (a pick-up bus). <b>3</b> get off and <b>2</b> get on, so now there are <b>8</b>. Fill in + or −.',
       template: '9 {0} 3 {1} 2 = 8', blanks: [{ answer: ['−', '-'], kind: 'text', label: 'first sign' }, { answer: ['+'], kind: 'text', label: 'second sign' }],
       hint: '9 + 3 is too big.', solution: ['9 − 3 + 2 = <b>8</b>.'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'Fill in × or ÷.',
       template: '4 {0} 5 = 20 &nbsp;&nbsp; 20 {1} 5 = 4', blanks: [{ answer: ['×'], kind: 'text', label: 'first sign' }, { answer: ['÷', '/', ':'], kind: 'text', label: 'second sign' }],
       hint: '20 is bigger than 4 and 5.', solution: ['4 × 5 = 20 and 20 ÷ 5 = 4.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Fill in + or −.',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Grandma has <b>10</b> eggs. She cooks <b>4</b> for lunch and <b>3</b> for dinner, and <b>3</b> are left. Fill in + or −.',
       template: '10 {0} 4 {1} 3 = 3', blanks: [{ answer: ['−', '-'], kind: 'text', label: 'first sign' }, { answer: ['−', '-'], kind: 'text', label: 'second sign' }],
       hint: 'The answer is small. Try taking away twice.', solution: ['10 − 4 − 3 = <b>3</b>.'] },
     { id: 'd', level: 2, type: 'mcq', prompt: 'Which one makes <b>1 2 3 4 = 4</b> true?',
@@ -204,7 +204,7 @@ const t14 = {
       options: ['2 ÷ 2 + 2 − 2', '2 × 2 ÷ 2 ÷ 2', '2 + 2 − 2 × 2', '2 − 2 ÷ 2 + 2'], answer: [0, 1],
       hint: 'Remember: × and ÷ come before + and −.', solution: ['2 ÷ 2 + 2 − 2 = 1 + 2 − 2 = 1 ✓', '2 × 2 ÷ 2 ÷ 2 = 4 ÷ 2 ÷ 2 = 1 ✓', '2 + 2 − 2 × 2 = 4 − 4 = 0', '2 − 2 ÷ 2 + 2 = 2 − 1 + 2 = 3'] },
   ],
-  adult: '<b>MoEYS link:</b> within the MoEYS <b>Grade 2</b> curriculum (adding, subtracting, multiplying and dividing; "=" as "is the same as"). The "changing + to − takes away twice" idea is enrichment.<br><b>Common mistakes:</b> working left to right with × and ÷ in the wrong order; giving up instead of starting from "all +".<br><b>Tip:</b> work out the total with all + signs first, then decide which numbers to flip.',
+  adult: '<b>What it builds:</b> a feeling for how each sign changes a number, and the meaning of "=" as "is the same as".<br><b>Common mistakes:</b> forgetting that × and ÷ come before + and −; giving up instead of starting from "all +".<br><b>Tip:</b> work out the total with all + signs first, then decide which numbers to flip. Changing + to − takes the number away twice; try it with a heap of beans.',
 };
 
 // ---------- t15 · Number and shape patterns ----------
@@ -214,7 +214,7 @@ const t15 = {
   intro: 'A <b>pattern</b> follows a rule. To find the rule, look at how each number <b>changes</b> from one step to the next: does it go up by the same amount, double, or go up by more each time? In a shape puzzle, look at how the numbers in each shape <b>relate</b> to one another.',
   skills: ['Find the step', 'Check the rule', 'Use it to find the missing number'],
   explore: {
-    setup: 'Thiri sees these numbers on the steps of a staircase mural at her school in Bagan: <b>2, 5, 8, 11, 14, ?</b> What comes next? Then she sees another: <b>1, 2, 4, 7, 11, ?</b>',
+    setup: 'In her family\'s lacquerware workshop in Bagan, Thiri paints rows of gold dots on a round tray. The rows have <b>2, 5, 8, 11, 14, ?</b> dots. How many dots come next? On another tray, her mother paints <b>1, 2, 4, 7, 11, ?</b> dots.',
     steps: [
       { who: 'chloe', mood: 'think', text: 'From 2 to 5 is +3. From 5 to 8 is +3. From 8 to 11 is +3!' },
       { who: 'leo', mood: 'teach', text: 'So the rule is <b>add 3</b>. 14 + 3 = <b>17</b>.' },
@@ -232,7 +232,7 @@ const t15 = {
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: 'What comes next? <b>3, 6, 9, 12, 15, ?</b>',
       template: '{0}', blanks: [{ answer: 18 }], hint: 'The step is +3.', solution: ['15 + 3 = <b>18</b>.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'What comes next? <b>40, 36, 32, 28, ?</b>',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Nilar sells strings of jasmine. Every hour she counts how many are left: <b>40, 36, 32, 28, ?</b> If the pattern goes on, what comes next?',
       template: '{0}', blanks: [{ answer: 24 }], hint: 'The numbers go down.', solution: ['The step is −4. 28 − 4 = <b>24</b>.'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'What comes next? <b>3, 6, 12, 24, ?</b>',
       template: '{0}', blanks: [{ answer: 48 }], hint: 'Each number is double the one before.', solution: ['24 × 2 = <b>48</b>.'] },
@@ -244,12 +244,12 @@ const t15 = {
       template: '{0}', blanks: [{ answer: 6 }], hint: '4 + 5 + □ = 15.', solution: ['15 − 4 − 5 = <b>6</b>.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'Two patterns are mixed together: <b>1, 20, 3, 18, 5, 16, 7, ?</b> What comes next?',
       template: '{0}', blanks: [{ answer: 14 }], hint: 'Look at every second number.', solution: ['1, 3, 5, 7 goes up by 2. 20, 18, 16 goes down by 2.', 'Next is 16 − 2 = <b>14</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Shwe Zee makes a pattern of squares with matchsticks: 1 square needs 4 sticks, 2 squares in a row need 7, 3 squares need 10. How many sticks for <b>6</b> squares in a row?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Shwe Zee makes a pattern of squares with thin bamboo sticks, like a garden fence: 1 square needs 4 sticks, 2 squares in a row need 7, 3 squares need 10. How many sticks for <b>6</b> squares in a row?',
       template: '{0} sticks', blanks: [{ answer: 19 }], hint: 'Each new square adds 3 sticks.', solution: ['4, 7, 10, 13, 16, <b>19</b>.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'In each box, the bottom number is the top-left number <b>times</b> the top-right number, <b>take away</b> 1. Top numbers 3 and 4 give 11; 2 and 5 give 9. What do <b>4</b> and <b>5</b> give?',
       template: '{0}', blanks: [{ answer: 19 }], hint: '4 × 5 − 1.', solution: ['Check the rule: 3 × 4 − 1 = 11 ✓, 2 × 5 − 1 = 9 ✓.', '4 × 5 − 1 = <b>19</b>.'] },
   ],
-  adult: '<b>MoEYS link:</b> within the MoEYS <b>Grade 2</b> curriculum (Patterns and Algebra: number patterns and skip counting); growing and mixed patterns are enrichment.<br><b>Common mistakes:</b> checking only the first step; missing that two patterns are mixed together.<br><b>Tip:</b> always write the differences between neighbouring numbers underneath.',
+  adult: '<b>What it builds:</b> looking for a rule and testing it, which is an early step towards algebra.<br><b>Common mistakes:</b> checking only the first step; missing that two patterns are mixed together.<br><b>Tip:</b> always write the differences between neighbouring numbers underneath. Look for patterns on a longyi, a woven mat or a Shan bag, and ask what comes next.',
 };
 
 // ---------- t16 · Shapes that stand for numbers ----------
@@ -259,7 +259,7 @@ const t16 = {
   intro: 'Sometimes shapes hide numbers. The <b>same shape</b> is always the <b>same number</b>. Find the easiest shape first, then <b>put its value in</b> (substitute) to find the others. Sometimes a whole group of shapes can be swapped at once.',
   skills: ['Start with the easiest line', 'Substitute the value', 'Swap a whole group'],
   explore: {
-    setup: 'Min Thu finds this puzzle in a magazine. What number is each shape?',
+    setup: 'While the tea is brewing at his aunt\'s tea shop, Min Thu finds this puzzle on the back page of a children\'s magazine. What number is each shape?',
     art: () => shapeSum([[[S('star'), S('star'), S('star'), S('star'), S('star')], 25], [[S('star'), S('tri', '×')], 15], [[S('star'), S('ci'), S('tri')], 15]], { label: 'Five stars add up to 25. A star times a triangle is 15. A star plus a circle plus a triangle is 15.' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'Where do I start? The first line only has stars.' },
@@ -304,10 +304,10 @@ const t16 = {
       art: shapeSum([[[S('tri'), S('tri'), S('tri')], 18], [[S('tri'), S('ci', '×')], 30], [[S('ci'), S('heart', '÷')], 1]], { label: 'Three triangles make 18. A triangle times a circle is 30. A circle divided by a heart is 1.' }),
       template: 'triangle = {0}, circle = {1}, heart = {2}', blanks: [{ answer: 6, label: 'triangle' }, { answer: 5, label: 'circle' }, { answer: 5, label: 'heart' }],
       hint: 'Triangle first. A number divided by itself is 1.', solution: ['Triangle = 18 ÷ 3 = <b>6</b>.', '6 × circle = 30, so circle = <b>5</b>.', 'Circle ÷ heart = 1, so heart = circle = <b>5</b>.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'At the market in Mawlamyine, <b>2</b> durians cost the same as <b>6</b> mangoes. <b>1</b> mango costs <b>3,000 kyats</b>. How much do <b>3</b> durians cost?',
-      template: '{0} kyats', blanks: [{ answer: 27000 }], hint: '1 durian costs the same as 3 mangoes.', solution: ['1 durian = 3 mangoes = 3 × 3,000 kyats = 9,000 kyats.', '3 durians = 3 × 9,000 kyats = <b>27,000 kyats</b>.'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'At the market in Mawlamyine, <b>2</b> durians cost the same as <b>6</b> pomelos. <b>1</b> pomelo costs <b>3,000 kyats</b>. How much do <b>3</b> durians cost?',
+      template: '{0} kyats', blanks: [{ answer: 27000 }], hint: '1 durian costs the same as 3 pomelos.', solution: ['1 durian = 3 pomelos = 3 × 3,000 kyats = 9,000 kyats.', '3 durians = 3 × 9,000 kyats = <b>27,000 kyats</b>.'] },
   ],
-  adult: '<b>MoEYS link:</b> Enrichment: not in MoEYS Grade 2. Shapes standing for numbers is an early form of algebra: missing numbers in boxes come in Grades 4 and 5 (3 + □ = 7, 3 × □ = 21), and letters for numbers in <b>Grade 6</b>. Substituting a whole group is the "whole-group substitution" idea. Question i uses kyats prices.<br><b>Common mistakes:</b> giving the same shape two different values; starting with a line that has too many unknowns.<br><b>Tip:</b> cover each shape you have solved with a sticky note showing its value.',
+  adult: '<b>What it builds:</b> early algebra: a shape holds the place of a number, as a letter will later on. This goes beyond the usual work for this age.<br><b>Common mistakes:</b> giving the same shape two different values; starting with a line that has too many unknown shapes.<br><b>Tip:</b> cover each shape you have solved with a scrap of paper showing its value.',
 };
 
 // ---------- L3 · Maths in Life: footprint detectives ----------
@@ -317,13 +317,13 @@ const L3 = {
   intro: 'Detectives sometimes use <b>footprints</b> to guess how tall someone is. For most people, their <b>height</b> is about <b>7 times</b> the length of their foot. It is only an estimate, but it is a useful clue!',
   skills: ['Height ≈ foot × 7', 'Estimate and check', 'Work backwards'],
   explore: {
-    setup: 'On a class trip to the beach at Kep, Nang Kham\'s group plays a detective game. A trail of footprints in the sand leads to a hidden treasure box. Each footprint is <b>23 cm</b> long. About how tall is the person who hid the box?',
+    setup: 'The four friends are at Chaungtha beach, playing a detective game. Someone has hidden a basket of coconuts for them to find, and a trail of bare footprints leads to it across the wet sand. Each footprint is <b>23 cm</b> long. About how tall is the person who hid the basket?',
     art: () => footprint(23, { label: 'A footprint marked 23 cm long' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'How can a footprint tell us someone\'s height?' },
       { who: 'leo', mood: 'teach', text: 'Grown-ups and children have a similar shape. Most people\'s height is about <b>7 times</b> their foot length.' },
       { who: 'weiming', text: '23 × 7: 20 × 7 = 140 and 3 × 7 = 21. So about <b>161 cm</b>.' },
-      { who: 'chloe', text: 'That\'s about as tall as our teacher, Daw Lin! Her foot is about 23 cm too.' },
+      { who: 'chloe', text: 'That\'s about as tall as Teacher Khin Khin! Her foot is about 23 cm too.' },
       { who: 'leo', mood: 'happy', text: 'Remember, it\'s an <b>estimate</b>. Real people can be a little taller or shorter.' },
     ],
   },
@@ -334,7 +334,7 @@ const L3 = {
     { title: 'Estimate', text: 'Use "about" — it is a good guess, not an exact answer.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'A footprint is <b>20 cm</b> long. About how tall is the person?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Someone has walked barefoot along a muddy rice field. The footprint is <b>20 cm</b> long. About how tall is the person?',
       template: 'about {0} cm', blanks: [{ answer: 140 }], hint: '20 × 7.', solution: ['20 × 7 = <b>140 cm</b>.'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'Saw Htoo\'s foot is <b>18 cm</b> long. About how tall is he?',
       template: 'about {0} cm', blanks: [{ answer: 126 }], hint: '10 × 7 + 8 × 7.', solution: ['70 + 56 = <b>126 cm</b>.'] },
@@ -343,18 +343,18 @@ const L3 = {
       hint: '26 × 7 is about how much?', solution: ['26 × 7 = 182 cm, which is the height of a <b>tall adult</b>.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'A man is about <b>175 cm</b> tall. About how long is his foot?',
       template: 'about {0} cm', blanks: [{ answer: 25 }], hint: 'Work backwards: 175 ÷ 7.', solution: ['175 ÷ 7 = <b>25 cm</b> (because 25 × 7 = 175).'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Two sets of footprints are <b>17 cm</b> and <b>24 cm</b> long. About how much taller is the person with the bigger feet?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Two people have walked along a sandbank of the Ayeyarwady. Their footprints are <b>17 cm</b> and <b>24 cm</b> long. About how much taller is the person with the bigger feet?',
       template: 'about {0} cm', blanks: [{ answer: 49 }], hint: 'The feet differ by 7 cm. Each 1 cm of foot is about 7 cm of height.', solution: ['24 − 17 = 7 cm of difference in foot length.', '7 × 7 = <b>49 cm</b> taller.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Shoe sizes can give the foot length too. For grown-up shoe sizes, <b>foot length ≈ (shoe size + 10) ÷ 2</b> cm. A shoe size is <b>40</b>. About how long is the foot?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'The size number under a sandal can give the foot length too. For grown-up sizes like 38 or 41, <b>foot length ≈ (size + 10) ÷ 2</b> cm. Uncle\'s sandals are size <b>40</b>. About how long is his foot?',
       template: 'about {0} cm', blanks: [{ answer: 25 }], hint: '(40 + 10) ÷ 2.', solution: ['40 + 10 = 50, 50 ÷ 2 = <b>25 cm</b>.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'Use both rules. Someone wears size <b>42</b> shoes. About how tall are they?',
+    { id: 'g', level: 3, type: 'blanks', prompt: 'Use both rules. Someone left size <b>42</b> sandals at the door. About how tall are they?',
       template: 'about {0} cm', blanks: [{ answer: 182 }], hint: 'First the foot length: (42 + 10) ÷ 2.', solution: ['Foot: (42 + 10) ÷ 2 = 26 cm.', 'Height: 26 × 7 = <b>182 cm</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'A footprint trail has <b>10</b> steps, and the distance from the first step to the last step is <b>540 cm</b>. How long is each stride (the distance between neighbouring footprints)?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'A trail on the beach has <b>10</b> footprints, and the distance from the first footprint to the last is <b>540 cm</b>. How long is each stride (the distance between neighbouring footprints)?',
       template: '{0} cm', blanks: [{ answer: 60 }], hint: '10 footprints have 9 gaps between them.', solution: ['10 footprints, 9 gaps.', '540 ÷ 9 = <b>60 cm</b>.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'Thiri is <b>133 cm</b> tall. Her baby brother\'s foot is <b>12 cm</b> long. About how much taller is Thiri?',
       template: 'about {0} cm', blanks: [{ answer: 49 }], hint: 'Her brother is about 12 × 7 cm tall.', solution: ['Brother: 12 × 7 = 84 cm.', '133 − 84 = <b>49 cm</b>.'] },
   ],
-  adult: '<b>MoEYS link:</b> uses multiplication (the 6 to 9 times tables are MoEYS <b>Grade 3</b> work) and measuring length (metres in Grade 2, centimetres in Grade 3). The page also shows that maths gives <i>estimates</i> for real-life questions.<br><b>Where the idea comes from:</b> forensic scientists do use foot length to estimate height; the ratio is roughly 6.5 to 7 for adults.<br><b>Tip:</b> measure everyone\'s foot and height at home and see how close the rule is!',
+  adult: '<b>What it builds:</b> multiplying, measuring length, and seeing that some answers are good <i>estimates</i>, not exact.<br><b>Common mistakes:</b> treating "about 161 cm" as exact; dividing when the question asks for height.<br><b>Where the idea comes from:</b> forensic scientists do use foot length to estimate height; a person is roughly 6 to 7 times as tall as their foot is long.<br><b>Tip:</b> after a bath, step on a dry floor with wet feet. Measure everyone’s footprint and height, and see how close the rule is.',
 };
 
 // ---------- L4 · Maths in Life: the hundred birds rhyme ----------
@@ -364,7 +364,7 @@ const L4 = {
   intro: 'Long ago in China, a poet was asked to write about a painting called "A Hundred Birds Return to Their Nests". His poem did not seem to say "hundred" at all, but a <b>hundred</b> was hidden inside using <b>times tables</b>! Here is a new rhyme with the same trick.',
   skills: ['Spot the hidden sums', 'Use times tables', 'Add up the parts'],
   explore: {
-    setup: 'At a bird park near Yangon, Min Thu\'s class walks quietly so as not to frighten the birds. Their guide reads out a riddle: "<i>One bird, then one more, / three fours on the shore, / five sixes in the trees, / seven eights on the breeze.</i>" "There are exactly a hundred birds in this rhyme," she says. Can you find them?',
+    setup: 'In the cool season, many wild birds fly to Inle Lake. Nang Kham\'s uncle rows the four friends slowly past the reeds, so as not to frighten the birds. He tells them a riddle: "<i>One bird, then one more, / three fours on the shore, / five sixes in the trees, / seven eights on the breeze.</i>" "There are exactly a hundred birds in this rhyme," he says. Can you find them?',
     steps: [
       { who: 'weiming', mood: 'think', text: 'I only see small numbers: 1, 3, 4, 5, 6, 7, 8. How can that be a hundred?' },
       { who: 'leo', mood: 'teach', text: '"One bird, then one more" is <b>1 + 1 = 2</b>. "Three fours" means <b>3 × 4 = 12</b>.' },
@@ -386,7 +386,7 @@ const L4 = {
       template: '{0}', blanks: [{ answer: 86 }], hint: '5 × 6 = 30 and 7 × 8 = 56.', solution: ['30 + 56 = <b>86</b>.'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'A new rhyme says: "<i>two fives on a wire, four tens flying higher</i>". How many birds?',
       template: '{0}', blanks: [{ answer: 50 }], hint: '2 × 5 and 4 × 10.', solution: ['10 + 40 = <b>50</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: '"<i>Six fives at the pool, three twos by the school, and one by itself.</i>" How many birds?',
+    { id: 'd', level: 2, type: 'blanks', prompt: '"<i>Six fives in the toddy tree, three twos flying by the sea, and one that sits with me.</i>" How many birds?',
       template: '{0}', blanks: [{ answer: 37 }], hint: '6 × 5 + 3 × 2 + 1.', solution: ['30 + 6 + 1 = <b>37</b>.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'In the rhyme, which part has the <b>most</b> birds, and how many?',
       template: '{0}', blanks: [{ answer: 56 }], hint: 'Compare 2, 12, 30 and 56.', solution: ['"Seven eights" has <b>56</b> birds, more than half of the hundred.'] },
@@ -399,7 +399,7 @@ const L4 = {
     { id: 'i', level: 3, type: 'blanks', prompt: 'In the old poem, someone misread "seven eights" as "seven <b>and</b> eight". How many birds would they count?',
       template: '{0}', blanks: [{ answer: 59 }], hint: '2 + 12 + 30 + (7 + 8).', solution: ['2 + 12 + 30 + 15 = <b>59</b>, not 100!'] },
   ],
-  adult: '<b>MoEYS link:</b> within the MoEYS <b>Grade 2</b> curriculum (multiplication as equal groups and repeated addition); the 6, 7 and 8 times tables are <b>Grade 3</b> work in Myanmar.<br><b>Where the idea comes from:</b> the poem "On the Painting of a Hundred Birds Returning to Their Nests" is said to be by Lun Wenxu of the Ming dynasty. Its first lines hide 1 + 1 + 3 × 4 + 5 × 6 + 7 × 8 = 100. The rhyme on this page is new.<br><b>Tip:</b> ask your child to write their own hidden-number rhyme for a target like 50.',
+  adult: '<b>What it builds:</b> seeing multiplication as equal groups, and adding several parts to reach a total.<br><b>Common mistakes:</b> adding the two numbers in "three fours" (3 + 4) instead of multiplying; missing one part of the rhyme.<br><b>Where the idea comes from:</b> the poem "On the Painting of a Hundred Birds Returning to Their Nests" is said to be by Lun Wenxu of the Ming dynasty in China. Its first lines hide 1 + 1 + 3 × 4 + 5 × 6 + 7 × 8 = 100. The rhyme on this page is new.<br><b>Tip:</b> help your child to write a rhyme with a hidden number, for a target like 50. It can be in Burmese or any language you speak at home.',
 };
 
 export default { p2t12: t12, p2t13: t13, p2t14: t14, p2t15: t15, p2t16: t16, p2L3: L3, p2L4: L4 };

@@ -164,7 +164,7 @@ for tid in ('t12', 't13'):
 q = Q['t12']['b']; want = [i for i, o in enumerate(q['options']) if int(o) * 6 % 10 == 4]
 report('t12/b', want == q['answer'], f'computed={want} stored={q["answer"]} (all digits: {[d for d in range(10) if d*6%10==4]})')
 
-# ---- t13/a : possible remainders when dividing by 6 (simulate packing n kueh, n = 0..200)
+# ---- t13/a : possible remainders when dividing by 6 (simulate packing n avocados, n = 0..200)
 rems = {n % 6 for n in range(200)}
 q = Q['t13']['a']; want = [i for i, o in enumerate(q['options']) if int(o) in rems]
 report('t13/a', want == q['answer'], f'computed={want} stored={q["answer"]}')
@@ -226,9 +226,9 @@ GS = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
 rows = re.findall(r'<tr><td>([^<]*)</td><td[^>]*>(\d)</td></tr>', GS)
 parsed = {tuple(int(x) for x in re.findall(r'\d+', r)): int(n) for r, n in rows}
 report('S1/g table', parsed == {o: cw(o) for o in permutations(C)}, f'{len(parsed)} rows in the solution table match enumeration')
-# h: chess. strength ranks O1 > Min Zaw > O2 > Khine > O3 > Naing. Boards worth 3,2,1.
-st = {'O1': 6, 'Min Zaw': 5, 'O2': 4, 'Khine': 3, 'O3': 2, 'Naing': 1}
-best = max(sum(pts for p, o, pts in zip(perm, ['O1', 'O2', 'O3'], [3, 2, 1]) if st[p] > st[o]) for perm in permutations(['Min Zaw', 'Khine', 'Naing']))
+# h: chess. strength ranks O1 > Min Zaw > O2 > Khine > O3 > Nilar. Boards worth 3,2,1.
+st = {'O1': 6, 'Min Zaw': 5, 'O2': 4, 'Khine': 3, 'O3': 2, 'Nilar': 1}
+best = max(sum(pts for p, o, pts in zip(perm, ['O1', 'O2', 'O3'], [3, 2, 1]) if st[p] > st[o]) for perm in permutations(['Min Zaw', 'Khine', 'Nilar']))
 report('S1/h', q['h']['answer'] == [best], f'computed={best} stored={q["h"]["answer"]}')
 # i: 4-runner race, smaller time wins
 G = [11.8, 12.6, 13.4, 14.5]; Y = [12.2, 13.0, 13.9, 14.8]

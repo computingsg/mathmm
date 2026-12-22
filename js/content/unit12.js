@@ -15,7 +15,7 @@ const FL = {
   O: { c: '#ff9a2e', t: 'O', name: 'orange' },
   L: { c: '#ffe066', t: 'L', name: 'lemon' },
 };
-// ice-cream stick colours
+// bamboo stick colours
 const ST = { R: '#e8483f', Y: SUN, G: LEAF, B: SKY };
 // sock colours
 const SK = { W: '#ffffff', B: '#3b3f58' };
@@ -45,19 +45,19 @@ function sweet(x, y, f, r = 14) {
     <path d="M${x - r * .5} ${y - r * .45} q${r * .3} -${r * .25} ${r * .6} -${r * .2}" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>
     <text x="${x}" y="${y + r * .38}" text-anchor="middle" ${HEAD} font-size="${r * 1.05}" fill="${INK}">${F.t}</text>`;
 }
-// an ice-cream stick standing up
+// a painted bamboo stick standing up
 function stick(x, y, c, h = 40) {
-  return `<rect x="${x - 6}" y="${y - h / 2}" width="12" height="${h}" rx="6" fill="${c}" ${S2}/>`;
+  return `<rect x="${x - 5}" y="${y - h / 2}" width="10" height="${h}" rx="3" fill="${c}" ${S2}/><path d="M${x - 4} ${y - h * .12} h8 M${x - 4} ${y + h * .22} h8" stroke="${INK}" stroke-width="1.5" opacity=".6"/>`;
 }
 // a sock
 function sock(x, y, c, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 -20 h14 v17 q0 5 6 7 l6 2 q7 3 4 10 q-3 5 -9 3 l-15 -4 q-7 -2 -7 -9z" fill="${c}" ${S2}/>
     <path d="M-9 -15 h14" stroke="${c === SK.W ? '#c9d3e3' : '#6b7190'}" stroke-width="3" stroke-linecap="round"/></g>`;
 }
-// a curry puff
-function puff(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-15 6 a15 14 0 0 1 30 0z" fill="#f2b65a" ${S2}/>
-    <path d="M-12 -1 l-3 -2 M-7 -6 l-2 -3 M0 -8 v-3 M7 -6 l2 -3 M12 -1 l3 -2" stroke="#b77a2a" stroke-width="2.2" stroke-linecap="round"/></g>`;
+// a samusa
+function samusa(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 7 Q-3 -6 0 -13 Q4 -5 16 7 Q0 11 -16 7Z" fill="#e9a84a" ${S2}/>
+    <path d="M-3 -4 L5 7 M-8 3 l3 3" stroke="#b77a2a" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="2" r="1.3" fill="#b77a2a"/></g>`;
 }
 function token(kind, x, y, it, r) {
   if (kind === 'stick') return stick(x, y, ST[it], r * 2.6);
@@ -75,7 +75,7 @@ function holes(boxes, { item = 'pigeon', labels = [], note = '', label = 'Items 
     g += `<rect x="${x}" y="${top}" width="${bw}" height="${bh}" rx="10" fill="#fff7e8" stroke="${hi ? CORAL : INK}" stroke-width="3"/>`;
     b.forEach((it, j) => {
       const cy = top + bh - 8 - j * slot - slot / 2;
-      g += item === 'pigeon' ? pigeon(x + bw / 2 - 2, cy, .6, { hi: it === 'n' }) : puff(x + bw / 2, cy + 2, .95);
+      g += item === 'pigeon' ? pigeon(x + bw / 2 - 2, cy, .6, { hi: it === 'n' }) : samusa(x + bw / 2, cy + 2, .95);
     });
     g += `<text x="${x + bw / 2}" y="${top + bh + 24}" text-anchor="middle" ${HEAD} font-size="18" fill="${hi ? '#d6453a' : INK}">${labels[i] ? labels[i] + ': ' : ''}${b.length}</text>`;
   });
@@ -146,18 +146,18 @@ function pairBoxes() {
   });
   return svg('0 0 230 180', g, 'Five boxes, each holding two cards that add up to 11: 1 and 10, 2 and 9, 3 and 8, 4 and 7, 5 and 6', 'style="max-width:230px"');
 }
-// banner columns (top and bottom square), colours R / W / B (the colours of the Myanmar flag)
-const BC = { R: '#e0282e', W: '#ffffff', B: '#1f4fa8' };
+// border columns (top and bottom square) in lacquerware colours: R = red, G = gold, B = black
+const BC = { R: '#cf3f2e', G: '#e8b341', B: '#2b2422' };
 function column(x, y, top, bot, s = 30, letters = true) {
   const sq = (yy, c) => `<rect x="${x}" y="${yy}" width="${s}" height="${s}" fill="${BC[c]}" ${S2}/>` +
-    (letters ? `<text x="${x + s / 2}" y="${yy + s / 2 + 6}" text-anchor="middle" ${BODY} font-size="15" fill="${c === 'W' ? INK : '#fff'}">${c}</text>` : '');
+    (letters ? `<text x="${x + s / 2}" y="${yy + s / 2 + 6}" text-anchor="middle" ${BODY} font-size="15" fill="${c === 'G' ? INK : '#fff'}">${c}</text>` : '');
   return sq(y, top) + sq(y + s, bot);
 }
 function patterns() {
-  const P = [['R', 'W'], ['R', 'B'], ['W', 'R'], ['W', 'B'], ['B', 'R'], ['B', 'W']];
+  const P = [['R', 'G'], ['R', 'B'], ['G', 'R'], ['G', 'B'], ['B', 'R'], ['B', 'G']];
   let g = '';
   P.forEach(([t, b], i) => { g += column(8 + i * 42, 8, t, b) + `<text x="${23 + i * 42}" y="88" text-anchor="middle" ${BODY} font-size="14" fill="#55607a">${i + 1}</text>`; });
-  return svg('0 0 256 96', g, 'The 6 ways to colour a column: red over white, red over blue, white over red, white over blue, blue over red, blue over white', 'style="max-width:256px"');
+  return svg('0 0 256 96', g, 'The 6 ways to colour a column: red over gold, red over black, gold over red, gold over black, black over red, black over gold', 'style="max-width:256px"');
 }
 
 /* ---------- pictures ---------- */
@@ -194,7 +194,7 @@ const exploreArt = () => {
     <path d="M0 236 h340" ${S}/>
     ${kid('arjun', { x: 52, y: 230, s: .58, pose: 'think', mood: 'think' })}
     ${kid('aisyah', { x: 296, y: 230, s: .58, pose: 'wave', flip: true })}`,
-  'The riverside promenade in Yangon: stone posts split the railing into sections A, B and C. Four pigeons rest on it, two of them in section C. Saw Htoo and Nang Kham watch.');
+  'The Botahtaung riverside in Yangon: stone posts split the railing into sections A, B and C. Four pigeons rest on it, two of them in section C. Saw Htoo and Nang Kham watch.');
 };
 
 const bagStep = () => {
@@ -207,16 +207,16 @@ const bagStep = () => {
 };
 
 /* ---------- question pictures ---------- */
-const puffArt = (() => {
+const samusaArt = (() => {
   let g = '';
-  for (let i = 0; i < 9; i++) g += puff(30 + (i % 3) * 34 + (Math.floor(i / 3) % 2) * 10, 32 + Math.floor(i / 3) * 28, 1.05);
+  for (let i = 0; i < 9; i++) g += samusa(30 + (i % 3) * 34 + (Math.floor(i / 3) % 2) * 10, 32 + Math.floor(i / 3) * 28, 1.05);
   g += `<path d="M136 62 h24 l-6 -6 M160 62 l-6 6" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
   for (let i = 0; i < 4; i++) {
     const x = 174 + i * 46;
     g += `<path d="M${x} 46 h38 l-3 40 h-32z" fill="#fff" ${S2}/><path d="M${x} 46 l-6 -12 h38 l6 12" fill="#f1f4f9" ${S2}/>`;
   }
-  g += `<text x="74" y="118" text-anchor="middle" ${BODY} font-size="15" fill="#55607a">9 curry puffs</text><text x="262" y="118" text-anchor="middle" ${BODY} font-size="15" fill="#55607a">4 boxes</text>`;
-  return svg('0 0 362 128', g, 'Nine curry puffs and four empty boxes', 'style="max-width:362px"');
+  g += `<text x="74" y="118" text-anchor="middle" ${BODY} font-size="15" fill="#55607a">9 samusas</text><text x="262" y="118" text-anchor="middle" ${BODY} font-size="15" fill="#55607a">4 boxes</text>`;
+  return svg('0 0 362 128', g, 'Nine samusas and four empty boxes', 'style="max-width:362px"');
 })();
 
 const drawerArt = (() => {
@@ -232,8 +232,8 @@ const drawerArt = (() => {
 const stickArt = (() => {
   const cols = ['R', 'Y', 'G', 'B', 'R', 'G', 'Y', 'B', 'R', 'Y', 'G', 'B'];
   return svg('0 0 200 140', `${cols.map((c, i) => `<g transform="rotate(${(i - 5.5) * 3.2} 100 120)">${stick(46 + i * 9.6, 52, ST[c], 70)}</g>`).join('')}
-    <path d="M40 64 h120 l-10 70 h-100z" fill="${GRAPE}" ${S}/><text x="100" y="108" text-anchor="middle" ${HEAD} font-size="16" fill="#fff">ART</text>`,
-  'A box of red, yellow, green and blue ice-cream sticks', 'style="max-width:190px"');
+    <path d="M40 64 h120 l-10 70 h-100z" fill="${GRAPE}" ${S}/><text x="100" y="108" text-anchor="middle" ${HEAD} font-size="14" fill="#fff">LANTERNS</text>`,
+  'A box of red, yellow, green and blue bamboo sticks for making lanterns', 'style="max-width:190px"');
 })();
 
 const boardArt = (() => {
@@ -242,20 +242,20 @@ const boardArt = (() => {
     ${[1, 2, 3].map((p, i) => `<circle cx="${54 + i * 87}" cy="52" r="24" fill="#2b1b17"/><circle cx="${54 + i * 87}" cy="52" r="24" fill="none" stroke="#fff" stroke-width="3"/>
       <text x="${54 + i * 87}" y="100" text-anchor="middle" ${HEAD} font-size="17" fill="#fff">${p} point${p > 1 ? 's' : ''}</text>`).join('')}
     ${bag(306, 40, CORAL)}${bag(322, 70, SUN)}${bag(300, 96, LEAF)}
-    <text x="310" y="126" text-anchor="middle" ${BODY} font-size="13" fill="#55607a">3 bean bags</text>`,
-  'A carnival board with three holes worth 1, 2 and 3 points, and three bean bags', 'style="max-width:350px"');
+    <text x="310" y="126" text-anchor="middle" ${BODY} font-size="13" fill="#55607a">3 bags</text>`,
+  'A fun-fair board with three holes worth 1, 2 and 3 points, and three small cloth bags of beans', 'style="max-width:350px"');
 })();
 
-const angbaoArt = (() => {
+const envelopeArt = (() => {
   let g = '';
   for (let i = 0; i < 12; i++) {
     const x = 10 + i * 26;
     g += `<rect x="${x}" y="10" width="20" height="32" rx="3" fill="#e0282e" ${S2}/><path d="M${x} 16 l10 7 l10 -7" fill="none" stroke="#ffd45c" stroke-width="2"/><circle cx="${x + 10}" cy="31" r="4" fill="#ffd45c"/>`;
   }
   g += `<text x="160" y="60" text-anchor="middle" ${BODY} font-size="13" fill="#55607a">12 red envelopes</text>`;
-  for (let i = 0; i < 3; i++) g += `<g transform="translate(${96 + i * 14} ${70 + i * 3})"><rect width="64" height="30" rx="3" fill="#b9a2e6" ${S2}/><text x="32" y="21" text-anchor="middle" ${HEAD} font-size="15" fill="${INK}">2,000</text></g>`;
-  g += `<text x="210" y="96" ${BODY} font-size="13" fill="#55607a">new 2,000-kyats notes</text>`;
-  return svg('0 0 324 112', g, 'Twelve red envelopes and a stack of new 2,000-kyats notes', 'style="max-width:330px"');
+  for (let i = 0; i < 3; i++) g += `<g transform="translate(${96 + i * 14} ${70 + i * 3})"><rect width="64" height="30" rx="3" fill="#b9a2e6" ${S2}/><text x="32" y="21" text-anchor="middle" ${HEAD} font-size="15" fill="${INK}">1,000</text></g>`;
+  g += `<text x="210" y="96" ${BODY} font-size="13" fill="#55607a">new notes</text>`;
+  return svg('0 0 324 112', g, 'Twelve red envelopes and a stack of new 1,000-kyat notes', 'style="max-width:330px"');
 })();
 
 const sweetsArt = (() => {
@@ -277,12 +277,12 @@ const cardArt = (() => {
   return svg('0 0 344 56', g, 'Ten number cards, 1 to 10', 'style="max-width:344px"');
 })();
 
-const bannerStrip = (() => {
-  const cols = [['R', 'W'], ['W', 'R'], ['B', 'R'], ['R', 'B'], ['W', 'B'], ['R', 'W'], ['B', 'W']];
+const borderStrip = (() => {
+  const cols = [['R', 'G'], ['G', 'R'], ['B', 'R'], ['R', 'B'], ['G', 'B'], ['R', 'G'], ['B', 'G']];
   let g = cols.map(([t, b], i) => column(10 + i * 34, 10, t, b, 34, true)).join('');
   g += `<rect x="248" y="10" width="34" height="34" fill="#fff" stroke="#9aa6bd" stroke-width="2" stroke-dasharray="5 4"/><rect x="248" y="44" width="34" height="34" fill="#fff" stroke="#9aa6bd" stroke-width="2" stroke-dasharray="5 4"/>
     <text x="296" y="50" ${HEAD} font-size="22" fill="${INK}">…</text>`;
-  return svg('0 0 326 88', g, 'Part of a banner with two rows of squares coloured red, white and blue; in every column the two squares are different colours', 'style="max-width:330px"');
+  return svg('0 0 326 88', g, 'Part of a lacquerware border with two rows of squares coloured red, gold and black; in every column the two squares are different colours', 'style="max-width:330px"');
 })();
 
 /* ===================== Topic 26: The Pigeonhole Principle ===================== */
@@ -293,7 +293,7 @@ const t26 = {
   skills: ['Worst-case thinking', 'Division with remainder', 'Finding the boxes'],
   art: bannerArt,
   explore: {
-    setup: 'On the riverside promenade in Yangon, Saw Htoo and Nang Kham stop to watch the pigeons. Stone posts split the railing into <b>3 sections</b>, A, B and C, and pigeons like to rest there.',
+    setup: 'Saw Htoo and Nang Kham are visiting Min Thu in Yangon. On the riverside at Botahtaung, they stop to watch the pigeons. Stone posts split the railing into <b>3 sections</b>, A, B and C, and pigeons like to rest there.',
     art: exploreArt,
     steps: [
       { who: 'arjun', mood: 'think', text: 'Look, <b>4</b> pigeons have landed on the railing, and two of them are squeezed into section C. Was that just bad luck for them?' },
@@ -317,13 +317,13 @@ const t26 = {
     { title: 'Find the boxes', text: 'Sometimes you must make the boxes yourself: months, days of the week, colours, possible scores, or pairs of numbers that add up to 11.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'mcq', prompt: 'Sai Lin\'s mum packs <b>9</b> curry puffs into <b>4</b> boxes for a Hari Raya (Eid) visit to their relatives in Taunggyi. She can pack them any way she likes. Which sentence is <b>sure</b> to be true, however she packs them?',
-      art: puffArt,
+    { id: 'a', level: 1, type: 'mcq', prompt: 'Mariam and Musa\'s mum packs <b>9</b> samusas into <b>4</b> boxes to take to their relatives at Eid. She can pack them any way she likes. Which sentence is <b>sure</b> to be true, however she packs them?',
+      art: samusaArt,
       options: ['Every box has 2 or more.', 'Some box has 3 or more.', 'Some box is empty.', 'Some box has 4 or more.'], answer: 1,
       hint: 'Try to pack them as evenly as possible, so that no box gets too many. How full is the fullest box then?',
       solution: ['Share as evenly as possible: 9 ÷ 4 = 2 remainder 1. Every box gets 2, and the 1 left over makes one box 3.',
-        holes([['p', 'p', 'p'], ['p', 'p'], ['p', 'p'], ['p', 'p']], { item: 'puff', bw: 56, gap: 10, label: 'Nine curry puffs packed 3, 2, 2, 2', max: 240 }),
-        'Why is it sure? If every box had 2 or fewer, there would be at most 4 × 2 = 8 curry puffs. But there are 9! So <b>some box has 3 or more</b> curry puffs.',
+        holes([['p', 'p', 'p'], ['p', 'p'], ['p', 'p'], ['p', 'p']], { item: 'samusa', bw: 56, gap: 10, label: 'Nine samusas packed 3, 2, 2, 2', max: 240 }),
+        'Why is it sure? If every box had 2 or fewer, there would be at most 4 × 2 = 8 samusas. But there are 9! So <b>some box has 3 or more</b> samusas.',
         'The other sentences are not sure: she could pack 9, 0, 0, 0 (so not every box has 2), or 3, 2, 2, 2 (no box is empty, and no box has 4).'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'Daw Mya\'s Grade 4 class has <b>38</b> pupils. Without knowing anyone\'s birthday, what is the <b>biggest</b> number that makes this sentence <b>sure</b> to be true?<br>"At least ☐ pupils in the class were born in the same month."',
       template: '38 ÷ 12 = {0} remainder {1}<br>At least {2} pupils were born in the same month.', blanks: [{ answer: 3, size: 'sm' }, { answer: 2, size: 'sm' }, { answer: 4, size: 'sm' }],
@@ -331,21 +331,21 @@ const t26 = {
       solution: ['The 12 months are the boxes, and the 38 pupils are the items.', '38 ÷ 12 = 3 remainder 2. If every month had only 3 birthdays, that would be just 12 × 3 = 36 pupils.',
         'The 2 pupils left over must go into months that already have 3, so some month has at least 3 + 1 = <b>4</b> pupils.',
         'We cannot promise 5: the birthdays could be spread as 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, and then no month has 5.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'It is 6.15 a.m. Kyaw Kyaw does not want to switch on the light and wake his little brother. His drawer has <b>12 white</b> socks and <b>10 black</b> socks, all mixed up, and in the dark he cannot tell the colours apart. What is the smallest number of socks he must take out to be <b>sure</b> of getting a matching pair (2 socks of the same colour)?',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'It is 6.15 on a cold-season morning in Hakha, high in the hills. Lian needs warm socks, but he does not want to switch on the light and wake his little brother. His drawer has <b>12 white</b> socks and <b>10 black</b> socks, all mixed up, and in the dark he cannot tell the colours apart. What is the smallest number of socks he must take out to be <b>sure</b> of getting a matching pair (2 socks of the same colour)?',
       art: drawerArt,
       template: '{0} socks', blanks: [{ answer: 3, size: 'sm' }],
       hint: 'Be the unluckiest boy in Myanmar! How many socks could he take out and still have no matching pair?',
       solution: ['There are only 2 colours, white and black. These are the boxes.', 'Unluckiest case: his first 2 socks are 1 white and 1 black. No pair yet!',
         pickRow(['W', 'B'], { kind: 'sock', sp: 70, r: 16, label: 'Unlucky picks: one white sock and one black sock; the 3rd sock must match one of them', max: 220 }),
         'The 3rd sock must be white or black, so it matches one of them.', 'He must take out <b>3</b> socks. (2 socks might be enough if he is lucky, but that is not <b>sure</b>.)'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'For an Independence Day art project, Teacher Khin Khin puts ice-cream sticks in a box: <b>15 red, 15 yellow, 15 green and 15 blue</b>. Ja Seng takes sticks out without looking. How many must she take out to be <b>sure</b> of getting <b>3</b> sticks of the same colour?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'The class is making lanterns for Thadingyut, the festival of lights. Teacher Khin Khin puts painted bamboo sticks in a box: <b>15 red, 15 yellow, 15 green and 15 blue</b>. Ja Seng takes sticks out without looking. How many must she take out to be <b>sure</b> of getting <b>3</b> sticks of the same colour?',
       art: stickArt,
       template: 'Unluckiest case: the most sticks she can take without getting 3 of one colour is {0}.<br>So she must take {1} sticks to be sure.', blanks: [{ answer: 8 }, { answer: 9 }],
       hint: 'In the unluckiest case she takes as many sticks as possible without 3 of any colour. How many of each colour can she have?',
       solution: ['To avoid 3 of the same colour, she can have at most 2 of each colour.', 'Unluckiest case: 2 red, 2 yellow, 2 green and 2 blue. That is 4 × 2 = <b>8</b> sticks, with no 3 the same.',
         pickRow(['R', 'R', 'Y', 'Y', 'G', 'G', 'B', 'B'], { kind: 'stick', sp: 31, r: 14, x0: 30, under: '', label: 'Unlucky picks: 2 red, 2 yellow, 2 green and 2 blue; the 9th stick must make 3 of one colour', max: 300 }),
         'Whatever colour the next stick is, that colour now has 3.', 'She must take 8 + 1 = <b>9</b> sticks.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'At the Children\'s Day fair (1 June) at Aung Aung\'s school, each player throws <b>3</b> bean bags. Every bag lands in one of three holes, worth <b>1, 2 or 3</b> points, and the score is the total of the 3 throws. <b>30</b> pupils play. What is the <b>biggest</b> number that makes this sentence <b>sure</b> to be true?<br>"At least ☐ players got the same score."',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'At the fun fair at Aung Aung\'s school in Pyay, each player throws <b>3</b> small bags of beans. Every bag lands in one of three holes, worth <b>1, 2 or 3</b> points, and the score is the total of the 3 throws. <b>30</b> pupils play. What is the <b>biggest</b> number that makes this sentence <b>sure</b> to be true?<br>"At least ☐ players got the same score."',
       art: boardArt,
       template: 'Number of different possible scores: {0}<br>At least {1} players got the same score.', blanks: [{ answer: 7 }, { answer: 5 }],
       hint: 'The boxes are the possible scores. What is the lowest score? The highest? Can every score in between happen?',
@@ -354,15 +354,15 @@ const t26 = {
         'So there are 9 − 3 + 1 = <b>7</b> possible scores. These are the 7 boxes.',
         '30 ÷ 7 = 4 remainder 2. Even if the scores are spread out as evenly as possible (4 players for each score), 2 players are left over.',
         'So at least 4 + 1 = <b>5</b> players got the same score.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'At Chinese New Year, Grandma Mya has a stack of <b>new 2,000-kyats notes</b> and <b>12</b> red envelopes. Her grandchildren help to put every note into a red envelope, any way they like. Grandma says: "However you pack them, at least one envelope will have <b>10,000 kyats or more</b>." She is right. What is the <b>smallest</b> number of 2,000-kyats notes she could have?',
-      art: angbaoArt,
-      template: '10,000 kyats = {0} notes of 2,000 kyats<br>Smallest number of notes: {1}<br>That is {2} kyats altogether.', blanks: [{ answer: 5, size: 'sm' }, { answer: 49 }, { answer: 98000 }],
-      hint: 'Think of the unluckiest packing for Grandma: what is the greatest number of notes they could pack so that <b>every</b> envelope has less than 10,000 kyats?',
-      solution: ['10,000 kyats = 5 notes of 2,000 kyats. So Grandma is promising that some envelope has at least 5 notes.',
-        'Unluckiest case for Grandma: every envelope gets only 4 notes (8,000 kyats). That uses 12 × 4 = 48 notes, and no envelope has 10,000 kyats.',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'At Chinese New Year in Yangon\'s Chinatown, Grandma has a stack of <b>new 1,000-kyat notes</b> and <b>12</b> red envelopes. Her grandchildren help to put every note into a red envelope, any way they like. Grandma says: "However you pack them, at least one envelope will have <b>5,000 kyats or more</b>." She is right. What is the <b>smallest</b> number of 1,000-kyat notes she could have?',
+      art: envelopeArt,
+      template: '5,000 kyats = {0} notes of 1,000 kyats<br>Smallest number of notes: {1}<br>That is {2} kyats altogether.', blanks: [{ answer: 5, size: 'sm' }, { answer: 49 }, { answer: 49000 }],
+      hint: 'Think of the unluckiest packing for Grandma: what is the greatest number of notes they could pack so that <b>every</b> envelope has less than 5,000 kyats?',
+      solution: ['5,000 kyats = 5 notes of 1,000 kyats. So Grandma is promising that some envelope has at least 5 notes.',
+        'Unluckiest case for Grandma: every envelope gets only 4 notes (4,000 kyats). That uses 12 × 4 = 48 notes, and no envelope has 5,000 kyats.',
         'So with 48 notes (or fewer), Grandma could be wrong. With one more note, some envelope must get a 5th note.',
-        'The smallest number is 48 + 1 = <b>49</b> notes, which is 49 × 2,000 kyats = <b>98,000 kyats</b>.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'Mi Cho is packing goodie bags for the Water Festival. Her bag of sweets has <b>8 orange</b>, <b>6 lemon</b> and <b>5 strawberry</b> sweets. She takes sweets out without looking.<br>(i) How many must she take out to be <b>sure</b> of getting at least <b>2 strawberry</b> sweets?<br>(ii) How many must she take out to be <b>sure</b> of getting at least <b>one of each</b> flavour?',
+        'The smallest number is 48 + 1 = <b>49</b> notes, which is 49 × 1,000 kyats = <b>49,000 kyats</b>.'] },
+    { id: 'g', level: 3, type: 'blanks', prompt: 'At Thingyan, families in Mawlamyine give free snacks to everyone who passes by. Mi Cho is helping. Her bag of sweets has <b>8 orange</b>, <b>6 lemon</b> and <b>5 strawberry</b> sweets. She takes sweets out without looking.<br>(i) How many must she take out to be <b>sure</b> of getting at least <b>2 strawberry</b> sweets?<br>(ii) How many must she take out to be <b>sure</b> of getting at least <b>one of each</b> flavour?',
       art: sweetsArt,
       template: '(i) {0} sweets<br>(ii) {1} sweets', blanks: [{ answer: 16 }, { answer: 15 }],
       hint: 'Be very unlucky! In (i), which sweets could all come out before any strawberry? In (ii), which flavour could be the very last one to appear?',
@@ -373,7 +373,7 @@ const t26 = {
         groupRow([{ f: 'O', n: 8 }, { f: 'L', n: 6 }, { f: 'S', n: 1, sure: true }], { label: 'Worst case for (ii): 8 orange, 6 lemon, then 1 strawberry' }),
         'The 15th sweet must be strawberry, and then she has all three flavours: <b>15</b> sweets.',
         'Careful: 3 sweets is the <i>lucky</i> answer, not the <i>sure</i> one!'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'At a games day in a Bunong village near Hpa-An, Saw Htoo lays <b>10</b> number cards, 1 to 10, face down. His sister Ny picks cards without looking. What is the <b>smallest</b> number of cards she must pick to be <b>sure</b> that two of her cards add up to <b>11</b>?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'During Kayin New Year games in a village near Hpa-An, Saw Htoo lays <b>10</b> number cards, 1 to 10, face down. His little sister picks cards without looking. What is the <b>smallest</b> number of cards she must pick to be <b>sure</b> that two of her cards add up to <b>11</b>?',
       art: cardArt,
       template: '{0} cards', blanks: [{ answer: 6, size: 'sm' }],
       hint: 'Pair up the cards that add up to 11: 1 + 10, 2 + 9, … How many pairs are there? Make each pair a box.',
@@ -382,8 +382,8 @@ const t26 = {
         'Unluckiest case: she picks one card from each box, for example 1, 2, 3, 4 and 5. No two of these add up to 11.',
         'Her 6th card must go into a box that already has a card, and that completes a pair that adds up to 11.',
         'She must pick <b>6</b> cards.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'For Independence Day, Thiri\'s class colours a long paper banner with <b>2 rows</b> of squares, so each column has a top square and a bottom square. They use <b>red, white and blue</b>, and in every column the top and bottom squares must be <b>different</b> colours.<br>(i) How many different ways are there to colour one column?<br>(ii) What is the smallest number of columns a banner must have to be <b>sure</b> that two columns are coloured exactly the same way?<br>(iii) Thiri\'s banner has <b>20</b> columns. What is the <b>biggest</b> number that makes this sentence <b>sure</b> to be true? "At least ☐ columns are coloured exactly the same way."',
-      art: bannerStrip,
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Thiri is designing a border for a long lacquerware box. It has <b>2 rows</b> of squares, so each column has a top square and a bottom square. She uses <b>red, gold and black</b>, and in every column the top and bottom squares must be <b>different</b> colours.<br>(i) How many different ways are there to colour one column?<br>(ii) What is the smallest number of columns a border must have to be <b>sure</b> that two columns are coloured exactly the same way?<br>(iii) Thiri\'s border has <b>20</b> columns. What is the <b>biggest</b> number that makes this sentence <b>sure</b> to be true? "At least ☐ columns are coloured exactly the same way."',
+      art: borderStrip,
       template: '(i) {0} ways<br>(ii) {1} columns<br>(iii) At least {2} columns', blanks: [{ answer: 6, size: 'sm' }, { answer: 7, size: 'sm' }, { answer: 4, size: 'sm' }],
       hint: 'The top square can be any of the 3 colours, and then the bottom square must be one of the other 2. The different column patterns are the boxes.',
       solution: ['(i) Top square: 3 choices. Bottom square: 2 choices (any colour except the top one). So there are 3 × 2 = <b>6</b> ways to colour one column.',
@@ -392,7 +392,7 @@ const t26 = {
         '(iii) 20 columns in 6 boxes: 20 ÷ 6 = 3 remainder 2. Even if the patterns are shared out as evenly as possible (3 columns each), 2 columns are left over.',
         'So some pattern is used at least 3 + 1 = <b>4</b> times.'] },
   ],
-  adult: 'Links to school work: the pigeonhole principle is <b>not</b> in the MoEYS Grades 1–6 mathematics curriculum, so this topic is <b>enrichment</b>, beyond the MoEYS Grade 4 content (it appears often in primary maths olympiad-style competitions). It builds on <b>division with remainder</b> (MoEYS Grade 3 to Grade 4, Number): items ÷ boxes = <i>q</i> remainder <i>r</i>, so some box has at least <i>q</i> + 1 when <i>r</i> is not 0 (and at least <i>q</i> when <i>r</i> = 0). The second big idea is <b>worst-case thinking</b>: to be <i>sure</i>, picture the unluckiest picks, then add one more. Common mistakes: giving the <i>lucky</i> answer (for example 2 socks instead of 3); forgetting the "+ 1"; adding 1 even when the remainder is 0 (12 items in 4 boxes only promises 3, not 4); in "sure of 2 strawberry" questions, forgetting that every sweet of the <i>other</i> flavours can come out first; and miscounting the boxes (scores from 3 to 9 give 7 boxes, not 6). Tips: as with a bar model, get your child to <b>draw the boxes</b> (months, colours, scores) and share the items out one by one, so the leftover "remainder" items can be seen. Then act it out with a real bag of sweets. Let your child play the "unlucky picker" who tries as hard as possible <i>not</i> to get a pair, and see that the next pick always breaks the streak.',
+  adult: '<b>What it builds:</b> being certain for a good reason: share items into boxes as evenly as you can (division with remainder), or picture the unluckiest picks and add one more. This is enrichment and goes beyond primary school, though it needs only small numbers. <b>Common mistakes:</b> giving the <i>lucky</i> answer (2 socks instead of 3); adding 1 even when the remainder is 0 (12 items in 4 boxes only promises 3, not 4); miscounting the boxes (scores from 3 to 9 give 7 boxes, not 6). <b>Tip:</b> put two or three kinds of big beans or buttons in a cloth bag. Let your child be the "unlucky picker" who tries <i>not</i> to get a pair, and see that the next pick always breaks the streak.',
 };
 
 export default { t26 };

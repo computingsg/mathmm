@@ -24,7 +24,7 @@ function cols(vals, o = {}) {
   const top = moves.length ? 62 : 34;
   const maxV = Math.max(...vals, avg || 0);
   const base = top + maxV * unit;
-  const x0 = 16;
+  const x0 = 26;
   const hp = pid('h'), ap = pid('a');
   let g = hatch(hp) + arrowDef(ap);
   const cx = i => x0 + i * (w + gap) + w / 2;
@@ -122,7 +122,7 @@ function shareRows(rows, { label = 'Sharing model', max = 430, item = '' } = {})
 const brace = (x1, x2, y) => { const m = (x1 + x2) / 2; return `<path d="M${x1} ${y + 8} q0 -8 8 -8 H${m - 8} q8 0 8 -8 q0 8 8 8 H${x2 - 8} q8 0 8 8" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`; };
 
 // Honest bar model of both plans: n people, a or b each, E left over in plan 1, Sh short in plan 2.
-function planBars(n, a, b, E, Sh, { names = [], label = 'Bar model of both plans', max = 460, s = 8, topText = 'all the tarts', extraText = '' } = {}) {
+function planBars(n, a, b, E, Sh, { names = [], label = 'Bar model of both plans', max = 460, s = 8, topText = 'all the jaggery', extraText = '' } = {}) {
   const x0 = 82, h = 32, y1 = 50, y2 = 118, T = n * a + E;
   let g = '';
   g += brace(x0, x0 + T * s, y1 - 22) + `<text x="${x0 + T * s / 2}" y="${y1 - 37}" text-anchor="middle" ${BODY} font-size="15" fill="${INK}">${topText}</text>`;
@@ -155,23 +155,29 @@ const pencilCup = (x, y, n, ghost = 0) => {
   for (let i = 0; i < tot; i++) g += pencil(sx + i * sp, y + 6, 36 + (i % 2) * 6, cs[i % 5], i >= n);
   return g + `<path d="M${x} ${y} h34 l-4 32 h-26z" fill="#ffe9a8" ${S} stroke-width="2.5"/>`;
 };
-function lantern(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -26 v8" stroke="${INK}" stroke-width="2.5"/>
-    <ellipse cx="0" cy="0" rx="24" ry="19" fill="#e1484b" ${S}/><path d="M-12 -17 q-6 17 0 34 M12 -17 q6 17 0 34 M0 -19 v38" fill="none" stroke="#b81d23" stroke-width="2"/>
-    <rect x="-10" y="-22" width="20" height="6" rx="2" fill="${SUN}" ${S} stroke-width="2"/><rect x="-10" y="16" width="20" height="6" rx="2" fill="${SUN}" ${S} stroke-width="2"/>
-    <path d="M-4 22 v12 M0 22 v14 M4 22 v12" stroke="${SUN}" stroke-width="2.5" stroke-linecap="round"/></g>`;
+// Thadingyut paper lantern: a paper cylinder with cut-paper bands and a fringe
+function lantern(x, y, s = 1, c = CORAL) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -20 L0 -34 L14 -20" fill="none" stroke="${INK}" stroke-width="2.2"/>
+    <rect x="-18" y="-20" width="36" height="38" rx="5" fill="${c}" ${S}/><rect x="-10" y="-9" width="20" height="16" rx="8" fill="#fff3b8"/>
+    <path d="M0 5 q-6 -5 0 -13 q6 8 0 13z" fill="#ff9b2f"/>
+    <path d="M-18 -13 h36 M-18 11 h36" stroke="#fff" stroke-width="2.6" stroke-dasharray="4 3"/>
+    <path d="M-14 19 v11 M-7 19 v14 M0 19 v11 M7 19 v14 M14 19 v11" stroke="${SUN}" stroke-width="3" stroke-linecap="round"/></g>`;
 }
-const orange = (x, y, r = 9) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ff9b2f" ${S} stroke-width="2"/><path d="M${x} ${y - r} q3 -5 8 -4" fill="none" stroke="${LEAF}" stroke-width="2.5" stroke-linecap="round"/>`;
-function tartJar(x, y) {
-  let tarts = '';
-  [[12, 46], [26, 48], [40, 46], [18, 34], [34, 34], [26, 22]].forEach(([dx, dy]) => { tarts += A.KUEH.tart(x + dx, y + dy, 7); });
-  return `<rect x="${x}" y="${y}" width="52" height="58" rx="10" fill="#eaf6ff" ${S}/>${tarts}<rect x="${x - 3}" y="${y - 10}" width="58" height="13" rx="5" fill="#e1484b" ${S} stroke-width="2.5"/>
+// a small oil lamp: clay saucer with a flame, lit along the table at Thadingyut
+const lamp = (x, y) => `<circle cx="${x}" cy="${y - 11}" r="11" fill="#ffd45c" opacity=".35"/><path d="M${x} ${y - 4} q-6 -6 0 -15 q6 9 0 15z" fill="#ff9b2f" ${S} stroke-width="1.6"/><path d="M${x - 13} ${y - 4} h26 q-3 10 -13 10 q-10 0 -13 -10z" fill="#c4693f" ${S} stroke-width="2"/>`;
+// a glass jar of brown palm-jaggery lumps
+function jaggeryJar(x, y) {
+  let lumps = '';
+  [[12, 46], [26, 48], [40, 46], [18, 34], [34, 34], [26, 22]].forEach(([dx, dy]) => { lumps += `<circle cx="${x + dx}" cy="${y + dy}" r="7" fill="#a8652f" ${S} stroke-width="2"/><circle cx="${x + dx - 2}" cy="${y + dy - 2.5}" r="1.8" fill="#e0a868"/>`; });
+  return `<rect x="${x}" y="${y}" width="52" height="58" rx="10" fill="#eaf6ff" ${S}/>${lumps}<rect x="${x - 3}" y="${y - 10}" width="58" height="13" rx="5" fill="${CORAL}" ${S} stroke-width="2.5"/>
     <rect x="${x + 6}" y="${y + 8}" width="6" height="30" rx="3" fill="#fff" opacity=".7"/>`;
 }
 const COUSIN1 = { skin: '#f3cfae', hair: 'short', hairC: '#2b2321', shirt: '#e1484b', bottom: '#3b3f58' };
 const COUSIN2 = { skin: '#f6d2b0', hair: 'ponytail', hairC: '#2b2321', shirt: '#e8b341', bottom: '#e1484b' };
 
 /* ===================== Topic 16: Average ===================== */
+// kyauk kyaw: a square of seaweed jelly, clear green below and white coconut on top
+const jelly = (x, y, r = 11) => `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="3" fill="#8fcf9a" ${S} stroke-width="2"/><path d="M${x - r + 1} ${y - r * .1} v${-r * .6} q0 -3 3 -3 h${2 * r - 8} q3 0 3 3 v${r * .6}z" fill="#fff"/><path d="M${x - r + 5} ${y + r * .4} h6" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`;
 const t16art = () => {
   const stacks = [6, 2, 5, 3], base = 186, pw = 22, xs = [44, 112, 180, 248];
   const ap = pid('a');
@@ -180,7 +186,7 @@ const t16art = () => {
     g += `<ellipse cx="${xs[i] + 11}" cy="${base + 6}" rx="30" ry="7" fill="#fff" ${S} stroke-width="2.5"/>`;
     for (let k = 0; k < n; k++) {
       const op = k >= 4 ? ' opacity=".55"' : '';
-      g += `<g${op}>${A.KUEH.lapis(xs[i] + 11, base - 11 - k * pw, 11)}</g>`;
+      g += `<g${op}>${jelly(xs[i] + 11, base - 11 - k * pw)}</g>`;
     }
     for (let k = n; k < 4; k++) g += `<rect x="${xs[i]}" y="${base - 22 - k * pw}" width="22" height="22" rx="3" fill="#fff" stroke="#e0a400" stroke-width="2" stroke-dasharray="4 3"/>`;
   });
@@ -192,7 +198,7 @@ const t16art = () => {
     <text x="20" y="34" ${HEAD} font-size="21" fill="${INK}">Level it out!</text>
     ${g}
     <rect x="292" y="${ya - 14}" width="58" height="28" rx="14" fill="#fff" stroke="${TEAL}" stroke-width="2.5"/><text x="321" y="${ya + 6}" text-anchor="middle" ${HEAD} font-size="15" fill="#0f7a73">avg 4</text>
-    ${leo({ x: 318, y: 132, s: .42, pose: 'point' })}`, 'Four stacks of layered num chak kachan cake with 6, 2, 5 and 3 pieces being levelled out to 4 pieces each');
+    ${leo({ x: 318, y: 132, s: .42, pose: 'point' })}`, 'Four stacks of coconut jelly squares, with 6, 2, 5 and 3 pieces, being levelled out to 4 pieces each');
 };
 
 const t16 = {
@@ -202,10 +208,10 @@ const t16 = {
   skills: ['Levelling out', 'Total = average × number', 'Rectangle models'],
   art: t16art,
   explore: {
-    setup: 'After a clean-up at a floating village on the Inle Lake, four friends count the drink cans each of them collected: Nang Kham <b>12</b>, Saw Htoo <b>7</b>, Thiri <b>9</b> and Su Su <b>8</b>.',
+    setup: 'Thiri, Saw Htoo and Su Su are visiting Nang Kham at Inle Lake. They help the villagers clean up the boat landing at Nyaungshwe, then count the empty drink cans each of them picked up: Nang Kham <b>12</b>, Saw Htoo <b>7</b>, Thiri <b>9</b> and Su Su <b>8</b>.',
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef3f8"/>
       <path d="M20 0 h300 q20 0 20 20 v24 h-340 v-24 q0 -20 20 -20z" fill="#cdd6e3"/>
-      <rect x="70" y="10" width="200" height="28" rx="8" fill="${LEAF}" ${S} stroke-width="2.5"/><text x="170" y="30" text-anchor="middle" ${HEAD} font-size="16" fill="#fff">RECYCLING DRIVE</text>
+      <rect x="70" y="10" width="200" height="28" rx="8" fill="${LEAF}" ${S} stroke-width="2.5"/><text x="170" y="30" text-anchor="middle" ${HEAD} font-size="16" fill="#fff">CLEAN-UP DAY</text>
       <rect x="12" y="44" width="20" height="200" fill="#d9e0ea" ${S} stroke-width="2.5"/><rect x="308" y="44" width="20" height="200" fill="#d9e0ea" ${S} stroke-width="2.5"/>
       <path d="M0 244 h340 v36 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#d6dcc8"/>
       <rect x="244" y="160" width="58" height="84" rx="8" fill="${SKY}" ${S}/><rect x="238" y="150" width="70" height="14" rx="5" fill="#2a7fd4" ${S} stroke-width="2.5"/>
@@ -213,18 +219,18 @@ const t16 = {
       ${kid('aisyah', { x: 70, y: 140, s: .78, pose: 'cheer' })}${kid('arjun', { x: 150, y: 146, s: .74, pose: 'think', mood: 'think' })}${kid('chloe', { x: 214, y: 140, s: .76, pose: 'wave', flip: true })}
       ${[0, 1, 2, 3].map(i => can(38 + i * 13, 262, ['#e1484b', SUN, LEAF, SKY][i])).join('')}${[0, 1, 2, 3, 4, 5].map(i => can(44 + i * 12, 280, ['#e1484b', SKY, SUN, LEAF][i % 4])).join('')}
       ${[0, 1, 2].map(i => can(132 + i * 13, 274, [LEAF, '#e1484b', SUN][i])).join('')}
-      ${[0, 1, 2, 3].map(i => can(190 + i * 13, 276, [SKY, SUN, '#e1484b', LEAF][i])).join('')}`, 'Nang Kham, Saw Htoo and Thiri at a clean-up on the jetty with piles of drink cans and a blue recycling bin'),
+      ${[0, 1, 2, 3].map(i => can(190 + i * 13, 276, [SKY, SUN, '#e1484b', LEAF][i])).join('')}`, 'Nang Kham, Saw Htoo and Thiri at a clean-up beside Inle Lake, with piles of drink cans and a blue recycling bin'),
     steps: [
-      { who: 'arjun', mood: 'think', text: 'Nang Kham collected the most and I collected the fewest. If we had all collected the <b>same</b> number of cans, how many would each of us have?',
-        art: () => cols([12, 7, 9, 8], { names: ['Nang Kham', 'Saw Htoo', 'Thiri', 'Su Su'], unit: 13, w: 46, gap: 22, label: 'Columns of cans: Nang Kham 12, Saw Htoo 7, Thiri 9, Su Su 8', max: 330 }) },
+      { who: 'arjun', mood: 'think', text: 'Nang Kham picked up the most and I picked up the fewest. If we had all picked up the <b>same</b> number of cans, how many would each of us have?',
+        art: () => cols([12, 7, 9, 8], { names: ['Nang Kham', 'Saw Htoo', 'Thiri', 'Su Su'], unit: 13, w: 50, gap: 34, label: 'Columns of cans: Nang Kham 12, Saw Htoo 7, Thiri 9, Su Su 8', max: 360 }) },
       { who: 'leo', mood: 'teach', text: 'Let\'s <b>level out</b> the columns. Nang Kham moves <b>2</b> cans to Saw Htoo and <b>1</b> can to Su Su. Now every column is the same height!',
-        art: () => cols([12, 7, 9, 8], { names: ['Nang Kham', 'Saw Htoo', 'Thiri', 'Su Su'], unit: 13, w: 46, gap: 22, avg: 9, level: true, moves: [[0, 1, 2], [0, 3, 1]], label: 'Levelling: the 3 cans above the line at 9 move into the gaps of Saw Htoo and Su Su', max: 440 }) },
+        art: () => cols([12, 7, 9, 8], { names: ['Nang Kham', 'Saw Htoo', 'Thiri', 'Su Su'], unit: 13, w: 50, gap: 34, avg: 9, level: true, moves: [[0, 1, 2], [0, 3, 1]], label: 'Levelling: the 3 cans above the line at 9 move into the gaps of Saw Htoo and Su Su', max: 460 }) },
       { who: 'aisyah', text: 'Every column is now <b>9</b> cans high. That level is the <b>average</b>. There is a quicker way too: put all the cans together, then share them equally. Total = 12 + 7 + 9 + 8 = 36, and 36 ÷ 4 = <b>9</b>.' },
       { who: 'chloe', text: 'I notice something! The part <b>above</b> the line (3 cans) is exactly enough to fill the gaps <b>below</b> it (2 + 1 = 3 cans). Above the average = below the average, every time.' },
-      { who: 'weiming', mood: 'think', text: 'Wait for me! I collected <b>14</b> cans. Does the average change now that there are 5 of us?' },
+      { who: 'weiming', mood: 'think', text: 'Wait for me! My bus from Yangon was late, but I still picked up <b>14</b> cans. Does the average change now that there are 5 of us?' },
       { who: 'leo', mood: 'teach', text: 'Total = 36 + 14 = 50, and 50 ÷ 5 = <b>10</b>. Here is another way to see it: Min Thu has 5 cans more than the old average of 9. Share those 5 extra cans among all 5 children, and the average goes up by 1.',
-        art: () => cols([12, 7, 9, 8, 14], { names: ['Nang Kham', 'Saw Htoo', 'Thiri', 'Su Su', 'Min Thu'], unit: 11, w: 42, gap: 28, avg: 10, level: true, label: 'Five columns 12, 7, 9, 8, 14 levelled to an average of 10', max: 440 }) },
-      { who: 'arjun', text: 'For whole classes we can draw <b>rectangles</b>: width = number of pupils, height = average, so the area is the total. Class 4A (10 pupils) averaged 12 cans and Class 4B (20 pupils) averaged 9 cans. The extra on top of 4A, 10 × 2 = 20 cans, fills 4B\'s gap, 20 × 1 = 20 cans. So the overall average is <b>10</b>, not 10.5 halfway! Check: (120 + 180) ÷ 30 = 10 ✓',
+        art: () => cols([12, 7, 9, 8, 14], { names: ['Nang Kham', 'Saw Htoo', 'Thiri', 'Su Su', 'Min Thu'], unit: 11, w: 46, gap: 38, avg: 10, level: true, label: 'Five columns 12, 7, 9, 8, 14 levelled to an average of 10', max: 500 }) },
+      { who: 'arjun', text: 'Two classes from the village school helped too. For whole classes we can draw <b>rectangles</b>: width = number of pupils, height = average, so the area is the total. Class 4A (10 pupils) averaged 12 cans and Class 4B (20 pupils) averaged 9 cans. The extra on top of 4A, 10 × 2 = 20 cans, fills 4B\'s gap, 20 × 1 = 20 cans. So the overall average is <b>10</b>, not 10.5 halfway! Check: (120 + 180) ÷ 30 = 10 ✓',
         art: () => rects([{ name: '4A', sub: '10 pupils', n: 10, v: 12, vText: '12 cans', color: '#bfe9e6', note: '10 × 2 = 20' }, { name: '4B', sub: '20 pupils', n: 20, v: 9, vText: '9 cans', color: '#d9ecff', note: '20 × 1 = 20' }], { avg: 10, k: 13, per: 9, label: 'Rectangle model: 4A is 10 wide and 12 tall, 4B is 20 wide and 9 tall, the average line is at 10', max: 420 }) },
     ],
   },
@@ -235,48 +241,48 @@ const t16 = {
     { title: 'Two groups? Draw rectangles', text: 'Width = how many, height = average. The extra on top of one rectangle fills the gap in the other. Only use the halfway value if the groups are the <b>same size</b>.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Thida is learning a song on the roneat (the Khmer xylophone) for her school\'s Independence Day concert. The graph shows how many minutes she practised from Monday to Thursday. What is the <b>average</b> time she practised each day?',
-      art: cols([35, 50, 40, 55], { names: ['Mon', 'Tue', 'Wed', 'Thu'], blocks: false, unit: 2.6, w: 50, gap: 22, label: 'Minutes of roneat practice: Monday 35, Tuesday 50, Wednesday 40, Thursday 55', max: 300 }),
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Thida is learning a tune on the <i>pattala</i>, the bamboo xylophone, for her school concert. The graph shows how many minutes she practised from Monday to Thursday. What is the <b>average</b> time she practised each day?',
+      art: cols([35, 50, 40, 55], { names: ['Mon', 'Tue', 'Wed', 'Thu'], blocks: false, unit: 2.6, w: 50, gap: 22, label: 'Minutes of pattala practice: Monday 35, Tuesday 50, Wednesday 40, Thursday 55', max: 300 }),
       template: 'Average = {0} minutes', blanks: [{ answer: 45 }],
       hint: 'Add up all four times, then share the total equally among the 4 days.',
       solution: ['Total = 35 + 50 + 40 + 55 = 180 minutes', 'Average = 180 ÷ 4 = <b>45 minutes</b>', 'Check by levelling: 50 and 55 are 5 and 10 above 45 (15 altogether). 35 and 40 are 10 and 5 below 45 (15 altogether). Above = below ✓'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Zaw Zaw took 5 Khmer dictation tests this term. His <b>average</b> mark was <b>16</b>. His marks for the first four tests were 15, 18, 13 and 17. What did he score in the 5th test?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Zaw Zaw took 5 Burmese dictation tests this term. His <b>average</b> mark was <b>16</b>. His marks for the first four tests were 15, 18, 13 and 17. What did he score in the 5th test?',
       template: 'Total of all 5 tests = {0} marks<br>5th test = {1} marks', blanks: [{ answer: 80 }, { answer: 17 }],
       hint: 'If the average of 5 tests is 16, the total of all 5 marks is 16 × 5.',
       solution: ['Total of 5 tests = 16 × 5 = 80 marks', 'First four tests: 15 + 18 + 13 + 17 = 63 marks', '5th test = 80 − 63 = <b>17</b> marks'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Daw Mya has three plates of num chak kachan (layered cake): <b>11</b> pieces on Plate A, <b>5</b> on Plate B and <b>8</b> on Plate C. She wants every plate to have the same number of pieces. She only moves cake from Plate A to Plate B.',
-      art: cols([11, 5, 8], { names: ['Plate A', 'Plate B', 'Plate C'], unit: 12, w: 46, gap: 28, colors: ['#dc7a93', '#dc7a93', '#dc7a93'], label: 'Stacks of layered cake: Plate A 11, Plate B 5, Plate C 8', max: 260 }),
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Daw Mya has made <i>kyauk kyaw</i> (coconut jelly) for her visitors. There are <b>11</b> pieces on Plate A, <b>5</b> on Plate B and <b>8</b> on Plate C. She wants every plate to have the same number of pieces. She only moves jelly from Plate A to Plate B.',
+      art: cols([11, 5, 8], { names: ['Plate A', 'Plate B', 'Plate C'], unit: 12, w: 46, gap: 28, colors: ['#8fcf9a', '#8fcf9a', '#8fcf9a'], label: 'Stacks of coconut jelly: Plate A 11, Plate B 5, Plate C 8', max: 260 }),
       template: 'Each plate will have {0} pieces.<br>She moves {1} pieces from Plate A to Plate B.', blanks: [{ answer: 8 }, { answer: 3 }],
       hint: 'Find the total number of pieces, then share it equally among the 3 plates.',
       solution: ['Total = 11 + 5 + 8 = 24 pieces', 'Each plate: 24 ÷ 3 = <b>8</b> pieces. This is the average.', 'Plate A has 11 − 8 = 3 too many. Plate B has 8 − 5 = 3 too few. Plate C already has 8.', 'She moves <b>3</b> pieces from Plate A to Plate B.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'The 4 players in a school basketball team have an average height of <b>150 cm</b>. When Aung Aung joins the team for Sports Day, the average height of the 5 players becomes <b>152 cm</b>. How tall is Aung Aung?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'A middle school in Pyay is choosing its basketball team. The first 4 players have an average height of <b>150 cm</b>. When Aung Aung joins them, the average height of the 5 players becomes <b>152 cm</b>. How tall is Aung Aung?',
       template: 'Aung Aung is {0} cm tall.', blanks: [{ answer: 160 }],
       hint: 'Find the total height of the team before and after Aung Aung joins.',
       solution: ['Before: 150 × 4 = 600 cm', 'After: 152 × 5 = 760 cm', 'Aung Aung: 760 − 600 = <b>160 cm</b>', 'Levelling check: Aung Aung reaches the new average of 152 cm <b>and</b> has enough extra to lift the other 4 players by 2 cm each: 152 + 4 × 2 = 160 ✓'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Ja Seng did 5 science quizzes this term. Her average mark was <b>40</b>. Her teacher drops her <b>lowest</b> mark, and the average of the other 4 quizzes becomes <b>42</b>. What was Ja Seng\'s lowest mark?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Ja Seng did 5 science quizzes at her school in Myitkyina. Her average mark was <b>40</b>. Her teacher drops her <b>lowest</b> mark, and the average of the other 4 quizzes becomes <b>42</b>. What was Ja Seng\'s lowest mark?',
       template: 'Her lowest mark was {0}.', blanks: [{ answer: 32 }],
       hint: 'Total of all 5 quizzes − total of the other 4 quizzes = the mark that was dropped.',
       solution: ['Total of 5 quizzes = 40 × 5 = 200', 'Total of the other 4 = 42 × 4 = 168', 'Lowest mark = 200 − 168 = <b>32</b>', 'Another way: the other 4 marks are, on average, 2 above 40, so together they are 4 × 2 = 8 above 40. Above = below, so the lowest mark is 8 below 40: 40 − 8 = 32 ✓'] },
-    { id: 'f', level: 2, type: 'mcq', prompt: 'At a school open day quiz, the <b>12</b> Robotics Club members scored an average of <b>85</b> marks. The <b>18</b> Chess Club members scored an average of <b>75</b> marks. What is the average mark of all 30 pupils?',
-      art: rects([{ name: 'Robotics', sub: '12 pupils', n: 12, v: 85, vText: '85', color: '#bfe9e6' }, { name: 'Chess', sub: '18 pupils', n: 18, v: 75, vText: '75', color: '#ffe9a8' }], { floor: 60, baseH: 30, k: 4, per: 9, label: 'Rectangle model: Robotics 12 wide and 85 tall, Chess 18 wide and 75 tall', max: 300 }),
+    { id: 'f', level: 2, type: 'mcq', prompt: 'It is market day on Inle Lake, and boats bring tomatoes from the floating gardens. The <b>12</b> long-tail boats carry an average of <b>85 kg</b> each. The <b>18</b> rowing boats carry an average of <b>75 kg</b> each. What is the average load, in kilograms, of all 30 boats?',
+      art: rects([{ name: 'Long-tail', sub: '12 boats', n: 12, v: 85, vText: '85', color: '#bfe9e6' }, { name: 'Rowing', sub: '18 boats', n: 18, v: 75, vText: '75', color: '#ffe9a8' }], { floor: 60, baseH: 30, k: 4, per: 9, label: 'Rectangle model: long-tail boats 12 wide and 85 tall, rowing boats 18 wide and 75 tall', max: 300 }),
       options: ['80', '79', '81', '77'], answer: 1,
-      hint: 'The clubs are not the same size, so the answer is not simply halfway between 85 and 75. Find the total marks of each club first.',
-      solution: ['Robotics total: 85 × 12 = 1020', 'Chess total: 75 × 18 = 1350', 'Average = (1020 + 1350) ÷ 30 = 2370 ÷ 30 = <b>79</b>', '80 is halfway between 85 and 75. But there are more Chess members, so the average is pulled closer to 75.'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'In the school library\'s holiday reading challenge, the <b>18 girls</b> of a Grade 4 class read an average of <b>14</b> books each. The boys read an average of <b>9</b> books each. The average for the whole class was <b>12</b> books. How many boys are in the class?',
+      hint: 'There are not the same number of each kind of boat, so the answer is not simply halfway between 85 and 75. Find the total load of each kind first.',
+      solution: ['Long-tail boats: 85 × 12 = 1020 kg', 'Rowing boats: 75 × 18 = 1350 kg', 'Average = (1020 + 1350) ÷ 30 = 2370 ÷ 30 = <b>79</b> kg', '80 is halfway between 85 and 75. But there are more rowing boats, so the average is pulled closer to 75.'] },
+    { id: 'g', level: 2, type: 'blanks', prompt: 'The village library runs a reading challenge in the hot-season holidays. The <b>18 girls</b> of a Grade 4 class read an average of <b>14</b> books each. The boys read an average of <b>9</b> books each. The average for the whole class was <b>12</b> books. How many boys are in the class?',
       art: rects([{ name: 'Girls', sub: '18 pupils', n: 18, v: 14, vText: '14 books', color: '#ffd8e4' }, { name: 'Boys', sub: '? pupils', n: 12, v: 9, vText: '9 books', color: '#d9ecff' }], { avg: 12, avgText: 'class 12', k: 9, per: 9, label: 'Rectangle model: girls 14 tall, boys 9 tall, class average line at 12', max: 400 }),
       template: 'There are {0} boys.', blanks: [{ answer: 12 }],
       hint: 'The girls\' extra above the line at 12 must fill the boys\' gap below the line.',
       solution: ['Each girl read 14 − 12 = 2 books above the class average. Extra on top: 18 × 2 = 36 books.', 'Each boy read 12 − 9 = 3 books below the class average. The gap must also be 36 books.', 'Number of boys = 36 ÷ 3 = <b>12</b>', 'Check: (18 × 14 + 12 × 9) ÷ 30 = (252 + 108) ÷ 30 = 360 ÷ 30 = 12 ✓'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'In the school swimming club, the boys swam an average of <b>32</b> laps and the girls swam an average of <b>26</b> laps. The average for everyone was <b>28</b> laps. There are <b>6 more girls than boys</b>. How many boys and how many girls are there?',
-      template: 'Boys: {0} &nbsp;&nbsp; Girls: {1}', blanks: [{ answer: 6 }, { answer: 12 }],
-      hint: 'Each boy is 4 laps above 28 and each girl is 2 laps below 28. Extra on top = gap below. What does that tell you about the number of girls compared with the number of boys?',
-      solution: ['Each boy: 32 − 28 = 4 laps above. Each girl: 28 − 26 = 2 laps below.', 'Above = below: number of boys × 4 = number of girls × 2. So there are <b>2 times</b> as many girls as boys.', 'Boys = 1 unit, girls = 2 units. The difference is 1 unit = 6.', 'Boys = <b>6</b>, girls = 2 × 6 = <b>12</b>.', 'Check: (6 × 32 + 12 × 26) ÷ 18 = (192 + 312) ÷ 18 = 504 ÷ 18 = 28 ✓'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: '<b>24</b> pupils took part in a mental sums contest at the community hall. The top <b>8</b> pupils had an average score that was <b>6 marks higher</b> than the average of all 24 pupils. The average score of the other 16 pupils was lower than the average of all 24 pupils. By how many marks was it lower?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'At chinlone practice, each child counts how many kicks keep the cane ball in the air. The older pupils made an average of <b>32</b> kicks and the younger pupils made an average of <b>26</b> kicks. The average for everyone was <b>28</b> kicks. There are <b>6 more younger pupils than older pupils</b>. How many of each are there?',
+      template: 'Older pupils: {0} &nbsp;&nbsp; Younger pupils: {1}', blanks: [{ answer: 6 }, { answer: 12 }],
+      hint: 'Each older pupil is, on average, 4 kicks above 28 and each younger pupil is 2 kicks below 28. Extra on top = gap below. What does that tell you about the number of younger pupils compared with older pupils?',
+      solution: ['Older pupils: 32 − 28 = 4 kicks above. Younger pupils: 28 − 26 = 2 kicks below.', 'Above = below: number of older pupils × 4 = number of younger pupils × 2. So there are <b>2 times</b> as many younger pupils as older pupils.', 'Older = 1 unit, younger = 2 units. The difference is 1 unit = 6.', 'Older pupils = <b>6</b>, younger pupils = 2 × 6 = <b>12</b>.', 'Check: (6 × 32 + 12 × 26) ÷ 18 = (192 + 312) ÷ 18 = 504 ÷ 18 = 28 ✓'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: '<b>24</b> pupils from the villages around Hpa-An took part in a mental sums contest. The top <b>8</b> pupils had an average score that was <b>6 marks higher</b> than the average of all 24 pupils. The average score of the other 16 pupils was lower than the average of all 24 pupils. By how many marks was it lower?',
       template: '{0} marks lower', blanks: [{ answer: 3 }],
       hint: 'You don\'t need the actual scores! Draw the average line for all 24 pupils. The top 8 pupils\' extra above the line must fill the gap of the other 16 pupils.',
       solution: ['Extra above the line: 8 pupils × 6 marks = 48 marks.', 'Above = below, so these 48 marks fill the gap below the line for the other 16 pupils.', 'Each of them is, on average, 48 ÷ 16 = <b>3</b> marks below.', 'Check with a made-up average of 50: top 8 average 56, other 16 average 47. (8 × 56 + 16 × 47) ÷ 24 = (448 + 752) ÷ 24 = 1200 ÷ 24 = 50 ✓'] },
   ],
-  adult: 'Links to school work: the average (mean) is taught in <b>Grade 5</b> in the MoEYS curriculum (Statistics: finding the mean), so this topic previews Grade 5 work. Questions on combining two groups (6 to 9) are <b>Enrichment</b>: beyond the MoEYS Grade 4 content. The key picture is "levelling out": the part above the average exactly fills the gaps below it. For two groups, draw each as a rectangle, a kind of bar model: width = number of people, height = average. Common mistakes: taking the halfway value of two averages when the groups are different sizes (80 instead of 79 in question 6), and forgetting to multiply the average by the number of items before adding or subtracting. Tip: let your child level out stacks of bottle caps, stones or building blocks by hand before using the formula.',
+  adult: '<b>What it builds:</b> seeing the average (mean) as a fair share: the part above the average exactly fills the gaps below it. For two groups, each one is drawn as a rectangle: width = how many, height = average.<br><br><b>Common mistakes:</b> taking the halfway value of two averages when the groups are different sizes (80 instead of 79 in question 6), and forgetting to multiply the average by the number of items before adding or subtracting.<br><br><b>Tip:</b> put out three or four small heaps of beans or tamarind seeds of different sizes. Let your child level them by hand first, then count and divide to check. Questions 6 to 9 join two groups and are harder than usual school work, so take them slowly.',
 };
 
 /* ===================== Topic 17: Excess and Shortage ===================== */
@@ -306,25 +312,25 @@ const t17 = {
   skills: ['Sharing', 'Bar models', 'Checking both plans'],
   art: t17art,
   explore: {
-    setup: 'On the second day of Chinese New Year, Thiri visits her neighbour Auntie Mya at home in Bagan. She brings a jar of home-made pineapple tarts to share with Auntie Mya\'s grandchildren. "If each child gets <b>3</b> tarts, there are <b>10</b> left over. If each child gets <b>5</b> tarts, I am <b>6</b> tarts short!"',
+    setup: 'It is <b>Thadingyut</b>, the festival of lights, when children visit their elders to pay respect. In Bagan, Thiri visits her neighbour Auntie Mya with a jar of palm jaggery, and wants to share it among Auntie Mya\'s grandchildren. "If each child gets <b>3</b> lumps, there are <b>10</b> left over. If each child gets <b>5</b> lumps, I am <b>6</b> lumps short!"',
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0ea"/>
       <path d="M0 20 q170 34 340 0" fill="none" stroke="#c98b55" stroke-width="3"/>
-      ${lantern(70, 52, .9)}${lantern(270, 52, .9)}${lantern(170, 64, .7)}
+      ${lantern(70, 60, .9)}${lantern(270, 60, .9, GRAPE)}${lantern(170, 72, .8, LEAF)}
       ${kid('chloe', { x: 76, y: 136, s: .8, pose: 'wave' })}
       ${kid(COUSIN1, { x: 238, y: 146, s: .68, pose: 'cheer' })}${kid(COUSIN2, { x: 296, y: 150, s: .64, mood: 'think', pose: 'think', flip: true })}
       ${A.table(20, 238, 300)}
-      ${tartJar(140, 180)}
-      <ellipse cx="248" cy="234" rx="38" ry="7" fill="#fff" ${S} stroke-width="2.5"/>${orange(232, 224)}${orange(252, 222)}${orange(268, 226)}${orange(243, 210)}`, 'Thiri, two of Auntie Mya\'s grandchildren and a jar of pineapple tarts at a Chinese New Year visit with red lanterns and mandarin oranges'),
+      ${jaggeryJar(144, 180)}
+      ${lamp(38, 232)}${lamp(116, 232)}${lamp(232, 232)}${lamp(300, 232)}`, 'Thiri, two of Auntie Mya\'s grandchildren and a jar of palm jaggery at Thadingyut, with paper lanterns above and small oil lamps on the table'),
     steps: [
-      { who: 'chloe', mood: 'think', text: 'Oops, I didn\'t count the children <i>or</i> the tarts. Can we still work out both numbers from my two clues?' },
+      { who: 'chloe', mood: 'think', text: 'Oops, I didn\'t count the children <i>or</i> the jaggery. Can we still work out both numbers from my two clues?' },
       { who: 'leo', mood: 'teach', text: 'Yes! Draw one box for each child. We don\'t know how many boxes yet, so put "…" in the middle. Then show what happens at the end of each plan.',
         art: () => shareRows([{ name: '3 each', each: 3, left: 10 }, { name: '5 each', each: 5, short: 6 }], { label: 'Sharing model: 3 each leaves 10 over; 5 each is 6 short', max: 430 }) },
-      { who: 'arjun', text: 'Going from 3 each to 5 each, every child gets <b>2 more</b> tarts. Where do they come from? First the 10 left-over tarts get used up, and then we still need 6 more. So the extra 2 per child adds up to 10 + 6 = <b>16</b> tarts.' },
-      { who: 'leo', mood: 'teach', text: '2 more tarts for each child makes 16 tarts, so there are 16 ÷ 2 = <b>8</b> children. Here is the whole bar model. The purple bits are the extra 2 tarts for each child:',
-        art: () => planBars(8, 3, 5, 10, 6, { names: ['3 each', '5 each'], extraText: '= 2 more for each child', label: 'Bar model: 8 children with 3 tarts each and 10 left over, compared with 5 tarts each and 6 short', max: 460 }) },
-      { who: 'aisyah', text: 'Number of tarts = 3 × 8 + 10 = <b>34</b>. Check with the other plan: 5 × 8 − 6 = 34 ✓. Both plans must give the <b>same</b> total.' },
-      { who: 'weiming', mood: 'think', text: 'What if there are tarts left over <b>both</b> times? With 3 each, 10 are left. With 4 each, 2 are left.' },
-      { who: 'leo', mood: 'teach', text: 'Then giving 1 more each used up 10 − 2 = 8 tarts, so there are 8 ÷ 1 = 8 children. (Check: 4 × 8 + 2 = 34 ✓) When both plans are on the same side, <b>subtract</b>. When one has extra and the other is short, <b>add</b>.', art: ruleTable },
+      { who: 'arjun', text: 'Going from 3 each to 5 each, every child gets <b>2 more</b> lumps. Where do they come from? First the 10 left-over lumps get used up, and then we still need 6 more. So the extra 2 per child adds up to 10 + 6 = <b>16</b> lumps.' },
+      { who: 'leo', mood: 'teach', text: '2 more lumps for each child makes 16 lumps, so there are 16 ÷ 2 = <b>8</b> children. Here is the whole bar model. The purple bits are the extra 2 lumps for each child:',
+        art: () => planBars(8, 3, 5, 10, 6, { names: ['3 each', '5 each'], extraText: '= 2 more for each child', label: 'Bar model: 8 children with 3 lumps each and 10 left over, compared with 5 lumps each and 6 short', max: 460 }) },
+      { who: 'aisyah', text: 'Lumps of jaggery = 3 × 8 + 10 = <b>34</b>. Check with the other plan: 5 × 8 − 6 = 34 ✓. Both plans must give the <b>same</b> total.' },
+      { who: 'weiming', mood: 'think', text: 'What if there is jaggery left over <b>both</b> times? With 3 each, 10 are left. With 4 each, 2 are left.' },
+      { who: 'leo', mood: 'teach', text: 'Then giving 1 more each used up 10 − 2 = 8 lumps, so there are 8 ÷ 1 = 8 children. (Check: 4 × 8 + 2 = 34 ✓) When both plans are on the same side, <b>subtract</b>. When one has extra and the other is short, <b>add</b>.', art: ruleTable },
     ],
   },
   keys: [
@@ -334,47 +340,47 @@ const t17 = {
     { title: 'Always check', text: 'Work out the total with <b>both</b> plans: share × people + left over = share × people − shortage. The two totals must match!' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'U Ba gives out colour pencils to his art group. If each pupil gets <b>4</b> pencils, <b>9</b> pencils are left over. If each pupil gets <b>6</b> pencils, he is <b>5</b> pencils short. Fill in the blanks.',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'U Ba teaches a group of pupils to make kites. If each pupil gets <b>4</b> thin bamboo sticks, <b>9</b> sticks are left over. If each pupil gets <b>6</b> sticks, he is <b>5</b> sticks short. Fill in the blanks.',
       art: shareRows([{ name: '4 each', each: 4, left: 9 }, { name: '6 each', each: 6, short: 5 }], { label: 'Sharing model: 4 each leaves 9 over; 6 each is 5 short', max: 420 }),
-      template: 'Number of pupils = (9 + 5) ÷ (6 − 4) = {0}<br>Number of pencils = 4 × {1} + 9 = {2}', blanks: [{ answer: 7 }, { answer: 7 }, { answer: 37 }],
-      hint: 'In the second plan every pupil gets 2 more pencils. Those extra pencils use up the 9 left over and still need 5 more.',
-      solution: ['From 4 each to 6 each, every pupil needs 6 − 4 = 2 more pencils.', 'Those extra pencils are the 9 left over plus the 5 he doesn\'t have: 9 + 5 = 14 pencils.', 'Pupils = 14 ÷ 2 = <b>7</b>', 'Pencils = 4 × 7 + 9 = <b>37</b>. Check: 6 × 7 − 5 = 37 ✓'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Residents plant seedlings at the community garden in their borey. If each resident plants <b>6</b> seedlings, <b>20</b> seedlings are left. If each resident plants <b>8</b> seedlings, <b>4</b> seedlings are left. How many residents and how many seedlings are there?',
+      template: 'Number of pupils = (9 + 5) ÷ (6 − 4) = {0}<br>Number of sticks = 4 × {1} + 9 = {2}', blanks: [{ answer: 7 }, { answer: 7 }, { answer: 37 }],
+      hint: 'In the second plan every pupil gets 2 more sticks. Those extra sticks use up the 9 left over and still need 5 more.',
+      solution: ['From 4 each to 6 each, every pupil needs 6 − 4 = 2 more sticks.', 'Those extra sticks are the 9 left over plus the 5 he doesn\'t have: 9 + 5 = 14 sticks.', 'Pupils = 14 ÷ 2 = <b>7</b>', 'Sticks = 4 × 7 + 9 = <b>37</b>. Check: 6 × 7 − 5 = 37 ✓'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Farmers on Inle Lake are planting tomato seedlings on a long floating garden. If each farmer plants <b>6</b> seedlings, <b>20</b> seedlings are left. If each farmer plants <b>8</b> seedlings, <b>4</b> seedlings are left. How many farmers and how many seedlings are there?',
       art: shareRows([{ name: '6 each', each: 6, left: 20 }, { name: '8 each', each: 8, left: 4 }], { label: 'Sharing model: 6 each leaves 20; 8 each leaves 4', max: 420 }),
-      template: 'Residents: {0}<br>Seedlings: {1}', blanks: [{ answer: 8 }, { answer: 68 }],
-      hint: 'Seedlings are left over both times. When each resident plants 2 more, the pile of left-over seedlings shrinks from 20 to 4.',
-      solution: ['From 6 each to 8 each, every resident plants 2 more.', 'The left-over seedlings drop from 20 to 4, so the extra planting used 20 − 4 = 16 seedlings.', 'Residents = 16 ÷ 2 = <b>8</b>', 'Seedlings = 6 × 8 + 20 = <b>68</b>. Check: 8 × 8 + 4 = 68 ✓'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Daw Lin packs num kom (sticky-rice cakes) into boxes for a clean-up day at the community hall. If she puts <b>8</b> cakes in each box, she is <b>18</b> cakes short. If she puts <b>6</b> in each box, she is still <b>4</b> short. How many boxes and how many cakes does she have?',
+      template: 'Farmers: {0}<br>Seedlings: {1}', blanks: [{ answer: 8 }, { answer: 68 }],
+      hint: 'Seedlings are left over both times. When each farmer plants 2 more, the pile of left-over seedlings shrinks from 20 to 4.',
+      solution: ['From 6 each to 8 each, every farmer plants 2 more.', 'The left-over seedlings drop from 20 to 4, so the extra planting used 20 − 4 = 16 seedlings.', 'Farmers = 16 ÷ 2 = <b>8</b>', 'Seedlings = 6 × 8 + 20 = <b>68</b>. Check: 8 × 8 + 4 = 68 ✓'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Daw Lin makes <i>kauk hnyin htoke</i> (sticky rice wrapped in banana leaf) for the pupils on a school trip. She packs them into boxes. If she puts <b>8</b> parcels in each box, she is <b>18</b> parcels short. If she puts <b>6</b> in each box, she is still <b>4</b> short. How many boxes and how many parcels does she have?',
       art: shareRows([{ name: '8 each', each: 8, short: 18 }, { name: '6 each', each: 6, short: 4 }], { label: 'Sharing model: 8 per box is 18 short; 6 per box is 4 short', max: 420 }),
-      template: 'Boxes: {0}<br>Cakes: {1}', blanks: [{ answer: 7 }, { answer: 38 }],
-      hint: 'She is short both times. Putting 2 fewer cakes in each box makes the shortage drop from 18 to 4.',
-      solution: ['From 8 per box to 6 per box, each box needs 2 fewer.', 'The shortage drops by 18 − 4 = 14 cakes.', 'Boxes = 14 ÷ 2 = <b>7</b>', 'Cakes = 8 × 7 − 18 = <b>38</b>. Check: 6 × 7 − 4 = 38 ✓'] },
-    { id: 'd', level: 2, type: 'mcq', prompt: 'Daw Mya shares stickers among the children at a Water Festival party. If each child gets <b>7</b> stickers, <b>11</b> are left over. If each child gets <b>9</b> stickers, she needs <b>5</b> more stickers. Which calculation gives the number of children?',
+      template: 'Boxes: {0}<br>Parcels: {1}', blanks: [{ answer: 7 }, { answer: 38 }],
+      hint: 'She is short both times. Putting 2 fewer parcels in each box makes the shortage drop from 18 to 4.',
+      solution: ['From 8 per box to 6 per box, each box needs 2 fewer.', 'The shortage drops by 18 − 4 = 14 parcels.', 'Boxes = 14 ÷ 2 = <b>7</b>', 'Parcels = 8 × 7 − 18 = <b>38</b>. Check: 6 × 7 − 4 = 38 ✓'] },
+    { id: 'd', level: 2, type: 'mcq', prompt: 'At Thingyan, Daw Mya cooks <i>mont lone yay paw</i>, rice balls with jaggery inside, and shares them among the children in her street. If each child gets <b>7</b> rice balls, <b>11</b> are left over. If each child gets <b>9</b> rice balls, she needs <b>5</b> more. Which calculation gives the number of children?',
       options: ['(11 + 5) ÷ (9 − 7)', '(11 − 5) ÷ (9 − 7)', '(11 + 5) ÷ (9 + 7)', '(9 − 7) ÷ (11 + 5)'], answer: 0,
-      hint: 'One plan has stickers left over and the other plan is short. Do you add or subtract 11 and 5?',
-      solution: ['One plan has extra and the other is short, so <b>add</b>: 11 + 5 = 16 stickers.', 'Each child gets 9 − 7 = 2 more stickers in the second plan.', 'Children = <b>(11 + 5) ÷ (9 − 7)</b> = 16 ÷ 2 = 8.', 'Check: 7 × 8 + 11 = 67 and 9 × 8 − 5 = 67 ✓'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Uncle Kyaw sets up chairs in the community hall for an Independence Day party. If he puts <b>10</b> chairs in each row, <b>24</b> chairs are left over. If he puts <b>13</b> chairs in each row, the chairs are <b>exactly enough</b>. How many rows are there, and how many chairs?',
-      template: 'Rows: {0}<br>Chairs: {1}', blanks: [{ answer: 8 }, { answer: 104 }],
-      hint: '"Exactly enough" means 0 left over. When each row gets 3 more chairs, all 24 extra chairs are used up.',
-      solution: ['"Exactly enough" means 0 chairs left over.', 'From 10 to 13 chairs per row, each row takes 3 more chairs. The left-over chairs go from 24 to 0, so 24 chairs are used.', 'Rows = 24 ÷ 3 = <b>8</b>', 'Chairs = 13 × 8 = <b>104</b>. Check: 10 × 8 + 24 = 104 ✓'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Hla Hla plans to fold paper cranes for her school club\'s hospital visit, finishing on a certain day. If she folds <b>20</b> cranes a day, she will need <b>2 more days</b> than she planned. If she folds <b>30</b> cranes a day, she will finish <b>2 days early</b>. How many days did she plan, and how many cranes will she fold?',
-      template: 'Planned days: {0}<br>Cranes: {1}', blanks: [{ answer: 10 }, { answer: 240 }],
-      hint: 'Look at the planned last day. At 20 a day, how many cranes are still not done (2 more days of 20)? At 30 a day, how many more could she have folded (2 more days of 30)?',
-      solution: ['At 20 a day, when the planned days are over she is still 2 × 20 = 40 cranes short.', 'At 30 a day she finishes 2 days early, so in the planned days she could fold 2 × 30 = 60 cranes <b>more</b> than needed.', 'One plan is short and one has extra: (40 + 60) ÷ (30 − 20) = 100 ÷ 10 = <b>10</b> planned days.', 'Cranes = 20 × 10 + 40 = <b>240</b>.', 'Check: 240 ÷ 20 = 12 days (2 more than 10) and 240 ÷ 30 = 8 days (2 fewer than 10) ✓'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'At a Children\'s Day party, Daw Nilar hands out stickers. If every pupil gets <b>5</b> stickers, <b>28</b> are left over. If <b>4</b> of the pupils get <b>6</b> stickers each and all the other pupils get <b>9</b> each, the stickers are used up exactly. How many pupils and how many stickers are there?',
-      template: 'Pupils: {0}<br>Stickers: {1}', blanks: [{ answer: 10 }, { answer: 78 }],
-      hint: 'Make the second plan "fair" first: if those 4 pupils also got 9 stickers each, how many stickers short would Daw Nilar be?',
-      solution: ['Pretend every pupil gets 9. The 4 pupils would each need 9 − 6 = 3 more, so she would be 4 × 3 = 12 stickers short.', 'Now: 5 each → 28 left over; 9 each → 12 short.', 'Pupils = (28 + 12) ÷ (9 − 5) = 40 ÷ 4 = <b>10</b>', 'Stickers = 5 × 10 + 28 = <b>78</b>.', 'Check: 4 × 6 + 6 × 9 = 24 + 54 = 78 ✓'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Mrs Mi Cho, the Art Club teacher, buys pencils and erasers from the school bookshop. She has <b>3 times</b> as many pencils as erasers. She gives each member <b>4 pencils</b> and <b>1 eraser</b>. Then <b>14 pencils</b> and <b>10 erasers</b> are left. How many members are there, and how many pencils did she buy?',
-      template: 'Members: {0}<br>Pencils: {1}', blanks: [{ answer: 16 }, { answer: 78 }],
-      hint: 'Imagine there were 3 times as many erasers. Then there would be exactly as many erasers as pencils. Each member would get 3 erasers, and how many would be left?',
-      solution: ['Imagine 3 times as many erasers. Then there are as many erasers as pencils. Each member would get 3 × 1 = 3, and 3 × 10 = 30 would be left.', 'So the same number of things can be shared in two ways: 3 each → 30 left over; 4 each → 14 left over.', 'Members = (30 − 14) ÷ (4 − 3) = <b>16</b>', 'Pencils = 4 × 16 + 14 = <b>78</b>.', 'Check: erasers = 16 + 10 = 26, and 3 × 26 = 78 ✓'] },
-    { id: 'i', level: 3, type: 'mcq', prompt: 'On a class trip to Kep, pupils share rooms in a guesthouse. If <b>6</b> pupils sleep in each room, <b>4</b> pupils have no room. If <b>8</b> pupils sleep in each room, <b>2 rooms are left empty</b> and every other room is full. How many rooms and how many pupils are there?',
+      hint: 'One plan has rice balls left over and the other plan is short. Do you add or subtract 11 and 5?',
+      solution: ['One plan has extra and the other is short, so <b>add</b>: 11 + 5 = 16 rice balls.', 'Each child gets 9 − 7 = 2 more rice balls in the second plan.', 'Children = <b>(11 + 5) ÷ (9 − 7)</b> = 16 ÷ 2 = 8.', 'Check: 7 × 8 + 11 = 67 and 9 × 8 − 5 = 67 ✓'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Uncle Kyaw sets out low stools for an evening puppet show in Mandalay. If he puts <b>10</b> stools in each row, <b>24</b> stools are left over. If he puts <b>13</b> stools in each row, the stools are <b>exactly enough</b>. How many rows are there, and how many stools?',
+      template: 'Rows: {0}<br>Stools: {1}', blanks: [{ answer: 8 }, { answer: 104 }],
+      hint: '"Exactly enough" means 0 left over. When each row gets 3 more stools, all 24 extra stools are used up.',
+      solution: ['"Exactly enough" means 0 stools left over.', 'From 10 to 13 stools per row, each row takes 3 more stools. The left-over stools go from 24 to 0, so 24 stools are used.', 'Rows = 24 ÷ 3 = <b>8</b>', 'Stools = 13 × 8 = <b>104</b>. Check: 10 × 8 + 24 = 104 ✓'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Hla Hla is making paper flowers to decorate her school for Thadingyut. She plans to finish on a certain day. If she makes <b>20</b> flowers a day, she will need <b>2 more days</b> than she planned. If she makes <b>30</b> flowers a day, she will finish <b>2 days early</b>. How many days did she plan, and how many flowers will she make?',
+      template: 'Planned days: {0}<br>Flowers: {1}', blanks: [{ answer: 10 }, { answer: 240 }],
+      hint: 'Look at the planned last day. At 20 a day, how many flowers are still not done (2 more days of 20)? At 30 a day, how many more could she have made (2 more days of 30)?',
+      solution: ['At 20 a day, when the planned days are over she is still 2 × 20 = 40 flowers short.', 'At 30 a day she finishes 2 days early, so in the planned days she could make 2 × 30 = 60 flowers <b>more</b> than needed.', 'One plan is short and one has extra: (40 + 60) ÷ (30 − 20) = 100 ÷ 10 = <b>10</b> planned days.', 'Flowers = 20 × 10 + 40 = <b>240</b>.', 'Check: 240 ÷ 20 = 12 days (2 more than 10) and 240 ÷ 30 = 8 days (2 fewer than 10) ✓'] },
+    { id: 'g', level: 3, type: 'blanks', prompt: 'At a Christmas party in Hakha, Lian\'s teacher hands out sweets. If every pupil gets <b>5</b> sweets, <b>28</b> are left over. If <b>4</b> of the pupils get <b>6</b> sweets each and all the other pupils get <b>9</b> each, the sweets are used up exactly. How many pupils and how many sweets are there?',
+      template: 'Pupils: {0}<br>Sweets: {1}', blanks: [{ answer: 10 }, { answer: 78 }],
+      hint: 'Make the second plan "fair" first: if those 4 pupils also got 9 sweets each, how many sweets short would the teacher be?',
+      solution: ['Pretend every pupil gets 9. The 4 pupils would each need 9 − 6 = 3 more, so the teacher would be 4 × 3 = 12 sweets short.', 'Now: 5 each → 28 left over; 9 each → 12 short.', 'Pupils = (28 + 12) ÷ (9 − 5) = 40 ÷ 4 = <b>10</b>', 'Sweets = 5 × 10 + 28 = <b>78</b>.', 'Check: 4 × 6 + 6 × 9 = 24 + 54 = 78 ✓'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Daw Mi Cho runs a drawing class in Mawlamyine. She buys pencils and erasers for it at the market. She has <b>3 times</b> as many pencils as erasers. She gives each pupil <b>4 pencils</b> and <b>1 eraser</b>. Then <b>14 pencils</b> and <b>10 erasers</b> are left. How many pupils are there, and how many pencils did she buy?',
+      template: 'Pupils: {0}<br>Pencils: {1}', blanks: [{ answer: 16 }, { answer: 78 }],
+      hint: 'Imagine there were 3 times as many erasers. Then there would be exactly as many erasers as pencils. Each pupil would get 3 erasers, and how many would be left?',
+      solution: ['Imagine 3 times as many erasers. Then there are as many erasers as pencils. Each pupil would get 3 × 1 = 3, and 3 × 10 = 30 would be left.', 'So the same number of things can be shared in two ways: 3 each → 30 left over; 4 each → 14 left over.', 'Pupils = (30 − 14) ÷ (4 − 3) = <b>16</b>', 'Pencils = 4 × 16 + 14 = <b>78</b>.', 'Check: erasers = 16 + 10 = 26, and 3 × 26 = 78 ✓'] },
+    { id: 'i', level: 3, type: 'mcq', prompt: 'On a school trip to Chaungtha beach, pupils share rooms in a guesthouse. If <b>6</b> pupils sleep in each room, <b>4</b> pupils have no room. If <b>8</b> pupils sleep in each room, <b>2 rooms are left empty</b> and every other room is full. How many rooms and how many pupils are there?',
       options: ['10 rooms, 64 pupils', '3 rooms, 22 pupils', '8 rooms, 64 pupils', '6 rooms, 40 pupils'], answer: 0,
       hint: '2 empty rooms does <b>not</b> mean "2 short". How many more pupils would be needed to fill those 2 rooms?',
       solution: ['6 per room: 4 pupils are left over (excess 4).', '8 per room: the 2 empty rooms would need 2 × 8 = 16 more pupils (shortage 16).', 'Rooms = (4 + 16) ÷ (8 − 6) = 20 ÷ 2 = <b>10</b>', 'Pupils = 6 × 10 + 4 = <b>64</b>. Check: 64 ÷ 8 = 8 full rooms, so 10 − 8 = 2 rooms are empty ✓', '"8 rooms" counts only the rooms in use. "3 rooms" wrongly treats the 2 empty rooms as 2 pupils short.'] },
   ],
-  adult: 'Excess-and-shortage problems are <b>not</b> in the MoEYS Grades 1–6 mathematics curriculum, so this topic is <b>Enrichment</b> (olympiad style): beyond the MoEYS Grade 4 content. It only needs Grade 4 multiplication and division, plus careful reasoning with a bar model. The key idea: the change in each share × the number of people = the change in what is left over or short. Common mistakes: adding when both plans have leftovers (or both are short), forgetting that "exactly enough" means 0, and treating "2 empty rooms" as "2 short" when it really means 2 × 8 = 16 places. Questions 7 and 8 first turn an awkward plan into a "fair" one, a step that links to the supposition method in Unit 8. Tip: always find the total from <b>both</b> plans to check, and act a problem out with counters, beans or sweets.',
+  adult: '<b>What it builds:</b> comparing two plans for sharing the same things. The key idea is: change in each share × number of people = change in what is left over or short. It needs only multiplication and division, but the reasoning is olympiad style.<br><br><b>Common mistakes:</b> adding when both plans have leftovers (or both are short), forgetting that "exactly enough" means 0, and reading "2 empty rooms" as "2 short" when it really means 2 × 8 = 16 places. Questions 7 and 8 first turn an awkward plan into a fair one, a step that comes back in Unit 8 (supposition).<br><br><b>Tip:</b> act a problem out at home with peanuts and small bowls: share them one way, then the other way. Then find the total from <b>both</b> plans to check.',
 };
 
 export default { t16, t17 };

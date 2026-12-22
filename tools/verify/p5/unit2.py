@@ -35,7 +35,7 @@ chk('a', (gcd(12, 18), lcm(12, 18)), (6, 36))
 chk('b', (gcd(45, 75), 45 // 15 + 75 // 15), (15, 8))
 chk('c', (lcm(4, 6), gcd(24, 36), lcm(5, 8), gcd(20, 28)), (12, 12, 40, 4))
 t = 6 * 60 + 30 + lcm(12, 15); chk('d', (t // 60, t % 60), (7, 30))
-# e: brute force greatest prefects p: 62 = p*k + 2 (p > 2) and 45 + 3 = p*m
+# e: brute force greatest number of prize winners p: 62 = p*k + 2 (p > 2) and 45 + 3 = p*m
 chk('e', max(p for p in range(3, 63) if 62 % p == 2 and 48 % p == 0), 12)
 chk('f', min(n for n in range(1, 1000) if n % 3 == 2 and n % 4 == 3 and n % 5 == 4), 59)
 chk('g', [n for n in range(51, 100) if n % 4 == 1 and n % 6 == 1 and n % 9 == 1], [73])
@@ -80,7 +80,7 @@ chk('h', min(k for k in range(1, 100) if isqrt(72 * k) ** 2 == 72 * k), 2)
 from math import factorial
 f20 = str(factorial(20)); chk('i', len(f20) - len(f20.rstrip('0')), 4)
 print('--- p5t06 Divisibility')
-chk('explore', [n for n in range(10000, 100000) if str(n)[1:4] == '679' and n % 72 == 0], [36792]); chk('explore per packet', 36792 // 72, 511)
+chk('explore', [n for n in range(10000, 100000) if str(n)[1:4] == '679' and n % 72 == 0], [36792]); chk('explore grams per packet', 36792 // 72, 511)
 chk('a', [i for i, n in enumerate([4572, 3681, 9098, 7245, 6312]) if n % 9 == 0], [0, 1, 3])
 chk('b', [d for d in range(10) if int(f'37{d}4') % 9 == 0], [4])
 chk('c', [i for i, n in enumerate([5318, 7524, 2036, 9142, 6100]) if n % 4 == 0], [1, 2, 4])
@@ -96,7 +96,7 @@ from fractions import Fraction as Fr
 F = Fr
 chk('explore', (8 * F('4.25') + 2 * F('4.25'), F('0.125') * 72, F('9.9') * F('7.4') + F('0.74'), F('6.25') * F('4.37') + F('62.5') * F('0.563')), (F('42.5'), 9, 74, F('62.5')))
 chk('a', (F('0.25') * F('3.7') * 4, F('1.25') * F('2.3') * 8), (F('3.7'), 23))
-chk('b', F('4.6') * F('7.30') + F('4.6') * F('2.70'), 46)
+chk('b', F('4.6') * 7300 + F('4.6') * 2700, 46000)
 chk('c', F('0.125') * 72, 9)
 chk('d', F('1.25') * F('3.2') * F('2.5'), 10)
 chk('e', F('9.9') * F('7.4') + F('0.74'), 74)

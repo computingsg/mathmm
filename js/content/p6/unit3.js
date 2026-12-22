@@ -1,5 +1,5 @@
 // P6 Unit 3 · Seeing Shapes — original content, Myanmar context.
-// Topics: circle perimeters (I, II), circle areas (I, II), surface area and volume of cylinders and cones; Maths in Life: rooftop sprinklers.
+// Topics: circle perimeters (I, II), circle areas (I, II), surface area and volume of cylinders and cones; Maths in Life: sprinklers in a strawberry field.
 // All curved shapes are drawn from sampled points, so every diagram is to scale.
 import { frac } from '../../format.js';
 import { svg, T, INK } from './draw.js';
@@ -88,8 +88,8 @@ function hullOf(P) { // monotone chain, returns clockwise on screen
   let sa = 0; h.forEach((p, i) => { const q = h[(i + 1) % h.length]; sa += p[0] * q[1] - q[0] * p[1]; });
   return sa > 0 ? h : h.reverse(); // visually clockwise on screen (y down)
 }
-// path of a coin's centre around a rectangle
-function coinRect(w, h, r) {
+// path of a rolling bottle cap's centre around a rectangle
+function capRect(w, h, r) {
   const k = 30, W = w * k, H = h * k, R = r * k, x = 50, y = 40;
   const path = [...arc(x + W, y + H, R, 0, -90), ...arc(x, y + H, R, 270, 180), ...arc(x, y, R, 180, 90), ...arc(x + W, y, R, 90, 0)];
   let g = poly([[x, y], [x + W, y], [x + W, y + H], [x, y + H]], A3) + poly(path, 'none', { sw: 2, dash: '7 5', stroke: '#d6453a' });
@@ -188,10 +188,10 @@ function cylNet(r0, h0) {
   g += L(x + C / 2, y + H / 2 + 5, `${h0} cm`) + L(x + C / 2, y + 16, `${(2 * 3.14 * r0).toFixed(1)} cm`, { size: 13 }) + L(x + C / 2 + r + 6, y - r + 5, `r = ${r0} cm`, { anchor: 'start', size: 13 });
   return pic(x + C + 20, y + H + 2 * r + 20, g, `The net of a cylinder: a ${(2 * 3.14 * r0).toFixed(1)} cm by ${h0} cm rectangle and two circles of radius ${r0} cm`, 320);
 }
-// rooftop farm with circular sprinkler zones
+// field with circular sprinkler zones
 function farm(w0, h0, sprinklers, { label = '', maxw = 320 } = {}) {
   const k = 270 / w0, x = 52, y = 20, W = w0 * k, H = h0 * k;
-  let g = poly([[x, y], [x + W, y], [x + W, y + H], [x, y + H]], '#e9d6b8');
+  let g = poly([[x, y], [x + W, y], [x + W, y + H], [x, y + H]], '#dfe8c4');
   g += `<defs><clipPath id="fc${w0}${h0}${sprinklers.length}"><rect x="${x}" y="${y}" width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#fc${w0}${h0}${sprinklers.length})">`;
   sprinklers.forEach(([sx, sy, r]) => { g += circ(x + sx * k, y + sy * k, r * k, '#3f7fb0', { op: .45, sw: 1.5 }); });
   g += '</g>';
@@ -207,7 +207,7 @@ function shedFig() {
   g += poly([[O[0], O[1] + s], ...arc(O[0], O[1] + s, 2 * k, 270, 360, 20)], '#3f7fb0', { op: .45, sw: 1.5 });
   g += poly([O, [O[0] + s, O[1]], [O[0] + s, O[1] + s], [O[0], O[1] + s]], '#b9b2a6');
   g += dot(O[0], O[1], 5) + L(O[0] + s / 2, O[1] + s / 2 + 5, 'store', { size: 13 }) + L(O[0] + s / 2, O[1] - 8, '4 m', { size: 13 }) + line(O[0], O[1], O[0] - 6 * k * .71, O[1] - 6 * k * .71, { sw: 1.5 }) + L(O[0] - 70, O[1] - 52, '6 m', { size: 13 });
-  return pic(310, 290, g, 'A sprinkler on a 6 m hose at the corner of a 4 m by 4 m store; the area it can reach is three-quarters of a circle plus two small quarter circles round the far corners', 300);
+  return pic(310, 290, g, 'A 6 m hose fixed at the corner of a 4 m by 4 m store; the area it can reach is three-quarters of a circle plus two small quarter circles round the far corners', 300);
 }
 function sectorFig(r0, deg) {
   const R = 100, c = [115, 115];
@@ -221,7 +221,7 @@ const t07 = {
   intro: 'The curved parts of a shape can look messy, but they often join up into whole circles or semicircles. Spot that, and the perimeter is easy.',
   skills: ['Circumference', 'Semicircles and quarter circles', 'Arcs that join up'],
   explore: {
-    setup: 'Sports day is coming! Min Thu\'s school track has two straights of <b>85 m</b> and two semicircular ends with diameter <b>50 m</b> (π = 3.14). Why do runners in the outer lane start further ahead?',
+    setup: 'Sports day is coming! Min Thu and his friends mark a running track on the school field with white lime powder. It has two straights of <b>85 m</b> and two semicircular ends with diameter <b>50 m</b> (π = 3.14). Why do runners in the outer lane start further ahead?',
     art: () => track(85, 50),
     steps: [
       { who: 'weiming', mood: 'think', text: 'One lap: two straights is 2 × 85 = 170 m. And the curved ends?' },
@@ -251,20 +251,20 @@ const t07 = {
       options: ['Less than 62.8 cm', 'Exactly 62.8 cm', 'More than 62.8 cm', 'We need their sizes to tell'], answer: 1,
       hint: 'Call the small diameters a, b and c. What do they add up to? Then π × a + π × b + π × c = π × (a + b + c).',
       solution: ['The small diameters together stretch right across the big circle: a + b + c = big diameter.', 'Total = π × a + π × b + π × c = π × (a + b + c) = π × big diameter.', 'So the total is <b>exactly 62.8 cm</b>, whatever the sizes of the small circles.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'A garden bed is a <b>14 cm</b> square with a semicircle on its left side and on its right side (as in the plan). Find its perimeter. (π = ' + F(22, 7) + ')', art: squareSemis(14),
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Thiri\'s family makes a lacquerware tray. Its shape is a <b>14 cm</b> square with a semicircle on its left side and on its right side. Find the perimeter of the tray. (π = ' + F(22, 7) + ')', art: squareSemis(14),
       template: 'Perimeter = {0} cm', blanks: [{ answer: 72 }],
-      hint: 'The two semicircles join to make one circle of diameter 14 cm. The dashed lines are inside the shape, so they do not count.',
+      hint: 'The two semicircles join to make one circle of diameter 14 cm. The dashed lines are inside the tray, so they do not count.',
       solution: ['Two semicircles = one circle: ' + F(22, 7) + ' × 14 = 44 cm', 'Straight edges: top and bottom = 14 + 14 = 28 cm', 'Perimeter = 44 + 28 = <b>72 cm</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'A triangular plot in a town park has a curved flower bed at each corner. Each bed is part of a circle of radius <b>3 m</b> centred at the corner. What is the total length of the three curved edges (shown in red)? (π = 3.14)',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'A triangular garden near Kandawgyi Lake has a curved flower bed at each corner. Each bed is part of a circle of radius <b>3 m</b> centred at the corner. What is the total length of the three curved edges (shown in red)? (π = 3.14)',
       art: cornerSectors([[40, 190], [270, 175], [120, 30]], 34, 'A triangle with a small sector of radius 3 m at each corner; the three curved edges are marked in red'),
       template: 'Total = {0} m', blanks: [{ answer: 9.42 }],
       hint: 'The three corner angles of a triangle add up to 180°. So the three arcs together make what fraction of a circle?',
       solution: ['The angles add up to 180°, which is half of 360°.', 'So the three arcs join up into a <b>semicircle</b> of radius 3 m.', 'Length = 2 × 3.14 × 3 ÷ 2 = <b>9.42 m</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'The running track at a stadium has two straights of <b>100 m</b> and two semicircular ends with diameter <b>60 m</b>. How far is one lap (along the inside edge)? (π = 3.14)', art: track(100, 60),
+    { id: 'f', level: 2, type: 'blanks', prompt: 'The running track at a stadium in Mandalay has two straights of <b>100 m</b> and two semicircular ends with diameter <b>60 m</b>. How far is one lap (along the inside edge)? (π = 3.14)', art: track(100, 60),
       template: 'One lap = {0} m', blanks: [{ answer: 388.4 }],
       hint: 'The two curved ends make one whole circle.',
       solution: ['Straights: 2 × 100 = 200 m', 'Ends: one circle, 3.14 × 60 = 188.4 m', 'One lap = 200 + 188.4 = <b>388.4 m</b>'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'The wheel of a luggage trolley at Yangon airport has a diameter of <b>0.7 m</b>. How far does the trolley travel when the wheel turns <b>500</b> times? (π = ' + F(22, 7) + ')',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'The wheel of a trishaw has a diameter of <b>0.7 m</b>. On the way from the jetty to the market in Pathein, the wheel turns <b>500</b> times. How far does the trishaw travel? (π = ' + F(22, 7) + ')',
       template: '{0} m', blanks: [{ answer: 1100 }],
       hint: 'In one turn, the wheel rolls a distance equal to its circumference.',
       solution: ['One turn = ' + F(22, 7) + ' × 0.7 = 2.2 m', '500 turns = 500 × 2.2 = <b>1100 m</b>'] },
@@ -272,22 +272,22 @@ const t07 = {
       template: '{0} m longer', blanks: [{ answer: 7.85 }],
       hint: 'The straights are the same. The ends of lane 2 make a circle whose diameter is 1.25 m bigger on <b>each</b> side.',
       solution: ['Lane 2 ends: diameter 60 + 1.25 + 1.25 = 62.5 m', 'Difference in curved parts = 3.14 × 62.5 − 3.14 × 60 = 3.14 × 2.5', '= <b>7.85 m</b> (only the lane width matters, not the track size!)'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'A logo is made from a big semicircle of diameter <b>12 cm</b> with two smaller semicircles of diameters <b>4 cm</b> and <b>8 cm</b> inside it. Find the perimeter of the shaded logo. (π = 3.14)', art: arbelos(4, 8),
+    { id: 'i', level: 3, type: 'blanks', prompt: 'The wavy <i>acheik</i> cloth of Amarapura gives Khin Khin an idea. She draws a wave shape: a big semicircle of diameter <b>12 cm</b> with two smaller semicircles of diameters <b>4 cm</b> and <b>8 cm</b> taken out of it. Find the perimeter of the shaded wave. (π = 3.14)', art: arbelos(4, 8),
       template: 'Perimeter = {0} cm', blanks: [{ answer: 37.68 }],
       hint: 'The perimeter is made of three curves only: one big half-circle and two small half-circles. Compare the two small ones with the big one.',
       solution: ['Big curve: 3.14 × 12 ÷ 2 = 18.84 cm', 'Small curves: 3.14 × 4 ÷ 2 + 3.14 × 8 ÷ 2 = 6.28 + 12.56 = 18.84 cm (the same as the big curve!)', 'Perimeter = 18.84 + 18.84 = <b>37.68 cm</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> MoEYS Grade 5 (Geometry: circles) names the centre, radius, diameter and circumference and draws circles with compasses. <b>Calculating</b> the circumference with π, and the perimeter of semicircles, quarter circles and composite figures, is <b>beyond primary</b> (lower secondary in Myanmar), so this topic is <b>enrichment</b>. The "joining arcs" ideas (corner arcs make a semicircle or a circle; small circles along a diameter) use the facts that the angles of a triangle add to 180° (MoEYS Grade 6) and of a four-sided figure to 360°.<br><b>Common mistakes:</b> forgetting the straight edges of a semicircle or quarter circle; counting dashed lines that lie inside a shape; using the radius where the formula needs the diameter.<br><b>Tip:</b> at the next school sports day, look at the staggered start lines. The gap between lanes is about π × 2 × lane width.',
+  adult: '<b>What it builds:</b> seeing curved edges as parts of whole circles, and finding a perimeter by joining them. Working out circumference with π goes beyond primary school, so take it slowly.<br><b>Common mistakes:</b> forgetting the straight edges of a semicircle or quarter circle; counting dashed lines that lie inside a shape; using the radius where the formula needs the diameter.<br><b>Tip:</b> wrap a string once round a plate or a cooking pot, then measure the string and the distance across. The string is always a little more than 3 times as long. At school sports day, look at the staggered start lines too.',
 };
 
 // ---------- t08 ----------
 const t08 = {
   id: 'p6t08',
   title: 'Clever Circle Perimeters II',
-  intro: 'How much string to tie up a bundle of tins? How far does the centre of a rolling bottle cap travel? Split the path into straight parts and curved parts, and the curved parts always add up to whole circles.',
+  intro: 'How much string does it take to tie up a bundle of tins? How far does the centre of a rolling bottle cap travel? Split the path into straight parts and curved parts, and the curved parts always add up to whole circles.',
   skills: ['Straight parts + curved parts', 'Rope round a bundle', 'Rolling paths'],
   explore: {
-    setup: 'Mr Sai Lin at the small grocery shop near the school ties tins of condensed milk together with string for a special offer. Each tin has a diameter of <b>10 cm</b>. How much string does he need to go once round a row of <b>4 tins</b>? (π = 3.14, ignore the knot)',
+    setup: 'Tea shops use tin after tin of sweet condensed milk. At his grocery shop, U Kyaw ties the tins together with string so that they are easy to carry. Each tin has a diameter of <b>10 cm</b>. How much string does he need to go once round a row of <b>4 tins</b>? (π = 3.14, ignore the knot)',
     art: () => bundle([[0, 0], [1, 0], [2, 0], [3, 0]], 10, 'Four tins in a row with a string tied tightly round them'),
     steps: [
       { who: 'chloe', mood: 'think', text: 'The string has straight bits along the top and bottom, and curvy bits at the two ends.' },
@@ -306,44 +306,44 @@ const t08 = {
     { title: 'Wheels and hands', text: 'One turn of a wheel = one circumference. The tip of a clock hand travels part of a circle whose radius is the hand\'s length.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Two cans, each <b>8 cm</b> across, are tied with a band. How long is the band? (π = 3.14)', art: bundle([[0, 0], [1, 0]], 8, 'Two cans side by side with a band round them'),
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Sticky rice steamed in bamboo is sold by the roadside. Two bamboo tubes, each <b>8 cm</b> across, are tied together with a strip of cane. How long is the strip that goes once round them? (π = 3.14)', art: bundle([[0, 0], [1, 0]], 8, 'The ends of two bamboo tubes side by side with a strip of cane round them'),
       template: '{0} cm', blanks: [{ answer: 41.12 }],
       hint: 'Two straight parts, each from centre to centre. The two ends make one whole circle.',
-      solution: ['Straight parts: 2 × 8 = 16 cm', 'Curved parts: 3.14 × 8 = 25.12 cm', 'Band = 16 + 25.12 = <b>41.12 cm</b>'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: '<b>5</b> tins of curry, each <b>10 cm</b> across, are tied in a row. How long is the string? (π = 3.14)', art: bundle([[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]], 10, 'Five tins in a row with a string round them'),
+      solution: ['Straight parts: 2 × 8 = 16 cm', 'Curved parts: 3.14 × 8 = 25.12 cm', 'Strip = 16 + 25.12 = <b>41.12 cm</b>'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Daw Mya ties <b>5</b> tins of milk powder, each <b>10 cm</b> across, in a row. How long is the string? (π = 3.14)', art: bundle([[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]], 10, 'Five tins in a row with a string round them'),
       template: '{0} cm', blanks: [{ answer: 111.4 }],
       hint: 'From the first centre to the last centre is 4 gaps of 10 cm.',
       solution: ['Each straight part: 4 × 10 = 40 cm; two of them: 80 cm', 'Curved parts: 3.14 × 10 = 31.4 cm', 'String = 80 + 31.4 = <b>111.4 cm</b>'] },
-    { id: 'c', level: 2, type: 'blanks', prompt: 'Six pipes, each with a diameter of <b>10 cm</b>, are stacked in 2 rows of 3 and tied with a wire. How long is the wire? (π = 3.14)', art: bundle([[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]], 10, 'Six pipe ends in two rows of three with a wire round them'),
+    { id: 'c', level: 2, type: 'blanks', prompt: 'Six thick bamboo poles for a new house, each with a diameter of <b>10 cm</b>, are stacked in 2 rows of 3 and tied with a rope. How long is the rope? (π = 3.14)', art: bundle([[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]], 10, 'The ends of six bamboo poles in two rows of three with a rope round them'),
       template: '{0} cm', blanks: [{ answer: 91.4 }],
-      hint: 'Join the centres of the outside pipes: a rectangle 20 cm by 10 cm. Then add one circle.',
-      solution: ['Rectangle of centres: 20 cm by 10 cm, perimeter = 2 × (20 + 10) = 60 cm', 'Curved parts = one circle: 3.14 × 10 = 31.4 cm', 'Wire = 60 + 31.4 = <b>91.4 cm</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'A round bottle cap of radius <b>1 cm</b> rolls once round the outside of a <b>6 cm</b> by <b>4 cm</b> card, always touching it. How far does the centre of the bottle cap travel? (π = 3.14)', art: coinRect(6, 4, 1),
+      hint: 'Join the centres of the outside poles: a rectangle 20 cm by 10 cm. Then add one circle.',
+      solution: ['Rectangle of centres: 20 cm by 10 cm, perimeter = 2 × (20 + 10) = 60 cm', 'Curved parts = one circle: 3.14 × 10 = 31.4 cm', 'Rope = 60 + 31.4 = <b>91.4 cm</b>'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'A round bottle cap of radius <b>1 cm</b> rolls once round the outside of a <b>6 cm</b> by <b>4 cm</b> card, always touching it. How far does the centre of the bottle cap travel? (π = 3.14)', art: capRect(6, 4, 1),
       template: '{0} cm', blanks: [{ answer: 26.28 }],
       hint: 'Along each side the centre moves the length of the side. At each corner it swings round a quarter circle of radius 1 cm.',
       solution: ['Straight parts: 2 × (6 + 4) = 20 cm', 'Four quarter circles of radius 1 cm = one circle: 2 × 3.14 × 1 = 6.28 cm', 'Total = 20 + 6.28 = <b>26.28 cm</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'A badge is made from a <b>10 cm</b> square with a semicircle on each side, all pointing outward. Find the perimeter of the badge. (π = 3.14)', art: squareFlower(10),
+    { id: 'e', level: 2, type: 'blanks', prompt: 'For a Thingyan decoration, Su Su cuts out a paper flower: a <b>10 cm</b> square with a semicircle on each side, all pointing outward. Find the perimeter of the flower. (π = 3.14)', art: squareFlower(10),
       template: '{0} cm', blanks: [{ answer: 62.8 }],
-      hint: 'The edge of the badge is made only of the four semicircles. How many whole circles is that?',
-      solution: ['The square\'s sides are inside the badge, so they do not count.', 'Four semicircles of diameter 10 cm = 2 whole circles.', 'Perimeter = 2 × 3.14 × 10 = <b>62.8 cm</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A bicycle wheel has a diameter of <b>56 cm</b>. How many complete turns does it make when Zaw Zaw rides <b>352 m</b> along the riverside path at the Botahtaung riverside in Yangon? (π = ' + F(22, 7) + ')',
+      hint: 'The edge of the flower is made only of the four semicircles. How many whole circles is that?',
+      solution: ['The square\'s sides are inside the flower, so they do not count.', 'Four semicircles of diameter 10 cm = 2 whole circles.', 'Perimeter = 2 × 3.14 × 10 = <b>62.8 cm</b>'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'A bicycle wheel has a diameter of <b>56 cm</b>. How many complete turns does it make when Zaw Zaw rides <b>352 m</b> to school along a village lane near Pyay? (π = ' + F(22, 7) + ')',
       template: '{0} turns', blanks: [{ answer: 200 }],
       hint: 'Find the circumference in cm, and change 352 m into cm.',
-      solution: ['One turn = ' + F(22, 7) + ' × 56 = 176 cm', '352 m = 35 200 cm', '35 200 ÷ 176 = <b>200 turns</b>'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'Three logs, each of radius <b>7 cm</b>, are stacked in a triangle and tied with rope. How long is the rope? (π = ' + F(22, 7) + ')', art: bundle([[0, 0], [1, 0], [0.5, -0.866]], 14, 'Three logs stacked in a triangle with a rope round them'),
+      solution: ['One turn = ' + F(22, 7) + ' × 56 = 176 cm', '352 m = 35,200 cm', '35,200 ÷ 176 = <b>200 turns</b>'] },
+    { id: 'g', level: 3, type: 'blanks', prompt: 'Uncle Soe stacks three logs, each of radius <b>7 cm</b>, in a triangle and ties them with rope to carry them on his bicycle. How long is the rope? (π = ' + F(22, 7) + ')', art: bundle([[0, 0], [1, 0], [0.5, -0.866]], 14, 'Three logs stacked in a triangle with a rope round them'),
       template: '{0} cm', blanks: [{ answer: 86 }],
       hint: 'The centres form a triangle. Each side is 2 radii long. The bends add up to one whole circle.',
       solution: ['Each side of the centre triangle = 7 + 7 = 14 cm; three sides = 42 cm', 'Bends = one circle: 2 × ' + F(22, 7) + ' × 7 = 44 cm', 'Rope = 42 + 44 = <b>86 cm</b>'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: '<b>7</b> cans, each <b>8 cm</b> across, are packed with one in the middle and six round it, then tied with a band. How long is the band? (π = 3.14)', art: bundle([[0, 0], ...[0, 60, 120, 180, 240, 300].map(a => [Math.cos(a * Math.PI / 180), Math.sin(a * Math.PI / 180)])], 8, 'Seven cans: one in the middle and six around it, with a band round the outside'),
+    { id: 'h', level: 3, type: 'blanks', prompt: 'For a class trip, <b>7</b> bottles of drinking water, each <b>8 cm</b> across, are packed with one in the middle and six round it, then tied with a band. How long is the band? (π = 3.14)', art: bundle([[0, 0], ...[0, 60, 120, 180, 240, 300].map(a => [Math.cos(a * Math.PI / 180), Math.sin(a * Math.PI / 180)])], 8, 'Seven bottles seen from above: one in the middle and six around it, with a band round the outside'),
       template: '{0} cm', blanks: [{ answer: 73.12 }],
-      hint: 'The centres of the six outside cans form a hexagon. Each side is one can\'s diameter.',
+      hint: 'The centres of the six outside bottles form a hexagon. Each side is one bottle\'s diameter.',
       solution: ['Hexagon of outside centres: 6 sides × 8 cm = 48 cm', 'Bends = one circle: 3.14 × 8 = 25.12 cm', 'Band = 48 + 25.12 = <b>73.12 cm</b>'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'The minute hand of the clock at a noodle stall is <b>10 cm</b> long. How far does its tip travel in <b>45 minutes</b>? (π = 3.14)',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'The minute hand of the clock in a mohinga shop is <b>10 cm</b> long. One morning the whole pot is sold out in <b>45 minutes</b>. How far does the tip of the hand travel in that time? (π = 3.14)',
       template: '{0} cm', blanks: [{ answer: 47.1 }],
       hint: 'In 60 minutes the tip goes once round a circle of radius 10 cm. 45 minutes is what fraction of that?',
       solution: ['Full circle: 2 × 3.14 × 10 = 62.8 cm', '45 minutes = ' + F(3, 4) + ' of an hour', 'Distance = ' + F(3, 4) + ' × 62.8 = <b>47.1 cm</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> <b>beyond primary</b>: MoEYS Grade 5 only names the parts of a circle (including the circumference); calculating it with π comes in lower secondary. It is used here in less routine settings. The "rope round a bundle" and "rolling bottle cap" ideas are <b>enrichment</b>: they rely on the fact that the turns at the corners of a closed path add up to 360°.<br><b>Common mistakes:</b> measuring straight parts from edge to edge instead of centre to centre; adding a curved part at every can instead of one circle in total; mixing cm and m.<br><b>Tip:</b> try it with real cans and a piece of string. Measure, then compare with the calculation.',
+  adult: '<b>What it builds:</b> splitting a path into straight parts and curved parts, and seeing that the bends always add up to one full turn. This goes beyond primary school.<br><b>Common mistakes:</b> measuring straight parts from edge to edge instead of centre to centre; adding a whole circle at every tin instead of one circle in total; mixing cm and m.<br><b>Tip:</b> tie a string round two or three condensed-milk tins, then untie and measure it. Compare it with the calculation.',
 };
 
 // ---------- t09 ----------
@@ -353,7 +353,7 @@ const t09 = {
   intro: 'Many curvy shapes are just circles, semicircles or quarter circles with pieces added or taken away. Find the simple shapes hiding inside, then add or subtract.',
   skills: ['Area of a circle', 'Add and subtract shapes', 'The leaf shape'],
   explore: {
-    setup: 'For the class friendship day, Thiri is designing a painted tile for the art display. It is a <b>10 cm</b> square with two quarter circles, centred at opposite corners. Where they overlap is a leaf shape, which she will paint green. What is the area of the leaf? (π = 3.14)',
+    setup: 'In her family\'s lacquerware workshop in Bagan, Thiri is designing a pattern for a small square plate. It is a <b>10 cm</b> square with two quarter circles, centred at opposite corners. Where they overlap is a leaf shape, which she will colour green. What is the area of the leaf? (π = 3.14)',
     art: () => leaf(10),
     steps: [
       { who: 'chloe', mood: 'think', text: 'The leaf is curvy on both sides. There is no formula for a leaf!' },
@@ -371,10 +371,10 @@ const t09 = {
     { title: 'Corner pieces add up', text: 'Sectors with the same radius at the three corners of a triangle make half a circle, because the angles add up to 180°.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'A round table at a coffee shop in Mandalay has a radius of <b>6 dm</b>. Find the area of its top. (π = 3.14)',
-      template: '{0} dm²', blanks: [{ answer: 113.04 }],
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Nang Kham serves tea-leaf salad on a small round lacquer plate with a radius of <b>6 cm</b>. Find the area of the plate. (π = 3.14)',
+      template: '{0} cm²', blanks: [{ answer: 113.04 }],
       hint: 'Area = π × r × r.',
-      solution: ['3.14 × 6 × 6 = <b>113.04 dm²</b>'] },
+      solution: ['3.14 × 6 × 6 = <b>113.04 cm²</b>'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'Find the area of this semicircle. (π = 3.14)', art: semiFig(20),
       template: '{0} cm²', blanks: [{ answer: 157 }],
       hint: 'The diameter is 20 cm, so the radius is 10 cm.',
@@ -383,15 +383,15 @@ const t09 = {
       template: '{0} cm²', blanks: [{ answer: 154 }],
       hint: 'Find the area of the whole circle of radius 14 cm, then take a quarter.',
       solution: [F(22, 7) + ' × 14 × 14 = 616 cm²', '616 ÷ 4 = <b>154 cm²</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'A circular fountain at a town park is surrounded by a stone ring. The outer radius is <b>10 m</b> and the inner radius is <b>6 m</b>. Find the area of the stone ring. (π = 3.14)', art: ring(10, 6, 'm'),
+    { id: 'd', level: 2, type: 'blanks', prompt: 'A round fountain in a park in Taunggyi is surrounded by a stone ring. The outer radius is <b>10 m</b> and the inner radius is <b>6 m</b>. Find the area of the stone ring. (π = 3.14)', art: ring(10, 6, 'm'),
       template: '{0} m²', blanks: [{ answer: 200.96 }],
       hint: 'Ring = big circle − small circle.',
       solution: ['Big circle: 3.14 × 10 × 10 = 314 m²', 'Small circle: 3.14 × 6 × 6 = 113.04 m²', 'Ring = 314 − 113.04 = <b>200.96 m²</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'A square tile of side <b>8 cm</b> has a quarter circle of radius <b>8 cm</b> cut out from one corner. What area is left? (π = 3.14)',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'To decorate a paper lantern for Thadingyut, Hla Hla takes a square of paper of side <b>8 cm</b>. From one corner she cuts out a quarter circle of radius <b>8 cm</b>. What area of paper is left? (π = 3.14)',
       template: '{0} cm²', blanks: [{ answer: 13.76 }],
       hint: 'Square − quarter circle.',
       solution: ['Square: 8 × 8 = 64 cm²', 'Quarter circle: 3.14 × 8 × 8 ÷ 4 = 50.24 cm²', 'Left: 64 − 50.24 = <b>13.76 cm²</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A circle fits exactly inside a <b>20 cm</b> square. Find the total area of the four shaded corners. (π = 3.14)', art: squareCircle(20),
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Daw Mya has a <b>20 cm</b> square of banana leaf. She cuts out the biggest circle she can, to line a round tray of rice cakes. Find the total area of the four shaded corners that are left over. (π = 3.14)', art: squareCircle(20),
       template: '{0} cm²', blanks: [{ answer: 86 }],
       hint: 'The circle\'s diameter equals the side of the square.',
       solution: ['Square: 20 × 20 = 400 cm²', 'Circle (radius 10 cm): 3.14 × 10 × 10 = 314 cm²', 'Corners: 400 − 314 = <b>86 cm²</b>'] },
@@ -399,17 +399,17 @@ const t09 = {
       template: '{0} cm²', blanks: [{ answer: 20.52 }],
       hint: 'Leaf = 2 quarter circles − square.',
       solution: ['One quarter circle: 3.14 × 6 × 6 ÷ 4 = 28.26 cm²', 'Two: 56.52 cm²', 'Leaf = 56.52 − 36 = <b>20.52 cm²</b>'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'At each corner of a triangular garden, a sector of radius <b>3 m</b> is planted with flowers (shaded). What is the total area of the three flower beds? (π = 3.14)',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Grandma\'s garden is a triangle. At each corner, a sector of radius <b>3 m</b> is planted with marigolds (shaded). What is the total area of the three flower beds? (π = 3.14)',
       art: cornerSectors([[40, 190], [270, 175], [120, 30]], 34, 'A triangle with a shaded sector of radius 3 m at each corner', { area: true }),
       template: '{0} m²', blanks: [{ answer: 14.13 }],
       hint: 'The three angles of a triangle add up to 180°. So the three sectors fit together into what?',
       solution: ['The angles add to 180°, so the three sectors make a semicircle of radius 3 m.', 'Area = 3.14 × 3 × 3 ÷ 2 = <b>14.13 m²</b>', 'We never needed the sizes of the angles!'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'Inside a <b>4 cm</b> square, a semicircle is drawn inward on each side. Find the total area of the four shaded petals. (π = 3.14)', art: petals(4),
+    { id: 'i', level: 3, type: 'blanks', prompt: 'The lid of a lacquer box has a flower pattern. Inside a <b>4 cm</b> square, a semicircle is drawn inward on each side. Find the total area of the four shaded petals. (π = 3.14)', art: petals(4),
       template: '{0} cm²', blanks: [{ answer: 9.12 }],
       hint: 'The four semicircles together cover the whole square, and they cover each petal twice.',
       solution: ['Each semicircle (radius 2 cm): 3.14 × 2 × 2 ÷ 2 = 6.28 cm²', 'Four semicircles: 25.12 cm²', 'They cover the square (16 cm²) and the petals a second time.', 'Petals = 25.12 − 16 = <b>9.12 cm²</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> the area of circles, semicircles, quarter circles and composite curved figures is <b>beyond primary</b> (lower secondary in Myanmar); the MoEYS curriculum names the parts of a circle in Grade 5 and works with the perimeter and area of straight-sided shapes in Grade 6. Treat this as <b>enrichment</b>. The "counted twice" idea for leaves and petals is a step beyond the textbook and builds careful reasoning about overlapping shapes.<br><b>Common mistakes:</b> using the diameter instead of the radius; forgetting to halve or quarter; subtracting the square only once for the four petals.<br><b>Tip:</b> colour the overlapping parts with two transparent coloured pieces of plastic. The darker region is exactly the part counted twice.',
+  adult: '<b>What it builds:</b> finding a curved area by adding and subtracting shapes you know, and thinking carefully about parts that are counted twice. Areas of circles go beyond primary school.<br><b>Common mistakes:</b> using the diameter instead of the radius; forgetting to halve or quarter; thinking the four semicircles cover the petals only once.<br><b>Tip:</b> cut two quarter circles from thin coloured plastic or tissue paper and lay them on a square. The darker part, where they overlap, is exactly the part counted twice.',
 };
 
 // ---------- t10 ----------
@@ -419,7 +419,7 @@ const t10 = {
   intro: 'Some shaded areas look impossible until you move a piece, or notice that two shaded parts are equal. Then the answer falls out with almost no work.',
   skills: ['Equal shaded parts', 'Cut and move', 'Scaling circles'],
   explore: {
-    setup: 'Saw Htoo is planning the community garden. A quarter-circle lawn of radius <b>20 m</b> and a rectangular flower bed <b>20 m</b> long share one corner. The part of the lawn outside the bed has the <b>same area</b> as the part of the bed outside the lawn. How wide is the bed? (π = 3.14)',
+    setup: 'Saw Htoo is helping to plan a new garden beside his school in Hpa-An. A quarter-circle lawn of radius <b>20 m</b> and a rectangular flower bed <b>20 m</b> long share one corner. The part of the lawn outside the bed has the <b>same area</b> as the part of the bed outside the lawn. How wide is the bed? (π = 3.14)',
     art: () => quarterRect(20, 15.7),
     steps: [
       { who: 'arjun', mood: 'think', text: 'Neither of those two odd-shaped parts has a formula. How can I compare them?' },
@@ -437,7 +437,7 @@ const t10 = {
     { title: 'Scaling', text: 'Radii in the ratio 1 : 2 give areas in the ratio 1 : 4. Radii 2 : 5 give areas 4 : 25 (square each number).' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Grandma (Yeay) Kim bakes a coconut rice cake in a round tray. Her new tray has <b>twice</b> the radius of her old one. How many times as large is its area?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Grandma cooks <i>bein mont</i>, a round rice pancake with coconut and peanuts, that just fills her pan. Her new pan has <b>twice</b> the radius of her old one. How many times as large is a pancake from the new pan (by area)?',
       template: '{0} times', blanks: [{ answer: 4 }],
       hint: 'Try radius 1 and radius 2. Area uses radius × radius.',
       solution: ['Old: π × r × r. New: π × 2r × 2r = 4 × π × r × r.', 'The area is <b>4 times</b> as large.'] },
@@ -449,7 +449,7 @@ const t10 = {
       template: '{0} cm', blanks: [{ answer: 7.85 }],
       hint: 'Add the overlap to both equal parts. Then the semicircle and the rectangle have equal areas.',
       solution: ['Semicircle area = 3.14 × 10 × 10 ÷ 2 = 157 cm²', 'So the rectangle is 157 cm² too.', 'Height = 157 ÷ 20 = <b>7.85 cm</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'A round pond in the park beside People\'s Park in Yangon has a radius of <b>5 m</b>. A path <b>2 m</b> wide goes all the way round it. Find the area of the path. (π = 3.14)',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'A round lotus pond in a park in Yangon has a radius of <b>5 m</b>. A path <b>2 m</b> wide goes all the way round it. Find the area of the path. (π = 3.14)',
       template: '{0} m²', blanks: [{ answer: 75.36 }],
       hint: 'The outside edge of the path is a circle of radius 5 + 2 = 7 m.',
       solution: ['Big circle: 3.14 × 7 × 7 = 153.86 m²', 'Pond: 3.14 × 5 × 5 = 78.5 m²', 'Path = 153.86 − 78.5 = <b>75.36 m²</b>'] },
@@ -457,24 +457,24 @@ const t10 = {
       template: '{0} cm²', blanks: [{ answer: 12.56 }],
       hint: 'Big semicircle − two small semicircles.',
       solution: ['Big semicircle (radius 4): 3.14 × 4 × 4 ÷ 2 = 25.12 cm²', 'Each small one (radius 2): 3.14 × 2 × 2 ÷ 2 = 6.28 cm²', 'Left: 25.12 − 2 × 6.28 = <b>12.56 cm²</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'The radii of two circular plates are in the ratio <b>2 : 5</b>. Find the ratio of their areas.',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'The radii of two round lacquer trays are in the ratio <b>2 : 5</b>. Find the ratio of their areas.',
       template: '{0} : {1}', blanks: [{ answer: 4 }, { answer: 25 }],
       hint: 'Area uses radius × radius, so square each number of the ratio.',
       solution: ['2 × 2 = 4 and 5 × 5 = 25', 'Ratio of areas = <b>4 : 25</b>'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'A circle of radius <b>6 cm</b> is split into two swirly parts by two small semicircles, like the picture. Find the shaded area. (π = 3.14)', art: yinyang(6),
+    { id: 'g', level: 3, type: 'blanks', prompt: 'Thiri paints a swirl on a round lacquer coaster. The circle of radius <b>6 cm</b> is split into two swirly parts by two small semicircles, as in the picture. Find the shaded area. (π = 3.14)', art: yinyang(6),
       template: '{0} cm²', blanks: [{ answer: 56.52 }],
       hint: 'The shaded part gains one small half-circle at the top and loses an equal one at the bottom. Move the bump into the dent.',
       solution: ['The small bump added at the top is exactly the same size as the small dent taken away at the bottom.', 'Move the bump into the dent: the shaded part becomes exactly half of the big circle.', 'Area = 3.14 × 6 × 6 ÷ 2 = <b>56.52 cm²</b>'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'A <b>16 cm</b> square has a quarter circle of radius <b>8 cm</b> cut away at each corner. Find the area of the shaded piece that is left. (π = 3.14)', art: cornerCut(16, 8),
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Saw Htoo makes a paper star for Christmas. He takes a <b>16 cm</b> square and cuts away a quarter circle of radius <b>8 cm</b> at each corner. Find the area of the shaded star that is left. (π = 3.14)', art: cornerCut(16, 8),
       template: '{0} cm²', blanks: [{ answer: 55.04 }],
       hint: 'Four quarter circles of the same radius make one whole circle.',
       solution: ['Four quarter circles = one circle of radius 8 cm: 3.14 × 8 × 8 = 200.96 cm²', 'Square: 16 × 16 = 256 cm²', 'Left: 256 − 200.96 = <b>55.04 cm²</b>'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'A square has its four corners on a circle of radius <b>10 cm</b>. Find the total shaded area of the circle outside the square. (π = 3.14)', art: squareInCircle(10),
+    { id: 'i', level: 3, type: 'blanks', prompt: 'A carver in Mandalay cuts the biggest square he can from a round wooden board of radius <b>10 cm</b>, so the four corners of the square lie on the circle. Find the total shaded area that is cut off. (π = 3.14)', art: squareInCircle(10),
       template: '{0} cm²', blanks: [{ answer: 114 }],
       hint: 'You don\'t know the side of the square, but its diagonal is a diameter (20 cm). Split the square into 4 triangles along both diagonals.',
       solution: ['The diagonals are diameters, so they split the square into 4 right-angled triangles with both short sides 10 cm.', 'Square = 4 × (10 × 10 ÷ 2) = 200 cm²', 'Circle = 3.14 × 10 × 10 = 314 cm²', 'Shaded = 314 − 200 = <b>114 cm²</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> <b>enrichment</b>, beyond the MoEYS Grade 6 content: the area of circles is taught in lower secondary. Comparing equal shaded parts and "cut and move" are classic problem-solving strategies. Area scaling (ratio of radii squared) uses ratio, which MoEYS introduces in Grade 5.<br><b>Common mistakes:</b> thinking twice the radius gives twice the area; trying to calculate each odd-shaped part instead of looking for equal wholes; forgetting that a square\'s area can be found from its diagonals.<br><b>Tip:</b> cut the yin-yang shape from paper and physically move the bump into the dent.',
+  adult: '<b>What it builds:</b> looking for equal parts and moving pieces before calculating, and seeing how area grows when a circle is made bigger. This goes beyond primary school.<br><b>Common mistakes:</b> thinking twice the radius gives twice the area; trying to calculate each odd-shaped part instead of looking for equal wholes; forgetting that a square\'s area can be found from its diagonals.<br><b>Tip:</b> draw the swirl from the practice on paper, cut it out, and move the bump into the dent. At home, compare a small round plate with one twice as wide: about how many of the small ones would it take to match the area?',
 };
 
 // ---------- t11 ----------
@@ -484,7 +484,7 @@ const t11 = {
   intro: 'Peel the label off a tin and lay it flat: it is a rectangle! A cylinder\'s surface is one rectangle and two circles. A cone\'s surface opens into a fan shape and a circle.',
   skills: ['Nets of cylinders and cones', 'Curved surface', 'Total surface area'],
   explore: {
-    setup: 'At the small grocery shop, Nang Kham peels the paper label off a tin of condensed milk. The tin has a diameter of <b>10 cm</b> and a height of <b>12 cm</b>. How big is the label, and how much metal is the whole tin made of? (π = 3.14)',
+    setup: 'At Min Thu\'s aunt\'s tea shop, Nang Kham peels the paper label off an empty tin of condensed milk. The tin has a diameter of <b>10 cm</b> and a height of <b>12 cm</b>. How big is the label, and how much metal is the whole tin made of? (π = 3.14)',
     art: () => cylFig(10, 12, { show: 'd' }),
     steps: [
       { who: 'aisyah', text: 'Unrolled, the label is a rectangle! Its height is the tin\'s height, 12 cm.' },
@@ -492,7 +492,7 @@ const t11 = {
         art: () => cylNet(5, 12) },
       { who: 'weiming', text: 'The lid and base are circles of radius 5 cm: 3.14 × 5 × 5 = 78.5 cm² each.' },
       { who: 'arjun', mood: 'happy', text: 'Whole tin = 376.8 + 78.5 + 78.5 = <b>533.8 cm²</b> of metal.' },
-      { who: 'leo', mood: 'think', text: 'A cone, like an ice-cream cone or a party hat, opens up into a <b>fan shape</b> (a sector), plus a circle for its base if it has one. Recognising the net is the first step.' },
+      { who: 'leo', mood: 'think', text: 'A cone, like the paper cone that holds roasted peanuts at a fair, opens up into a <b>fan shape</b> (a sector), plus a circle for its base if it has one. Recognising the net is the first step.' },
     ],
   },
   keys: [
@@ -506,40 +506,40 @@ const t11 = {
       template: '{0} cm²', blanks: [{ answer: 628 }],
       hint: 'Curved surface = circumference × height.',
       solution: ['Circumference = 3.14 × 10 = 31.4 cm', 'Curved surface = 31.4 × 20 = <b>628 cm²</b>'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'A can of soup has a radius of <b>3.5 cm</b> and a height of <b>10 cm</b>. Its label covers the whole curved side. Find the area of the label. (π = ' + F(22, 7) + ')',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'A tin of fish has a radius of <b>3.5 cm</b> and a height of <b>10 cm</b>. Its label covers the whole curved side. Find the area of the label. (π = ' + F(22, 7) + ')',
       template: '{0} cm²', blanks: [{ answer: 220 }],
       hint: 'The label is a rectangle: circumference × height.',
       solution: ['Circumference = 2 × ' + F(22, 7) + ' × 3.5 = 22 cm', 'Label = 22 × 10 = <b>220 cm²</b>'] },
     { id: 'c', level: 1, type: 'mcq', prompt: 'Which net folds into a <b>cone</b>?',
       options: ['A rectangle and two circles', 'A sector (fan shape) and one circle', 'Six squares', 'Two triangles and three rectangles'], answer: 1,
-      hint: 'Think of opening up a party hat.',
+      hint: 'Think of unrolling a paper cone of peanuts, then closing the top with a flat lid.',
       solution: ['A rectangle and two circles make a cylinder; six squares make a cube; two triangles and three rectangles make a triangular prism.', 'A cone opens into <b>a sector and one circle</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'Find the total surface area of a closed cylinder with radius <b>5 cm</b> and height <b>10 cm</b>. (π = 3.14)', art: cylFig(5, 10),
+    { id: 'd', level: 2, type: 'blanks', prompt: 'A lacquer box for pickled tea leaves is a closed cylinder with radius <b>5 cm</b> and height <b>10 cm</b>. Its whole outside is covered with red lacquer, the lid and the base too. Find its total surface area. (π = 3.14)', art: cylFig(5, 10),
       template: '{0} cm²', blanks: [{ answer: 471 }],
       hint: 'Curved surface + two circles.',
       solution: ['Curved: 2 × 3.14 × 5 × 10 = 314 cm²', 'Two circles: 2 × 3.14 × 5 × 5 = 157 cm²', 'Total = 314 + 157 = <b>471 cm²</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'The city council repaints <b>6</b> round pillars on the ground floor of a block of flats. Each pillar has a diameter of <b>0.5 m</b> and a height of <b>3 m</b>. Only the curved sides are painted. What area is painted? (π = 3.14)',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Before the school year starts in June, parents repaint the <b>6</b> round pillars of the school hall. Each pillar has a diameter of <b>0.5 m</b> and a height of <b>3 m</b>. Only the curved sides are painted. What area is painted? (π = 3.14)',
       template: '{0} m²', blanks: [{ answer: 28.26 }],
       hint: 'Find the curved surface of one pillar first.',
       solution: ['One pillar: 3.14 × 0.5 × 3 = 4.71 m²', 'Six pillars: 6 × 4.71 = <b>28.26 m²</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A cylindrical bucket with <b>no lid</b> has a radius of <b>10 cm</b> and a height of <b>30 cm</b>. How much plastic is needed to make it? (π = 3.14)', art: cylFig(10, 30, { open: true }),
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Khine fills a bucket for the Thingyan water fun. It is a cylinder with <b>no lid</b> and has a radius of <b>10 cm</b> and a height of <b>30 cm</b>. How much plastic is needed to make the bucket? (π = 3.14)', art: cylFig(10, 30, { open: true }),
       template: '{0} cm²', blanks: [{ answer: 2198 }],
       hint: 'Curved surface + only <b>one</b> circle (the base).',
       solution: ['Curved: 2 × 3.14 × 10 × 30 = 1884 cm²', 'Base: 3.14 × 10 × 10 = 314 cm²', 'Total = 1884 + 314 = <b>2198 cm²</b>'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'A cylindrical log of diameter <b>10 cm</b> and length <b>20 cm</b> is sawn in half lengthwise, through the centre of both ends. By how much does the total surface area increase?',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'A marionette carver in Mandalay starts with a cylindrical log of diameter <b>10 cm</b> and length <b>20 cm</b>. He saws it in half lengthwise, through the centre of both ends. By how much does the total surface area increase?',
       template: '{0} cm²', blanks: [{ answer: 400 }],
       hint: 'The cut makes two new flat faces. Each new face is a rectangle: diameter × length.',
       solution: ['Each new face = 10 × 20 = 200 cm²', 'Two new faces: 2 × 200 = <b>400 cm²</b> more'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'A cylinder of radius <b>4 cm</b> is cut into <b>3</b> shorter cylinders by two cuts parallel to its ends. By how much does the total surface area increase? (π = 3.14)',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'A thanaka log is a cylinder of radius <b>4 cm</b>. It is sawn into <b>3</b> shorter pieces by two cuts parallel to its ends. By how much does the total surface area increase? (π = 3.14)',
       template: '{0} cm²', blanks: [{ answer: 200.96 }],
       hint: 'Each cut makes two new circular faces.',
       solution: ['Two cuts make 2 × 2 = 4 new circles.', 'Each circle: 3.14 × 4 × 4 = 50.24 cm²', 'Increase = 4 × 50.24 = <b>200.96 cm²</b>'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'Min Thu rolls a <b>31.4 cm</b> by <b>20 cm</b> sheet of card into a tube, joining the two 20 cm edges. He then adds two circles to close the ends. What is the total surface area of the closed tube? (π = 3.14)',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Min Thu makes a toy drum. He rolls a <b>31.4 cm</b> by <b>20 cm</b> sheet of card into a tube, joining the two 20 cm edges. He then adds two circles to close the ends. What is the total surface area of the drum? (π = 3.14)',
       template: '{0} cm²', blanks: [{ answer: 785 }],
       hint: 'The 31.4 cm edge becomes the circumference. Use it to find the radius.',
       solution: ['Circumference = 31.4 cm, so diameter = 31.4 ÷ 3.14 = 10 cm and radius = 5 cm.', 'Curved surface = the card = 31.4 × 20 = 628 cm²', 'Two circles: 2 × 3.14 × 5 × 5 = 157 cm²', 'Total = 628 + 157 = <b>785 cm²</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> MoEYS Grade 6 (Geometry) uses models and nets of prisms, cones, pyramids and cylinders. The <b>surface area</b> of cylinders and cones is <b>beyond primary</b> (lower secondary in Myanmar). This topic is <b>enrichment</b>: it previews it using circle formulas and the idea of unrolling a net.<br><b>Common mistakes:</b> using the radius instead of the diameter for the circumference; adding two circles for an open container; forgetting that cutting a solid creates <b>new</b> faces.<br><b>Tip:</b> peel the label off a real can and measure it. The label\'s length really is the can\'s circumference.',
+  adult: '<b>What it builds:</b> unrolling a solid in the mind, so that a curved surface becomes a flat shape with an area you can find. The surface area of cylinders and cones goes beyond primary school.<br><b>Common mistakes:</b> using the radius instead of the diameter for the circumference; adding two circles for an open container; forgetting that cutting a solid creates <b>new</b> faces.<br><b>Tip:</b> peel the label off a condensed-milk tin and measure it. The label is as long as the distance round the tin (plus a small overlap for the glue).',
 };
 
 // ---------- t12 ----------
@@ -549,13 +549,13 @@ const t12 = {
   intro: 'A cylinder is a stack of identical circles, so its volume is base area × height. A cone with the same base and height holds exactly one third of that. Pour and see!',
   skills: ['Volume of a cylinder', 'Cone = ' + '⅓ of cylinder', 'Pouring and reshaping'],
   explore: {
-    setup: 'At a bubble tea shop, Thiri\'s cup is a cylinder of radius <b>4 cm</b> and height <b>15 cm</b>. The shop also sells snacks in a cone-shaped cup with the same base and the same height. How much does each hold? (π = 3.14, 1 cm³ = 1 ml)',
+    setup: 'At an evening fair, Thiri buys sugarcane juice in a cup shaped like a cylinder, with radius <b>4 cm</b> and height <b>15 cm</b>. The next stall sells roasted peanuts in a paper cone with the same radius and the same height. How much does each hold? (π = 3.14, 1 cm³ = 1 ml)',
     art: () => cylFig(4, 15),
     steps: [
       { who: 'chloe', mood: 'think', text: 'For a cuboid, volume = base area × height. Does that work for a round cup?' },
-      { who: 'leo', mood: 'teach', text: 'Yes! A cylinder is like a stack of identical round biscuits. Volume = base area × height. Base = 3.14 × 4 × 4 = 50.24 cm², so volume = 50.24 × 15 = <b>753.6 cm³</b>, which is 753.6 ml.' },
-      { who: 'arjun', text: 'The cone-shaped cup narrows to a point, so it must hold less.', art: () => coneFig(4, 15) },
-      { who: 'leo', mood: 'think', text: 'If you fill the cone with water and pour it into the cylinder, it takes exactly <b>3 cones</b> to fill the cylinder. So the cone holds ' + F(1, 3) + ' × 753.6 = <b>251.2 ml</b>.' },
+      { who: 'leo', mood: 'teach', text: 'Yes! A cylinder is like a stack of identical round slices. Volume = base area × height. Base = 3.14 × 4 × 4 = 50.24 cm², so volume = 50.24 × 15 = <b>753.6 cm³</b>, which is 753.6 ml.' },
+      { who: 'arjun', text: 'The paper cone narrows to a point, so it must hold less.', art: () => coneFig(4, 15) },
+      { who: 'leo', mood: 'think', text: 'If you fill the cone with rice and pour it into the cylinder, it takes exactly <b>3 cones</b> to fill the cylinder. So the cone holds ' + F(1, 3) + ' × 753.6 = <b>251.2 ml</b>.' },
       { who: 'weiming', mood: 'happy', text: 'Cone volume = ' + F(1, 3) + ' × base area × height. Same base and same height means the cone is one third of the cylinder.' },
     ],
   },
@@ -563,7 +563,7 @@ const t12 = {
     { title: 'Cylinder', text: 'Volume = base area × height = π × r × r × h.' },
     { title: 'Cone', text: 'Volume = ' + F(1, 3) + ' × base area × height. With the same base and height, a cone is ' + F(1, 3) + ' of the cylinder.' },
     { title: 'Units', text: '1 cm³ = 1 ml, 1000 cm³ = 1 litre, 1 m³ = 1000 litres.' },
-    { title: 'Pouring and melting', text: 'Pouring liquid or melting and reshaping metal keeps the <b>volume</b> the same. Set the two volumes equal and work backwards.' },
+    { title: 'Pouring and melting', text: 'Pouring a liquid, or melting wax and reshaping it, keeps the <b>volume</b> the same. Set the two volumes equal and work backwards.' },
   ],
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: 'Find the volume of a cylinder with radius <b>5 cm</b> and height <b>10 cm</b>. (π = 3.14)',
@@ -574,7 +574,7 @@ const t12 = {
       template: '{0} cm³', blanks: [{ answer: 94.2 }],
       hint: F(1, 3) + ' × base area × height.',
       solution: ['Base = 3.14 × 3 × 3 = 28.26 cm²', 'Volume = ' + F(1, 3) + ' × 28.26 × 10 = <b>94.2 cm³</b>'] },
-    { id: 'c', level: 2, type: 'blanks', prompt: 'A cylindrical water tank on the roof of a block of flats has a diameter of <b>2 m</b>. The water in it is <b>1.5 m</b> deep. How much water is in the tank? (π = 3.14)',
+    { id: 'c', level: 2, type: 'blanks', prompt: 'In the dry country near Bagan, families store rainwater. One round concrete tank is a cylinder with a diameter of <b>2 m</b>. The water in it is <b>1.5 m</b> deep. How much water is in the tank? (π = 3.14)',
       template: '{0} m³ = {1} litres', blanks: [{ answer: 4.71, label: 'cubic metres' }, { answer: 4710, label: 'litres' }],
       hint: 'Radius = 1 m. Then 1 m³ = 1000 litres.',
       solution: ['Volume = 3.14 × 1 × 1 × 1.5 = <b>4.71 m³</b>', '4.71 × 1000 = <b>4710 litres</b>'] },
@@ -582,19 +582,19 @@ const t12 = {
       template: '{0} ml', blanks: [{ answer: 80 }],
       hint: 'The cone is one third of the cylinder.',
       solution: ['240 ÷ 3 = <b>80 ml</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'A cylindrical vase of radius <b>5 cm</b> holds water <b>15 cm</b> deep. All the water is poured into a wider cylindrical bowl of radius <b>10 cm</b>. How deep is the water in the bowl?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'A cylindrical jug of radius <b>5 cm</b> holds cold green tea <b>15 cm</b> deep. All the tea is poured into a wider cylindrical pot of radius <b>10 cm</b>. How deep is the tea in the pot?',
       template: '{0} cm', blanks: [{ answer: 3.75 }],
-      hint: 'The volume stays the same. The bowl\'s base is how many times the vase\'s base?',
+      hint: 'The volume stays the same. The pot\'s base is how many times the jug\'s base?',
       solution: ['Radius doubles, so the base area is 2 × 2 = 4 times as big.', 'The same volume spread over 4 times the base is ' + F(1, 4) + ' as deep.', '15 ÷ 4 = <b>3.75 cm</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A metal cylinder of radius <b>6 cm</b> and height <b>4 cm</b> is melted and recast into a cone with the same base. How tall is the cone?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Ja Seng makes candles for Christmas. She melts a cylinder of wax of radius <b>6 cm</b> and height <b>4 cm</b>, and pours all the wax into a cone-shaped mould with the same base. How tall is the cone-shaped candle?',
       template: '{0} cm', blanks: [{ answer: 12 }],
       hint: 'A cone with the same base needs 3 times the height to hold the same volume.',
       solution: ['Cone volume = ' + F(1, 3) + ' × base × height must equal cylinder = base × 4.', 'So ' + F(1, 3) + ' × height = 4, giving height = <b>12 cm</b>.'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'At a construction site in Chaungtha, sand is piled in a cone with base radius <b>2 m</b> and height <b>1.5 m</b>. (π = 3.14)<br>(a) What is the volume of the pile?<br>(b) A lorry carries <b>2 m³</b> each trip. How many trips are needed to move all the sand?',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'For a new school building in Pathein, sand is piled in a cone with base radius <b>2 m</b> and height <b>1.5 m</b>. (π = 3.14)<br>(a) What is the volume of the pile?<br>(b) A lorry carries <b>2 m³</b> each trip. How many trips are needed to move all the sand?',
       template: '(a) {0} m³ &nbsp; (b) {1} trips', blanks: [{ answer: 6.28 }, { answer: 4 }],
       hint: 'Use ' + F(1, 3) + ' × base area × height. For (b), a part-load still needs a trip.',
       solution: ['(a) ' + F(1, 3) + ' × 3.14 × 2 × 2 × 1.5 = <b>6.28 m³</b>', '(b) 6.28 ÷ 2 = 3.14, so 3 full trips are not enough. <b>4 trips</b> are needed.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Two cylindrical cans have the same height. Their radii are in the ratio <b>1 : 2</b>. Find the ratio of their volumes.',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Two bamboo cups are cylinders with the same height inside. Their radii are in the ratio <b>1 : 2</b>. Find the ratio of their volumes.',
       template: '{0} : {1}', blanks: [{ answer: 1 }, { answer: 4 }],
       hint: 'Same height, so compare the base areas.',
       solution: ['Base areas: 1 × 1 : 2 × 2 = 1 : 4', 'Same height, so volumes are <b>1 : 4</b>.'] },
@@ -603,34 +603,34 @@ const t12 = {
       hint: 'The side you spin round becomes the height. The other side becomes the radius.',
       solution: ['Round a 4 cm side: height 4, radius 6. Volume = 3.14 × 6 × 6 × 4 = <b>452.16 cm³</b>', 'Round a 6 cm side: height 6, radius 4. Volume = 3.14 × 4 × 4 × 6 = <b>301.44 cm³</b>', 'Same rectangle, different cylinders!'] },
   ],
-  adult: '<b>MoEYS link:</b> MoEYS Grade 6 (Measurement) covers volume with unit cubes and 1 l = 1,000 cm³. The volume of <b>cylinders and cones</b> is <b>beyond primary</b> (lower secondary in Myanmar), so this is <b>enrichment</b>; it extends the "base area × height" idea pupils already use for cuboids.<br><b>Common mistakes:</b> using the diameter as the radius; forgetting the ' + F(1, 3) + ' for a cone; forgetting to convert m³ to litres (× 1000); rounding the number of trips down instead of up.<br><b>Tip:</b> fill a paper cone and a paper cylinder with rice to see that three cones fill one cylinder.',
+  adult: '<b>What it builds:</b> using "base area × height" for a round container, and understanding why a cone holds one third as much. The volume of cylinders and cones goes beyond primary school.<br><b>Common mistakes:</b> using the diameter as the radius; forgetting the ' + F(1, 3) + ' for a cone; forgetting to convert m³ to litres (× 1000); rounding the number of trips down instead of up.<br><b>Tip:</b> roll a paper cone and a paper cylinder with the same opening and the same height. Fill the cone with raw rice and tip it into the cylinder: three cones fill it.',
 };
 
-// ---------- L1 · Sprinklers on the rooftop farm ----------
+// ---------- L1 · Sprinklers in the strawberry field ----------
 const L1 = {
   id: 'p6L1',
-  title: 'Sprinklers on the Rooftop Farm',
-  intro: 'In Yangon, some vegetables now grow on rooftops, even on top of car parks! Each sprinkler waters a circle. Where should they go, and how much ground stays dry?',
+  title: 'Sprinklers in the Strawberry Field',
+  intro: 'Pyin Oo Lwin, in the cool hills above Mandalay, is famous for strawberries. They ripen in the dry months, so the plants must be watered. Each sprinkler waters a circle. Where should they go, and how much ground stays dry?',
   skills: ['Circle areas in real life', 'Overlaps and gaps', 'Quarter circles at corners'],
   explore: {
-    setup: 'A rooftop farm on top of a multi-storey car park is a <b>20 m</b> by <b>10 m</b> rectangle. Uncle Tun has two sprinklers that each water a circle of radius <b>5 m</b>. (π = 3.14)',
-    art: () => farm(20, 10, [[5, 5, 5], [15, 5, 5]], { label: 'A 20 m by 10 m rooftop farm with two sprinklers, each watering a circle of radius 5 m that fits inside one half of the farm' }),
+    setup: 'The friends visit a strawberry field in Pyin Oo Lwin. It is a <b>20 m</b> by <b>10 m</b> rectangle. Uncle Tun has two sprinklers that each water a circle of radius <b>5 m</b>. (π = 3.14)',
+    art: () => farm(20, 10, [[5, 5, 5], [15, 5, 5]], { label: 'A 20 m by 10 m strawberry field with two sprinklers, each watering a circle of radius 5 m that fits inside one half of the field' }),
     steps: [
-      { who: 'weiming', mood: 'think', text: 'Where should the sprinklers go so that the circles stay on the farm and don\'t waste water?' },
-      { who: 'leo', mood: 'teach', text: 'Split the farm into two 10 m squares. Put one sprinkler in the centre of each. Each circle of radius 5 m just touches the edges of its square.' },
+      { who: 'weiming', mood: 'think', text: 'Where should the sprinklers go so that the circles stay on the field and don\'t waste water?' },
+      { who: 'leo', mood: 'teach', text: 'Split the field into two 10 m squares. Put one sprinkler in the centre of each. Each circle of radius 5 m just touches the edges of its square.' },
       { who: 'aisyah', text: 'Each circle waters 3.14 × 5 × 5 = 78.5 m². Two of them: <b>157 m²</b>.' },
-      { who: 'arjun', text: 'The farm is 20 × 10 = 200 m². So 200 − 157 = <b>43 m²</b> stays dry, in the corners and in the gap between the circles.' },
-      { who: 'chloe', mood: 'happy', text: 'Uncle Tun can plant hardy herbs like lemongrass in the dry corners, or water them by hand.' },
+      { who: 'arjun', text: 'The field is 20 × 10 = 200 m². So 200 − 157 = <b>43 m²</b> stays dry, in the corners and in the gap between the circles.' },
+      { who: 'chloe', mood: 'happy', text: 'Uncle Tun can water the dry corners by hand, with two watering cans on a shoulder pole. Or he can plant lemongrass there!' },
     ],
   },
   keys: [
-    { title: 'Watered area', text: 'Each sprinkler waters a circle (π × r × r). A sprinkler in a corner that sprays only into the farm waters a quarter circle.' },
-    { title: 'Dry area', text: 'Dry area = farm area − watered area (if the watered circles do not overlap and stay inside the farm).' },
+    { title: 'Watered area', text: 'Each sprinkler waters a circle (π × r × r). A sprinkler in a corner that sprays only into the field waters a quarter circle.' },
+    { title: 'Dry area', text: 'Dry area = field area − watered area (if the watered circles do not overlap and stay inside the field).' },
     { title: 'Same total, different layout', text: 'One big circle of radius 6 m waters the same area as four circles of radius 3 m: 36π = 4 × 9π.' },
     { title: 'Round corners', text: 'A hose or rope tied at a corner of a building can bend round the corners, adding smaller circle pieces.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'A sprinkler waters a circle of radius <b>3 m</b>. What area does it water? (π = 3.14)',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'A sprinkler in a cabbage field near Kalaw waters a circle of radius <b>3 m</b>. What area does it water? (π = 3.14)',
       template: '{0} m²', blanks: [{ answer: 28.26 }],
       hint: 'π × r × r.',
       solution: ['3.14 × 3 × 3 = <b>28.26 m²</b>'] },
@@ -638,15 +638,15 @@ const L1 = {
       template: '{0} m²', blanks: [{ answer: 12.56 }],
       hint: 'A quarter of a circle of radius 4 m.',
       solution: ['3.14 × 4 × 4 ÷ 4 = <b>12.56 m²</b>'] },
-    { id: 'c', level: 2, type: 'blanks', prompt: 'On the farm in the explore (20 m by 10 m, two sprinklers of radius 5 m), what fraction of the farm stays dry? Give your answer as a fraction in its simplest form. (π = 3.14)',
+    { id: 'c', level: 2, type: 'blanks', prompt: 'In Uncle Tun\'s strawberry field (20 m by 10 m, two sprinklers of radius 5 m), what fraction of the field stays dry? Give your answer as a fraction in its simplest form. (π = 3.14)',
       template: '{f:0,1}', blanks: [{ answer: 43 }, { answer: 200 }],
-      hint: 'Dry area ÷ farm area.',
+      hint: 'Dry area ÷ field area.',
       solution: ['Dry area = 200 − 157 = 43 m²', 'Fraction = <b>' + F(43, 200) + '</b> (43 is prime, so this is already simplest)'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'A square bed of side <b>6 m</b> has one sprinkler at its centre. The water must just reach the four corners. (π = 3.14)<br>The radius squared, r × r, is ___ m². The sprinkler waters ___ m² in total.',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'A square bed of strawberries of side <b>6 m</b> has one sprinkler at its centre. The water must just reach the four corners. (π = 3.14)<br>The radius squared, r × r, is ___ m². The sprinkler waters ___ m² in total.',
       template: 'r × r = {0} m² &nbsp; Watered area = {1} m²', blanks: [{ answer: 18 }, { answer: 56.52 }],
       hint: 'The radius goes from the centre to a corner, which is half a diagonal. Split the square into 4 triangles: each triangle has area r × r ÷ 2.',
       solution: ['The two diagonals split the square into 4 right-angled triangles with short sides r and r.', '4 × (r × r ÷ 2) = 36, so r × r = <b>18 m²</b>.', 'Watered area = 3.14 × 18 = <b>56.52 m²</b> (some of it lands outside the bed).'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'A garden sprinkler turns through only <b>90°</b> and sprays <b>8 m</b>. What area does it water? (π = 3.14)',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'On a flower farm, a sprinkler turns through only <b>90°</b> and sprays <b>8 m</b> far. What area does it water? (π = 3.14)',
       template: '{0} m²', blanks: [{ answer: 50.24 }],
       hint: '90° is a quarter of a full turn.',
       solution: ['3.14 × 8 × 8 ÷ 4 = <b>50.24 m²</b>'] },
@@ -654,7 +654,7 @@ const L1 = {
       options: ['One sprinkler of radius 6 m', 'Four sprinklers of radius 3 m', 'They water the same area', 'We cannot tell'], answer: 2,
       hint: 'Halving the radius makes each circle ' + F(1, 4) + ' as big.',
       solution: ['One big: π × 6 × 6 = 36π', 'Four small: 4 × π × 3 × 3 = 36π', 'They water <b>the same area</b>.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'A sprinkler on a <b>6 m</b> hose is tied to one corner of a <b>4 m</b> by <b>4 m</b> square store on the farm. The water reaches as far as the hose can stretch, bending round the store\'s corners. What area can it reach? (π = 3.14)', art: shedFig(),
+    { id: 'g', level: 3, type: 'blanks', prompt: 'A tap is at one corner of a <b>4 m</b> by <b>4 m</b> square store on the farm. Uncle Tun fixes a <b>6 m</b> hose to it and waters the ground wherever the end of the hose can reach. The hose can bend round the store\'s corners. What area can it reach? (π = 3.14)', art: shedFig(),
       template: '{0} m²', blanks: [{ answer: 91.06 }],
       hint: 'Three quarters of a circle of radius 6 m, plus a quarter circle at each of the two nearby corners with the 2 m of hose left over.',
       solution: ['Big part: ' + F(3, 4) + ' × 3.14 × 6 × 6 = 84.78 m²', 'At each nearby corner, 6 − 4 = 2 m of hose is left: a quarter circle of radius 2 m = 3.14 m². Two of them: 6.28 m²', 'Total = 84.78 + 6.28 = <b>91.06 m²</b>'] },
@@ -662,13 +662,13 @@ const L1 = {
       template: '{0} litres', blanks: [{ answer: 4200 }],
       hint: 'Litres per day first, then times 7.',
       solution: ['Per day: 2 × 12 × 25 = 600 litres', 'Per week: 600 × 7 = <b>4200 litres</b>'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'A <b>12 m</b> square herb garden has a sprinkler at each of its 4 corners. Each sprays a quarter circle of radius <b>6 m</b> into the garden. What area stays dry? (π = 3.14)',
-      art: farm(12, 12, [[0, 0, 6], [12, 0, 6], [0, 12, 6], [12, 12, 6]], { label: 'A 12 m square garden with a sprinkler at each corner watering a quarter circle of radius 6 m', maxw: 240 }),
+    { id: 'i', level: 3, type: 'blanks', prompt: 'A <b>12 m</b> square bed of chrysanthemums has a sprinkler at each of its 4 corners. Each sprays a quarter circle of radius <b>6 m</b> into the bed. What area stays dry? (π = 3.14)',
+      art: farm(12, 12, [[0, 0, 6], [12, 0, 6], [0, 12, 6], [12, 12, 6]], { label: 'A 12 m square flower bed with a sprinkler at each corner watering a quarter circle of radius 6 m', maxw: 240 }),
       template: '{0} m²', blanks: [{ answer: 30.96 }],
       hint: 'Four quarter circles of the same radius make one circle.',
-      solution: ['Watered = one circle of radius 6 m: 3.14 × 6 × 6 = 113.04 m²', 'Garden = 12 × 12 = 144 m²', 'Dry = 144 − 113.04 = <b>30.96 m²</b>'] },
+      solution: ['Watered = one circle of radius 6 m: 3.14 × 6 × 6 = 113.04 m²', 'Bed = 12 × 12 = 144 m²', 'Dry = 144 − 113.04 = <b>30.96 m²</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> <b>enrichment</b>: applies the area of circles and quarter circles (lower secondary in Myanmar) and composite figures to a real Myanmar setting: rooftop vegetable gardens in Yangon grow fresh food close to home. Question c uses simplest-form fractions and question h uses multiplication of whole numbers (both within the MoEYS primary curriculum). Question d previews half-diagonals; question g (a hose round a building) is a classic enrichment problem.<br><b>Common mistakes:</b> counting a corner sprinkler as a full circle; forgetting the small extra pieces where a hose bends round a corner.<br><b>Tip:</b> sketch the layout to scale on grid paper before calculating.',
+  adult: '<b>What it builds:</b> using circle areas to plan something real, and checking for gaps and overlaps. Areas of circles go beyond primary school; question 8 uses only multiplication.<br><b>Common mistakes:</b> counting a corner sprinkler as a full circle; forgetting the small extra pieces where a hose bends round a corner.<br><b>Tip:</b> draw the field to scale on squared paper and use a round cup or a bottle cap for each watered circle. Move them about to see which layout leaves the least dry ground.',
 };
 
 export default { p6t07: t07, p6t08: t08, p6t09: t09, p6t10: t10, p6t11: t11, p6t12: t12, p6L1: L1 };

@@ -1,6 +1,6 @@
 // P6 Unit 2 · Calculation Power — original content, Myanmar context.
 // Topics: fraction shortcuts, recurring decimals to fractions, defined operations, simple inequalities, powers.
-// Story: a knotted rope and right angles (Pythagoras' theorem) at a borey community garden.
+// Story: a knotted rope and right angles (Pythagoras' theorem) when a village builds a new house near Hpa-An.
 import { frac } from '../../format.js';
 import { svg, T, INK, fig, numberLine } from './draw.js';
 
@@ -16,13 +16,13 @@ const t02 = {
   intro: 'A long line of fractions can shrink to almost nothing once you spot the pattern. Regroup friendly pairs, take out a common factor, split fractions so they cancel like falling dominoes, or give a repeated sum a name.',
   skills: ['Regroup and factor out', 'Split and cancel', 'Name a repeated part'],
   explore: {
-    setup: 'It is Maths Week. Teacher Hla Hla pins a speed challenge on the class noticeboard: work out ' + F(1, '1 × 2') + ' + ' + F(1, '2 × 3') + ' + ' + F(1, '3 × 4') + ' + … + ' + F(1, '9 × 10') + ' without a calculator.',
+    setup: 'Thiri\'s family in Bagan keeps a big jar of palm jaggery in the kitchen. On day 1 they use ' + F(1, '1 × 2') + ' of the full jar, on day 2 ' + F(1, '2 × 3') + ', on day 3 ' + F(1, '3 × 4') + ', and so on, down to ' + F(1, '9 × 10') + ' of the full jar on day 9. What fraction of the jar have they used altogether?',
     steps: [
       { who: 'weiming', mood: 'think', text: 'Nine fractions with different denominators? Finding a common denominator will take forever!' },
       { who: 'leo', mood: 'think', text: 'Look closely at one piece. ' + F(1, '2 × 3') + ' = ' + F(1, 6) + '. Now try ' + F(1, 2) + ' − ' + F(1, 3) + ' = ' + F(3, 6) + ' − ' + F(2, 6) + ' = ' + F(1, 6) + '. The same! When the two numbers below differ by 1, ' + F(1, 'n × (n + 1)') + ' = ' + F(1, 'n') + ' − ' + F(1, 'n + 1') + '.' },
       { who: 'aisyah', text: 'So I can split every fraction into a subtraction:',
         art: () => `<p style="font-size:1.1em">(1 − ${X(F(1, 2))}) + (${X(F(1, 2))} − ${X(F(1, 3))}) + (${X(F(1, 3))} − ${X(F(1, 4))}) + … + (${X(F(1, 9))} − ${F(1, 10)})</p>` },
-      { who: 'leo', mood: 'happy', text: 'Every "− ' + F(1, 2) + '" is cancelled by a "+ ' + F(1, 2) + '", and so on down the line, like dominoes knocking each other over. Only the very first and the very last terms survive: 1 − ' + F(1, 10) + ' = <b>' + F(9, 10) + '</b>.' },
+      { who: 'leo', mood: 'happy', text: 'Every "− ' + F(1, 2) + '" is cancelled by a "+ ' + F(1, 2) + '", and so on down the line, like dominoes knocking each other over. Only the very first and the very last terms survive: 1 − ' + F(1, 10) + ' = <b>' + F(9, 10) + '</b>. The jar agrees: ' + F(1, 2) + ' is left after day 1, ' + F(1, 3) + ' after day 2, and ' + F(1, 10) + ' after day 9.' },
       { who: 'chloe', mood: 'think', text: 'What if the numbers differ by 3, like ' + F(1, '4 × 7') + '? ' + F(1, 4) + ' − ' + F(1, 7) + ' = ' + F(3, 28) + '. That is 3 times too big.' },
       { who: 'leo', mood: 'teach', text: 'Then share the difference out: ' + F(1, '4 × 7') + ' = ' + F(1, 3) + ' × (' + F(1, 4) + ' − ' + F(1, 7) + '). In general, when the gap is d, ' + F('d', 'n × (n + d)') + ' = ' + F(1, 'n') + ' − ' + F(1, 'n + d') + '. If the top number already equals the gap, no sharing is needed.' },
       { who: 'arjun', text: 'And for ' + F(5, 8) + ' × ' + F(7, 9) + ' + ' + F(5, 8) + ' × ' + F(2, 9) + ', I can take out the ' + F(5, 8) + ' that appears twice: ' + F(5, 8) + ' × (' + F(7, 9) + ' + ' + F(2, 9) + ') = ' + F(5, 8) + ' × 1 = ' + F(5, 8) + '. Neat!' },
@@ -72,7 +72,7 @@ const t02 = {
       hint: 'Try ' + F(3, '1 × 2') + ' = ' + F(1, 1) + ' + ' + F(1, 2) + ' and ' + F(5, '2 × 3') + ' = ' + F(1, 2) + ' + ' + F(1, 3) + '. Split every fraction into an <b>addition</b>, then watch the signs.',
       solution: [F('a + b', 'a × b') + ' = ' + F(1, 'b') + ' + ' + F(1, 'a') + ', so each fraction splits into a sum:', '(1 + ' + F(1, 2) + ') − (' + F(1, 2) + ' + ' + F(1, 3) + ') + (' + F(1, 3) + ' + ' + F(1, 4) + ') − (' + F(1, 4) + ' + ' + F(1, 5) + ') + (' + F(1, 5) + ' + ' + F(1, 6) + ')', 'Because the signs alternate, the middle terms cancel in pairs.', 'Left: 1 + ' + F(1, 6) + ' = <b>' + F(7, 6) + '</b> (or [[m:1 1/6]])'] },
   ],
-  adult: '<b>MoEYS link:</b> uses MoEYS Grade 5–6 fraction skills (adding and subtracting fractions with unlike denominators, multiplying and dividing fractions) and the order-of-operations rules with brackets from Grade 5. The splitting method (often called <i>telescoping</i>) and naming a repeated sum are <b>Enrichment</b> ideas from maths competitions, beyond the MoEYS Grade 6 content; naming a sum with a letter builds on the Grade 6 work on letters for numbers.<br><b>Common mistakes:</b> forgetting the factor ' + F(1, 'd') + ' when the gap d is more than the top number; cancelling terms that do not actually match; multiplying out large numbers in question g instead of looking for a pattern.<br><b>Tip:</b> before calculating, ask "Is there a pair that makes 1? A factor that repeats? A chain that cancels?" Writing out the first two and last two terms of a chain usually shows the pattern.',
+  adult: '<b>What it builds:</b> the habit of looking for structure before calculating: regrouping, taking out a common factor, and splitting fractions so that they cancel (often called <i>telescoping</i>). The harder questions are competition-style and go beyond primary school.<br><b>Common mistakes:</b> forgetting the factor ' + F(1, 'd') + ' when the gap d is more than the top number; cancelling terms that do not actually match; multiplying out the large numbers in question 7 instead of looking for a pattern.<br><b>Tip:</b> act out the story with a jar of jaggery, beans or rice: use half, then see that one third of the full jar is left after the next day. Before each question ask, "Is there a pair that makes 1? A factor that repeats? A chain that cancels?"',
 };
 
 // ---------- t03 · Recurring decimals to fractions ----------
@@ -85,13 +85,13 @@ const t03 = {
   intro: 'Some decimals never end: 0.272727… goes on forever. Yet every recurring decimal is secretly a fraction. Learn the multiply-and-subtract trick that makes the endless tail vanish.',
   skills: ['Recurring decimals', 'Multiply and subtract', 'Simplest form'],
   explore: {
-    setup: 'Nang Kham is doing homework in the shade under her grandmother\'s stilt house in Taunggyi. She works out 3 ÷ 11 on her calculator and the screen shows <b>0.27272727…</b> The 27 repeats forever. We write it as ' + R('0.(27)') + ', with dots over the first and last digit of the repeating block.',
+    setup: 'In a village on Inle Lake, Nang Kham\'s grandmother has picked 3 viss of tomatoes from her floating garden. She wants to share them equally among 11 families. Nang Kham works out 3 ÷ 11 on a phone calculator, and the screen shows <b>0.27272727…</b> The 27 repeats forever. We write it as ' + R('0.(27)') + ', with dots over the first and last digit of the repeating block.',
     steps: [
       { who: 'aisyah', mood: 'think', text: 'If someone just showed me 0.272727…, could I find the fraction it came from?' },
       { who: 'leo', mood: 'teach', text: 'Yes! Call the number N. The repeating block "27" has <b>2 digits</b>, so multiply by 100 to shift the decimal point one whole block: N = 0.2727…, and 100 × N = 27.2727…' },
       { who: 'weiming', text: 'Now subtract! The endless tails are exactly the same, so they disappear:',
         art: () => align([['100 × N', '=', '27.272727…'], ['− N', '=', '− 0.272727…'], ['<b>99 × N</b>', '=', '<b>27</b>']]) },
-      { who: 'arjun', text: 'So N = ' + F(27, 99) + ' = ' + F(3, 11) + '. That is exactly 3 ÷ 11!' },
+      { who: 'arjun', text: 'So N = ' + F(27, 99) + ' = ' + F(3, 11) + '. That is exactly 3 ÷ 11, so each family gets ' + F(3, 11) + ' of a viss!' },
       { who: 'leo', mood: 'happy', text: 'Here is the shortcut for a decimal that repeats right after the point: put the repeating block over the same number of 9s. ' + R('0.(3)') + ' = ' + F(3, 9) + ' = ' + F(1, 3) + ', ' + R('0.(27)') + ' = ' + F(27, 99) + ', ' + R('0.(142857)') + ' = ' + F(142857, 999999) + ' = ' + F(1, 7) + '.' },
       { who: 'chloe', mood: 'think', text: 'What about ' + R('0.1(6)') + ' = 0.1666…? The 1 does not repeat.' },
       { who: 'leo', mood: 'teach', text: 'Move the non-repeating part out of the way first. 10 × N = 1.666… and 100 × N = 16.666… Subtract: 90 × N = 15, so N = ' + F(15, 90) + ' = ' + F(1, 6) + '. Shortcut: (16 − 1) over 90, that is, one 9 for each repeating digit and one 0 for each non-repeating digit.',
@@ -99,7 +99,7 @@ const t03 = {
     ],
   },
   keys: [
-    { title: 'Multiply, then subtract', text: 'Multiply by 10, 100, 1000, … so that the repeating parts line up exactly. Subtracting makes the endless tail disappear, leaving a whole number.' },
+    { title: 'Multiply, then subtract', text: 'Multiply by 10, 100, 1,000, … so that the repeating parts line up exactly. Subtracting makes the endless tail disappear, leaving a whole number.' },
     { title: 'Repeats straight away', text: 'Repeating block over that many 9s: ' + R('0.(5)') + ' = ' + F(5, 9) + ', ' + R('0.(45)') + ' = ' + F(45, 99) + ' = ' + F(5, 11) + '.' },
     { title: 'Repeats after a delay', text: 'Top: the digits up to the end of the first block, minus the digits that do not repeat. Bottom: a 9 for each repeating digit, then a 0 for each non-repeating digit. ' + R('0.2(34)') + ' = ' + F('234 − 2', 990) + ' = ' + F(232, 990) + ' = ' + F(116, 495) + '.' },
     { title: 'Simplify and check', text: 'Always give the fraction in its simplest form. Check by dividing: the top ÷ the bottom should give back the decimal.' },
@@ -125,13 +125,13 @@ const t03 = {
     { id: 'e', level: 2, type: 'blanks', prompt: 'Write ' + R('0.3(18)') + ' (that is, 0.3181818…) as a fraction in its simplest form.',
       template: 'Answer: {f:0,1}', blanks: [{ answer: 7 }, { answer: 22 }],
       hint: 'One digit (3) does not repeat and two digits (18) do. Shortcut: (318 − 3) over 990.',
-      solution: ['1000 × N = 318.1818… and 10 × N = 3.1818…', 'Subtract: 990 × N = 315', 'N = ' + F(315, 990) + ' = ' + F(63, 198) + ' = ' + F(7, 22), 'Answer: <b>' + F(7, 22) + '</b>'] },
+      solution: ['1,000 × N = 318.1818… and 10 × N = 3.1818…', 'Subtract: 990 × N = 315', 'N = ' + F(315, 990) + ' = ' + F(63, 198) + ' = ' + F(7, 22), 'Answer: <b>' + F(7, 22) + '</b>'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'Turn each decimal into a fraction first, then calculate.',
       template: R('0.(3)') + ' + ' + R('0.(6)') + ' = {0}<br>' + R('0.(12)') + ' × 33 = {1}',
       blanks: [{ answer: 1 }, { answer: 4 }],
       hint: R('0.(3)') + ' = ' + F(3, 9) + ' and ' + R('0.(6)') + ' = ' + F(6, 9) + '. For the second, ' + R('0.(12)') + ' = ' + F(12, 99) + '.',
       solution: [F(3, 9) + ' + ' + F(6, 9) + ' = ' + F(9, 9) + ' = <b>1</b>. (So 0.333… + 0.666… = 0.999… is exactly 1!)', F(12, 99) + ' × 33 = ' + F(12, 3) + ' = <b>4</b>'] },
-    { id: 'g', level: 2, type: 'mcq', prompt: 'Su Su divided one whole number by another, both less than 10. Her calculator showed ' + R('0.(285714)') + '. Which division did she do?',
+    { id: 'g', level: 2, type: 'mcq', prompt: 'Su Su shares some litres of sugarcane juice equally among some jugs. Both numbers are whole numbers less than 10. To find the litres in each jug, she divides, and her calculator shows ' + R('0.(285714)') + '. Which division did she do?',
       options: ['2 ÷ 7', '3 ÷ 7', '2 ÷ 9', '5 ÷ 7'], answer: 0,
       hint: 'Turn it into a fraction: the 6-digit block over 999999. Then simplify, or try dividing each option.',
       solution: [R('0.(285714)') + ' = ' + F(285714, 999999), 'Both numbers divide by 142857: ' + F(285714, 999999) + ' = ' + F(2, 7), 'So she did <b>2 ÷ 7</b>. (Check: 3 ÷ 7 = 0.428571…, 2 ÷ 9 = 0.222…, 5 ÷ 7 = 0.714285…)'] },
@@ -144,7 +144,7 @@ const t03 = {
       hint: 'Each one is a 3-digit block over 999. Add the three blocks.',
       solution: ['= ' + F(123, 999) + ' + ' + F(231, 999) + ' + ' + F(312, 999) + ' = ' + F(666, 999), 'Notice each place (hundreds, tens, ones) has 1 + 2 + 3 = 6 in it, so the total block is 666.', F(666, 999) + ' = <b>' + F(2, 3) + '</b> (divide by 333)'] },
   ],
-  adult: '<b>MoEYS link:</b> MoEYS Grade 5–6 pupils convert between fractions and decimals and work with decimals to 3 places, but recurring decimals are not in the Grades 1–6 curriculum (Grade 4 of this site met them as answers to divisions). Turning a recurring decimal <i>back</i> into a fraction is <b>Enrichment</b>: beyond primary, it belongs to lower-secondary (Grade 7 onwards) work on rational numbers. The multiply-and-subtract idea is an early taste of solving equations.<br><b>Common mistakes:</b> putting the block over 100 instead of 99; forgetting the non-repeating digit in mixed cases (writing ' + R('0.2(5)') + ' as ' + F(25, 99) + '); not simplifying.<br><b>Tip:</b> after each answer, divide the fraction on a calculator to check it gives back the decimal. The surprising fact 0.999… = 1 (question f) makes a great dinner-table discussion.',
+  adult: '<b>What it builds:</b> the link between fractions and never-ending decimals, and an early taste of solving equations. This goes beyond primary school.<br><b>Common mistakes:</b> putting the block over 100 instead of 99; forgetting the non-repeating digit in mixed cases (writing ' + R('0.2(5)') + ' as ' + F(25, 99) + '); not simplifying.<br><b>Tip:</b> after each answer, divide the top by the bottom on a phone calculator to check that it gives back the decimal. The surprising fact 0.999… = 1 (question 6) is a good one to talk over with a pot of green tea.',
 };
 
 // ---------- t04 · New operations: work backwards ----------
@@ -154,7 +154,7 @@ const t04 = {
   intro: 'You met made-up operations in Grade 5. Now the unknown is hidden <b>inside</b> them! Treat a bracket as one block, work backwards, and split into cases when a rule depends on which number is larger.',
   skills: ['Follow a new rule', 'Treat a bracket as a block', 'Check every case'],
   explore: {
-    setup: 'At the after-school Coding Club, Shwe Zee writes two new rules on the whiteboard.<br><b>a ◆ b</b> = 2 × (the larger number) − (the smaller number)<br><b>a ● b</b> = 3 × a + 2 × b<br>Then he asks: <b>x</b> is a positive whole number and (5 ◆ x) ● 4 = 47. What is x?',
+    setup: 'After school in Hpa-An, Saw Htoo and his friends play a secret-rule game. Shwe Zee chalks two new rules on the blackboard.<br><b>a ◆ b</b> = 2 × (the larger number) − (the smaller number)<br><b>a ● b</b> = 3 × a + 2 × b<br>Then he asks: <b>x</b> is a positive whole number and (5 ◆ x) ● 4 = 47. What is x?',
     steps: [
       { who: 'arjun', mood: 'think', text: 'Let\'s just try x = 1, 2, 3, … until it works?' },
       { who: 'leo', mood: 'teach', text: 'That could take a while. Smarter: treat the whole bracket as one block. Call (5 ◆ x) = <b>A</b>. Then the puzzle is just A ● 4 = 47, which means 3 × A + 2 × 4 = 47.' },
@@ -184,7 +184,7 @@ const t04 = {
       template: '2 ⊕ 3 = {f:0,1} &nbsp;&nbsp; 4 ⊕ 12 = {f:2,3}', blanks: [{ answer: 5 }, { answer: 6 }, { answer: 1 }, { answer: 3 }],
       hint: 'Top: add the two numbers. Bottom: multiply them. Then simplify.',
       solution: ['2 ⊕ 3 = ' + F('2 + 3', '2 × 3') + ' = <b>' + F(5, 6) + '</b>', '4 ⊕ 12 = ' + F(16, 48) + ' = <b>' + F(1, 3) + '</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'At Coding Club, Kyaw Kyaw uses the rule a ● b = 3 × a + 2 × b. He says x ● 5 = 34. Find x.',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'In the secret-rule game, Kyaw Kyaw uses the rule a ● b = 3 × a + 2 × b. He says x ● 5 = 34. Find x.',
       template: 'x = {0}', blanks: [{ answer: 8 }],
       hint: 'Write it out: 3 × x + 2 × 5 = 34. Now work backwards.',
       solution: ['3 × x + 10 = 34', '3 × x = 24', 'x = <b>8</b>. Check: 3 × 8 + 2 × 5 = 34 ✓'] },
@@ -192,7 +192,7 @@ const t04 = {
       template: 'x = {0}', blanks: [{ answer: 3 }],
       hint: 'Call the bracket M. Then 4 ◎ M = 0.5 × 4 × M = 22. Find M first.',
       solution: ['Let M = 10 ☆ x. Then 4 ◎ M = 0.5 × 4 × M = 2 × M = 22, so M = 11.', '10 ☆ x = 2 × 10 − 3 × x = 11', '20 − 3 × x = 11, so 3 × x = 9 and x = <b>3</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'For the class Escape Room on Children\'s Day, a ◇ b means "the remainder when the larger number is divided by the smaller number". For example, 17 ◇ 5 = 2. Work out:',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Sai Lin makes a rule from sharing marbles: a ◇ b means "the remainder when the larger number is divided by the smaller number". For example, 17 marbles shared equally among 5 friends leave 2 over, so 17 ◇ 5 = 2. Work out:',
       template: '50 ◇ 7 = {0}<br>6 ◇ 45 = {1}', blanks: [{ answer: 1 }, { answer: 3 }],
       hint: 'Always divide the larger number by the smaller one, whichever side it is on.',
       solution: ['50 ÷ 7 = 7 remainder 1, so 50 ◇ 7 = <b>1</b>', '45 is larger: 45 ÷ 6 = 7 remainder 3, so 6 ◇ 45 = <b>3</b>'] },
@@ -203,32 +203,32 @@ const t04 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'x ◈ y = (the lowest common multiple of x and y) − (their highest common factor). For example, 6 ◈ 8 = 24 − 2 = 22.<br>(a) Work out 12 ◈ 18.<br>(b) a is a whole number less than 20, and a ◈ 6 = 28. Find a.',
       template: '(a) {0} &nbsp;&nbsp; (b) a = {1}', blanks: [{ answer: 30, label: 'part a' }, { answer: 10, label: 'part b' }],
       hint: '(a) LCM of 12 and 18 is 36; HCF is 6. (b) The LCM must be bigger than 28. Try multiples of 6 such as 30, 36, 42 as the LCM.',
-      solution: ['(a) 36 − 6 = <b>30</b>', '(b) The HCF of a and 6 is 1, 2, 3 or 6, so the LCM is 29, 30, 31 or 34.', 'The LCM must be a multiple of 6, so LCM = 30 and HCF = 2.', 'a must be a multiple of 2 but not of 3, with LCM(a, 6) = 30: a = 10. Check: LCM(10, 6) = 30, HCF = 2, 30 − 2 = 28 ✓. So <b>a = 10</b>.'] },
+      solution: ['(a) LCM − HCF = 36 − 6 = <b>30</b>', '(b) The HCF of a and 6 is 1, 2, 3 or 6, so the LCM is 29, 30, 31 or 34.', 'The LCM must be a multiple of 6, so LCM = 30 and HCF = 2.', 'a must be a multiple of 2 but not of 3, with LCM(a, 6) = 30: a = 10. Check: LCM(10, 6) = 30, HCF = 2, 30 − 2 = 28 ✓. So <b>a = 10</b>.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'a ⊗ b = a × b + a + b. Work out 1 ⊗ 2 ⊗ 3 ⊗ 4, going from left to right.',
       template: 'Answer: {0}', blanks: [{ answer: 119 }],
       hint: 'Notice that (a ⊗ b) + 1 = (a + 1) × (b + 1). Or just work carefully from left to right.',
       solution: ['1 ⊗ 2 = 2 + 1 + 2 = 5', '5 ⊗ 3 = 15 + 5 + 3 = 23', '23 ⊗ 4 = 92 + 23 + 4 = <b>119</b>', 'Shortcut: a ⊗ b + 1 = (a + 1)(b + 1), so the answer is 2 × 3 × 4 × 5 − 1 = 119.'] },
   ],
-  adult: '<b>MoEYS link:</b> defined operations are <b>Enrichment</b>, not in the MoEYS Grades 1–6 curriculum, but they rely on MoEYS Grade 4–6 skills: mixed operations with brackets, fractions, and finding a missing number (3 × □ = 21). Common factors and multiples (question h) are MoEYS Grade 6 work. Treating a bracket as one unknown block is a key algebra habit.<br><b>Common mistakes:</b> swapping a and b; working out the outer operation before the bracket; finding only one answer in a "larger/smaller" rule, or keeping an answer that does not fit its case (question g).<br><b>Tip:</b> ask your child to invent a rule and quiz you. Explaining a rule clearly is a great test of understanding.',
+  adult: '<b>What it builds:</b> reading a new rule carefully, working backwards, and treating a whole bracket as one unknown number, which is a key habit for algebra. The harder questions go beyond primary school.<br><b>Common mistakes:</b> swapping a and b; working out the outer operation before the bracket; finding only one answer in a "larger or smaller" rule, or keeping an answer that does not fit its case (question 7).<br><b>Tip:</b> ask your child to invent a rule and test you with it, using beans or marbles for the numbers. Explaining a rule clearly is a great test of understanding.',
 };
 
 // ---------- t05 · Simple inequalities ----------
 const t05 = {
   id: 'p6t05',
   title: 'Simple Inequalities',
-  intro: '"At most $20." "At least 150 pupils." Real life is full of limits. An <b>inequality</b> uses &lt;, &gt;, ≤ or ≥ instead of =, and it usually has a whole range of answers.',
+  intro: '"At most 6 people in this boat." "At least 120 cm tall." Real life is full of limits. An <b>inequality</b> uses &lt;, &gt;, ≤ or ≥ instead of =, and it usually has a whole range of answers.',
   skills: ['Inequality signs', 'Solving step by step', 'Whole-number answers'],
   explore: {
-    setup: 'Min Thu has <b>$20</b> to spend at the school carnival, which is raising money for a children\'s home. Entry costs <b>$4</b> and each game coupon costs <b>$3</b>. How many coupons can he buy?',
+    setup: 'After school in Yangon, Min Thu has <b>2,000 kyats</b>. He needs <b>400 kyats</b> for the bus home. With the rest he wants to buy samusas for his friends at a tea shop, at <b>300 kyats</b> each. How many samusas can he buy?',
     steps: [
-      { who: 'weiming', mood: 'think', text: 'If I spend exactly $20: 4 + 3 × x = 20, so 3 × x = 16 and x = 5⅓. But I can\'t buy a third of a coupon!' },
-      { who: 'leo', mood: 'teach', text: 'You don\'t have to spend exactly $20, just <b>at most</b> $20. We write 4 + 3x ≤ 20. A statement with &lt;, &gt;, ≤ ("at most") or ≥ ("at least") is an <b>inequality</b>.' },
-      { who: 'leo', mood: 'think', text: 'Solve it like an equation, step by step. Take 4 from both sides: 3x ≤ 16. Divide both sides by 3: x ≤ 5⅓. Adding or subtracting the same number, or multiplying or dividing by the same <b>positive</b> number, keeps the sign pointing the same way.',
-        art: () => `<table class="tbl"><tbody><tr><td>4 + 3x ≤ 20</td><td></td></tr><tr><td>3x ≤ 16</td><td>take 4 from both sides</td></tr><tr><td class="hl">x ≤ 5⅓</td><td>divide both sides by 3</td></tr></tbody></table>` },
-      { who: 'aisyah', text: 'So x can be anything up to 5⅓. An equation usually has one answer, but an inequality has a whole <b>range</b> of answers. Coupons are whole numbers, so x = 0, 1, 2, 3, 4 or 5.',
+      { who: 'weiming', mood: 'think', text: 'If I spend exactly 2,000 kyats: 400 + 300 × x = 2,000, so 300 × x = 1,600 and x = 5⅓. But the shop won\'t sell me a third of a samusa!' },
+      { who: 'leo', mood: 'teach', text: 'You don\'t have to spend exactly 2,000 kyats, just <b>at most</b> 2,000. We write 400 + 300x ≤ 2,000. (300x is a short way to write 300 × x.) A statement with &lt;, &gt;, ≤ ("at most") or ≥ ("at least") is an <b>inequality</b>.' },
+      { who: 'leo', mood: 'think', text: 'Solve it like an equation, step by step. Take 400 from both sides: 300x ≤ 1,600. Divide both sides by 300: x ≤ 5⅓. Adding or subtracting the same number, or multiplying or dividing by the same <b>positive</b> number, keeps the sign pointing the same way.',
+        art: () => `<table class="tbl"><tbody><tr><td>400 + 300x ≤ 2,000</td><td></td></tr><tr><td>300x ≤ 1,600</td><td>take 400 from both sides</td></tr><tr><td class="hl">x ≤ 5⅓</td><td>divide both sides by 300</td></tr></tbody></table>` },
+      { who: 'aisyah', text: 'So x can be anything up to 5⅓. An equation usually has one answer, but an inequality has a whole <b>range</b> of answers. Samusas are sold whole, so x = 0, 1, 2, 3, 4 or 5.',
         art: () => numberLine(0, 7, { points: [0, 1, 2, 3, 4, 5].map(v => ({ v, color: '#5b8f3a' })).concat([{ v: 5.333, color: '#e8b341', label: '5⅓' }]) }) },
-      { who: 'chloe', text: 'So he can buy <b>at most 5</b> coupons.' },
-      { who: 'leo', mood: 'happy', text: 'Always check the edge: 5 coupons cost 4 + 15 = $19 ≤ $20 ✓, but 6 coupons cost $22 ✗.' },
+      { who: 'chloe', text: 'So he can buy <b>at most 5</b> samusas.' },
+      { who: 'leo', mood: 'happy', text: 'Always check the edge: with 5 samusas he spends 400 + 1,500 = 1,900 kyats ≤ 2,000 ✓, but with 6 he would need 400 + 1,800 = 2,200 kyats ✗.' },
     ],
   },
   keys: [
@@ -246,7 +246,7 @@ const t05 = {
       template: 'x &gt; {0}', blanks: [{ answer: 7 }],
       hint: 'Take 5 from both sides first, then divide both sides by 3.',
       solution: ['3x + 5 &gt; 26', '3x &gt; 21 (take 5 from both sides)', 'x &gt; <b>7</b> (divide both sides by 3)'] },
-    { id: 'c', level: 1, type: 'mcq', prompt: 'A ride at a fun fair has a sign: "Riders must be at least 120 cm tall." Which inequality describes the height h (in cm) of a child who may ride?',
+    { id: 'c', level: 1, type: 'mcq', prompt: 'A ride at an amusement park in Yangon has a sign: "Riders must be at least 120 cm tall." Which inequality describes the height h (in cm) of a child who may ride?',
       options: ['h &gt; 120', 'h ≥ 120', 'h &lt; 120', 'h ≤ 120'], answer: 1,
       hint: '"At least 120" means 120 or more. Is a child who is exactly 120 cm tall allowed?',
       solution: ['A child of exactly 120 cm may ride, and so may anyone taller.', 'So h is 120 or more: <b>h ≥ 120</b>.'] },
@@ -254,10 +254,10 @@ const t05 = {
       template: 'There are {0} of them.', blanks: [{ answer: 8 }],
       hint: 'Solve the inequality first, then list the whole numbers in the range.',
       solution: ['2x + 7 &lt; 25', '2x &lt; 18', 'x &lt; 9', 'Positive whole numbers less than 9: 1, 2, …, 8. That is <b>8</b> numbers. (9 itself does not work: 2 × 9 + 7 = 25, which is not less than 25.)'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Class 6A is collecting money for Children\'s Day gifts. They already have <b>$35</b>, and each pupil who joins in gives <b>$4</b>. They need <b>at least $150</b>. What is the smallest number of pupils who must give?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'A Grade 6 class is collecting money for bamboo and paper to make Thadingyut lanterns. They already have <b>3,500 kyats</b>, and each pupil who joins in gives <b>400 kyats</b>. They need <b>at least 15,000 kyats</b>. What is the smallest number of pupils who must give?',
       template: 'At least {0} pupils', blanks: [{ answer: 29 }],
-      hint: 'Write 35 + 4p ≥ 150. Solve it, then think: p must be a whole number.',
-      solution: ['35 + 4p ≥ 150', '4p ≥ 115', 'p ≥ 28.75', 'p must be a whole number, so the smallest is <b>29</b>. Check: 35 + 4 × 28 = $147 (not enough), 35 + 4 × 29 = $151 ✓'] },
+      hint: 'Write 3,500 + 400p ≥ 15,000, where p is the number of pupils. Solve it, then think: p must be a whole number.',
+      solution: ['3,500 + 400p ≥ 15,000', '400p ≥ 11,500', 'p ≥ 28.75', 'p must be a whole number, so the smallest is <b>29</b>. Check: 3,500 + 400 × 28 = 14,700 kyats (not enough), 3,500 + 400 × 29 = 15,100 kyats ✓'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'What is the <b>largest</b> whole number x that makes 5x − 12 ≤ 3x + 9 true?',
       template: 'x = {0}', blanks: [{ answer: 10 }],
       hint: 'Take 3x from both sides so the x terms are on one side. Then add 12 to both sides.',
@@ -266,7 +266,7 @@ const t05 = {
       template: 'x = {0}', blanks: [{ answer: 12 }],
       hint: 'Multiply both sides by 2 first.',
       solution: ['x + 3 &lt; 16 (multiply both sides by 2)', 'x &lt; 13', 'The largest whole number less than 13 is <b>12</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Teacher Khin Khin is arranging chairs for the school concert. The number of rows, x, must satisfy <b>both</b> 3x − 4 &gt; 20 and 2x + 1 &lt; 25. How many whole numbers could x be?',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Teacher Khin Khin is laying out rows of mats in the school hall for the day when pupils pay their respects to their teachers. The number of rows, x, must satisfy <b>both</b> 3x − 4 &gt; 20 and 2x + 1 &lt; 25. How many whole numbers could x be?',
       template: '{0} possible numbers', blanks: [{ answer: 3 }],
       hint: 'Solve each inequality on its own. Then find the whole numbers that fit both ranges.',
       solution: ['3x − 4 &gt; 20 → 3x &gt; 24 → x &gt; 8', '2x + 1 &lt; 25 → 2x &lt; 24 → x &lt; 12', 'Both: x = 9, 10 or 11. That is <b>3</b> possible numbers.'] },
@@ -275,7 +275,7 @@ const t05 = {
       hint: 'First solve 4x − 12 = 0 to find x. Put that x into the inequality, then solve for a.',
       solution: ['4x − 12 = 0 gives x = 3.', 'Put x = 3 into the inequality: ' + F('15 − a', 2) + ' &gt; a', 'Multiply both sides by 2: 15 − a &gt; 2a', 'Add a to both sides: 15 &gt; 3a, so a &lt; 5.', 'The largest whole number is <b>a = 4</b>. Check: (15 − 4) ÷ 2 = 5.5 &gt; 4 ✓, but a = 5 gives 5 &gt; 5, which is false.'] },
   ],
-  adult: '<b>MoEYS link:</b> <b>Enrichment</b>, beyond primary. MoEYS Grade 4–6 pupils find missing numbers in simple number sentences and, in Grade 6, use letters for numbers; linear equations and inequalities are lower-secondary work (Grade 7 onwards in Myanmar). This topic is a preview that only multiplies or divides by <b>positive</b> numbers (so the sign never flips). The "at most / at least" language links to familiar Grade 5–6 money word problems.<br><b>Common mistakes:</b> giving 5⅓ coupons instead of a whole number; rounding 28.75 down to 28 when the question asks "at least"; mixing up &lt; and ≤ at the edge value.<br><b>Tip:</b> always test the edge: try the boundary whole number and the next one. It quickly shows whether the answer should go up or down.',
+  adult: '<b>What it builds:</b> understanding limits ("at most", "at least") and solving step by step while keeping both sides in balance. This goes beyond primary school, and it only multiplies or divides by <b>positive</b> numbers, so the sign never turns round.<br><b>Common mistakes:</b> giving 5⅓ samusas instead of a whole number; rounding 28.75 down to 28 when the question asks for "at least"; mixing up &lt; and ≤ at the edge value.<br><b>Tip:</b> at the market, set a limit such as 5,000 kyats and ask how many mangoes you can buy after paying the bus fare. Then test the edge together: try the largest number that fits, and one more.',
 };
 
 // ---------- t06 · Powers ----------
@@ -285,7 +285,7 @@ const t06 = {
   intro: 'Fold a sheet of paper in half again and again, and the layers multiply fast: 2 × 2 × 2 × 2 × 2. <b>Powers</b> are a short way to write repeated multiplication, with handy rules for multiplying and dividing them.',
   skills: ['Index notation', 'Multiplying and dividing powers', 'Repeated patterns'],
   explore: {
-    setup: 'At an origami workshop at the public library in Mandalay, Thiri folds a sheet of paper in half, then in half again, five times. How many layers thick is the paper now?',
+    setup: 'In Pindaya, in Shan State, families make paper by hand from mulberry bark and dry it in the sun. Thiri visits a workshop there and is given a big, thin sheet. She folds it in half, then in half again, five times altogether. How many layers thick is the paper now?',
     steps: [
       { who: 'chloe', text: 'Each fold doubles the layers: 2, 4, 8, 16, 32. That is 2 × 2 × 2 × 2 × 2 = <b>32 layers</b>.' },
       { who: 'leo', mood: 'teach', text: 'Writing 2 × 2 × 2 × 2 × 2 is long. Mathematicians write ' + P(2, 5) + ', read "2 to the power of 5". The <b>2</b> is the <b>base</b> (the number being multiplied) and the small <b>5</b> is the <b>index</b> (how many 2s are multiplied).' },
@@ -298,7 +298,7 @@ const t06 = {
   },
   keys: [
     { title: 'What a power means', text: P('a', 'n') + ' means n copies of a multiplied together. ' + P(5, 3) + ' = 5 × 5 × 5 = 125. Also ' + P('a', 1) + ' = a, and 1 to any power is 1.' },
-    { title: 'Multiply: add the indices', text: P('a', 'm') + ' × ' + P('a', 'n') + ' = ' + P('a', 'm + n') + ', as long as the base is the same. ' + P(10, 2) + ' × ' + P(10, 3) + ' = ' + P(10, 5) + ' = 100 000.' },
+    { title: 'Multiply: add the indices', text: P('a', 'm') + ' × ' + P('a', 'n') + ' = ' + P('a', 'm + n') + ', as long as the base is the same. ' + P(10, 2) + ' × ' + P(10, 3) + ' = ' + P(10, 5) + ' = 100,000.' },
     { title: 'Divide: subtract the indices', text: P('a', 'm') + ' ÷ ' + P('a', 'n') + ' = ' + P('a', 'm − n') + '. ' + P(7, 9) + ' ÷ ' + P(7, 5) + ' = ' + P(7, 4) + '.' },
     { title: 'Adding equal powers', text: 'a copies of ' + P('a', 'n') + ' make ' + P('a', 'n + 1') + ': ' + P(4, 3) + ' + ' + P(4, 3) + ' + ' + P(4, 3) + ' + ' + P(4, 3) + ' = 4 × ' + P(4, 3) + ' = ' + P(4, 4) + '. But ' + P(2, 3) + ' + ' + P(2, 4) + ' is <b>not</b> ' + P(2, 7) + '.' },
   ],
@@ -306,7 +306,7 @@ const t06 = {
     { id: 'a', level: 1, type: 'blanks', prompt: 'Work out each power.',
       template: P(3, 4) + ' = {0}<br>' + P(10, 5) + ' = {1}<br>' + P(1, 100) + ' = {2}', blanks: [{ answer: 81 }, { answer: 100000 }, { answer: 1 }],
       hint: 'Multiply the base by itself as many times as the index says.',
-      solution: [P(3, 4) + ' = 3 × 3 × 3 × 3 = <b>81</b>', P(10, 5) + ' = <b>100 000</b> (1 followed by five zeros)', P(1, 100) + ' = 1 × 1 × … × 1 = <b>1</b>'] },
+      solution: [P(3, 4) + ' = 3 × 3 × 3 × 3 = <b>81</b>', P(10, 5) + ' = <b>100,000</b> (1 followed by five zeros)', P(1, 100) + ' = 1 × 1 × … × 1 = <b>1</b>'] },
     { id: 'b', level: 1, type: 'mcq', prompt: 'Which of these is equal to ' + P(2, 6) + '?',
       options: ['2 × 6', P(6, 2), P(4, 3), P(2, 3) + ' + ' + P(2, 3)], answer: 2,
       hint: 'Work out ' + P(2, 6) + ' first. Then work out each option.',
@@ -318,12 +318,12 @@ const t06 = {
     { id: 'd', level: 2, type: 'compare', prompt: 'Compare. Choose &lt;, = or &gt;.',
       pairs: [[P(2, 5), P(5, 2), '>'], [P(3, 4), P(4, 3), '>'], [P(2, 10), P(10, 3), '>'], [P(1, 20), P(20, 1), '<']],
       hint: 'Work out each power. They can be surprisingly close!',
-      solution: [P(2, 5) + ' = 32 &gt; ' + P(5, 2) + ' = 25', P(3, 4) + ' = 81 &gt; ' + P(4, 3) + ' = 64', P(2, 10) + ' = 1024 &gt; ' + P(10, 3) + ' = 1000', P(1, 20) + ' = 1 &lt; ' + P(20, 1) + ' = 20'] },
+      solution: [P(2, 5) + ' = 32 &gt; ' + P(5, 2) + ' = 25', P(3, 4) + ' = 81 &gt; ' + P(4, 3) + ' = 64', P(2, 10) + ' = 1,024 &gt; ' + P(10, 3) + ' = 1,000', P(1, 20) + ' = 1 &lt; ' + P(20, 1) + ' = 20'] },
     { id: 'e', level: 2, type: 'blanks', prompt: P(5, 2) + ' × ' + P(5, 2) + ' × ' + P(5, 2) + ' = ' + P(5, 'm') + ' and ' + P(2, 5) + ' + ' + P(2, 5) + ' = ' + P(2, 'n') + '. Find m and n.',
       template: 'm = {0} &nbsp; n = {1}', blanks: [{ answer: 6, label: 'm' }, { answer: 6, label: 'n' }],
       hint: 'The first is a multiplication of powers: add the indices. The second is an <b>addition</b>: two lots of ' + P(2, 5) + ' is 2 × ' + P(2, 5) + '.',
       solution: [P(5, 2) + ' × ' + P(5, 2) + ' × ' + P(5, 2) + ' = ' + P(5, '2 + 2 + 2') + ' = ' + P(5, 6) + ', so m = <b>6</b>.', P(2, 5) + ' + ' + P(2, 5) + ' = 2 × ' + P(2, 5) + ' = ' + P(2, 6) + ', so n = <b>6</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'In a university laboratory in Yangon, a type of bacteria doubles every 20 minutes. There is 1 cell at 9 a.m. How many cells are there at 11 a.m.? Write your answer as a power of 2 and as a number.',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Daw Mya makes yoghurt in small clay pots in Mandalay. Tiny living cells called bacteria turn the warm milk into yoghurt. Imagine 1 cell in the milk at 9 a.m., and that the number of cells doubles every 20 minutes. How many cells are there at 11 a.m.? Write your answer as a power of 2 and as a number.',
       template: '2 to the power {0} = {1} cells', blanks: [{ answer: 6, label: 'index' }, { answer: 64, label: 'number of cells' }],
       hint: 'How many 20-minute periods are there from 9 a.m. to 11 a.m.? Each one multiplies by 2.',
       solution: ['9 a.m. to 11 a.m. is 120 minutes = 6 periods of 20 minutes.', 'The number doubles 6 times: ' + P(2, 6) + '.', P(2, 6) + ' = <b>64</b> cells.'] },
@@ -340,7 +340,7 @@ const t06 = {
       hint: '(3, 81) asks: "3 to which power gives 81?"',
       solution: [P(3, 4) + ' = 81, so (3, 81) = <b>4</b>', P(2, 6) + ' = 64, so (2, 64) = <b>6</b>', '(5, x) = 3 means ' + P(5, 3) + ' = x, so x = <b>125</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> <b>Enrichment</b>, beyond primary. MoEYS pupils meet cm² and cm³ in area and volume; index notation and the laws ' + P('a', 'm') + ' × ' + P('a', 'n') + ' = ' + P('a', 'm + n') + ' and ' + P('a', 'm') + ' ÷ ' + P('a', 'n') + ' = ' + P('a', 'm − n') + ' are lower-secondary work (Grade 7 onwards in Myanmar); here they are introduced through counting factors, so the rules make sense rather than being memorised. The (a, b) = c notation in question i is a gentle preview of logarithms.<br><b>Common mistakes:</b> reading ' + P(2, 5) + ' as 2 × 5; adding indices when the bases are different; thinking ' + P(2, 3) + ' + ' + P(2, 4) + ' = ' + P(2, 7) + '.<br><b>Tip:</b> fold a real sheet of paper. Most people cannot fold it more than 7 times, because ' + P(2, 7) + ' = 128 layers!',
+  adult: '<b>What it builds:</b> a short way to write repeated multiplication, and why the indices are added or subtracted. The rules come from counting how many times the base is multiplied, so there is nothing to learn by heart. This goes beyond primary school; the (a, b) = c notation in question 9 is a gentle preview of logarithms.<br><b>Common mistakes:</b> reading ' + P(2, 5) + ' as 2 × 5; adding indices when the bases are different; thinking ' + P(2, 3) + ' + ' + P(2, 4) + ' = ' + P(2, 7) + '.<br><b>Tip:</b> fold a sheet of old newspaper in half again and again and count the layers. It is very hard to fold it more than 7 times, because ' + P(2, 7) + ' = 128 layers!',
 };
 
 // ---------- S2 · The knotted rope (Pythagoras) ----------
@@ -378,11 +378,11 @@ function knotRope(p, q, unit = 34) {
 
 const S2 = {
   id: 'p6S2',
-  title: 'The Knotted Rope at the Community Garden',
-  intro: 'How do you mark a perfect square corner with no set square? Grandpa Tin\'s community garden needs one, and a simple knotted rope holds the secret of one of the most famous facts in maths.',
+  title: 'The Knotted Rope and the New House',
+  intro: 'How do you mark a perfect square corner with no set square? Grandpa Tin needs one to set out a new village house, and a simple knotted rope holds the secret of one of the most famous facts in maths.',
   skills: ['Right angles', 'Squares on the sides', 'a² + b² = c²'],
   explore: {
-    setup: 'Grandpa Tin is building a new rectangular planter bed at the community garden of their borey in Yangon. Its corners must be perfect right angles, but no set square is big enough. Shwe Zee hands Nang Kham and Min Thu a rope with knots tied at <b>12 equal gaps</b>.',
+    setup: 'In a village near Hpa-An, the neighbours have come to help Saw Htoo\'s family build a new wooden house on posts. Grandpa Tin, the carpenter, is marking the ground where the posts will stand. The corners must be perfect right angles, but no set square is big enough. Shwe Zee hands Nang Kham and Min Thu a loop of rope with knots that divide it into <b>12 equal gaps</b>.',
     steps: [
       { who: 'aisyah', mood: 'think', text: 'How can a rope make a right angle?' },
       { who: 'leo', mood: 'teach', text: 'Stretch it tight into a triangle with sides of <b>3 gaps, 4 gaps and 5 gaps</b> (3 + 4 + 5 = 12). The corner between the 3-side and the 4-side is exactly a right angle!',
@@ -415,19 +415,19 @@ const S2 = {
       options: ['3, 4, 5', '5, 12, 13', '4, 5, 6', '8, 15, 17', '2, 3, 4'], answer: [0, 1, 3],
       hint: 'For each set, check whether the squares of the two smaller numbers add up to the square of the largest.',
       solution: ['9 + 16 = 25 ✓', '25 + 144 = 169 ✓', '16 + 25 = 41, but 6² = 36 ✗', '64 + 225 = 289 = 17² ✓', '4 + 9 = 13, but 4² = 16 ✗'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'A maintenance worker leans a <b>5 m</b> ladder against the wall of a block of flats. The foot of the ladder is <b>3 m</b> from the wall. How high up the wall does the ladder reach?',
+    { id: 'd', level: 2, type: 'blanks', prompt: 'For Thadingyut, the village puts up a tall bamboo pole for lanterns, standing straight up. A tight rope <b>5 m</b> long runs from the top of the pole to a peg in the flat ground, <b>3 m</b> from the foot of the pole. How tall is the pole?',
       template: '{0} m', blanks: [{ answer: 4 }],
-      hint: 'The wall and the ground make a right angle. The ladder is the hypotenuse.',
-      solution: ['Ladder = hypotenuse = 5 m.', 'Height² = 5² − 3² = 25 − 9 = 16', 'Height = <b>4 m</b>'] },
+      hint: 'The pole and the ground make a right angle. The rope is the hypotenuse.',
+      solution: ['Rope = hypotenuse = 5 m.', 'Height² = 5² − 3² = 25 − 9 = 16', 'Height = <b>4 m</b>'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Squares are drawn on the two shorter sides of a right-angled triangle. Their areas are <b>64 cm²</b> and <b>36 cm²</b>.',
       template: 'Area of the square on the longest side: {0} cm²<br>Length of the longest side: {1} cm', blanks: [{ answer: 100 }, { answer: 10 }],
       hint: 'The square on the hypotenuse has the same area as the two smaller squares together.',
       solution: ['64 + 36 = <b>100 cm²</b>', '10 × 10 = 100, so the longest side is <b>10 cm</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'From a city bus stop in Yangon, Nilar walks <b>900 m</b> east and then <b>1200 m</b> north to the public library. How far is the library from the bus stop in a straight line?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Many streets in the middle of Mandalay cross at right angles. From her home, Nilar walks <b>900 m</b> east along one street, then <b>1,200 m</b> north along another to a noodle shop. How far is the noodle shop from her home in a straight line?',
       template: '{0} m', blanks: [{ answer: 1500 }],
       hint: 'East and north meet at a right angle. You can work in hundreds of metres: 9, 12 and ?',
-      solution: ['9² + 12² = 81 + 144 = 225 = 15², so in hundreds of metres the distance is 15.', 'Straight-line distance = <b>1500 m</b>. (It is a 3-4-5 triangle made 300 times bigger.)'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'A rectangular garden plot measures <b>20 m</b> by <b>21 m</b>. Grandpa Tin lays a straight path along its diagonal. How long is the path?',
+      solution: ['9² + 12² = 81 + 144 = 225 = 15², so in hundreds of metres the distance is 15.', 'Straight-line distance = <b>1,500 m</b>. (It is a 3-4-5 triangle made 300 times bigger.)'] },
+    { id: 'g', level: 2, type: 'blanks', prompt: 'The vegetable garden beside the new house is a rectangle, <b>20 m</b> by <b>21 m</b>. Grandpa Tin lays a straight brick path along its diagonal, to keep feet dry in the rains. How long is the path?',
       template: '{0} m', blanks: [{ answer: 29 }],
       hint: 'The diagonal splits the rectangle into two right-angled triangles. Add 20² and 21².',
       solution: ['20² + 21² = 400 + 441 = 841', '29 × 29 = 841', 'The path is <b>29 m</b> long.'] },
@@ -435,12 +435,12 @@ const S2 = {
       template: '(a) {0} gaps &nbsp;&nbsp; (b) {1} cm', blanks: [{ answer: 30, label: 'number of gaps' }, { answer: 260, label: 'longest side in cm' }],
       hint: 'The rope goes all the way round the triangle.',
       solution: ['(a) 5 + 12 + 13 = <b>30</b> gaps', '(b) The longest side has 13 gaps: 13 × 20 = <b>260 cm</b>'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'A rectangular planter bed has a perimeter of <b>34 m</b> and a diagonal of <b>13 m</b>. Its length and width are whole numbers of metres. What is its area?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'The floor of a wooden house is a rectangle with a perimeter of <b>34 m</b> and a diagonal of <b>13 m</b>. Its length and width are whole numbers of metres. What is its area?',
       template: 'Area = {0} m²', blanks: [{ answer: 60 }],
       hint: 'Length + width = 17. Length² + width² = 13² = 169. Try pairs of whole numbers that add up to 17.',
       solution: ['Length + width = 34 ÷ 2 = 17.', 'Length² + width² = 169.', 'Try pairs: 12 and 5 give 144 + 25 = 169 ✓', 'Area = 12 × 5 = <b>60 m²</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> <b>Enrichment</b>: Pythagoras\' theorem is lower-secondary work in Myanmar, beyond primary. This story uses only MoEYS Grade 6 ideas (area of squares, right angles, adding and subtracting) and whole-number side lengths, so pupils can discover the pattern by counting squares.<br><b>Where the idea comes from:</b> the relationship was known in several ancient cultures, including ancient China (where it is called the <i>gou-gu</i> rule), Babylon and India, and it is named after the Greek mathematician Pythagoras. Builders and gardeners still use knotted or measured 3-4-5 lines to set out square corners.<br><b>Common mistakes:</b> adding the sides instead of their squares; using the hypotenuse as one of the "shorter" sides; forgetting to find the number that multiplies by itself at the end.<br><b>Tip:</b> try it! Mark 3 m and 4 m from a corner of a room; the distance between the marks should be exactly 5 m.',
+  adult: '<b>What it builds:</b> seeing how the areas of squares are linked to the sides of a right-angled triangle. Pythagoras\' theorem goes beyond primary school, but the numbers here are all whole, so pupils can find the pattern by counting squares.<br><b>Where the idea comes from:</b> the relationship was known in several ancient cultures, including Babylon, India and China (where it is called the <i>gou-gu</i> rule), and it is named after the Greek mathematician Pythagoras. A measured 3-4-5 triangle is still a handy way for builders to set out square corners.<br><b>Common mistakes:</b> adding the sides instead of their squares; using the hypotenuse as one of the "shorter" sides; forgetting to find the number that multiplies by itself at the end.<br><b>Tip:</b> tie knots in string at 12 equal gaps, join the ends, and let three people pull it into a 3-4-5 triangle. Or measure 3 m and 4 m from the corner of a yard: the marks should be exactly 5 m apart if the corner is square.',
 };
 
 export default { p6t02: t02, p6t03: t03, p6t04: t04, p6t05: t05, p6t06: t06, p6S2: S2 };

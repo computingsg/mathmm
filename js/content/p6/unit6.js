@@ -1,5 +1,5 @@
 // P6 Unit 6 · Let a Part Be Unknown — original content, Myanmar context.
-// Topics: give a repeated or nearly-equal part a letter so the working collapses; Maths in Life: pizza sizes.
+// Topics: give a repeated or nearly-equal part a letter so the working collapses; Maths in Life: sizes of round rice crackers.
 import { frac } from '../../format.js';
 import { svg, T, INK } from './draw.js';
 
@@ -9,28 +9,28 @@ const CF0 = (parts, top = 1) => parts.length === 1 ? F(top, parts[0]) : F(top, p
 const CF = parts => `<span class="cf">${CF0(parts)}</span>`;
 const W = h => `<span class="cf">${h}</span>`;
 
-// pizzas side by side, drawn to scale: list of diameters (cm)
-function pizzas(ds, { s = 4, label = '', gap = 18, names = null } = {}) {
+// round rice crackers (mont lay bway) side by side, drawn to scale: list of diameters (cm)
+function crackers(ds, { s = 4, label = '', gap = 18, names = null } = {}) {
   const H = Math.max(...ds) * s + 40;
   let x = 10, g = '';
   ds.forEach((d, i) => {
     const r = d * s / 2, cx = x + r, cy = 10 + Math.max(...ds) * s / 2;
-    g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f2b84b" stroke="#b5651d" stroke-width="${Math.max(3, r / 9)}"/>`;
-    g += `<circle cx="${cx}" cy="${cy}" r="${r * 0.82}" fill="#e2552f" opacity=".85"/>`;
-    for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + 0.4, rr = r * 0.48; g += `<circle cx="${(cx + rr * Math.cos(a)).toFixed(1)}" cy="${(cy + rr * Math.sin(a)).toFixed(1)}" r="${Math.max(2.5, r * 0.11)}" fill="#fff3d6" opacity=".9"/>`; }
+    g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f0cf8c" stroke="#a8682a" stroke-width="2.5"/>`;
+    // puffed bubbles in three rings, then a few toasted spots
+    [[0.8, 14, 0.085], [0.54, 9, 0.1], [0.26, 5, 0.09]].forEach(([q, m, b], j) => { for (let k = 0; k < m; k++) { const a = k * 2 * Math.PI / m + j * 0.5, rr = r * q; g += `<circle cx="${(cx + rr * Math.cos(a)).toFixed(1)}" cy="${(cy + rr * Math.sin(a)).toFixed(1)}" r="${(r * b).toFixed(1)}" fill="${(k + j) % 4 === 0 ? '#c98a45' : '#fbe9c0'}" stroke="#c98a45" stroke-width="1" opacity=".9"/>`; } });
     g += T(cx, H - 8, names ? names[i] : `${d} cm`, { size: 14 });
     x += 2 * r + gap;
   });
   const W = x - gap + 10;
-  return svg(`0 0 ${W} ${H}`, g, label || `Pizzas drawn to scale with diameters ${ds.join(' cm, ')} cm`, `style="max-width:${Math.min(W, 440)}px"`);
+  return svg(`0 0 ${W} ${H}`, g, label || `Round rice crackers drawn to scale with diameters ${ds.join(' cm, ')} cm`, `style="max-width:${Math.min(W, 440)}px"`);
 }
-// a pizza with a crust ring of width c (cm), diameter d
-function crustPizza(d, c, { s = 6 } = {}) {
+// a cracker of diameter d with jaggery syrup up to a plain rim of width c (cm)
+function rimCracker(d, c, { s = 6 } = {}) {
   const r = d * s / 2, cx = r + 10, cy = r + 10;
-  const g = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#e3a645" stroke="#b5651d" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r - c * s}" fill="#e2552f" stroke="${INK}" stroke-width="1.5" stroke-dasharray="5 4"/>`
+  const g = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f0cf8c" stroke="#a8682a" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r - c * s}" fill="#9a4f1c" stroke="${INK}" stroke-width="1.5" stroke-dasharray="5 4"/>`
     + `<line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="${INK}" stroke-width="2"/>` + T(cx + r / 2, cy - 8, `${d / 2} cm`, { size: 13, fill: '#fff' })
-    + T(cx, cy + r + 24, `crust ${c} cm wide`, { size: 13 });
-  return svg(`0 0 ${2 * r + 20} ${2 * r + 36}`, g, `A pizza of diameter ${d} cm with a crust ring ${c} cm wide around the edge`, `style="max-width:${Math.min(2 * r + 20, 240)}px"`);
+    + T(cx, cy + r + 24, `plain rim ${c} cm wide`, { size: 13 });
+  return svg(`0 0 ${2 * r + 20} ${2 * r + 36}`, g, `A round rice cracker of diameter ${d} cm, brown with jaggery syrup except for a plain rim ${c} cm wide`, `style="max-width:${Math.min(2 * r + 20, 240)}px"`);
 }
 
 // ---------- t19 · Give the repeated part a name ----------
@@ -98,76 +98,76 @@ const t19 = {
       hint: 'Peel off one layer at a time. ' + CF([1, 2, 'x']) + ' = 0.7 = ' + F(7, 10) + ', so 1 + ' + F(1, '2 + ' + F(1, 'x')) + ' = ' + F(10, 7) + '.',
       solution: [CF([1, 2, 'x']) + ' = ' + F(7, 10) + ', so 1 + ' + F(1, '2 + ' + F(1, 'x')) + ' = ' + F(10, 7), F(1, '2 + ' + F(1, 'x')) + ' = ' + F(3, 7) + ', so 2 + ' + F(1, 'x') + ' = ' + F(7, 3), F(1, 'x') + ' = ' + F(1, 3) + ', so <b>x = 3</b>'] },
   ],
-  adult: '<b>MoEYS link:</b> Enrichment, building on missing numbers (MoEYS Grades 4–5) and Grade 6 operations with fractions. Letters for numbers, substituting and simplifying 4x + 2x are in MoEYS Grade 6, but letting a letter stand for a repeated chunk (substitution) and multiplying out a(b + 1) (expanding brackets) are secondary-school ideas.<br><b>Common mistakes:</b> trying to multiply the huge numbers anyway; forgetting a term when multiplying out (a + 1)(b) = ab + b, not ab + 1; working a fraction-inside-a-fraction from the top instead of the bottom.<br><b>Tip:</b> check the idea on small numbers first. For 12 × 35 − 13 × 34, let a = 12 and b = 34: a × (b + 1) − (a + 1) × b = a − b = −22. Check: 420 − 442 = −22 ✓',
+  adult: '<b>What it builds:</b> letting one letter stand for a whole chunk, so that a frightening sum becomes short. This goes beyond primary school, but it grows out of finding missing numbers.<br><b>Common mistakes:</b> trying to multiply the huge numbers anyway; forgetting a term when multiplying out: (a + 1) × b = ab + b, not ab + 1; working a fraction inside a fraction from the top instead of the bottom.<br><b>Tip:</b> cover the repeated chunk with a small piece of paper marked x, then read the sum aloud. Check the idea on small numbers first: for 12 × 35 − 13 × 34, let a = 12 and b = 34. Then a × (b + 1) − (a + 1) × b = a − b = −22. Check: 420 − 442 = −22 ✓',
 };
 
-// ---------- L3 · Pizza sizes ----------
+// ---------- L3 · Rice cracker sizes ----------
 const L3 = {
   id: 'p6L3',
-  title: 'One Big Pizza or Two Small Ones?',
-  intro: 'A pizza deal says "one large or two medium, same price". Which gives more pizza? The answer depends on <b>area</b>, not diameter, and a letter for the diameter shows why doubling the size gives <b>four times</b> as much.',
+  title: 'One Big Cracker or Two Small Ones?',
+  intro: 'At a festival fair, a snack seller calls out: "One big rice cracker or two small ones, same price!" Which gives more to eat? The answer depends on <b>area</b>, not diameter, and a letter for the diameter shows why doubling the size gives <b>four times</b> as much.',
   skills: ['Area of a circle', 'Scale and area', 'Best value'],
   explore: {
-    setup: 'For Thiri\'s class party, a pizza shop in Bagan offers a deal: <b>one 30 cm pizza</b> or <b>two 20 cm pizzas</b>, both for <b>$24</b>. Which gives more pizza?',
-    art: () => pizzas([30, 20, 20], { s: 4 }),
+    setup: 'At a winter fair in Bagan, Thiri and her friends stop at a stall selling <i>mont lay bway</i>, big round rice crackers sweetened with jaggery and puffed up over charcoal. For <b>2,400 kyats</b> they can have <b>one 30 cm cracker</b> or <b>two 20 cm crackers</b>, all equally thin. Which gives more to eat?',
+    art: () => crackers([30, 20, 20], { s: 4 }),
     steps: [
-      { who: 'arjun', text: 'Two pizzas: 20 + 20 = 40 cm. That\'s more than 30 cm, so two pizzas win!' },
+      { who: 'arjun', text: 'Two crackers: 20 + 20 = 40 cm. That\'s more than 30 cm, so two crackers win!' },
       { who: 'leo', mood: 'think', text: 'Careful! We eat the <b>area</b>, not the width. Area of a circle = π × radius × radius.' },
-      { who: 'aisyah', text: 'Big pizza: radius 15 cm, area = π × 15 × 15 = <b>225π</b> cm². Each small one: radius 10 cm, area = 100π cm², so two make <b>200π</b> cm².' },
-      { who: 'chloe', mood: 'happy', text: 'The one big pizza gives more: 225π − 200π = 25π ≈ 78.5 cm² extra, about the size of a whole small slice.' },
-      { who: 'weiming', mood: 'think', text: 'Is there a rule? What if the big pizza is <b>twice</b> as wide as the small one?' },
+      { who: 'aisyah', text: 'Big cracker: radius 15 cm, area = π × 15 × 15 = <b>225π</b> cm². Each small one: radius 10 cm, area = 100π cm², so two make <b>200π</b> cm².' },
+      { who: 'chloe', mood: 'happy', text: 'The one big cracker gives more: 225π − 200π = 25π ≈ 78.5 cm² extra. That\'s as much as a whole extra 10 cm cracker!' },
+      { who: 'weiming', mood: 'think', text: 'Is there a rule? What if the big cracker is <b>twice</b> as wide as the small one?' },
       { who: 'leo', mood: 'teach', text: 'Let the small diameter be <b>d</b>. Small area = π × (d ÷ 2) × (d ÷ 2) = π × d × d ÷ 4. The big diameter is 2d, so its area = π × d × d. That\'s <b>4 times</b> as much, whatever d is!',
-        art: () => pizzas([24, 12, 12, 12, 12], { s: 3.2, names: ['2d', 'd', 'd', 'd', 'd'], label: 'One pizza of diameter 2d next to four pizzas of diameter d; they have the same total area' }) },
+        art: () => crackers([24, 12, 12, 12, 12], { s: 3.2, names: ['2d', 'd', 'd', 'd', 'd'], label: 'One cracker of diameter 2d next to four crackers of diameter d; they have the same total area' }) },
     ],
   },
   keys: [
     { title: 'Area, not width', text: 'Area of a circle = π × r × r, where r is the radius (half the diameter). Compare areas to compare amounts.' },
     { title: 'Scale rule', text: 'Make a circle k times as wide and its area becomes k × k times as big: twice as wide → 4 times the area; 3 times as wide → 9 times.' },
-    { title: 'Keep π as π', text: 'When comparing, leave π in the answer (225π vs 200π). It is the same in every pizza, so it doesn\'t change which is bigger.' },
-    { title: 'Best value', text: 'Compare price ÷ area (dollars per cm²), or area ÷ price (cm² per dollar).' },
+    { title: 'Keep π as π', text: 'When comparing, leave π in the answer (225π vs 200π). It is the same in every circle, so it doesn\'t change which is bigger.' },
+    { title: 'Best value', text: 'Compare price ÷ area (kyats per cm²), or area ÷ price (cm² for every 100 kyats).' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'A pizza has diameter <b>20 cm</b>, and another has diameter <b>10 cm</b>. The big one has how many times the area of the small one?',
-      art: pizzas([20, 10], { s: 5 }),
+    { id: 'a', level: 1, type: 'blanks', prompt: 'One round rice cracker has diameter <b>20 cm</b>, and another has diameter <b>10 cm</b>. The big one has how many times the area of the small one?',
+      art: crackers([20, 10], { s: 5 }),
       template: '{0} times', blanks: [{ answer: 4 }],
       hint: 'Twice as wide.',
       solution: ['Areas: π × 10 × 10 = 100π and π × 5 × 5 = 25π', '100π ÷ 25π = <b>4</b> times'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'If the diameter of a pizza is made <b>3 times</b> as long, its area becomes how many times as big?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'If the diameter of a round lacquer tray is made <b>3 times</b> as long, its area becomes how many times as big?',
       template: '{0} times', blanks: [{ answer: 9 }],
       hint: 'Use d for the old diameter and 3d for the new one.',
       solution: ['The radius is 3 times as long, and area uses radius × radius.', '3 × 3 = <b>9</b> times'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Find the area of a <b>20 cm</b> pizza. Take π = 3.14.',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Find the area of a round cracker <b>20 cm</b> across. Take π = 3.14.',
       template: '{0} cm²', blanks: [{ answer: 314 }],
       hint: 'The radius is 10 cm.',
       solution: ['3.14 × 10 × 10 = <b>314 cm²</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'How many <b>10 cm</b> pizzas have the same total area as one <b>30 cm</b> pizza?',
-      template: '{0} pizzas', blanks: [{ answer: 9 }],
+    { id: 'd', level: 2, type: 'blanks', prompt: 'How many <b>10 cm</b> crackers have the same total area as one <b>30 cm</b> cracker?',
+      template: '{0} crackers', blanks: [{ answer: 9 }],
       hint: 'The big one is 3 times as wide.',
-      solution: ['3 times as wide → 3 × 3 = 9 times the area', '<b>9</b> pizzas'] },
-    { id: 'e', level: 2, type: 'mcq', prompt: 'Deal P: one <b>24 cm</b> pizza for <b>$18</b>. Deal Q: three <b>12 cm</b> pizzas for <b>$15</b>. Which deal gives more pizza for each dollar?',
+      solution: ['3 times as wide → 3 × 3 = 9 times the area', '<b>9</b> crackers'] },
+    { id: 'e', level: 2, type: 'mcq', prompt: 'Deal P: one <b>24 cm</b> cracker for <b>1,800 kyats</b>. Deal Q: three <b>12 cm</b> crackers for <b>1,500 kyats</b>. Which deal gives more cracker for your money?',
       options: ['Deal P', 'Deal Q', 'They are the same'], answer: [0],
-      hint: 'Find the total area (leave π in), then area ÷ price.',
-      solution: ['P: π × 12 × 12 = 144π cm² for $18 → 8π cm² per dollar', 'Q: 3 × π × 6 × 6 = 108π cm² for $15 → 7.2π cm² per dollar', '<b>Deal P</b> gives more pizza per dollar.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'How much more pizza is one <b>32 cm</b> pizza than two <b>20 cm</b> pizzas? Take π = 3.14.',
-      art: pizzas([32, 20, 20], { s: 3.5 }),
+      hint: 'Find the total area (leave π in), then work out how much area you get for every 100 kyats.',
+      solution: ['P: π × 12 × 12 = 144π cm² for 1,800 kyats → 8π cm² for every 100 kyats', 'Q: 3 × π × 6 × 6 = 108π cm² for 1,500 kyats → 7.2π cm² for every 100 kyats', '<b>Deal P</b> gives more cracker for your money.'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'How much bigger in area is one <b>32 cm</b> cracker than two <b>20 cm</b> crackers together? Take π = 3.14.',
+      art: crackers([32, 20, 20], { s: 3.5 }),
       template: '{0} cm²', blanks: [{ answer: 175.84 }],
       hint: 'Big: π × 16 × 16. Two small: 2 × π × 10 × 10.',
       solution: ['256π − 200π = 56π', '56 × 3.14 = <b>175.84 cm²</b>'] },
-    { id: 'g', level: 2, type: 'blanks', prompt: 'A new pizza is <b>1.5 times</b> as wide as the old one. Its area is how many times as big?',
+    { id: 'g', level: 2, type: 'blanks', prompt: 'A Pathein parasol maker makes a big flat parasol that is <b>1.5 times</b> as wide as a small one. Its area is how many times as big?',
       template: '{0} times', blanks: [{ answer: 2.25 }],
       hint: 'Multiply the scale by itself.',
       solution: ['1.5 × 1.5 = <b>2.25</b> times'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'The outer <b>2 cm</b> ring of every pizza is crust. What fraction of the whole pizza is crust for a <b>20 cm</b> pizza, and for a <b>40 cm</b> pizza? Give each in its simplest form.',
-      art: crustPizza(20, 2),
-      template: '20 cm pizza: {f:0,1} &nbsp;&nbsp; 40 cm pizza: {f:2,3}', blanks: [{ answer: 9, label: '20 cm numerator' }, { answer: 25, label: '20 cm denominator' }, { answer: 19, label: '40 cm numerator' }, { answer: 100, label: '40 cm denominator' }],
-      hint: 'Crust = whole circle − inner circle. For the 20 cm pizza the radii are 10 cm and 8 cm. π cancels when you divide.',
-      solution: ['20 cm: (10 × 10 − 8 × 8)π ÷ (10 × 10)π = 36 ÷ 100 = <b>' + F(9, 25) + '</b>', '40 cm: (20 × 20 − 18 × 18) ÷ (20 × 20) = 76 ÷ 400 = <b>' + F(19, 100) + '</b>', 'The bigger pizza has a much smaller share of crust!'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'A round pizza just fits inside a square box, touching all four sides. What percentage of the bottom of the box does the pizza cover? Take π = 3.14.',
+    { id: 'h', level: 3, type: 'blanks', prompt: 'A seller brushes jaggery syrup on every cracker but leaves the outer <b>2 cm</b> ring plain, so that fingers stay clean. What fraction of the whole cracker is plain for a <b>20 cm</b> cracker, and for a <b>40 cm</b> cracker? Give each in its simplest form.',
+      art: rimCracker(20, 2),
+      template: '20 cm cracker: {f:0,1} &nbsp;&nbsp; 40 cm cracker: {f:2,3}', blanks: [{ answer: 9, label: '20 cm numerator' }, { answer: 25, label: '20 cm denominator' }, { answer: 19, label: '40 cm numerator' }, { answer: 100, label: '40 cm denominator' }],
+      hint: 'Plain rim = whole circle − inner circle. For the 20 cm cracker the radii are 10 cm and 8 cm. π cancels when you divide.',
+      solution: ['20 cm: (10 × 10 − 8 × 8)π ÷ (10 × 10)π = 36 ÷ 100 = <b>' + F(9, 25) + '</b>', '40 cm: (20 × 20 − 18 × 18) ÷ (20 × 20) = 76 ÷ 400 = <b>' + F(19, 100) + '</b>', 'The bigger cracker has a much smaller plain share!'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'A round rice cracker just fits inside a square tin, touching all four sides. What percentage of the bottom of the tin does the cracker cover? Take π = 3.14.',
       template: '{0} %', blanks: [{ answer: 78.5 }],
-      hint: 'Let the side of the box be 2r. The pizza has radius r.',
-      solution: ['Box: 2r × 2r = 4 × r × r', 'Pizza: 3.14 × r × r', '3.14 ÷ 4 = 0.785 = <b>78.5%</b>, whatever the size of the box!'] },
+      hint: 'Let the side of the tin be 2r. The cracker has radius r.',
+      solution: ['Tin: 2r × 2r = 4 × r × r', 'Cracker: 3.14 × r × r', '3.14 ÷ 4 = 0.785 = <b>78.5%</b>, whatever the size of the tin!'] },
   ],
-  adult: '<b>MoEYS link:</b> Beyond primary: MoEYS Grade 5 names the parts of a circle (centre, radius, diameter, circumference), but the area of a circle (π × r × r) is not in the Grades 1–6 curriculum; it is taught in lower secondary (Grade 7 and above). The idea that scaling lengths by k scales area by k × k also comes later in secondary school; here pupils discover it by letting the diameter be d, which links to the "let a part be unknown" idea of this unit. Price comparison links to Grade 6 money (receipts, bills and best buys).<br><b>Common mistakes:</b> adding diameters to compare amounts; using the diameter instead of the radius in π × r × r; thinking twice as wide means twice as much.<br><b>Tip:</b> next time you order pizza, check the prices and sizes together. Larger pizzas are very often better value.',
+  adult: '<b>What it builds:</b> comparing circles by area and not by width, and finding that a shape twice as wide has four times the area. The area of a circle goes beyond primary school; here a letter for the diameter does most of the work.<br><b>Common mistakes:</b> adding diameters to compare amounts; using the diameter instead of the radius in π × r × r; thinking that twice as wide means twice as much.<br><b>Tip:</b> draw round a large plate and a small one on newspaper and cut out the circles. How many small ones, cut into pieces, does it take to cover the big one? Next time you buy round snacks or a round tray, compare the sizes as well as the prices.',
 };
 
 export default { p6t19: t19, p6L3: L3 };
