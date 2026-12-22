@@ -3,8 +3,8 @@
 import * as A from '../art.js';
 const { svg, kid, leo } = A;
 const INK = A.ink, S = A.stroke;
-const F = 'font-family="Nunito, sans-serif" font-weight="800"';
-const FB = 'font-family="Baloo 2, sans-serif" font-weight="800"';
+const F = 'font-family="Cabin, sans-serif" font-weight="800"';
+const FB = 'font-family="Cabin, sans-serif" font-weight="800"';
 const r1 = v => Math.round(v * 10) / 10;
 const tx = (x, y, t, { size = 14, fill = INK, anchor = 'middle', b = false } = {}) =>
   `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${anchor}" ${b ? FB : F} font-size="${size}" fill="${fill}">${t}</text>`;
@@ -186,7 +186,7 @@ const bannerQ = svg('0 0 320 150', `
   'A flag with three blank stripes and four pots of paint: red, white, blue and yellow', 'style="max-width:340px"');
 const bannerSol = svg('0 0 370 120', `
   ${[['4 choices', 'any colour'], ['3 choices', 'not the top colour'], ['3 choices', 'not the middle colour']].map(([a, b], i) => `<rect x="10" y="${8 + i * 34}" width="110" height="34" fill="${[STRIPE.R, STRIPE.W, STRIPE.R][i]}" ${S} stroke-width="2.4"/>
-    ${tx(134, 30 + i * 34, `<tspan fill="${CORAL_D}" font-family="Baloo 2, sans-serif">${a}</tspan>  ${b}`, { size: 14, anchor: 'start' })}`).join('')}`,
+    ${tx(134, 30 + i * 34, `<tspan fill="${CORAL_D}" font-family="Cabin, sans-serif">${a}</tspan>  ${b}`, { size: 14, anchor: 'start' })}`).join('')}`,
   'Top stripe 4 choices, middle stripe 3 choices, bottom stripe 3 choices. Example flag: red, white, red', 'style="max-width:400px"');
 
 // bar model for the peanut brittle question

@@ -44,7 +44,7 @@ export const UNITS = [
       { id: 't17', n: 17, title: 'Excess and Shortage' },
       { id: 't18', n: 18, title: 'Matching Quantities' },
       { id: 't19', n: 19, title: 'Number Patterns with a Common Difference' },
-      { id: 'S2', n: 'Story', title: 'Maths Story: Counting the Independence Day Contingent', feature: true },
+      { id: 'S2', n: 'Story', title: 'Maths Story: Counting the Sports Day March', feature: true },
     ] },
   { id: 7, part: 'B', title: 'Work Backwards', icon: 'back', color: '#3f7fb0',
     topics: [{ id: 't20', n: 20, title: 'Working Backwards with Many Quantities' }] },

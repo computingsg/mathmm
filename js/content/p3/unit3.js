@@ -8,8 +8,8 @@ function sudoku(rows, { box = [2, 2], mark = [], s = 44, label = '' } = {}) {
   let g = `<rect x="6" y="6" width="${n * s}" height="${n * s}" fill="#fff"/>`;
   rows.forEach((row, r) => [...row].forEach((ch, c) => {
     const m = mark.find(q => q.r === r && q.c === c), x = 6 + c * s, y = 6 + r * s;
-    if (m) g += `<rect x="${x + 2}" y="${y + 2}" width="${s - 4}" height="${s - 4}" rx="6" fill="#fff4d1"/>` + T(x + s / 2, y + s / 2 + 7, m.label, { size: 20, fill: '#cf3f2e', font: 'Baloo 2, sans-serif' });
-    else if (ch !== '.') g += T(x + s / 2, y + s / 2 + 8, ch, { size: 22, font: 'Baloo 2, sans-serif' });
+    if (m) g += `<rect x="${x + 2}" y="${y + 2}" width="${s - 4}" height="${s - 4}" rx="6" fill="#fff4d1"/>` + T(x + s / 2, y + s / 2 + 7, m.label, { size: 20, fill: '#cf3f2e', font: 'Cabin, sans-serif' });
+    else if (ch !== '.') g += T(x + s / 2, y + s / 2 + 8, ch, { size: 22, font: 'Cabin, sans-serif' });
   }));
   for (let i = 0; i <= n; i++) {
     const thickR = i % box[0] === 0, thickC = i % box[1] === 0;
@@ -26,7 +26,7 @@ function pairArcs(nums, pairs, { label = '', ops = null } = {}) {
     const x1 = 10 + i * w + w / 2, x2 = 10 + j * w + w / 2, h = 16 + 10 * k;
     g += `<path d="M${x1} 52 V${52 - 8} Q${(x1 + x2) / 2} ${52 - 8 - h} ${x2} ${52 - 8} V52" fill="none" stroke="${['#cf3f2e', '#3f7fb0', '#5b8f3a', '#7a3f7d'][k % 4]}" stroke-width="3"/>`;
   });
-  nums.forEach((t, i) => { g += T(10 + i * w + w / 2, 76, String(t), { size: 18, font: 'Baloo 2, sans-serif' }); if (ops && i < nums.length - 1) g += T(10 + (i + 1) * w, 76, ops[i], { size: 18, fill: '#4a5670' }); });
+  nums.forEach((t, i) => { g += T(10 + i * w + w / 2, 76, String(t), { size: 18, font: 'Cabin, sans-serif' }); if (ops && i < nums.length - 1) g += T(10 + (i + 1) * w, 76, ops[i], { size: 18, fill: '#4a5670' }); });
   return svg(`0 0 ${W} 88`, g, label || `The numbers ${nums.join(', ')} with arcs joining friendly pairs`, `style="max-width:${Math.min(W, 440)}px"`);
 }
 

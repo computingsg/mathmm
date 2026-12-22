@@ -3,8 +3,8 @@ import * as A from '../art.js';
 const { svg, kid } = A;
 const INK = A.ink, S = A.stroke;
 const S2 = `stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
-const HEAD = 'font-family="Baloo 2, sans-serif" font-weight="800"';
-const BODY = 'font-family="Nunito, sans-serif" font-weight="800"';
+const HEAD = 'font-family="Cabin, sans-serif" font-weight="800"';
+const BODY = 'font-family="Cabin, sans-serif" font-weight="800"';
 const TEAL = '#1f7a74', CORAL = '#cf3f2e', SUN = '#e8b341', GRAPE = '#7a3f7d', LEAF = '#5b8f3a', SKY = '#3f7fb0';
 
 const nb = t => t.replace(/ /g, '&nbsp;');   // keep a short sum on one line

@@ -9,7 +9,7 @@ export const UNITS = [
   { id: 1, part: 'A', title: 'Number Sense', icon: 'number', color: '#1f7a74',
     topics: [
       { id: 'p6t01', n: 1, title: 'Numbers Below Zero' },
-      { id: 'p6S1', n: 'Story', title: 'Maths Story: The Quiz Bee Scoreboard', feature: true },
+      { id: 'p6S1', n: 'Story', title: 'Maths Story: The Quiz Scoreboard', feature: true },
     ] },
   { id: 2, part: 'A', title: 'Calculation Power', icon: 'calc', color: '#3f7fb0',
     topics: [
@@ -18,7 +18,7 @@ export const UNITS = [
       { id: 'p6t04', n: 4, title: 'New Operations: Work Backwards' },
       { id: 'p6t05', n: 5, title: 'Simple Inequalities' },
       { id: 'p6t06', n: 6, title: 'Powers' },
-      { id: 'p6S2', n: 'Story', title: 'Maths Story: The Knotted Rope at the Community Garden', feature: true },
+      { id: 'p6S2', n: 'Story', title: 'Maths Story: The Knotted Rope and the New House', feature: true },
     ] },
   { id: 3, part: 'A', title: 'Seeing Shapes', icon: 'geometry', color: '#7a3f7d',
     topics: [
@@ -28,7 +28,7 @@ export const UNITS = [
       { id: 'p6t10', n: 10, title: 'Clever Circle Areas II' },
       { id: 'p6t11', n: 11, title: 'Surface Area of Cylinders and Cones' },
       { id: 'p6t12', n: 12, title: 'Volume of Cylinders and Cones' },
-      { id: 'p6L1', n: 'Life', title: 'Maths in Life: Sprinklers on the Rooftop Farm', feature: true },
+      { id: 'p6L1', n: 'Life', title: 'Maths in Life: Sprinklers in the Strawberry Field', feature: true },
     ] },
   { id: 4, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#c98a1b',
     topics: [
@@ -47,7 +47,7 @@ export const UNITS = [
   { id: 6, part: 'B', title: 'Let a Part Be Unknown', icon: 'suppose', color: '#1f7a74',
     topics: [
       { id: 'p6t19', n: 19, title: 'Give the Repeated Part a Name' },
-      { id: 'p6L3', n: 'Life', title: 'Maths in Life: One Big Pizza or Two Small Ones?', feature: true },
+      { id: 'p6L3', n: 'Life', title: 'Maths in Life: One Big Cracker or Two Small Ones?', feature: true },
     ] },
   { id: 7, part: 'B', title: 'Use an Equation', icon: 'bar', color: '#3f7fb0',
     topics: [

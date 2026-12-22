@@ -1,4 +1,4 @@
-// Language: English (default) or Burmese (ភាសាខ្មែរ).
+// Language: English (default) or Burmese (မြန်မာဘာသာ).
 //  - The choice is kept in localStorage ('mmthinkers-lang'); ?lang=my or ?lang=en in the URL sets it once.
 //  - t(english, ...args) returns the Burmese version of a UI string in Burmese mode ({0}, {1} are filled from args).
 //  - Catalog titles and blurbs: i18n/my/catalog.json (English → Burmese), applied once at startup.
@@ -38,7 +38,7 @@ const fill = (s, a) => (a.length ? s.replace(/\{(\d+)\}/g, (m, i) => (a[i] !== u
 export function t(s, ...a) { return fill(isMy && MY[s] !== undefined ? MY[s] : s, a); }
 
 // SVG drawings from art.js carry English labels; swap the ones the shell shows.
-const ART = ['Shwe Zee the golden owl', 'Pupils and Shwe Zee the golden owl in a Myanmar town'];
+const ART = ['Shwe Zee the golden owl', 'Pupils and Shwe Zee the golden owl in a Myanmar village'];
 export function artLabel(html) {
   if (!isMy) return html;
   for (const s of ART) html = html.split(`aria-label="${s}"`).join(`aria-label="${MY[s]}"`).split(`<title>${s}</title>`).join(`<title>${MY[s]}</title>`);
@@ -88,178 +88,179 @@ export async function translateTopic(id, topic, level) {
 // ---------- the Burmese dictionary for the site shell ----------
 export const MY = {
   // top bar, footer, levels
-  'Skip to content': 'រំលងទៅខ្លឹមសារ',
-  'MM Maths Thinkers home': 'ទំព័រដើម MM Maths Thinkers',
-  'Home': 'ទំព័រដើម',
-  'My Stars': 'ផ្កាយរបស់ខ្ញុំ',
-  'For Adults': 'សម្រាប់មនុស្សធំ',
-  'Show digits in Burmese': 'បង្ហាញលេខខ្មែរ',
-  'Show digits as 1, 2, 3': 'បង្ហាញលេខជា 1, 2, 3',
-  'Grade 1 to 6': 'ថ្នាក់ទី 1 ដល់ទី 6',
-  'Grade 1': 'ថ្នាក់ទី 1', 'Grade 2': 'ថ្នាក់ទី 2', 'Grade 3': 'ថ្នាក់ទី 3', 'Grade 4': 'ថ្នាក់ទី 4', 'Grade 5': 'ថ្នាក់ទី 5', 'Grade 6': 'ថ្នាក់ទី 6',
-  'Free maths-thinking practice for Myanmar pupils from Grade 1 to Grade 6, built on the MoEYS mathematics curriculum. Questions and stories are set in Myanmar. Scene illustrations are AI-generated; Shwe Zee and all maths diagrams are hand-drawn SVG.':
-    'លំហាត់ហ្វឹកហាត់ការគិតបែបគណិតវិទ្យាដោយឥតគិតថ្លៃ សម្រាប់សិស្សកម្ពុជាពីថ្នាក់ទី 1 ដល់ថ្នាក់ទី 6 ផ្អែកលើកម្មវិធីសិក្សាគណិតវិទ្យារបស់ក្រសួងអប់រំ យុវជន និងកីឡា។ សំណួរ និងរឿងទាំងអស់កើតឡើងនៅប្រទេសកម្ពុជា។ រូបភាពទិដ្ឋភាពបង្កើតដោយ AI ចំណែកគិរី និងដ្យាក្រាមគណិតវិទ្យាទាំងអស់ គូរដោយដៃជា SVG។',
+  'Skip to content': 'အကြောင်းအရာသို့ သွားရန်',
+  'MM Maths Thinkers home': 'MM Maths Thinkers ပင်မစာမျက်နှာ',
+  'Home': 'ပင်မ',
+  'My Stars': 'ကျွန်ုပ်၏ ကြယ်များ',
+  'For Adults': 'လူကြီးများအတွက်',
+  'Show digits in Burmese': 'မြန်မာဂဏန်းဖြင့် ပြပါ',
+  'Show digits as 1, 2, 3': 'ဂဏန်းများကို 1, 2, 3 ဖြင့် ပြပါ',
+  'Grade 1 to 6': 'ပထမတန်းမှ ဆဋ္ဌမတန်း',
+  'Grade 1': 'ပထမတန်း', 'Grade 2': 'ဒုတိယတန်း', 'Grade 3': 'တတိယတန်း', 'Grade 4': 'စတုတ္ထတန်း', 'Grade 5': 'ပဉ္စမတန်း', 'Grade 6': 'ဆဋ္ဌမတန်း',
+  'Free maths-thinking practice for Myanmar pupils from Grade 1 to Grade 6. Questions and stories are set in Myanmar. Scene illustrations are AI-generated; Shwe Zee and all maths diagrams are hand-drawn SVG.':
+    'မြန်မာကျောင်းသားများအတွက် ပထမတန်းမှ ဆဋ္ဌမတန်းအထိ အခမဲ့ သင်္ချာအတွေးအခေါ် လေ့ကျင့်ခန်းများ ဖြစ်ပါသည်။ မေးခွန်းနှင့် ပုံပြင်များကို မြန်မာနိုင်ငံ နောက်ခံဖြင့် ရေးထားပါသည်။ မြင်ကွင်းပုံများကို AI ဖြင့် ဖန်တီးပြီး ရွှေဇီးနှင့် သင်္ချာပုံများကို လက်ဖြင့် ရေးဆွဲထားပါသည်။',
   'Adapted from {0} by ComputingSG · Progress is saved on this device only.':
-    'កែសម្រួលពី {0} ដោយ ComputingSG · វឌ្ឍនភាពត្រូវបានរក្សាទុកតែនៅលើឧបករណ៍នេះប៉ុណ្ណោះ។',
-  'Choose a grade': 'ជ្រើសរើសថ្នាក់',
-  'All grades': 'គ្រប់ថ្នាក់',
-  'Loading…': 'កំពុងផ្ទុក…',
+    'ComputingSG ၏ {0} မှ ပြုပြင်ရေးသားထားပါသည် · မှတ်တမ်းကို ဤစက်ထဲတွင်သာ သိမ်းထားပါသည်။',
+  'Choose a grade': 'အတန်းရွေးပါ',
+  'All grades': 'အတန်းအားလုံး',
+  'Loading…': 'ဖွင့်နေပါတယ်…',
   // lists
-  'Coming soon': 'ឆាប់ៗនេះ',
-  '{0} of 3 stars': 'ផ្កាយ {0} ក្នុងចំណោម 3',
-  'Unit {0}': 'ជំពូក {0}',
-  'Part {0}': 'ផ្នែក {0}',
-  'Topic {0}': 'ប្រធានបទ {0}',
-  'Topic {0}: {1}': 'ប្រធានបទ {0}៖ {1}',
-  'Maths in Life': 'គណិតវិទ្យាក្នុងជីវិត',
-  'Maths Story': 'រឿងគណិតវិទ្យា',
-  'Method': 'វិធីសាស្ត្រ',
-  'Investigation': 'ការស្រាវជ្រាវ',
-  'Challenge': 'លំហាត់ប្រឈម',
+  'Coming soon': 'မကြာမီ',
+  '{0} of 3 stars': 'ကြယ် 3 ပွင့်မှာ {0} ပွင့်',
+  'Unit {0}': 'အခန်း {0}',
+  'Part {0}': 'အပိုင်း {0}',
+  'Topic {0}': 'ခေါင်းစဉ် {0}',
+  'Topic {0}: {1}': 'ခေါင်းစဉ် {0}: {1}',
+  'Maths in Life': 'ဘဝထဲက သင်္ချာ',
+  'Maths Story': 'သင်္ချာပုံပြင်',
+  'Method': 'တွက်နည်း',
+  'Investigation': 'စူးစမ်းလေ့လာခြင်း',
+  'Challenge': 'စိန်ခေါ်ပုစ္ဆာ',
   // all-levels index
-  'MM Maths Thinkers · Grade 1 to Grade 6': 'MM Maths Thinkers · ថ្នាក់ទី 1 ដល់ថ្នាក់ទី 6',
-  'Choose where to ': 'ជ្រើសរើសកន្លែង',
-  'start.': 'ចាប់ផ្តើម។',
-  'Maths-thinking practice from <b>Grade 1</b> to <b>Grade 6</b>, set around Myanmar and built on the MoEYS curriculum. Pick any grade, then jump straight to any topic: you do not have to begin at Topic 1.':
-    'លំហាត់ការគិតបែបគណិតវិទ្យាពី <b>ថ្នាក់ទី 1</b> ដល់ <b>ថ្នាក់ទី 6</b> ដែលកើតឡើងនៅជុំវិញប្រទេសកម្ពុជា និងផ្អែកលើកម្មវិធីសិក្សារបស់ក្រសួងអប់រំ យុវជន និងកីឡា។ ជ្រើសរើសថ្នាក់ណាមួយ រួចចូលទៅប្រធានបទណាមួយភ្លាម៖ ប្អូនមិនចាំបាច់ចាប់ផ្តើមពីប្រធានបទ 1 ទេ។',
-  'Grade': 'ថ្នាក់',
-  'Topic': 'ប្រធានបទ',
-  'Start here →': 'ចាប់ផ្តើមនៅទីនេះ →',
-  'For parents & teachers': 'សម្រាប់មាតាបិតា និងគ្រូ',
-  '{0} pages': '{0} ទំព័រ',
-  'Open': 'បើក',
+  'MM Maths Thinkers · Grade 1 to Grade 6': 'MM Maths Thinkers · ပထမတန်းမှ ဆဋ္ဌမတန်း',
+  'Choose where to ': 'ဘယ်က ',
+  'start.': 'စကြမလဲ။',
+  'Maths-thinking practice from <b>Grade 1</b> to <b>Grade 6</b>, set around Myanmar. Open a parasol for a whole grade, or jump straight to any topic here.':
+    '<b>ပထမတန်း</b>မှ <b>ဆဋ္ဌမတန်း</b>အထိ မြန်မာနိုင်ငံ နောက်ခံနဲ့ သင်္ချာအတွေးအခေါ် လေ့ကျင့်ခန်းတွေ ဖြစ်ပါတယ်။ အတန်းတစ်တန်းလုံးအတွက် ထီးတစ်လက်ကို ဖွင့်ပါ။ ဒါမှမဟုတ် ကြိုက်တဲ့ခေါင်းစဉ်ကို ဒီမှာ တန်းရွေးပါ။',
+  'Six grades, six parasols': 'အတန်းခြောက်တန်း၊ ထီးခြောက်လက်',
+  'Maths around Myanmar': 'မြန်မာပြည်ထဲက သင်္ချာ',
+  'Markets that move from town to town, rice measured in milk tins, a parasol with sixteen ribs. These pages start from everyday life and find the maths in it.':
+    'တစ်မြို့ပြီးတစ်မြို့ ရွှေ့တဲ့ ဈေး၊ နို့ဆီဘူးနဲ့ ခြင်တဲ့ ဆန်၊ ဝါးချောင်း ဆယ့်ခြောက်ချောင်းပါတဲ့ ထီး။ ဒီစာမျက်နှာတွေက နေ့စဉ်ဘဝကနေ စပြီး အထဲက သင်္ချာကို ရှာပါတယ်။',
+  'Grade': 'အတန်း',
+  'Topic': 'ခေါင်းစဉ်',
+  'Start here →': 'ဒီက စမယ် →',
+  'For parents & teachers': 'မိဘနှင့် ဆရာများအတွက်',
+  '{0} pages': '{0} မျက်နှာ',
   // level homes
-  'Start with Topic {0} →': 'ចាប់ផ្តើមពីប្រធានបទ {0} →',
-  'Check your answers straight away, get hints, and see worked solutions.':
-    'ពិនិត្យចម្លើយភ្លាមៗ ទទួលបានតម្រុយ និងមើលដំណោះស្រាយមួយជំហានម្តងៗ។',
-  'Shwe Zee the golden owl': 'កូនដំរីគិរី',
-  'Nang Kham, Min Thu, Saw Htoo and Thiri walk along a path between green rice fields, with stilt houses, sugar palms and the towers of Angkor Wat behind':
-    'សាហ្វីយ៉ា ដារ៉ា កាន និងសុភា ដើរតាមភ្លឺស្រែកណ្តាលវាលស្រែបៃតង មានផ្ទះឈើខ្ពស់ ដើមត្នោត និងកំពូលប្រាសាទអង្គរវត្តនៅខាងក្រោយ',
-  'Pupils and Shwe Zee the golden owl in a Myanmar town': 'សិស្សៗ និងកូនដំរីគិរី នៅក្នុងទីក្រុងមួយនៃប្រទេសកម្ពុជា',
-  "Hello, I'm ": 'សួស្តី ខ្ញុំឈ្មោះ',
-  'Shwe Zee!': 'គិរី!',
-  "Let's think with ": 'តោះគិតជាមួយ',
-  'Puzzle time with ': 'ដល់ម៉ោងល្បែងប្រាជ្ញាជាមួយ',
-  'Think like a ': 'គិតដូច',
-  'maths detective!': 'អ្នកស៊ើបអង្កេតគណិតវិទ្យា!',
-  'Level up your ': 'លើកកម្រិត',
-  'maths thinking!': 'ការគិតបែបគណិតវិទ្យារបស់ប្អូន!',
-  'Ready for the ': 'ត្រៀមខ្លួនសម្រាប់',
-  'big leagues?': 'បញ្ហាប្រឈមធំៗហើយឬនៅ?',
+  'Start with Topic {0} →': 'ခေါင်းစဉ် {0} က စမယ် →',
+  'Check your answers straight away, get hints, and see worked solutions.': 'အဖြေကို ချက်ချင်း စစ်ဆေးပြီး သဲလွန်စနဲ့ တွက်နည်းအပြည့်အစုံကို ကြည့်နိုင်ပါတယ်။',
+  'Shwe Zee the golden owl': 'ရွှေဇီးကွက်လေး ရွှေဇီး',
+  'Pupils and Shwe Zee the golden owl in a Myanmar village': 'မြန်မာရွာတစ်ရွာက ကလေးများနှင့် ရွှေဇီးကွက်လေး ရွှေဇီး',
+  'Nang Kham, Min Thu, Saw Htoo and Thiri sit in a long wooden boat on Inle Lake at sunrise, with stilt houses, floating gardens and blue hills behind':
+    'နန်းခမ်း၊ မင်းသူ၊ စောထူးနဲ့ သီရိတို့ နေထွက်ချိန် အင်းလေးကန်ထဲ သစ်သားလှေရှည်ပေါ်မှာ ထိုင်နေကြပြီး နောက်ဘက်မှာ ရေပေါ်အိမ်များ၊ ကျွန်းမျောများနဲ့ တောင်ပြာများ',
+  "Hello, I'm ": 'မင်္ဂလာပါ၊ ကျွန်တော်က ',
+  'Shwe Zee!': 'ရွှေဇီးပါ။',
+  "Let's think with ": 'အတူတူ စဉ်းစားကြမယ်၊ ကျွန်တော်က ',
+  'Puzzle time with ': 'ပဟေဠိချိန် ရောက်ပြီ၊ ကျွန်တော်က ',
+  'Think like a ': 'တွေးကြမယ်၊ ',
+  'maths detective!': 'သင်္ချာစုံထောက်လို!',
+  'Level up your ': 'တိုးတက်အောင် လုပ်ကြမယ်၊ ',
+  'maths thinking!': 'သင်္ချာအတွေးအခေါ်ကို!',
+  'Ready for the ': 'အဆင်သင့် ဖြစ်ပြီလား၊ ',
+  'big leagues?': 'ပိုခက်တဲ့ ပုစ္ဆာတွေအတွက်',
   'Grade 1 is here! Shwe Zee the golden owl brings tens and ones, balances and races, shapes and patterns, counting puzzles and more, all set around Myanmar.':
-    'ថ្នាក់ទី 1 មកដល់ហើយ! កូនដំរីគិរីនាំមកនូវខ្ទង់ដប់ និងខ្ទង់រាយ ជញ្ជីង និងការប្រណាំង រូបរាង និងលំនាំ ល្បែងប្រាជ្ញារាប់ចំនួន និងច្រើនទៀត ដែលកើតឡើងនៅជុំវិញប្រទេសកម្ពុជា។',
+    'ပထမတန်း ရောက်ပါပြီ။ ရွှေဇီးကွက်လေး ရွှေဇီးက ဆယ်နဲ့ ခု၊ ချိန်ခွင်နဲ့ အပြေးပြိုင်ပွဲ၊ ပုံသဏ္ဌာန်နဲ့ ပုံစံ၊ ရေတွက်ပဟေဠိတွေကို မြန်မာပြည် နောက်ခံနဲ့ ယူလာပေးပါတယ်။',
   'Grade 2 is here! Shwe Zee the golden owl brings odd and even numbers, magic squares, cube puzzles, tree-planting problems, bar models and more, all set around Myanmar.':
-    'ថ្នាក់ទី 2 មកដល់ហើយ! កូនដំរីគិរីនាំមកនូវចំនួនសេស និងចំនួនគូ ការេវេទមន្ត ល្បែងប្រាជ្ញាគូប លំហាត់ដាំដើមឈើ គំរូរបារ និងច្រើនទៀត ដែលកើតឡើងនៅជុំវិញប្រទេសកម្ពុជា។',
+    'ဒုတိယတန်း ရောက်ပါပြီ။ ရွှေဇီးကွက်လေး ရွှေဇီးက မကိန်းနဲ့ စုံကိန်း၊ မှော်စတုရန်း၊ ကုဗတုံးပဟေဠိ၊ သစ်ပင်စိုက်ပုစ္ဆာ၊ ဘားတန်းပုံတွေကို မြန်မာပြည် နောက်ခံနဲ့ ယူလာပေးပါတယ်။',
   'Grade 3 is here! Shwe Zee the golden owl brings clever ways to add and multiply, magic number shapes, catch-up races, counting tricks and more, all set around Myanmar.':
-    'ថ្នាក់ទី 3 មកដល់ហើយ! កូនដំរីគិរីនាំមកនូវវិធីឆ្លាតៗដើម្បីបូក និងគុណ រូបរាងលេខវេទមន្ត ការដេញតាមគ្នា ល្បិចរាប់ និងច្រើនទៀត ដែលកើតឡើងនៅជុំវិញប្រទេសកម្ពុជា។',
-  'Join Shwe Zee the golden owl and friends for Grade 4 puzzles set around Myanmar: the market stall, the tuk-tuk ride, the Water Festival boat races and more.':
-    'មកចូលរួមជាមួយកូនដំរីគិរី និងមិត្តភក្តិ ដោះស្រាយល្បែងប្រាជ្ញាថ្នាក់ទី 4 នៅជុំវិញប្រទេសកម្ពុជា៖ តូបលក់ដូរនៅផ្សារ ការជិះរ៉ឺម៉ក ការប្រណាំងទូកក្នុងបុណ្យអុំទូក និងច្រើនទៀត។',
+    'တတိယတန်း ရောက်ပါပြီ။ ရွှေဇီးကွက်လေး ရွှေဇီးက ပေါင်းနည်း မြှောက်နည်း အသစ်တွေ၊ မှော်ကိန်းပုံတွေ၊ လိုက်မီပုစ္ဆာ၊ ရေတွက်နည်းလှည့်ကွက်တွေကို မြန်မာပြည် နောက်ခံနဲ့ ယူလာပေးပါတယ်။',
+  'Join Shwe Zee the golden owl and friends for Grade 4 puzzles set around Myanmar: the market stall, the train ride, the boats on Inle Lake and more.':
+    'ရွှေဇီးကွက်လေး ရွှေဇီးနဲ့ သူငယ်ချင်းတွေနဲ့အတူ မြန်မာပြည် နောက်ခံ စတုတ္ထတန်း ပုစ္ဆာတွေကို ဖြေကြမယ်။ ဈေးဆိုင်၊ ရထားခရီး၊ အင်းလေးကန်က လှေတွေ ပါပါတယ်။',
   'Grade 5 is here! Shwe Zee the golden owl is back with new puzzles about factors, areas, journeys, clever counting and more, all set around Myanmar.':
-    'ថ្នាក់ទី 5 មកដល់ហើយ! កូនដំរីគិរីត្រឡប់មកវិញជាមួយល្បែងប្រាជ្ញាថ្មីៗអំពីកត្តា ផ្ទៃក្រឡា ការធ្វើដំណើរ ការរាប់ដ៏ឆ្លាតវៃ និងច្រើនទៀត ដែលកើតឡើងនៅជុំវិញប្រទេសកម្ពុជា។',
-  'Grade 6 is here! Shwe Zee the golden owl brings numbers below zero, clever circle shortcuts, arrangements, clock hands, teamwork problems and more, all set around Myanmar.':
-    'ថ្នាក់ទី 6 មកដល់ហើយ! កូនដំរីគិរីនាំមកនូវចំនួនក្រោមសូន្យ វិធីកាត់ខ្លីឆ្លាតៗសម្រាប់រង្វង់ ការរៀបលំដាប់ ទ្រនិចនាឡិកា លំហាត់ធ្វើការជាក្រុម និងច្រើនទៀត ដែលកើតឡើងនៅជុំវិញប្រទេសកម្ពុជា។',
-  'Min Thu, Nang Kham, Saw Htoo and Thiri line up pebbles and sticks to compare lengths on the riverside promenade in Phnom Penh':
-    'ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា តម្រៀបគ្រួស និងឈើដើម្បីប្រៀបធៀបប្រវែង នៅលើផ្លូវដើរលេងមាត់ទន្លេនៅភ្នំពេញ',
-  'Min Thu, Nang Kham, Saw Htoo and Thiri weigh and sort fruit at a stall outside the yellow dome of Central Market in Phnom Penh':
-    'ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា ថ្លឹង និងរៀបចំផ្លែឈើតាមប្រភេទនៅតូបមួយ ខាងក្រៅដំបូលមូលពណ៌លឿងនៃផ្សារធំថ្មីនៅភ្នំពេញ',
-  'Min Thu, Nang Kham, Saw Htoo and Thiri draw shapes in their notebooks by a lotus pond, with the towers of Angkor Wat in the distance':
-    'ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា គូររូបរាងក្នុងសៀវភៅរបស់ពួកគេក្បែរស្រះឈូក ដោយមានកំពូលប្រាសាទអង្គរវត្តនៅឆ្ងាយ',
-  'Min Thu, Nang Kham, Saw Htoo and Thiri study a map in a boat gliding through a floating village on the Tonle Sap lake':
-    'ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា សិក្សាផែនទីនៅក្នុងទូកដែលកំពុងរសាត់កាត់ភូមិបណ្ដែតទឹកលើបឹងទន្លេសាប',
-  'Min Thu, Nang Kham, Saw Htoo and Thiri measure round a huge tree trunk on the green hills of Mondulkiri, with a waterfall behind':
-    'ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា វាស់ជុំវិញគល់ឈើដ៏ធំមួយលើភ្នំបៃតងនៃមណ្ឌលគិរី ដោយមានទឹកធ្លាក់នៅខាងក្រោយ',
-  'Min Thu, Nang Kham, Saw Htoo and Thiri draw angles and circles on a picnic mat in the park by the Independence Monument in Phnom Penh':
-    'ដារ៉ា សាហ្វីយ៉ា កាន និងសុភា គូរមុំ និងរង្វង់នៅលើកន្ទេលក្នុងសួនក្បែរវិមានឯករាជ្យនៅភ្នំពេញ',
+    'ပဉ္စမတန်း ရောက်ပါပြီ။ ရွှေဇီးကွက်လေး ရွှေဇီးက ဆခွဲကိန်း၊ ဧရိယာ၊ ခရီးသွားပုစ္ဆာ၊ ရေတွက်နည်း ပဟေဠိအသစ်တွေကို မြန်မာပြည် နောက်ခံနဲ့ ယူလာပေးပါတယ်။',
+  'Grade 6 is here, the first year of middle school! Shwe Zee the golden owl brings numbers below zero, clever circle shortcuts, arrangements, clock hands, teamwork problems and more, all set around Myanmar.':
+    'အလယ်တန်း ပထမနှစ်ဖြစ်တဲ့ ဆဋ္ဌမတန်း ရောက်ပါပြီ။ ရွှေဇီးကွက်လေး ရွှေဇီးက သုညထက်ငယ်တဲ့ ကိန်း၊ စက်ဝိုင်းတွက်နည်း၊ အစီအစဉ်၊ နာရီလက်တံ၊ အတူလုပ်ငန်း ပုစ္ဆာတွေကို မြန်မာပြည် နောက်ခံနဲ့ ယူလာပေးပါတယ်။',
+  'Min Thu, Nang Kham, Saw Htoo and Thiri sit on low stools at a tea shop, counting steamed buns on a tray':
+    'မင်းသူ၊ နန်းခမ်း၊ စောထူးနဲ့ သီရိတို့ လက်ဖက်ရည်ဆိုင်က ခုံပုလေးတွေမှာ ထိုင်ပြီး ဗန်းထဲက ပေါက်စီတွေကို ရေတွက်နေကြတယ်',
+  'Min Thu, Nang Kham, Saw Htoo and Thiri sort fruit into baskets at a busy open-air market':
+    'မင်းသူ၊ နန်းခမ်း၊ စောထူးနဲ့ သီရိတို့ စည်ကားတဲ့ ဈေးမှာ သစ်သီးတွေကို ခြင်းထဲ ခွဲထည့်နေကြတယ်',
+  'Min Thu, Nang Kham, Saw Htoo and Thiri ride bicycles along a sandy path between toddy palms and old brick temples in Bagan':
+    'မင်းသူ၊ နန်းခမ်း၊ စောထူးနဲ့ သီရိတို့ ပုဂံမှာ ထန်းပင်တွေနဲ့ ရှေးဟောင်း အုတ်ဘုရားတွေကြားက သဲလမ်းပေါ် စက်ဘီးစီးနေကြတယ်',
+  'Min Thu, Nang Kham, Saw Htoo and Thiri study a map in a wooden boat among the floating gardens of Inle Lake':
+    'မင်းသူ၊ နန်းခမ်း၊ စောထူးနဲ့ သီရိတို့ အင်းလေးကန် ကျွန်းမျောတွေကြား သစ်သားလှေပေါ်မှာ မြေပုံကြည့်နေကြတယ်',
+  'Min Thu, Nang Kham, Saw Htoo and Thiri watch parasol makers paint flowers in a workshop in Pathein':
+    'မင်းသူ၊ နန်းခမ်း၊ စောထူးနဲ့ သီရိတို့ ပုသိမ်ထီးလုပ်ငန်းမှာ ပန်းပုံဆွဲနေတာကို ကြည့်နေကြတယ်',
+  'Min Thu, Nang Kham, Saw Htoo and Thiri walk across a long wooden bridge at sunset, carrying notebooks':
+    'မင်းသူ၊ နန်းခမ်း၊ စောထူးနဲ့ သီရိတို့ နေဝင်ချိန် သစ်သားတံတားရှည်ပေါ်မှာ မှတ်စုစာအုပ်တွေ ကိုင်ပြီး လမ်းလျှောက်နေကြတယ်',
   // topic page
-  "That page isn't ready yet": 'ទំព័រនោះមិនទាន់រួចរាល់នៅឡើយទេ',
-  'Back to all grades': 'ត្រឡប់ទៅគ្រប់ថ្នាក់វិញ',
-  "Let's Explore": 'តោះស្វែងយល់',
-  'Remember': 'ចងចាំ',
-  'Practise': 'ហ្វឹកហាត់',
-  'Next step ▶': 'ជំហានបន្ទាប់ ▶',
-  'Show all': 'បង្ហាញទាំងអស់',
-  'Step {0} of {1}': 'ជំហាន {0} នៃ {1}',
-  'All done ✓': 'រួចរាល់ ✓',
-  'Notes for parents & teachers': 'កំណត់សម្គាល់សម្រាប់មាតាបិតា និងគ្រូ',
-  'Back to all topics': 'ត្រឡប់ទៅប្រធានបទទាំងអស់វិញ',
-  '{0} of {1} questions done': 'បានធ្វើ {0} ក្នុងចំណោម {1} សំណួរ',
-  'Get it right on your first try to earn the most stars. ★★★ = 90% or more.':
-    'ឆ្លើយឱ្យត្រូវនៅលើកទីមួយ ដើម្បីទទួលបានផ្កាយច្រើនបំផុត។ ★★★ = 90% ឬច្រើនជាងនេះ។',
-  'Start again': 'ចាប់ផ្តើមម្តងទៀត',
-  'Clear your answers for this topic?': 'លុបចម្លើយរបស់ប្អូនសម្រាប់ប្រធានបទនេះឬ?',
+  "That page isn't ready yet": 'ဒီစာမျက်နှာ အဆင်သင့် မဖြစ်သေးပါ',
+  'Back to all grades': 'အတန်းအားလုံးသို့ ပြန်သွားမယ်',
+  "Let's Explore": 'လေ့လာကြည့်ကြမယ်',
+  'Remember': 'မှတ်ထားပါ',
+  'Practise': 'လေ့ကျင့်ကြမယ်',
+  'Next step ▶': 'နောက်တစ်ဆင့် ▶',
+  'Show all': 'အားလုံးပြပါ',
+  'Step {0} of {1}': 'အဆင့် {1} ဆင့်မှာ {0}',
+  'All done ✓': 'ပြီးပါပြီ ✓',
+  'Notes for parents & teachers': 'မိဘနှင့် ဆရာများအတွက် မှတ်စု',
+  'Back to all topics': 'ခေါင်းစဉ်အားလုံးသို့ ပြန်သွားမယ်',
+  '{0} of {1} questions done': 'မေးခွန်း {1} ခုမှာ {0} ခု ဖြေပြီး',
+  'Get it right on your first try to earn the most stars. ★★★ = 90% or more.': 'ပထမအကြိမ်မှာ မှန်ရင် ကြယ်အများဆုံး ရပါတယ်။ ★★★ = 90% နဲ့ အထက်။',
+  'Start again': 'အစက ပြန်စမယ်',
+  'Clear your answers for this topic?': 'ဒီခေါင်းစဉ်က အဖြေတွေကို ဖျက်မှာလား။',
   // progress page
-  'My Stars · MM Maths Thinkers': 'ផ្កាយរបស់ខ្ញុំ · MM Maths Thinkers',
-  'You have collected {0} star so far. Keep going!': 'ប្អូនបានប្រមូលផ្កាយ {0} ហើយ។ បន្តទៀត!',
-  'You have collected {0} stars so far. Keep going!': 'ប្អូនបានប្រមូលផ្កាយ {0} ហើយ។ បន្តទៀត!',
-  'Done': 'បានធ្វើ',
-  'Stars': 'ផ្កាយ',
-  'Clear all my progress': 'លុបវឌ្ឍនភាពទាំងអស់របស់ខ្ញុំ',
-  'Clear ALL progress on this device?': 'លុបវឌ្ឍនភាពទាំងអស់នៅលើឧបករណ៍នេះឬ?',
+  'My Stars · MM Maths Thinkers': 'ကျွန်ုပ်၏ ကြယ်များ · MM Maths Thinkers',
+  'You have collected {0} star so far. Keep going!': 'ကြယ် {0} ပွင့် စုမိပါပြီ။ ဆက်ကြိုးစားပါ။',
+  'You have collected {0} stars so far. Keep going!': 'ကြယ် {0} ပွင့် စုမိပါပြီ။ ဆက်ကြိုးစားပါ။',
+  'Done': 'ပြီးပြီ',
+  'Stars': 'ကြယ်များ',
+  'Clear all my progress': 'မှတ်တမ်းအားလုံး ဖျက်ပါ',
+  'Clear ALL progress on this device?': 'ဒီစက်ထဲက မှတ်တမ်းအားလုံးကို ဖျက်မှာလား။',
   // about page title
-  'For Parents & Teachers · MM Maths Thinkers': 'សម្រាប់មាតាបិតា និងគ្រូ · MM Maths Thinkers',
+  'For Parents & Teachers · MM Maths Thinkers': 'မိဘနှင့် ဆရာများအတွက် · MM Maths Thinkers',
   // engine.js: questions
-  'Difficulty {0} of 3': 'កម្រិតលំបាក {0} នៃ 3',
-  'answer {0}': 'ចម្លើយ {0}',
-  '<b>Choose all</b> that are correct.': '<b>ជ្រើសរើសចម្លើយទាំងអស់</b> ដែលត្រឹមត្រូវ។',
-  'is less than': 'តូចជាង',
-  'is equal to': 'ស្មើនឹង',
-  'is greater than': 'ធំជាង',
-  'Write your working or proof here': 'សរសេរការគណនា ឬការបង្ហាញហេតុផលរបស់ប្អូននៅទីនេះ',
+  'Difficulty {0} of 3': 'အခက်အခဲအဆင့် 3 ဆင့်မှာ {0}',
+  'answer {0}': 'အဖြေ {0}',
+  '<b>Choose all</b> that are correct.': 'မှန်တာ <b>အားလုံးကို ရွေးပါ</b>။',
+  'is less than': 'ထက် ငယ်သည်',
+  'is equal to': 'နှင့် ညီသည်',
+  'is greater than': 'ထက် ကြီးသည်',
+  'Write your working or proof here': 'တွက်နည်း သို့မဟုတ် သက်သေပြချက်ကို ဒီမှာ ရေးပါ',
   'Write your argument here first. Then reveal the model answer and tick off what you covered.':
-    'សរសេរការពន្យល់របស់ប្អូននៅទីនេះជាមុនសិន។ បន្ទាប់មក បង្ហាញចម្លើយគំរូ ហើយគូសធីកចំណុចដែលប្អូនបានសរសេររួច។',
-  'For more than one answer, type them all, e.g. <code>3 or -5</code>.': 'បើមានចម្លើយច្រើនជាងមួយ វាយបញ្ចូលទាំងអស់ ឧទាហរណ៍ <code>3 or -5</code>។',
-  'Type a pair like <code>(2, -1)</code>.': 'វាយគូលេខដូចជា <code>(2, -1)</code>។',
+    'ကိုယ့်ရှင်းလင်းချက်ကို ဒီမှာ အရင်ရေးပါ။ ပြီးမှ နမူနာအဖြေကို ဖွင့်ကြည့်ပြီး ပါတဲ့အချက်တွေကို အမှန်ခြစ်ပါ။',
+  'For more than one answer, type them all, e.g. <code>3 or -5</code>.': 'အဖြေတစ်ခုထက် ပိုရင် အားလုံးရိုက်ပါ၊ ဥပမာ <code>3 or -5</code>။',
+  'Type a pair like <code>(2, -1)</code>.': '<code>(2, -1)</code> လို အစုံလိုက် ရိုက်ပါ။',
   'Type an inequality like <code>m &lt; 2</code> or <code>-1 &lt;= x &lt; 3</code> (use &lt;= for ≤).':
-    'វាយវិសមភាពដូចជា <code>m &lt; 2</code> ឬ <code>-1 &lt;= x &lt; 3</code> (ប្រើ &lt;= ជំនួស ≤)។',
-  'Type an expression like <code>3x - 4</code> or <code>a^2 + 2ab</code>.': 'វាយកន្សោមដូចជា <code>3x - 4</code> ឬ <code>a^2 + 2ab</code>។',
-  'Reveal model answer': 'បង្ហាញចម្លើយគំរូ',
-  'Check my answer': 'ពិនិត្យចម្លើយ',
-  'Show me how': 'បង្ហាញរបៀបធ្វើ',
-  '↻ Try it again': '↻ សាកម្តងទៀត',
-  'Finish first!': 'បំពេញឱ្យចប់សិន!',
-  'Pick an answer, then press <b>Check</b>.': 'ជ្រើសរើសចម្លើយមួយ រួចចុច <b>ពិនិត្យចម្លើយ</b>។',
-  'Fill in every answer first.': 'បំពេញចម្លើយទាំងអស់ជាមុនសិន។',
-  'Nearly there!': 'ជិតត្រូវហើយ!',
+    '<code>m &lt; 2</code> သို့မဟုတ် <code>-1 &lt;= x &lt; 3</code> လို မညီမျှခြင်းကို ရိုက်ပါ (≤ အတွက် &lt;= သုံးပါ)။',
+  'Type an expression like <code>3x - 4</code> or <code>a^2 + 2ab</code>.': '<code>3x - 4</code> သို့မဟုတ် <code>a^2 + 2ab</code> လို ကိန်းတန်းကို ရိုက်ပါ။',
+  'Reveal model answer': 'နမူနာအဖြေ ဖွင့်ကြည့်မယ်',
+  'Check my answer': 'အဖြေစစ်မယ်',
+  'Show me how': 'တွက်နည်းပြပါ',
+  '↻ Try it again': '↻ ပြန်ကြိုးစားမယ်',
+  'Finish first!': 'အရင် ဖြေပါဦး!',
+  'Pick an answer, then press <b>Check</b>.': 'အဖြေတစ်ခု ရွေးပြီး <b>အဖြေစစ်မယ်</b> ကို နှိပ်ပါ။',
+  'Fill in every answer first.': 'အဖြေကွက်အားလုံးကို အရင်ဖြည့်ပါ။',
+  'Nearly there!': 'နီးစပ်နေပါပြီ!',
   'Your fraction has the right value, but it is not in its <b>simplest form</b>. Divide the numerator and the denominator by a common factor, then check again.':
-    'ប្រភាគរបស់ប្អូនមានតម្លៃត្រឹមត្រូវ ប៉ុន្តែមិនទាន់ជា<b>ប្រភាគសម្រួលបំផុត</b>នៅឡើយទេ។ ចែកភាគយក និងភាគបែងនឹងកត្តារួមមួយ រួចពិនិត្យម្តងទៀត។',
-  '<b>Hint:</b> {0}': '<b>តម្រុយ៖</b> {0}',
-  'Read the question again carefully.': 'អានសំណួរម្តងទៀតដោយយកចិត្តទុកដាក់។',
-  'Model answer': 'ចម្លើយគំរូ',
-  '<b>Check your own answer:</b>': '<b>ពិនិត្យចម្លើយរបស់ប្អូនដោយខ្លួនឯង៖</b>',
-  'Hide solution': 'លាក់ដំណោះស្រាយ',
-  'Show solution': 'បង្ហាញដំណោះស្រាយ',
-  "Let's look at it together": 'តោះមើលជាមួយគ្នា',
-  "Here's how to do it": 'នេះជារបៀបធ្វើ',
-  'Read the steps, then press <b>Try it again</b> to have another go.': 'អានជំហាននីមួយៗ រួចចុច <b>សាកម្តងទៀត</b> ដើម្បីសាកល្បងម្តងទៀត។',
-  'Worked solution': 'ដំណោះស្រាយលម្អិត',
-  'Self-check': 'ពិនិត្យដោយខ្លួនឯង',
-  'Not tried': 'មិនទាន់សាក',
-  '✓ Self-checked': '✓ បានពិនិត្យដោយខ្លួនឯង',
-  '✓ First try!': '✓ ត្រូវលើកទីមួយ!',
-  '✓ Solved': '✓ ដោះស្រាយបាន',
-  'Solution seen': 'បានមើលដំណោះស្រាយ',
+    'အပိုင်းကိန်းရဲ့ တန်ဖိုး မှန်ပါတယ်။ ဒါပေမဲ့ <b>အငယ်ဆုံးပုံစံ</b> မဖြစ်သေးပါ။ ပိုင်းဝေနဲ့ ပိုင်းခြေကို ဘုံဆခွဲကိန်းနဲ့ စားပြီး ပြန်စစ်ပါ။',
+  '<b>Hint:</b> {0}': '<b>သဲလွန်စ:</b> {0}',
+  'Read the question again carefully.': 'မေးခွန်းကို သေချာ ပြန်ဖတ်ပါ။',
+  'Model answer': 'နမူနာအဖြေ',
+  '<b>Check your own answer:</b>': '<b>ကိုယ့်အဖြေကို ကိုယ်တိုင် စစ်ပါ:</b>',
+  'Hide solution': 'တွက်နည်း ဖျောက်မယ်',
+  'Show solution': 'တွက်နည်း ပြပါ',
+  "Let's look at it together": 'အတူတူ ကြည့်ကြမယ်',
+  "Here's how to do it": 'ဒီလို တွက်ရပါတယ်',
+  'Read the steps, then press <b>Try it again</b> to have another go.': 'အဆင့်တွေကို ဖတ်ပြီး <b>ပြန်ကြိုးစားမယ်</b> ကို နှိပ်ပါ။',
+  'Worked solution': 'တွက်နည်းအပြည့်အစုံ',
+  'Self-check': 'ကိုယ်တိုင်စစ်',
+  'Not tried': 'မဖြေရသေး',
+  '✓ Self-checked': '✓ ကိုယ်တိုင်စစ်ပြီး',
+  '✓ First try!': '✓ ပထမအကြိမ် မှန်!',
+  '✓ Solved': '✓ ဖြေပြီး',
+  'Solution seen': 'တွက်နည်း ကြည့်ပြီး',
   // engine.js: thinking-skill labels
-  'Spot the error': 'រកកំហុស',
-  'Explain your thinking': 'ពន្យល់ពីការគិតរបស់ប្អូន',
-  'Compare methods': 'ប្រៀបធៀបវិធីសាស្ត្រ',
-  'Read the data': 'អានទិន្នន័យ',
-  'Work it out together': 'ដោះស្រាយជាមួយគ្នា',
-  'Around the world': 'ជុំវិញពិភពលោក',
-  'Invent your own': 'បង្កើតលំហាត់ដោយខ្លួនឯង',
-  'Does it make sense?': 'តើវាសមហេតុផលទេ?',
+  'Spot the error': 'အမှားရှာ',
+  'Explain your thinking': 'အတွေးကို ရှင်းပြ',
+  'Compare methods': 'နည်းလမ်းများ နှိုင်းယှဉ်',
+  'Read the data': 'အချက်အလက် ဖတ်',
+  'Work it out together': 'အတူတူ တွက်',
+  'Around the world': 'ကမ္ဘာတစ်ဝန်း',
+  'Invent your own': 'ကိုယ်တိုင် တီထွင်',
+  'Does it make sense?': 'ယုတ္တိရှိရဲ့လား',
   // explorer.js
-  'Explore': 'ស្វែងយល់',
-  'Play with it': 'សាកលេងមើល',
-  'Both {0}': 'ទាំងពីរ {0}',
-  'School': 'សាលារៀន',
-  'Graph': 'ក្រាប',
-  'Track': 'ផ្លូវ',
-  'Progress bar': 'របារវឌ្ឍនភាព',
+  'Explore': 'လေ့လာ',
+  'Play with it': 'စမ်းကြည့်ပါ',
+  'Both {0}': 'နှစ်ခုလုံး {0}',
+  'School': 'ကျောင်း',
+  'Graph': 'ဂရပ်',
+  'Track': 'လမ်းကြောင်း',
+  'Progress bar': 'တိုးတက်မှုတန်း',
 };
 // Praise and gentle "try again" lines (engine.js picks one at random).
 export const PRAISE = isMy
-  ? ['ពូកែណាស់!', 'ត្រូវហើយ!', 'គិតបានល្អណាស់!', 'អស្ចារ្យ! ប្អូនឆ្លើយត្រូវ!', 'ឆ្លាតណាស់!', 'ត្រឹមត្រូវ ធ្វើបានល្អណាស់!', 'ល្អណាស់! ត្រូវហើយ!']
+  ? ['တော်လိုက်တာ!', 'မှန်ပါတယ်!', 'စဉ်းစားတာ ကောင်းလိုက်တာ!', 'အရမ်းကောင်းတယ်! မှန်ပါတယ်!', 'ထက်မြက်လိုက်တာ!', 'မှန်ပါတယ်၊ ကောင်းကောင်း လုပ်နိုင်တယ်!']
   : ['Well done!', 'Spot on!', 'Excellent thinking!', 'Super! You got it!', 'Brilliant!', 'Correct, great work!', 'Great job! Correct!'];
 export const TRY = isMy
-  ? ['មិនទាន់ត្រូវនៅឡើយទេ…', 'ជិតត្រូវហើយ! សាកម្តងទៀត។', 'អឺម ពិនិត្យម្តងទៀត។', 'ព្យាយាមបានល្អ! មើលតម្រុយ។']
+  ? ['မမှန်သေးပါဘူး…', 'နီးစပ်နေပြီ! ထပ်ကြိုးစားကြည့်ပါ။', 'အင်း၊ ပြန်စစ်ကြည့်ပါဦး။', 'ကြိုးစားတာ ကောင်းပါတယ်! သဲလွန်စကို ကြည့်ပါ။']
   : ['Not quite yet…', 'Almost! Have another go.', 'Hmm, check again.', 'Good try! Look at the hint.'];

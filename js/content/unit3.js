@@ -4,8 +4,8 @@ const { svg, kid, leo } = A;
 const ink = A.ink, S = A.stroke;
 
 /* ===================== shared drawing helpers ===================== */
-const HF = 'font-family="Baloo 2, sans-serif" font-weight="800"';
-const NF = 'font-family="Nunito, sans-serif" font-weight="800"';
+const HF = 'font-family="Cabin, sans-serif" font-weight="800"';
+const NF = 'font-family="Cabin, sans-serif" font-weight="800"';
 const COL = { teal: '#1f7a74', coral: '#cf3f2e', sun: '#e8b341', grape: '#7a3f7d', leaf: '#5b8f3a', sky: '#3f7fb0' };
 const FILL = { '#': '#fff3cf', a: '#ffd66b', b: '#8fc8ff', c: '#ff9d92', d: '#86dca0', e: '#b9a8ff', f: '#7fd6cf', '?': '#ffe0ea' };
 let uidN = 0;

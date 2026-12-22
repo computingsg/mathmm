@@ -9,8 +9,8 @@ const { svg, kid, leo } = A;
                         ' ' empty column
    ===================================================================== */
 const CW = 36, CH = 44, PAD = 10;
-const NUM = 'font-family="Nunito, sans-serif" font-weight="800"';
-const HEAD = 'font-family="Baloo 2, sans-serif" font-weight="800"';
+const NUM = 'font-family="Cabin, sans-serif" font-weight="800"';
+const HEAD = 'font-family="Cabin, sans-serif" font-weight="800"';
 const LCOL = { A: '#cf3f2e', B: '#1f7a74', C: '#7a3f7d', D: '#c98a1b', E: '#3f7fb0', F: '#5b8f3a' };
 const lv = s => `<i>${s}</i>`;                       // italic box label in text
 
@@ -25,7 +25,7 @@ function cell(ch, cx, cy, o = {}) {
     if (v != null) return `<rect x="${cx - 15}" y="${cy - 19}" width="30" height="38" rx="7" fill="#e1f7e8" stroke="#5b8f3a" stroke-width="2.5"/>
       <text x="${cx}" y="${cy + 10}" text-anchor="middle" ${NUM} font-size="27" fill="#155c57">${v}</text>`;
     return `<rect x="${cx - 15}" y="${cy - 19}" width="30" height="38" rx="7" fill="${o.boxFill || '#fff4d1'}" stroke="#c98a1b" stroke-width="2.5" stroke-dasharray="5 3"/>
-      <text x="${cx}" y="${cy + 7}" text-anchor="middle" font-family="Nunito, sans-serif" font-style="italic" font-weight="800" font-size="19" fill="#7a3f7d">${ch}</text>`;
+      <text x="${cx}" y="${cy + 7}" text-anchor="middle" font-family="Cabin, sans-serif" font-style="italic" font-weight="800" font-size="19" fill="#7a3f7d">${ch}</text>`;
   }
   if (/[A-Z]/.test(ch)) {
     const c = LCOL[ch] || '#7a3f7d', v = fill[ch];

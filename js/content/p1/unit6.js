@@ -51,7 +51,7 @@ const t16 = {
   skills: ['Find the jump', 'Jumps that grow', 'Two patterns mixed together'],
   explore: {
     setup: 'Saw Htoo is staying with Nang Kham\'s family near Inle Lake. The <b>five-day market</b> moves from village to village and then comes back. This month it is in Nyaungshwe on the <b>3rd, 8th, 13th and 18th</b>. On which day is the <b>next</b> market in Nyaungshwe?',
-    art: () => svg('0 0 330 70', [3, 8, 13, 18].map((n, i) => `<rect x="${10 + i * 64}" y="12" width="48" height="40" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(34 + i * 64, 40, n, { size: 20, font: 'Baloo 2, sans-serif' })).join('') + `<rect x="266" y="12" width="48" height="40" rx="6" fill="#fff4d1" stroke="#cf3f2e" stroke-width="2" stroke-dasharray="5 4"/>` + T(290, 40, '?', { size: 20, fill: '#cf3f2e' }), 'Market days 3, 8, 13, 18 and a missing next number', 'style="max-width:340px"'),
+    art: () => svg('0 0 330 70', [3, 8, 13, 18].map((n, i) => `<rect x="${10 + i * 64}" y="12" width="48" height="40" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(34 + i * 64, 40, n, { size: 20, font: 'Cabin, sans-serif' })).join('') + `<rect x="266" y="12" width="48" height="40" rx="6" fill="#fff4d1" stroke="#cf3f2e" stroke-width="2" stroke-dasharray="5 4"/>` + T(290, 40, '?', { size: 20, fill: '#cf3f2e' }), 'Market days 3, 8, 13, 18 and a missing next number', 'style="max-width:340px"'),
     steps: [
       { who: 'arjun', mood: 'think', text: '3, 8, 13, 18… they skip some days.' },
       { who: 'leo', mood: 'teach', text: 'Find the <b>jump</b> between neighbours: 3 to 8 is +5. 8 to 13 is +5. 13 to 18 is +5.' },

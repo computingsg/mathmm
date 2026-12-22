@@ -3,7 +3,7 @@ import * as A from '../../art.js';
 import { frac } from '../../format.js';
 const { svg, kid, leo } = A;
 const INK = A.ink;
-const T = (x, y, s, txt, { size = 16, fill = INK, anchor = 'middle', font = 'Nunito, sans-serif', weight = 800 } = {}) =>
+const T = (x, y, s, txt, { size = 16, fill = INK, anchor = 'middle', font = 'Cabin, sans-serif', weight = 800 } = {}) =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${font}" font-weight="${weight}" font-size="${size}" fill="${fill}">${txt}</text>`;
 
 /* ---------- shared drawing helpers for this unit ---------- */
@@ -39,7 +39,7 @@ const t02 = {
     <rect x="132" y="66" width="214" height="146" rx="14" fill="#fff8ea" stroke="${INK}" stroke-width="2.5"/>
     ${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => pot(166 + c * 48, 98 + r * 40, ['#5b8f3a', '#2fa35b', '#58c97c'][r])).join('')).join('')}
     <rect x="150" y="16" width="190" height="36" rx="18" fill="#1f7a74"/>
-    ${T(245, 40, 0, '3 rows of 4 = 12', { size: 18, fill: '#fff', font: 'Baloo 2, sans-serif' })}
+    ${T(245, 40, 0, '3 rows of 4 = 12', { size: 18, fill: '#fff', font: 'Cabin, sans-serif' })}
     ${kid('arjun', { x: 70, y: 96, s: .8, pose: 'wave' })}`, 'Saw Htoo beside 12 potted plants in 3 rows of 4, in the yard of a house on posts'),
   explore: {
     setup: 'Today old pupils are coming back to school to pay respect to their retired teachers. Teacher Khin Khin needs <b>36 chairs</b> in the school hall for the guests. She wants <b>equal rows</b>, with no chair left over.',
@@ -145,12 +145,12 @@ const t03 = {
     ${T(180, 35, 0, 'Line 10 · every 12 min', { size: 13, fill: '#e8b341' })}${T(180, 53, 0, 'Line 63 · every 15 min', { size: 13, fill: '#c9b8ff' })}
     <g transform="translate(40 78)"><rect width="128" height="62" rx="12" fill="#5b8f3a" stroke="${INK}" stroke-width="2.5"/><rect x="10" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="42" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="74" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="104" y="10" width="18" height="34" rx="4" fill="#cfefff"/><circle cx="28" cy="64" r="10" fill="${INK}"/><circle cx="100" cy="64" r="10" fill="${INK}"/>${T(56, 52, 0, '10', { size: 16, fill: '#fff' })}</g>
     <g transform="translate(196 78)"><rect width="128" height="62" rx="12" fill="#7a3f7d" stroke="${INK}" stroke-width="2.5"/><rect x="10" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="42" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="74" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="104" y="10" width="18" height="34" rx="4" fill="#cfefff"/><circle cx="28" cy="64" r="10" fill="${INK}"/><circle cx="100" cy="64" r="10" fill="${INK}"/>${T(56, 52, 0, '63', { size: 16, fill: '#fff' })}</g>
-    ${T(180, 188, 0, 'Together again in … minutes?', { size: 16, font: 'Baloo 2, sans-serif' })}`, 'Two city buses at a Yangon bus terminal that leave at different intervals'),
+    ${T(180, 188, 0, 'Together again in … minutes?', { size: 16, font: 'Cabin, sans-serif' })}`, 'Two city buses at a Yangon bus terminal that leave at different intervals'),
   explore: {
     setup: 'Nang Kham\'s aunt weaves cloth beside Inle Lake. She has a spare piece <b>42 cm</b> long and <b>30 cm</b> wide, and she wants to sew little purses from it. She will cut it into <b>squares that are as big as possible</b>, all the same size, with no cloth wasted.',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0f5"/>
       <g transform="translate(44 44)">${(() => { let g = ''; const k = 6; g += `<rect width="${42 * k}" height="${30 * k}" fill="#e8b341" stroke="${INK}" stroke-width="3"/>`; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) if ((i + j) % 2 === 0) g += `<rect x="${i * 36}" y="${j * 36}" width="36" height="36" fill="#ff8a7a" opacity=".55"/>`; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) g += `<circle cx="${i * 36 + 18}" cy="${j * 36 + 18}" r="7" fill="none" stroke="#7a3f7d" stroke-width="2"/>`; return g; })()}</g>
-      ${T(170, 32, 0, '42 cm × 30 cm cloth', { size: 16, font: 'Baloo 2, sans-serif' })}
+      ${T(170, 32, 0, '42 cm × 30 cm cloth', { size: 16, font: 'Cabin, sans-serif' })}
       ${kid('aisyah', { x: 110, y: 238, s: .44, pose: 'wave' })}${kid('weiming', { x: 230, y: 238, s: .44, pose: 'think', mood: 'think' })}`, 'Nang Kham and Min Thu with a 42 cm by 30 cm piece of cloth marked in squares'),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'The side of each square must fit <b>exactly</b> into 42 cm <b>and</b> into 30 cm. So it must be a factor of both numbers: a <b>common factor</b>.' },

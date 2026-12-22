@@ -3,7 +3,7 @@
 // A label that comes out wider than the English one is made a little smaller, so that it still fits its place.
 import { LABELS, labelKey } from './i18n/labels.js';
 
-const FONT = "'Noto Sans Myanmar','Nunito',sans-serif";
+const FONT = "'Noto Sans Myanmar','Cabin',sans-serif";
 const PLACES = '.art,.art-inline,.q-art,svg';
 const SKIP = 'script,style,title,desc,textarea,button';
 const SMALLEST = 0.72; // never shrink a label below this share of its size

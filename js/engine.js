@@ -72,8 +72,8 @@ export function checkQuestion(q, resp) {
 }
 
 // Template tokens: {0}  simple input;  {f:0,1} fraction input;  {m:0,1,2} mixed-number input
-// A short label such as "c =" or "ពណ៌ស៖" stays on the same line as the box that follows it.
-const LABEL = /(^|[\s;>(])((?:<(b|i|span)[^<>]*>[^<>{}]{1,14}<\/\3>|[^\s<>{}&;]{1,14})(?: ?=|[:៖])) ?(\{(?:[mf]:)?[\d,]+\})/g;
+// A short label such as "c =" or "အဖြေ:" stays on the same line as the box that follows it.
+const LABEL = /(^|[\s;>(])((?:<(b|i|span)[^<>]*>[^<>{}]{1,14}<\/\3>|[^\s<>{}&;]{1,14})(?: ?=|:)) ?(\{(?:[mf]:)?[\d,]+\})/g;
 export function renderTemplate(tpl, blanks) {
   return fmt(tpl)
     .replace(LABEL, '$1<span class="lab">$2 $4</span>')

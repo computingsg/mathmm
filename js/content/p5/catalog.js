@@ -71,7 +71,7 @@ export const UNITS = [
   { id: 12, part: 'B', title: 'Think About the Worst Case', icon: 'pigeon', color: '#1f7a74',
     topics: [
       { id: 'p5t26', n: 26, title: 'Planning for the Worst Case' },
-      { id: 'p5S4', n: 'Story', title: 'Maths Story: The Pigeonhole Principle at Recess', feature: true },
+      { id: 'p5S4', n: 'Story', title: 'Maths Story: The Pigeonhole Principle at Break Time', feature: true },
     ] },
   { id: 13, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7a3f7d',
     topics: [{ id: 'p5CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },

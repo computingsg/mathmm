@@ -176,7 +176,7 @@ export function heroScene() {
   ${kid('arjun', { x: 362, y: 254, s: .92, pose: 'think', mood: 'think' })}
   ${kid('chloe', { x: 452, y: 260, s: .88, pose: 'wave', flip: true })}
   <g class="float">${leo({ x: 264, y: 246, s: .98, pose: 'wave' })}</g>
-  <g font-family="Baloo 2, sans-serif" font-weight="800">
+  <g font-family="Cabin, sans-serif" font-weight="800">
     <text x="230" y="150" font-size="34" fill="#cf3f2e">+</text><text x="330" y="150" font-size="30" fill="#7a3f7d">×</text>
     <text x="20" y="110" font-size="30" fill="#1f7a74">½</text><text x="292" y="120" font-size="34" fill="#c98a1b">?</text>
     <text x="455" y="150" font-size="26" fill="#3f7fb0">0.5</text>
@@ -185,14 +185,14 @@ export function heroScene() {
 
 /* ---------------- Unit icons ---------------- */
 export const UNIT_ICONS = {
-  number: () => svg('0 0 64 64', `<rect x="6" y="10" width="52" height="44" rx="10" fill="#fff"/><text x="32" y="42" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="22" fill="#1f7a74">1.5</text><circle cx="46" cy="20" r="3" fill="#cf3f2e"/>`, ''),
+  number: () => svg('0 0 64 64', `<rect x="6" y="10" width="52" height="44" rx="10" fill="#fff"/><text x="32" y="42" text-anchor="middle" font-family="Cabin" font-weight="800" font-size="22" fill="#1f7a74">1.5</text><circle cx="46" cy="20" r="3" fill="#cf3f2e"/>`, ''),
   calc: () => svg('0 0 64 64', `<rect x="10" y="6" width="44" height="52" rx="8" fill="#fff"/><rect x="16" y="12" width="32" height="12" rx="3" fill="#f3d9b0"/><g fill="#cf3f2e"><circle cx="22" cy="34" r="4"/><circle cx="32" cy="34" r="4"/><circle cx="42" cy="34" r="4"/><circle cx="22" cy="46" r="4"/><circle cx="32" cy="46" r="4"/></g><rect x="38" y="42" width="8" height="8" rx="2" fill="#e8b341"/>`, ''),
   geometry: () => svg('0 0 64 64', `<polygon points="14,48 30,14 46,48" fill="#e8b341" ${S} stroke-width="2.5"/><rect x="34" y="30" width="22" height="22" rx="3" fill="#3f7fb0" ${S} stroke-width="2.5"/><circle cx="16" cy="18" r="8" fill="#cf3f2e" ${S} stroke-width="2.5"/>`, ''),
   logic: () => svg('0 0 64 64', `<path d="M32 8 a18 18 0 0 1 10 33 v7 h-20 v-7 a18 18 0 0 1 10 -33z" fill="#f3cf73" ${S} stroke-width="2.5"/><rect x="24" y="50" width="16" height="6" rx="2" fill="#fff" ${S} stroke-width="2.5"/><path d="M28 30 l4 4 l4 -4" fill="none" ${S} stroke-width="2.5"/>`, ''),
   model: () => svg('0 0 64 64', `<path d="M8 42 h48 l-8 12 h-32z" fill="#cf3f2e" ${S} stroke-width="2.5"/><path d="M32 8 v34" ${S} stroke-width="2.5"/><path d="M33 10 l18 26 h-18z" fill="#fff" ${S} stroke-width="2.5"/><path d="M4 58 q8 -4 14 0 t14 0 t14 0 t14 0" fill="none" stroke="#fff" stroke-width="3"/>`, ''),
   bar: () => svg('0 0 64 64', `<rect x="6" y="14" width="40" height="14" rx="3" fill="#e8b341" ${S} stroke-width="2.5"/><rect x="6" y="36" width="52" height="14" rx="3" fill="#3f7fb0" ${S} stroke-width="2.5"/><path d="M46 36 v14" ${S} stroke-width="2.5"/>`, ''),
   back: () => svg('0 0 64 64', `<path d="M50 34 a18 18 0 1 1 -6 -16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M46 8 l0 12 l-12 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`, ''),
-  suppose: () => svg('0 0 64 64', `<rect x="8" y="10" width="48" height="36" rx="12" fill="#fff"/><path d="M20 46 l-4 10 l14 -10" fill="#fff"/><text x="32" y="38" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="24" fill="#7a3f7d">if…</text>`, ''),
+  suppose: () => svg('0 0 64 64', `<rect x="8" y="10" width="48" height="36" rx="12" fill="#fff"/><path d="M20 46 l-4 10 l14 -10" fill="#fff"/><text x="32" y="38" text-anchor="middle" font-family="Cabin" font-weight="800" font-size="24" fill="#7a3f7d">if…</text>`, ''),
   add: () => svg('0 0 64 64', `<circle cx="32" cy="32" r="24" fill="#fff"/><path d="M32 18 v28 M18 32 h28" stroke="#5b8f3a" stroke-width="8" stroke-linecap="round"/>`, ''),
   mult: () => svg('0 0 64 64', `<g fill="#fff">${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => `<circle cx="${14 + c * 12}" cy="${18 + r * 14}" r="5"/>`).join('')).join('')}</g>`, ''),
   venn: () => svg('0 0 64 64', `<circle cx="24" cy="26" r="15" fill="#e8b341" opacity=".85"/><circle cx="40" cy="26" r="15" fill="#cf3f2e" opacity=".75"/><circle cx="32" cy="40" r="15" fill="#3f7fb0" opacity=".75"/>`, ''),
@@ -242,7 +242,7 @@ export function bottle(x, y, { color = '#dc7a93', label = '1 L' } = {}) {
   return `<g transform="translate(${x} ${y})"><path d="M14 0 h20 v14 q14 8 14 26 v66 q0 10 -10 10 h-32 q-10 0 -10 -10 v-66 q0 -18 14 -26z" fill="#fff" ${S}/>
     <path d="M3 50 h42 v56 q0 7 -7 7 h-28 q-7 0 -7 -7z" fill="${color}"/><path d="M14 0 h20 v14 q14 8 14 26 v66 q0 10 -10 10 h-32 q-10 0 -10 -10 v-66 q0 -18 14 -26z" fill="none" ${S}/>
     <rect x="12" y="-8" width="24" height="10" rx="3" fill="#1f7a74" ${S}/>
-    <rect x="6" y="62" width="36" height="22" rx="5" fill="#fff"/><text x="24" y="78" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="14" fill="${INK}">${label}</text></g>`;
+    <rect x="6" y="62" width="36" height="22" rx="5" fill="#fff"/><text x="24" y="78" text-anchor="middle" font-family="Cabin" font-weight="800" font-size="14" fill="${INK}">${label}</text></g>`;
 }
 // matchstick squares in a row
 export function matchSquares(n, { unit = 46, x0 = 14, y0 = 14 } = {}) {
@@ -256,7 +256,7 @@ export function matchPattern(ns = [1, 2, 3]) {
   let x = 0, g = '';
   const u = 40;
   for (const n of ns) {
-    g += `<g transform="translate(${x} 0)">${matchSquares(n, { unit: u })}<text x="${14 + n * u / 2}" y="${u + 48}" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="16" fill="${INK}">${n} square${n > 1 ? 's' : ''}</text></g>`;
+    g += `<g transform="translate(${x} 0)">${matchSquares(n, { unit: u })}<text x="${14 + n * u / 2}" y="${u + 48}" text-anchor="middle" font-family="Cabin, sans-serif" font-weight="800" font-size="16" fill="${INK}">${n} square${n > 1 ? 's' : ''}</text></g>`;
     x += n * u + 50;
   }
   return svg(`0 0 ${x} ${u + 60}`, g, 'Squares made with ice-cream sticks', `style="max-width:${x * 1.15}px"`);
@@ -268,10 +268,10 @@ export function bars(rows, { unitW = 26, label = '' } = {}) {
   let g = '';
   rows.forEach((r, i) => {
     const y = 10 + i * (h + gap);
-    g += `<text x="${x0 - 10}" y="${y + 21}" text-anchor="end" font-family="Nunito" font-weight="800" font-size="15" fill="${INK}">${r.name}</text>`;
+    g += `<text x="${x0 - 10}" y="${y + 21}" text-anchor="end" font-family="Cabin" font-weight="800" font-size="15" fill="${INK}">${r.name}</text>`;
     for (let u = 0; u < r.units; u++) g += `<rect x="${x0 + u * unitW}" y="${y}" width="${unitW}" height="${h}" fill="${r.color}" ${S} stroke-width="2.2"/>`;
     if (r.tail) g += `<rect x="${x0 + r.units * unitW}" y="${y}" width="${r.tail.w}" height="${h}" fill="${r.tail.color || '#fff'}" ${S} stroke-width="2.2" stroke-dasharray="${r.tail.dash ? '5 4' : ''}"/>`;
-    if (r.extra) g += `<text x="${x0 + r.units * unitW + (r.tail ? r.tail.w : 0) + 10}" y="${y + 21}" font-family="Nunito" font-weight="800" font-size="15" fill="${INK}">${r.extra}</text>`;
+    if (r.extra) g += `<text x="${x0 + r.units * unitW + (r.tail ? r.tail.w : 0) + 10}" y="${y + 21}" font-family="Cabin" font-weight="800" font-size="15" fill="${INK}">${r.extra}</text>`;
   });
   const W = x0 + Math.max(...rows.map(r => r.units * unitW + (r.tail ? r.tail.w : 0))) + 120;
   return svg(`0 0 ${W} ${rows.length * (h + gap) + 10}`, g, label);
@@ -287,7 +287,7 @@ export function balance(left, right, tilt = -8) {
   const pan = (x, y, t) => `<path d="M${x} ${y} l-34 50 M${x} ${y} l34 50" stroke="${INK}" stroke-width="2.5"/>
     <path d="M${x - 46} ${y + 50} h92 q-6 22 -46 22 q-40 0 -46 -22z" fill="#f0c56b" ${S}/>
     <rect x="${x - 40}" y="${y + 6}" width="80" height="38" rx="10" fill="#fff" ${S}/>
-    <text x="${x}" y="${y + 33}" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="${String(t).length > 4 ? 17 : 22}" fill="${INK}">${t}</text>`;
+    <text x="${x}" y="${y + 33}" text-anchor="middle" font-family="Cabin, sans-serif" font-weight="800" font-size="${String(t).length > 4 ? 17 : 22}" fill="${INK}">${t}</text>`;
   return `<path d="M130 230 h60 l-12 -150 h-36z" fill="#7a3f7d" ${S}/><rect x="110" y="226" width="100" height="14" rx="6" fill="#552a58" ${S}/>
     <line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="#d8a9c8" stroke-width="4" stroke-linecap="round"/>
     <circle cx="160" cy="70" r="10" fill="#f0c56b" ${S}/>${pan(lx, ly, left)}${pan(rx, ry, right)}`;
@@ -307,8 +307,8 @@ export function eggs(x, y, s = 1) {
 export function mysteryBox(x, y, label = 'n', s = 1, color = '#7a3f7d') {
   return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 14 l40 -14 l40 14 v52 l-40 14 l-40 -14z" fill="${color}" ${S}/><path d="M0 14 l40 14 l40 -14 M40 28 v52" fill="none" ${S}/>
     <path d="M0 14 l40 14 v52 l-40 -14z" fill="#fff" opacity=".18"/>
-    <text x="20" y="62" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="30" fill="#fff" font-style="italic">${label}</text>
-    <text x="60" y="62" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="26" fill="#fff">?</text></g>`;
+    <text x="20" y="62" text-anchor="middle" font-family="Cabin, sans-serif" font-weight="800" font-size="30" fill="#fff" font-style="italic">${label}</text>
+    <text x="60" y="62" text-anchor="middle" font-family="Cabin, sans-serif" font-weight="800" font-size="26" fill="#fff">?</text></g>`;
 }
 // kueh pieces
 export const KUEH = {
@@ -325,7 +325,7 @@ export function kuehBox(x, y, counts, { w = 120, h = 74, title = '' } = {}) {
   const r = Math.min(9, sx * .42, sy * .42 || 9);
   let g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#fff6e4" ${S}/>`;
   items.forEach((k, i) => { const cx = x + 8 + sx * (i % cols) + sx / 2, cy = y + 8 + sy * Math.floor(i / cols) + sy / 2; g += KUEH[k](cx, cy, r); });
-  if (title) g += `<text x="${x + w / 2}" y="${y + h + 20}" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="${INK}">${title}</text>`;
+  if (title) g += `<text x="${x + w / 2}" y="${y + h + 20}" text-anchor="middle" font-family="Cabin, sans-serif" font-weight="800" font-size="15" fill="${INK}">${title}</text>`;
   return g;
 }
 
