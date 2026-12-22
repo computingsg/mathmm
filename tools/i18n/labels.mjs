@@ -38,7 +38,7 @@ let bad = 0;
 for (const [k, w] of seen) if (!LABELS[k]) { bad++; console.log(`MISSING  ${k}   (${w})`); }
 for (const [k, my] of Object.entries(LABELS)) {
   if (!seen.has(k)) console.log(`note: not used in a page's static drawings: ${k}`);
-  if (holes(k) !== holes(my)) { bad++; console.log(`NUMBERS  ${k} → ${km}`); }
+  if (holes(k) !== holes(my)) { bad++; console.log(`NUMBERS  ${k} → ${my}`); }
 }
 console.log(`diagram labels: ${seen.size} needed, ${Object.keys(LABELS).length} in the dictionary, ${bad} problems`);
 process.exit(bad ? 1 : 0);

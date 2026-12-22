@@ -247,7 +247,7 @@ const t13 = {
     <rect x="252" y="196" width="88" height="8" rx="4" fill="#9edcaa"/>`, 'A chalkboard with a long division puzzle and Saw Htoo waving'),
   explore: {
     setup: 'Nang Kham is coming home by boat from her grandma\'s house on Inle Lake when the rain pours down. Her long division homework gets wet, and some digits are washed away! Each lettered box hides one digit.',
-    svgArt: () => svg('0 0 340 300', `<defs><clipPath id="u4bboat"><rect x="0" y="0" width="340" height="232"/></clipPath></defs>
+    art: () => svg('0 0 340 300', `<defs><clipPath id="u4bboat"><rect x="0" y="0" width="340" height="232"/></clipPath></defs>
       <rect width="340" height="300" rx="20" fill="#dbeaf2"/>
       <path d="M0 128 q50 -44 104 -18 t112 -14 t124 14 v40 h-340z" fill="#9cc0a4"/>
       ${A.cloud(20, 18, .9)}${A.cloud(236, 12, .8)}

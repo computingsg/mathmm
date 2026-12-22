@@ -163,7 +163,7 @@ const t09 = {
     <text x="282" y="176" text-anchor="middle" ${NF} font-size="15" fill="${INK}">boils by itself</text>`, 'A pan with two palatas on a tea-shop stove, a boiling kettle and a clock'),
   explore: {
     setup: 'It is Saturday morning in Bagan, and Min Thu, Nang Kham and Saw Htoo are staying with Thiri\'s family. Thiri has bought warm sticky rice and boiled peas from the seller who calls along the lane. Now she wants breakfast ready for everyone <b>as quickly as possible</b>, with hot tea. She has 6 jobs to do.',
-    svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eaf6ff"/>
+    art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eaf6ff"/>
       <rect x="0" y="0" width="340" height="150" rx="20" fill="#dff0ff"/>
       <rect x="226" y="24" width="90" height="70" rx="8" fill="#fff" ${S}/><path d="M271 24 v70 M226 59 h90" stroke="${INK}" stroke-width="3"/>
       ${clock(150, 48, 30, 45)}
@@ -387,7 +387,7 @@ const t11 = {
     <text x="250" y="206" text-anchor="middle" ${HF} font-size="18" fill="${INK}">Who did it?</text>`, 'A magnifying glass and a logic grid with ticks and crosses'),
   explore: {
     setup: 'After the class party, the last piece of semolina cake (<i>sanwin makin</i>) has disappeared from the plate! One of four classmates ate it. Each of them says one sentence, and Teacher Khin Khin knows that <b>exactly one</b> of the four is lying. She hopes that the one who ate it will simply own up. Meanwhile, Thiri and Saw Htoo put on their detective hats.',
-    svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0f5"/>
+    art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0f5"/>
       <rect x="0" y="0" width="340" height="70" rx="20" fill="#ffd8e6"/>
       ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${20 + i * 54} 30 l12 18 l12 -18" fill="none" stroke="${['#cf3f2e', '#e8b341', '#5b8f3a', '#3f7fb0', '#7a3f7d', '#1f7a74'][i]}" stroke-width="5" stroke-linecap="round"/>`).join('')}
       ${kid('chloe', { x: 70, y: 110, s: .82, pose: 'stand' })}${detHat(70, 82, .72)}

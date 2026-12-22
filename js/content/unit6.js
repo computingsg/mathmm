@@ -209,7 +209,7 @@ const t16 = {
   art: t16art,
   explore: {
     setup: 'Thiri, Saw Htoo and Su Su are visiting Nang Kham at Inle Lake. They help the villagers clean up the boat landing at Nyaungshwe, then count the empty drink cans each of them picked up: Nang Kham <b>12</b>, Saw Htoo <b>7</b>, Thiri <b>9</b> and Su Su <b>8</b>.',
-    svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef3f8"/>
+    art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef3f8"/>
       <path d="M20 0 h300 q20 0 20 20 v24 h-340 v-24 q0 -20 20 -20z" fill="#cdd6e3"/>
       <rect x="70" y="10" width="200" height="28" rx="8" fill="${LEAF}" ${S} stroke-width="2.5"/><text x="170" y="30" text-anchor="middle" ${HEAD} font-size="16" fill="#fff">CLEAN-UP DAY</text>
       <rect x="12" y="44" width="20" height="200" fill="#d9e0ea" ${S} stroke-width="2.5"/><rect x="308" y="44" width="20" height="200" fill="#d9e0ea" ${S} stroke-width="2.5"/>
@@ -313,7 +313,7 @@ const t17 = {
   art: t17art,
   explore: {
     setup: 'It is <b>Thadingyut</b>, the festival of lights, when children visit their elders to pay respect. In Bagan, Thiri visits her neighbour Auntie Mya with a jar of palm jaggery, and wants to share it among Auntie Mya\'s grandchildren. "If each child gets <b>3</b> lumps, there are <b>10</b> left over. If each child gets <b>5</b> lumps, I am <b>6</b> lumps short!"',
-    svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0ea"/>
+    art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0ea"/>
       <path d="M0 20 q170 34 340 0" fill="none" stroke="#c98b55" stroke-width="3"/>
       ${lantern(70, 60, .9)}${lantern(270, 60, .9, GRAPE)}${lantern(170, 72, .8, LEAF)}
       ${kid('chloe', { x: 76, y: 136, s: .8, pose: 'wave' })}

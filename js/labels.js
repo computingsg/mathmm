@@ -27,7 +27,7 @@ function translate(node) {
   if (my === null || my === node.nodeValue) return;
   const label = p.closest('svg text');
   const was = label ? width(label) : 0;
-  node.nodeValue = km;
+  node.nodeValue = my;
   if (!label) return;
   p.style.fontFamily = FONT;
   const now = width(label);

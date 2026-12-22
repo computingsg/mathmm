@@ -39,7 +39,7 @@ const t01 = {
     <text x="262" y="190" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#d6453a">0.333… L ∞</text>`, 'A 1-litre bottle of watermelon juice shared among 4 cups and among 3 cups'),
   explore: {
     setup: 'It is a hot afternoon in April. Daw Lin makes <b>1 litre</b> of cool watermelon juice and shares it equally among the children who have come to play.',
-    svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef8ff"/>
+    art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef8ff"/>
       ${A.bottle(150, 40, { label: '1 L' })}
       ${kid('aisyah', { x: 70, y: 150, s: .8, pose: 'wave' })}${kid('weiming', { x: 270, y: 150, s: .8, mood: 'think', pose: 'think' })}`, 'Nang Kham and Min Thu with the bottle of watermelon juice'),
     steps: [
@@ -178,7 +178,7 @@ const t03 = {
   art: palataArt,
   explore: {
     setup: 'Min Thu brings Nang Kham to his aunt\'s tea shop in Yangon. His aunt fries flat, round palatas and cuts each one into <b>4 equal pieces</b>. Each piece is [[f:1/4]] of a palata.',
-    svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff4dd"/>
+    art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff4dd"/>
       <rect x="0" y="0" width="340" height="60" rx="20" fill="#ffd8a8"/><path d="M0 40 h340" stroke="#cf3f2e" stroke-width="10" stroke-dasharray="26 14"/>
       ${kid('aisyah', { x: 85, y: 110, s: .9, pose: 'wave' })}${kid('weiming', { x: 255, y: 110, s: .9, pose: 'cheer' })}
       ${A.table(30, 210, 280)}${A.prata(100, 198, 4, 1, 34)}${A.prata(240, 198, 4, 0, 34)}`, 'Nang Kham and Min Thu eating palata at the tea shop'),
@@ -338,7 +338,7 @@ const L1 = {
   art: L1art,
   explore: {
     setup: 'Daw Mya has taught Min Thu, Nang Kham and Saw Htoo to make snacks. They have <b>12 mont lone yay paw</b> (rice balls with jaggery inside), <b>12 pieces of kyauk kyaw</b> (coconut jelly) and <b>12 mont lin maya</b> (little round rice cakes). They will share them equally among their <b>3 families</b>. It is the rainy season, and the path home is muddy and slippery!',
-    svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e2f3ff"/>
+    art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e2f3ff"/>
       ${A.cloud(30, 20, .9)}${A.cloud(220, 34, .7)}
       <path d="M0 200 q170 -30 340 0 v100 h-340z" fill="#9edcaa"/><path d="M60 300 q60 -80 140 -100 q60 -10 140 -4 v104z" fill="#e9d8b8"/>
       ${A.puddle(250, 262, 100)}
