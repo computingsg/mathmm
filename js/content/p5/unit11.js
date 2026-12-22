@@ -31,6 +31,7 @@ const t25 = {
   title: 'Overlapping Shapes',
   intro: 'When shapes overlap, adding their areas counts the overlap <b>twice</b>. The rule "add everything, then take away what was counted too many times" is called the <b>inclusion–exclusion principle</b>.',
   skills: ['Inclusion–exclusion', 'Covered area', 'Equal-area tricks'],
+  img: { src: 'img/p5/p5t25.webp', alt: 'Saw Htoo glues overlapping green and red paper onto a bamboo lantern while Nang Kham and Thiri help' },
   explore: {
     setup: 'The friends are making a paper lantern for Thadingyut, the festival of lights. Nang Kham has brought thin Shan paper from Pindaya. Saw Htoo glues two pieces onto the lantern window: a green one <b>8 cm by 5 cm</b> and a red <b>6 cm by 6 cm</b> square. They overlap in a <b>3 cm by 2 cm</b> rectangle, where the light shines through both colours. How much of the window does the paper cover?',
     art: () => cards([[0, 0, 8, 5, A_, ''], [5, 3, 6, 6, B_, '']]),

@@ -49,6 +49,7 @@ const t01 = {
   title: 'Meet Decimals',
   intro: 'Weights like <b>2.50 kg</b> of tomatoes and heights like <b>1.35 m</b> use a <b>decimal point</b>. The digits after the point are <b>tenths</b> and <b>hundredths</b>. To compare decimals, line them up in a place-value table and compare from the left.',
   skills: ['Tenths and hundredths', 'Place-value table', 'Compare from the left'],
+  img: { src: 'img/p3/p3t01.webp', alt: 'Saw Htoo wins the sprint at Sports Day, just ahead of Min Thu and Nang Kham' },
   explore: {
     setup: 'At school Sports Day, three friends check their 100 m times on the scoreboard: Min Thu <b>18.59 s</b>, Nang Kham <b>18.61 s</b> and Saw Htoo <b>17.50 s</b>. The <b>shortest</b> time wins. Who won? (Whoever it is, the other two will cheer for them!)',
     steps: [

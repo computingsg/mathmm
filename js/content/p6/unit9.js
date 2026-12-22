@@ -19,6 +19,7 @@ const cz = {
   title: 'Mixed Challenge Problems',
   intro: 'You have a full Grade 6 toolbox now: clever calculation, numbers below zero, circles and solids, counting arrangements, work and clock problems, letters for unknowns, equations and extremes. These problems don\'t tell you which tool to use. Choose wisely!',
   skills: ['Choosing a strategy', 'Build up from small cases', 'Checking'],
+  img: { src: 'img/p6/p6CZ.webp', alt: 'Thiri lights some of the lamps along her fence at Thadingyut while her friends watch' },
   explore: {
     title: 'Build Up from Small Cases',
     setup: 'In a village near Mawlamyine, parents and pupils are tiling a path <b>5 squares long</b> beside the school playground, so that nobody has to walk in the mud when it rains. They have <b>white</b> 1 × 1 tiles, and 1 × 2 tiles in <b>two colours</b>: blue and red. In how many different ways can the path be tiled?',

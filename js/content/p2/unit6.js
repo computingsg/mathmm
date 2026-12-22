@@ -316,6 +316,7 @@ const L3 = {
   title: 'Footprint Detectives',
   intro: 'Detectives sometimes use <b>footprints</b> to guess how tall someone is. For most people, their <b>height</b> is about <b>7 times</b> the length of their foot. It is only an estimate, but it is a useful clue!',
   skills: ['Height ≈ foot × 7', 'Estimate and check', 'Work backwards'],
+  img: { src: 'img/p2/p2L3.webp', alt: 'Min Thu, Nang Kham, Saw Htoo and Thiri follow footprints across Chaungtha beach to a hidden basket of coconuts' },
   explore: {
     setup: 'The four friends are at Chaungtha beach, playing a detective game. Someone has hidden a basket of coconuts for them to find, and a trail of bare footprints leads to it across the wet sand. Each footprint is <b>23 cm</b> long. About how tall is the person who hid the basket?',
     art: () => footprint(23, { label: 'A footprint marked 23 cm long' }),

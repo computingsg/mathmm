@@ -206,6 +206,7 @@ const S3 = {
   title: 'Crossing Every Bridge Once',
   intro: 'About 300 years ago, in the city of Königsberg, people tried to take a walk that crosses each of the city\'s <b>seven bridges</b> exactly <b>once</b>. Nobody could. The mathematician Leonhard Euler showed why: count how many bridges touch each piece of land. If <b>more than two</b> pieces of land have an <b>odd</b> number of bridges, the walk is impossible.',
   skills: ['Count bridges at each place', 'Odd and even', 'Plan a route'],
+  img: { src: 'img/p2/p2S3.webp', alt: 'Nang Kham and Saw Htoo plan a walk over the wooden footbridges of a lake village' },
   explore: {
     setup: 'Nang Kham draws a map of a make-believe lake village, with wooden houses on posts like those on Inle. The village has four parts, North, South, the Isle and East, joined by <b>7</b> wooden footbridges, just like old Königsberg. Saw Htoo traces a walk with his finger. Can he cross every bridge exactly once?',
     art: () => bridges(KB, [['N', 'I', 14], ['N', 'I', -14], ['S', 'I', 14], ['S', 'I', -14], ['I', 'E', 0], ['N', 'E', 0], ['S', 'E', 0]], { label: 'A map with four places: North, South, Isle and East. North and the Isle are joined by 2 bridges, South and the Isle by 2 bridges, and East is joined to the Isle, North and South by 1 bridge each.' }),

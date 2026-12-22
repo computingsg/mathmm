@@ -18,6 +18,7 @@ const t26 = {
   title: 'Two Overlapping Groups',
   intro: 'When some people belong to <b>two</b> groups, adding the two groups counts them <b>twice</b>. Draw two overlapping circles. Then: <b>in at least one group = A + B − both</b>.',
   skills: ['Draw a Venn diagram', 'A + B − both', 'Don\'t forget "neither"'],
+  img: { src: 'img/p3/p3t26.webp', alt: 'Min Thu, Nang Kham and Thiri dance and sing in the school’s Thingyan show' },
   explore: {
     setup: 'Teacher Khin Khin asks her class of <b>40</b>: "Who likes durian?" <b>25</b> hands go up. "Who likes mango?" <b>22</b> hands go up. Everyone put a hand up at least once. How many pupils like <b>both</b>?',
     art: () => venn({ A: 'durian 25', B: 'mango 22', a: '18', both: '7', b: '15', label: 'Two overlapping circles: durian only 18, both 7, mango only 15' }),

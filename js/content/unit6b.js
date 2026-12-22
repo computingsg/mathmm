@@ -270,6 +270,7 @@ const t19 = {
       ${tx(282, 28, 'cans', { size: 15 })}
       ${tx(130, 212, 'Each row has 1 more can', { size: 16, b: true, fill: '#0f7a73' })}`, '#fff8ec'), 'A stack of condensed-milk cans with 3, 4, 5, 6 and 7 cans in its rows');
   },
+  img: { src: 'img/p4/t19.webp', alt: 'U Ba stacks condensed-milk cans in a pyramid at a tea shop while Thiri and Saw Htoo watch' },
   explore: {
     setup: 'The school hall is being set up for the prize-giving concert at the end of the school year. Row 1 has <b>12</b> seats, and each row has <b>2 more</b> seats than the row in front of it. There are <b>15</b> rows.',
     art: () => {

@@ -194,6 +194,7 @@ const t22 = {
     <text x="22" y="26" ${NF} font-size="15" fill="${INK}">Tap A: 4 h</text><text x="206" y="26" ${NF} font-size="15" fill="${INK}">Tap B: 12 h</text>
     <g transform="rotate(6 312 132)"><rect x="268" y="92" width="88" height="82" rx="4" fill="#fff3b0" ${S} stroke-width="2.4"/>
       <text x="312" y="120" text-anchor="middle" ${HF} font-size="16" fill="#7a3f7d">Suppose</text><text x="312" y="140" text-anchor="middle" ${HF} font-size="16" fill="#7a3f7d">it holds</text><text x="312" y="162" text-anchor="middle" ${HF} font-size="20" fill="#d6453a">12 L!</text></g>`, 'Two taps filling a tank of unknown size, with a note saying suppose it holds 12 litres'),
+  img: { src: 'img/p4/t22.webp', alt: 'Nang Kham and Saw Htoo fold paper stars for Thadingyut under Grandma Khin’s house on posts in Nyaungshwe' },
   explore: {
     setup: '<b>Thadingyut</b>, the festival of lights, is coming. The neighbours in Nyaungshwe want a batch of paper stars to hang among the lanterns, so everyone gathers in the shady space under Grandma Khin\'s house on posts. <b>Nang Kham</b> can fold the whole batch by herself in <b>3 hours</b>. <b>Saw Htoo</b> needs <b>6 hours</b>. Nobody has said how many stars are in the batch!',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef4fb"/>

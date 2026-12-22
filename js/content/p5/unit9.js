@@ -130,6 +130,7 @@ const t23 = {
   title: 'Shortest Routes on Tricky Maps',
   intro: 'Real maps are not perfect rectangles. There are ponds, hillsides, closed roads and shortcuts. The adding trick still works: you just have to be careful at the tricky corners.',
   skills: ['Irregular grids', 'Closed roads', 'Shortcuts'],
+  img: { src: 'img/p5/p5t23.webp', alt: 'Min Thu climbs the paths of a stair-shaped hillside farm near Kalaw while his friends point the way' },
   explore: {
     setup: 'The friends are visiting a vegetable farm on a hillside near Kalaw. The paths between the beds make a grid shaped like a staircase. Min Thu starts at the bottom-left corner <b>A</b> and climbs to the top-right corner <b>B</b>, always walking <b>right</b> or <b>up</b> along the paths. How many shortest routes are there?',
     art: () => routeMap(stairCells, { to: [5, 4], maxw: 320 }),

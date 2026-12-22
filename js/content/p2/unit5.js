@@ -123,6 +123,7 @@ const t10 = {
   title: 'Adding and Taking Away Cubes',
   intro: 'A big cube made of small cubes has the same number of <b>layers</b>, <b>rows</b> and <b>columns</b>. A 2 × 2 × 2 cube has 8 small cubes; a 3 × 3 × 3 cube has 27. To find how many cubes to <b>add</b>, work out how many the big cube needs, then take away the cubes you already have.',
   skills: ['Count cubes layer by layer', 'Find the target', 'Target − what you have'],
+  img: { src: 'img/p2/p2t10.webp', alt: 'Thiri stacks wooden cubes in her uncle’s toy workshop in Bagan' },
   explore: {
     setup: 'Thiri\'s uncle makes wooden toys in Bagan. He gives her a bag of small wooden cubes, and she builds this stack. No blocks are hidden behind. What is the <b>smallest</b> number of blocks she must add to make it into a big <b>cube</b>?',
     art: () => isoCubes(pyr, { label: 'A staircase stack of cubes on a 3 by 3 base: the back-left tower is 3 high, the towers next to it are 2 high, then 1 high, and the front-right corner is empty', maxw: 260 }),

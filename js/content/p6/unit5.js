@@ -139,6 +139,7 @@ const t16 = {
   intro: 'In a work problem, call the whole job <b>1</b>. A team that takes 10 days does 1/10 of the job each day. When two teams take turns, a clever trick is to <b>pretend part of it was done together</b>, because you know how fast they are together.',
   skills: ['Whole job = 1', 'Rate = 1 ÷ time', 'Turn "one after the other" into "together"'],
   art: () => workBar(Array.from({ length: 12 }, (_, i) => ({ f: 1 / 12, label: String(i + 1), color: i % 2 ? '#cdeffd' : '#ffd3cc' })), { top: 'whole bridge = 1: together, 1/12 of it a day for 12 days', label: 'A bar for the whole bridge split into 12 equal parts: working together, the two teams build 1/12 of it each day' }),
+  img: { src: 'img/p6/p6t16.webp', alt: 'Saw Htoo helps two teams of villagers rebuild a long bamboo footbridge near Hpa-An' },
   explore: {
     setup: 'Each cool season, when the river is low, the people of a village near Hpa-An rebuild their long bamboo footbridge. Two teams of villagers do the work. <b>Working together</b>, they would finish in <b>12 days</b>. Instead, Team Blue works alone for <b>8 days</b>, then Team Red takes over and finishes alone in <b>18 days</b>. How long would Team Red take on its own?',
     steps: [

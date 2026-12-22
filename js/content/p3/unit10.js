@@ -91,6 +91,7 @@ const t25 = {
   title: 'Making Numbers with Rules',
   intro: 'How many numbers can you make with some digit cards? Fill the places one at a time: count the choices for each place and <b>multiply</b>. Watch out for the rules: a number cannot <b>start with 0</b>, and a card cannot be used twice.',
   skills: ['Choices for each place', 'Multiply the choices', 'Fill the hardest place first'],
+  img: { src: 'img/p3/p3t25.webp', alt: 'The four friends set paper boats on a stream' },
   explore: {
     setup: 'Saw Htoo\'s class is getting paper boats ready for a race. Each boat needs its own <b>2-digit</b> number, made with the number cards <b>1</b>, <b>3</b> and <b>5</b>. How many different numbers can he make, using each card at most once?',
     art: () => cards([1, 3, 5]),

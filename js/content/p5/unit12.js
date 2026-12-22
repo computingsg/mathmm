@@ -30,6 +30,7 @@ const t26 = {
   title: 'Planning for the Worst Case',
   intro: '"At least how many must I take to be <b>sure</b>?" To be sure, imagine you are as <b>unlucky</b> as possible. Count the worst case, then add one more.',
   skills: ['Worst case', 'Guarantees', 'Making "boxes"'],
+  img: { src: 'img/p5/p5t26.webp', alt: 'Nang Kham feels inside a cloth bag for matching hair ribbons before dawn at Inle Lake' },
   explore: {
     setup: 'It is market day on Inle Lake, and the boat leaves before sunrise. In the dark, Nang Kham puts her hand into a cloth bag with <b>5 red</b> and <b>5 yellow</b> hair ribbons, all mixed up. She needs two of the same colour for her two plaits. How many ribbons must she take out to be <b>sure</b> of a matching pair?',
     art: () => ribbons([[5, '#cf3f2e'], [5, '#e8b341']]),

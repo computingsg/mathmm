@@ -188,6 +188,7 @@ const t20 = {
     <path d="M58 146 l-9 15 h18z" fill="${CORAL}" ${S} stroke-width="2.2"/>
     ${pill(180, 196, 'undo: + 5,000, then × 2 = 28,000 K', { fill: '#fff', color: CORAL_D, stroke: CORAL, size: 15 })}`, '#e9f8f1'),
   'A story in three pictures: a purse with an unknown amount, a market basket bought with half the money, then 5,000 kyats spent and 9,000 kyats left; a rewind arrow goes back from the end to the start'),
+  img: { src: 'img/p4/t20.webp', alt: 'Daw Mya stands in a Mandalay market with a full basket, looking into her purse and thinking back over what she bought' },
   explore: {
     setup: 'It is Saturday lunchtime at a food stall by the market in Hpa-An. Saw Htoo is showing his town to Min Thu, Nang Kham and Thiri. He is counting the kyat notes left in his purse. Min Thu and Thiri are passing coloured rubber bands to each other. They will join them into a long rope for <i>phan khone</i>, the jumping game.',
     art: () => svg('0 0 340 300', panel(340, 300, `

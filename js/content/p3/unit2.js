@@ -110,6 +110,7 @@ const t04 = {
   title: 'Units of Volume and Capacity',
   intro: '<b>Volume</b> is how much space a solid takes up. <b>Capacity</b> is how much a container can hold. We measure liquids in <b>litres (L)</b> and <b>millilitres (mL)</b>: <b>1 L = 1000 mL</b>. A 1 cm cube has a volume of <b>1 cm³</b>, and 1 cm³ of water is exactly 1 mL.',
   skills: ['Litres and millilitres', 'Unit cubes', 'Changing units'],
+  img: { src: 'img/p3/p3t04.webp', alt: 'Saw Htoo fills a water tub for Thingyan while Thiri and Min Thu wait with their bowls' },
   explore: {
     setup: 'It is a very hot day in April. Min Thu helps his aunt make cold tamarind juice for her tea shop. The recipe needs <b>1 L</b> of water. His measuring jug shows <b>650 mL</b>. How much more water does he need?',
     art: () => jug(650, 1000),

@@ -246,6 +246,7 @@ const CZ = {
   intro: 'You have learnt many problem-solving tools. Now the problems don\'t tell you which tool to use! Read carefully, pick a strategy, and climb to the top.',
   skills: ['Choosing a strategy', 'Mixed problems', 'Checking'],
   art: banner,
+  img: { src: 'img/p4/CZ.webp', alt: 'Min Thu, Nang Kham, Saw Htoo and Thiri climb a winding path up Mount Popa towards Shwe Zee the golden owl' },
   explore: {
     title: 'How to Tackle a Tough Problem',
     setup: 'It is <b>Maths Week</b> at Nang Kham\'s school in Nyaungshwe! The "Problem of the Week" on the board outside the school hall is about a trip over the hill to Taunggyi, to see the giant hot-air balloons of the <b>Tazaungdaing festival</b> in November:<br><i>"Our pupils, parents and teachers went to the festival in <b>9</b> buses: coaches with <b>45</b> seats and mini-buses with <b>30</b> seats. There were <b>345</b> people, and every seat was taken. The first balloon went up at 6.30 p.m. A coach cost <b>320,000 kyats</b> to hire and a mini-bus cost <b>240,000 kyats</b>. How many coaches were there? How much did all the buses cost?"</i>',

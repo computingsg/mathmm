@@ -38,6 +38,7 @@ const t23 = {
   title: 'Passing the Ball',
   intro: 'How many different ways can a ball travel between friends? Don\'t list every way. Make a <b>table</b>: after each pass, write how many ways the ball can be with each person. To fill in a box, <b>add up</b> the boxes of everyone who could have passed to that person.',
   skills: ['Ways after each pass', 'Add the ways from everyone else', 'Watch the rules'],
+  img: { src: 'img/p3/p3t23.webp', alt: 'Min Thu, Nang Kham and Thiri practise chinlone, kicking the cane ball to one another' },
   explore: {
     setup: 'Min Thu, Nang Kham and Thiri stand in a ring to practise chinlone, kicking the cane ball from one to another. In their game, nobody may kick it twice in a row, so each pass goes to one of the other two. Min Thu starts. In how many ways can the ball be back with <b>Min Thu</b> after <b>4</b> passes?',
     art: () => wayTable(['Min Thu', 'Nang Kham', 'Thiri'], [[1, 0, 0], [0, 1, 1], [2, 1, 1], [2, 3, 3], [6, 5, 5]], { label: 'Table of ways: before any pass Min Thu 1; after pass 1: 0, 1, 1; pass 2: 2, 1, 1; pass 3: 2, 3, 3; pass 4: 6, 5, 5' }),

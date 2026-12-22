@@ -129,6 +129,7 @@ const t23 = {
   intro: 'How many digits does it take to number every page of a book? Instead of counting one by one, split the pages into groups, count each group, and <b>add</b>. That is the <b>addition principle</b>!',
   skills: ['Splitting into cases', 'Place value', 'Working backwards'],
   art: t23art,
+  img: { src: 'img/p4/t23.webp', alt: 'Saw Htoo and Nang Kham look along the market stalls in Mandalay while Uncle Kyaw gets ready to number them' },
   explore: {
     setup: 'A market in Mandalay has just been repaired and painted. It has <b>128</b> stalls, selling everything from longyis to pickled tea leaves. Uncle Kyaw from the market office will number them 1 to 128 with digit stickers, one sticker for each digit. So stall 7 needs 1 sticker, and stall 25 needs 2 stickers.',
     art: exploreArt,

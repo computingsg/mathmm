@@ -83,6 +83,7 @@ const t10 = {
   title: 'Magic Number Shapes',
   intro: 'In a <b>number shape</b>, you place numbers in circles so that every line adds up to the same total. The secret is the circle where lines <b>meet</b>: it is counted in more than one line, so find it first.',
   skills: ['Find the shared circle', 'Total of all lines', 'Pair up what is left'],
+  img: { src: 'img/p3/p3t10.webp', alt: 'Saw Htoo draws a Y shape of circles in the sand under a rain tree while Nang Kham and Shwe Zee watch' },
   explore: {
     setup: 'At break, Saw Htoo scratches this Y shape with 7 circles in the sand under the rain tree. He has 7 bottle caps numbered <b>1 to 7</b>, one for each circle. Each line of 3 caps must add up to <b>12</b>. Which cap goes in the middle?',
     art: () => numShape(Y.nodes, Y.lines, ['?', '', '', '', '', '', ''], { label: 'A Y shape of 7 circles: a middle circle with three arms of 2 circles each. The middle circle is marked with a question mark' }),

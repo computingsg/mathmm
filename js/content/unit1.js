@@ -176,6 +176,7 @@ const t03 = {
   intro: 'At the tea shop, a hot, flaky palata is cut into equal pieces. What happens when you eat <i>more</i> than one whole palata? Meet improper fractions and mixed numbers!',
   skills: ['Fractions', 'Mixed numbers', 'Converting'],
   art: palataArt,
+  img: { src: 'img/p4/t03.webp', alt: 'Min Thu and Nang Kham eat palatas cut into quarters at his aunt’s tea shop in Yangon' },
   explore: {
     setup: 'Min Thu brings Nang Kham to his aunt\'s tea shop in Yangon. His aunt fries flat, round palatas and cuts each one into <b>4 equal pieces</b>. Each piece is [[f:1/4]] of a palata.',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff4dd"/>

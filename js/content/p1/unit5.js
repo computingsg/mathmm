@@ -223,6 +223,7 @@ const t14 = {
   title: 'Flat Shapes',
   intro: 'Flat shapes have <b>sides</b> and <b>corners</b>. A <b>triangle</b> has 3 sides and 3 corners. A <b>square</b> has 4 equal sides. A <b>rectangle</b> has 4 sides, with opposite sides equal. A <b>circle</b> has no straight sides and no corners. Each face of a solid is a flat shape: trace around a box and you get a rectangle!',
   skills: ['Sides and corners', 'Square or rectangle?', 'Faces of solids'],
+  img: { src: 'img/p1/p1t14.webp', alt: 'Nang Kham stamps painted shapes on paper for a Thadingyut lantern on her verandah' },
   explore: {
     setup: 'Thadingyut, the festival of lights, is coming. Nang Kham decorates paper for a lantern. She dips blocks and tins in paint and stamps them on the paper. The cube makes one shape, the condensed-milk tin another, and the cuboid another. What shapes appear?',
     art: () => flats(['square', 'circle', 'rectangle', 'triangle'], { label: 'A square, a circle, a rectangle and a triangle' }),

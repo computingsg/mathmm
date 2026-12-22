@@ -92,6 +92,7 @@ const t19 = {
   title: 'Grass That Keeps Growing',
   intro: 'Goats eat the grass, but the grass keeps growing! Ticket sellers serve the queue, but people keep joining it. These "growing" problems look impossible until you find the hidden growth.',
   skills: ['Supposition', 'Growth per day', 'Comparing two cases'],
+  img: { src: 'img/p5/p5t19.webp', alt: 'Goats graze on a grassy island in the Ayeyarwady while new grass grows, and Saw Htoo and Shwe Zee watch' },
   explore: {
     setup: 'When the rains end, the Ayeyarwady falls and grassy islands appear in the river near Mandalay. A goat herder takes his goats across by boat to one of them. The grass there grows at a steady rate. <b>10 goats</b> would finish it in <b>20 days</b>. <b>15 goats</b> would finish it in <b>10 days</b>. How long would <b>25 goats</b> take to eat all the grass?',
     steps: [

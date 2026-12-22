@@ -101,6 +101,7 @@ const t06 = {
   title: 'Group to Multiply and Divide',
   intro: 'In multiplication, some numbers are best friends: <b>2 × 5 = 10</b>, <b>4 × 25 = 100</b>, <b>8 × 125 = 1000</b>. Find them, group them, and the rest is easy. You can also <b>split</b> a number to make a friend appear.',
   skills: ['Multiplying friends', 'Split to make a friend', 'Dividing in steps'],
+  img: { src: 'img/p3/p3t06.webp', alt: 'Thiri shows Min Thu rows of lacquer cups drying on shelves in her family’s cellar in Bagan' },
   explore: {
     setup: 'Min Thu is visiting Thiri\'s family workshop in Bagan. Lacquer cups are drying in the cool, dark cellar before they get their next thin coat. There are <b>25</b> shelves, each with <b>4</b> rows of <b>17</b> cups. How many cups are there?',
     steps: [

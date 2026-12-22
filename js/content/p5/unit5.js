@@ -109,6 +109,7 @@ const t16 = {
   title: 'Catching Up',
   intro: 'Someone has a head start, but you are faster. When will you catch up? On a running track, how often will a fast runner lap a slower one? One simple idea solves them all.',
   skills: ['Head start', 'Difference in speed', 'Laps on a track'],
+  img: { src: 'img/p5/p5t16.webp', alt: 'Nang Kham cycles to catch up with Sai Lin on the road to Inle Lake' },
   explore: {
     setup: 'On a cool December morning, Saw Htoo and his dad run on the <b>400 m</b> track at the stadium in Hpa-An. The mist still hangs around Mount Zwegabin. They start together at the same spot, running the same way. Dad runs at <b>250 m/min</b> and Saw Htoo at <b>200 m/min</b>. When does Dad first lap Saw Htoo (catch him from behind)?',
     steps: [

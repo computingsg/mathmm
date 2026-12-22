@@ -100,6 +100,7 @@ const t03 = {
   title: 'Units of Mass',
   intro: 'We measure light things in <b>grams</b> (g) and heavy things in <b>kilograms</b> (kg). <b>1 kg = 1000 g</b>. On a balance, the heavier side goes <b>down</b>. If two things balance, they have the same mass, so you can <b>swap</b> one for the other.',
   skills: ['Choose g or kg', '1 kg = 1000 g', 'Swap things that balance'],
+  img: { src: 'img/p2/p2t03.webp', alt: 'Nang Kham watches a fruit seller balance oranges against a mango at the Nyaungshwe market' },
   explore: {
     setup: 'It is five-day market in Nyaungshwe, and Nang Kham is looking at the fruit. The seller plays a game with her balance. <b>3 oranges</b> balance <b>1 mango</b>, and <b>2 mangoes</b> balance <b>1 papaya</b>. How many oranges would balance the papaya?',
     art: () => balance(many('orange', 3), many('mango', 1), { label: 'A balance with 3 oranges on the left and 1 mango on the right, level' }) + balance(many('mango', 2), many('papaya', 1), { label: 'A balance with 2 mangoes on the left and 1 papaya on the right, level' }),

@@ -31,6 +31,7 @@ const t20 = {
   title: 'Journey Problems with Equations',
   intro: 'When a journey problem has an unknown distance or time, give it a name: a box ▢ or a letter. Then write what you know as an equation and solve it step by step.',
   skills: ['Distance = speed × time', 'Writing an equation', 'Two-part journeys'],
+  img: { src: 'img/p5/p5t20.webp', alt: 'Nang Kham and Thiri walk towards each other from two ends of U Bein Bridge at sunrise' },
   explore: {
     setup: 'It is the hot-season holiday and Min Thu is staying with his cousins in a village near Pyay. He cycles along the river road at <b>12 km/h</b> to take a bag of mangoes to Grandma Khin. When he is ready to leave, his tyre is flat! He doesn\'t fuss: he pushes his bicycle back along the same road at <b>4 km/h</b>. He spends <b>2 hours</b> on the road altogether. How far away is Grandma Khin\'s house?',
     steps: [

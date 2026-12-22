@@ -148,6 +148,7 @@ const L1 = {
   title: 'Maths in Life: Why Is There No 300-Kyat Note?',
   intro: 'Shopping in Myanmar, you will see notes worth <b>100</b>, <b>200</b> and <b>500 kyats</b>, but never a 300 or a 400-kyat note. Why not? Because with <b>100, 200 and 500-kyat notes</b> you can already make 100, 200, 300 and <b>every</b> hundred up to 1,000 kyats using just a few notes. A 300-kyat note is not needed!',
   skills: ['Make amounts with 100, 200 and 500-kyat notes', 'Use as few notes as possible', 'Count the ways'],
+  img: { src: 'img/p1/p1L1.webp', alt: 'Thiri opens her purse to pay for a hot samusa at a stall by the school gate' },
   explore: {
     setup: 'At break, Thiri wants to buy a hot samusa for <b>300 kyats</b> from the stall by the school gate. In her purse she has a 100, a 200 and a 500-kyat note. "Why isn\'t there a 300-kyat note?" she asks. Can she pay exactly 300 kyats with the notes in her purse?',
     art: () => money([100, 200, 500]),

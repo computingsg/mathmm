@@ -311,6 +311,7 @@ const t17 = {
   intro: 'Share things one way and some are left over. Share another way and there aren\'t enough! From just these two clues, a model lets you find how many people <i>and</i> how many things there are.',
   skills: ['Sharing', 'Bar models', 'Checking both plans'],
   art: t17art,
+  img: { src: 'img/p4/t17.webp', alt: 'Thiri brings a jar of palm jaggery to Auntie Mya and her grandchildren on a lantern-lit Thadingyut evening' },
   explore: {
     setup: 'It is <b>Thadingyut</b>, the festival of lights, when children visit their elders to pay respect. In Bagan, Thiri visits her neighbour Auntie Mya with a jar of palm jaggery, and wants to share it among Auntie Mya\'s grandchildren. "If each child gets <b>3</b> lumps, there are <b>10</b> left over. If each child gets <b>5</b> lumps, I am <b>6</b> lumps short!"',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0ea"/>

@@ -435,6 +435,7 @@ const S1 = {
     ${speedLines(98, 116, .9)}<g transform="rotate(8 128 125)">${kid(RUNNER.blue, { x: 128, y: 92, s: .52, pose: 'wave' })}${baton(150, 95)}</g>
     ${speedLines(198, 140, .9)}<g transform="rotate(8 228 149)">${kid(RUNNER.red, { x: 228, y: 116, s: .52, pose: 'wave', mood: 'think' })}${baton(250, 119)}</g>
     ${leo({ x: 40, y: 152, s: .4, pose: 'wave' })}`, 'Sports Day: a runner from the Blue team and a runner from the Red team race with batons on a school field, with a schoolhouse, bunting and Shwe Zee cheering'),
+  img: { src: 'img/p4/S1.webp', alt: 'A runner in blue and a runner in red race with batons at a school sports day in Yangon' },
   explore: {
     title: 'The Story',
     setup: 'It is a cool, dry morning, just right for Sports Day at Min Thu\'s school in Yangon! His friends Nang Kham, Saw Htoo and Thiri have come to cheer. The last event is the <b>Grade 4 relay</b>. Each team sends <b>3 runners</b>, one for each 100 m leg. The teachers time every leg, and the team with the <b>faster</b> runner wins that leg. Win <b>2 of the 3 legs</b> and your team takes the trophy. Min Thu is the captain of the <b>Blue team</b>. The captain of the <b>Red team</b>, Mi Cho, has already pinned her running order on the board.',

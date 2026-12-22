@@ -104,6 +104,7 @@ const t18 = {
   title: 'Climbing Stairs',
   intro: 'A long stairway up a hill has numbered rest shelters. From shelter 1 to shelter 3, you climb <b>2</b> flights of stairs, not 3! The number of flights = top number − bottom number. Like the gaps between trees, the <b>flights</b> are what take time and steps.',
   skills: ['Flights = top − bottom', 'Time per flight', 'Work it out for any shelter'],
+  img: { src: 'img/p2/p2t18.webp', alt: 'Min Thu carries a tiffin carrier up a long hill stairway with rest shelters near Hpa-An' },
   explore: {
     setup: 'Min Thu is visiting Hpa-An. A long stairway climbs a hill there, with a shady rest shelter (<i>zayat</i>) after every flight. Shelter 1 is at the foot of the hill. He carries the tiffin carrier up from shelter <b>1</b> to shelter <b>4</b> in <b>6</b> minutes. Everyone is waiting for lunch at shelter 7! At the same speed, how long will it take him to walk from shelter 1 to shelter <b>7</b>?',
     art: () => shelters(7, { mark: [1, 4, 7], label: 'A hill stairway from shelter 1 to shelter 7: 3 flights to shelter 4 and 6 flights to shelter 7' }),

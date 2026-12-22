@@ -292,6 +292,7 @@ const t26 = {
   intro: 'Four pigeons, three holes: someone has to share! This simple idea lets you be <b>100% sure</b> of things without checking. The trick is to imagine the <b>unluckiest</b> case.',
   skills: ['Worst-case thinking', 'Division with remainder', 'Finding the boxes'],
   art: bannerArt,
+  img: { src: 'img/p4/t26.webp', alt: 'Saw Htoo and Nang Kham watch pigeons on the riverside railing at Botahtaung in Yangon' },
   explore: {
     setup: 'Saw Htoo and Nang Kham are visiting Min Thu in Yangon. On the riverside at Botahtaung, they stop to watch the pigeons. Stone posts split the railing into <b>3 sections</b>, A, B and C, and pigeons like to rest there.',
     art: exploreArt,

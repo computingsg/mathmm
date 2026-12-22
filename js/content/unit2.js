@@ -96,6 +96,7 @@ const t05 = {
   intro: 'Can you work out 15 × 104 in your head? Break a tricky number into friendly parts, and big multiplications become easy!',
   skills: ['Multiplication', 'Mental maths', 'Number sense'],
   art: t05art,
+  img: { src: 'img/p4/t05.webp', alt: 'Min Thu thinks beside his aunt and neighbours as they make Thingyan rice balls to share in Yangon' },
   explore: {
     setup: 'It is Thingyan, the water festival! All the neighbours in Min Thu\'s part of Yangon roll <b>mont lone yay paw</b>, little rice balls with jaggery inside, and give them away free. Every bowl gets <b>15</b> rice balls. Min Thu must tell his aunt how many to roll, and there is no calculator!',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>

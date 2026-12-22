@@ -28,6 +28,7 @@ const t01 = {
   intro: 'An ice-cream freezer at −18 °C, the bottom of a deep village well, a diver looking at coral under the sea. Some numbers live <b>below zero</b>. Learn where they sit on the number line and how to compare them.',
   skills: ['Negative numbers', 'Number line', 'Opposites and distance'],
   art: () => numberLine(-20, 8, { step: 4, points: [{ v: -18, label: '−18 °C', color: '#3f7fb0' }, { v: 0, color: '#e8b341' }, { v: 4, label: '4 °C', color: '#5b8f3a' }], label: 'A number line from −20 to 8: −18 °C (the freezer) far to the left of 0, and 4 °C (the fridge) just to the right of 0' }),
+  img: { src: 'img/p6/p6t01.webp', alt: 'Daw Nilar dives beside coral while a friend waits in a small boat above, in the Myeik Archipelago' },
   explore: {
     setup: 'It is a hot April afternoon. Nang Kham is visiting Thiri in Bagan, and they are helping at her aunt\'s cold-drinks shop. The fridge for milk and yoghurt shows <b>4 °C</b>. The ice-cream freezer shows <b>−18 °C</b> (we say "negative eighteen" or "minus eighteen").',
     steps: [

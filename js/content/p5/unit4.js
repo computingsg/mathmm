@@ -281,6 +281,7 @@ const L2 = {
   title: 'Maths in Life: Find the Odd One Out',
   intro: 'One packet in the basket is lighter than the rest, and all you have is a market seller\'s two-pan balance. How few weighings can you use? The secret is to split into <b>three</b> groups!',
   skills: ['Logical reasoning', 'Splitting into three', 'Fewest steps'],
+  img: { src: 'img/p5/p5L2.webp', alt: 'U Kyaw weighs packets of tea leaves on a two-pan balance while Nang Kham and Saw Htoo watch' },
   explore: {
     setup: 'U Kyaw sells dried tea leaves from the Shan hills at the five-day market in Nampan. He has <b>9</b> packets that look exactly the same, but one was not filled properly and is <b>lighter</b>. Using only his two-pan balance (no weights), what is the fewest number of weighings that is <b>sure</b> to find it?',
     steps: [

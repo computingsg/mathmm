@@ -8,6 +8,7 @@ const t25 = {
   title: 'Undoing Number Sentences',
   intro: 'If you know the <b>end</b> of a story but not the start, work <b>backwards</b>. Undo each step in reverse order: the opposite of <b>+</b> is <b>−</b>, and the opposite of <b>−</b> is <b>+</b>. Then check by going forwards.',
   skills: ['Start at the end', '+ undoes −, − undoes +', 'Check forwards'],
+  img: { src: 'img/p1/p1t25.webp', alt: 'Min Thu’s grandma lowers a basket on a string from her balcony to a lime seller in Yangon' },
   explore: {
     setup: 'Grandma lives upstairs in an old Yangon building. She lowers her basket from the balcony on a string. There are some limes in it. The lime seller <b>puts in 5</b> more. Min Thu <b>takes out 3</b> for a neighbour. Now there are <b>10</b> limes in the basket. How many were there at first?',
     art: () => flow([['+ 5', '− 5'], ['− 3', '+ 3']], 10, { label: 'Flow chart: a number, add 5, take away 3, gives 10; undo by adding 3 then taking away 5' }),

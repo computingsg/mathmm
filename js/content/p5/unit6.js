@@ -108,6 +108,7 @@ const S2 = {
   title: 'Maths Story: Sharing the Rambutans',
   intro: 'It is the rainy season, and Grandpa Tin\'s rambutan tree near Mawlamyine is red with fruit. All his grandchildren want a share! Some ways of sharing leave fruit over, others leave someone short. Can you work out how many children and how many rambutans there are?',
   skills: ['Excess and shortage', 'Bar models', 'Comparing two plans'],
+  img: { src: 'img/p5/p5S2.webp', alt: 'Grandpa Tin and his grandchildren pick red rambutans from the tree near Mawlamyine' },
   explore: {
     setup: 'Grandpa Tin sits on the steps of his wooden house with a basket of rambutans. "If I give each of you <b>5</b>, there will be <b>3</b> left over. But if I give each of you <b>6</b>, I will be <b>2</b> short!" How many grandchildren and how many rambutans?',
     steps: [

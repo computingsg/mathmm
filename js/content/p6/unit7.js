@@ -115,6 +115,7 @@ const L4 = {
   title: 'Measuring Volume with Water',
   intro: 'How do you find the volume of a stone, a toy or a key? You can\'t measure its length, breadth and height. But you can put it in water and measure how much the water <b>rises</b>. This is the <b>displacement</b> method.',
   skills: ['Rise in water level', 'Overflow', 'Objects taller than the water'],
+  img: { src: 'img/p6/p6L4.webp', alt: 'Saw Htoo lowers a river stone into a glass tank of water near Hpa-An while Nang Kham watches the water rise' },
   explore: {
     setup: 'Saw Htoo found a smooth stone by the river near Hpa-An and wants to know its volume. He has a glass tank with a base of <b>20 cm by 15 cm</b>. The water in it is <b>10 cm</b> deep. He lowers the stone in gently, and the water rises to <b>12.4 cm</b>. What is the volume of the stone?',
     art: () => tanks({ H: 16, d0: 10, d1: 12.4, W: 20, s: 9 }),

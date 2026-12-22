@@ -269,6 +269,7 @@ const t10 = {
     <circle cx="55" cy="164" r="6" fill="${INK}"/><circle cx="180" cy="164" r="6" fill="${INK}"/><circle cx="310" cy="164" r="6" fill="${INK}"/>
     <text x="236" y="98" ${HF} font-size="30" fill="#cf3f2e">?</text>
     <text x="180" y="206" text-anchor="middle" ${HF} font-size="18" fill="${INK}">Where is the best spot?</text>`, 'Three shophouses along a road and a bus stop with a question mark'),
+  img: { src: 'img/p4/t10.webp', alt: 'Saw Htoo, Thiri and Min Thu wave to one another from three houses along a canal road in Nyaungshwe' },
   explore: {
     setup: 'Saw Htoo, Thiri and Min Thu have come to Nyaungshwe for the five-day market. They are staying in three houses along the same straight road beside the canal to Inle Lake. They want to meet at one spot on the road and then go to the market together. Where should they meet so that their <b>total</b> walking distance is the least?',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>

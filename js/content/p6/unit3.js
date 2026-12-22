@@ -612,6 +612,7 @@ const L1 = {
   title: 'Sprinklers in the Strawberry Field',
   intro: 'Pyin Oo Lwin, in the cool hills above Mandalay, is famous for strawberries. They ripen in the dry months, so the plants must be watered. Each sprinkler waters a circle. Where should they go, and how much ground stays dry?',
   skills: ['Circle areas in real life', 'Overlaps and gaps', 'Quarter circles at corners'],
+  img: { src: 'img/p6/p6L1.webp', alt: 'Uncle Tun waters a strawberry field in Pyin Oo Lwin while Min Thu and Nang Kham watch the sprinklers' },
   explore: {
     setup: 'The friends visit a strawberry field in Pyin Oo Lwin. It is a <b>20 m</b> by <b>10 m</b> rectangle. Uncle Tun has two sprinklers that each water a circle of radius <b>5 m</b>. (π = 3.14)',
     art: () => farm(20, 10, [[5, 5, 5], [15, 5, 5]], { label: 'A 20 m by 10 m strawberry field with two sprinklers, each watering a circle of radius 5 m that fits inside one half of the field' }),

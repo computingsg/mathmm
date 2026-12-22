@@ -113,6 +113,7 @@ const t15 = {
   title: 'Catching Up',
   intro: 'When a faster person <b>chases</b> a slower one in the same direction, the gap shrinks by the <b>difference</b> in their distances each minute. So: time to catch up = head start ÷ (difference each minute).',
   skills: ['Find the head start', 'Take away the two distances per minute', 'Time to catch up'],
+  img: { src: 'img/p3/p3t15.webp', alt: 'Min Thu’s big sister cycles after him with the tiffin carrier he forgot' },
   explore: {
     setup: 'Min Thu leaves home for school, walking <b>60 m</b> each minute. <b>5 minutes</b> later, his big sister sees his tiffin carrier, with his lunch inside, still on the table. She cycles after him at <b>160 m</b> each minute. How long does she take to catch him?',
     art: () => path({ ends: ['home', 'school'], walkers: [{ at: 0.04, dir: 1, text: 'sister 160 m/min', color: BLUE }, { at: 0.42, dir: 1, text: 'Min Thu 60 m/min' }], spans: [{ from: 0, to: 0.4, text: '300 m head start' }], label: 'A path from home to school: Min Thu is 300 m ahead walking at 60 m a minute, and his sister starts from home cycling at 160 m a minute' }),

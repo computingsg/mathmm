@@ -46,6 +46,7 @@ const t24 = {
   title: 'Colouring Maps',
   intro: 'Colour a map so that neighbouring regions are always different colours. How many ways can you do it? Colour one region at a time, count the choices at each step, and <b>multiply</b>.',
   skills: ['Multiplication principle', 'Order of colouring', 'Splitting into cases'],
+  img: { src: 'img/p5/p5t24.webp', alt: 'Thiri paints the sections of a paper parasol in different colours in a Pathein workshop' },
   explore: {
     setup: 'Pyin Oo Lwin is famous for its flowers. On a cool Saturday morning, the pupils of a school there are planting their garden. It has four beds, A, B, C and D, and each bed gets flowers of one colour. Beds that share a border must have <b>different</b> flower colours. There are <b>4</b> colours to choose from. In how many ways can the pupils choose the colours?',
     art: garden,

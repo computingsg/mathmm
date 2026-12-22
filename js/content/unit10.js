@@ -170,6 +170,7 @@ const t24 = {
     ${kid('aisyah', { x: 176, y: 128, s: .55 })}
     ${kid('arjun', { x: 230, y: 128, s: .55, pose: 'cheer' })}
     ${kid('chloe', { x: 296, y: 128, s: .55, pose: 'wave', flip: true })}`, 'Four friends lining up for a photo by the river in Yangon, with a ferry passing behind them and Nang Kham and Saw Htoo glued together in one block'),
+  img: { src: 'img/p4/t24.webp', alt: 'Min Thu, Nang Kham, Saw Htoo and Thiri line up for a photo by the river in Yangon' },
   explore: {
     setup: 'After a morning at People\'s Park in Yangon, Min Thu, Nang Kham, Saw Htoo and Thiri walk to a <b>tea shop</b> near the Botahtaung riverside. It has a <b>5,000-kyat lunch set</b>: choose 1 main (mohinga, fried rice or Shan noodles) and 1 drink (milk tea or sugarcane juice).',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>

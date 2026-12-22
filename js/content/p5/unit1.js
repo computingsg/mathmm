@@ -44,6 +44,7 @@ const t01 = {
   title: 'Whole Parts and Decimal Parts',
   intro: 'How many <b>full</b> trays? How many <b>whole</b> metres? Some questions only care about the whole-number part of an answer. Meet two special brackets that split any number into its whole part and its decimal part.',
   skills: ['Decimals', 'Whole part [x]', 'Decimal part {x}'],
+  img: { src: 'img/p5/p5t01.webp', alt: 'Nang Kham, Min Thu and Grandma put mont lone yay paw on small trays lined with banana leaf at Thingyan' },
   explore: {
     setup: 'It is Thingyan! At Nang Kham\'s house in Nyaungshwe, everyone has been rolling <i>mont lone yay paw</i>, sticky-rice balls with a piece of jaggery hidden inside. There are <b>50</b> of them to share with the neighbours. Grandma lines small trays with banana leaf, and each tray holds exactly <b>6</b>. Nang Kham and Min Thu are filling the trays.',
     art: () => montTrays(8, 2),

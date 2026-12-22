@@ -236,6 +236,7 @@ const t20 = {
   intro: 'In a pattern that <b>repeats</b>, find one <b>group</b> (one full repeat). Then divide by the size of the group: the <b>remainder</b> tells you where you are inside the next group.',
   skills: ['Find one repeat', 'Divide and look at the remainder', 'Remainder 0 means the end of a group'],
   art: () => beads(['#7a3f7d', '#e8b341', '#1f7a74'], 12, { mark: true, label: 'A string of beads repeating plum, gold, teal, with dashed lines after every group of 3' }),
+  img: { src: 'img/p3/p3t20.webp', alt: 'Nang Kham sews a repeating pattern of red, yellow and blue beads onto her Shan bag' },
   explore: {
     setup: 'Nang Kham sews a string of beads along the edge of her Shan shoulder bag, in the pattern <b>red, yellow, blue, red, yellow, blue, …</b> What colour is the <b>50th</b> bead?',
     art: () => beads(RYB, 12, { mark: true, label: 'A string of beads repeating red, yellow, blue, with dashed lines after every group of 3' }),

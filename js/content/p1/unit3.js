@@ -28,6 +28,7 @@ const t07 = {
   title: 'Using + and − Signs',
   intro: '<b>+</b> means put together, so the answer gets <b>bigger</b>. <b>−</b> means take away, so the answer gets <b>smaller</b>. <b>&gt;</b> means "is greater than", <b>&lt;</b> means "is less than" and <b>=</b> means "is the same as". To choose a sign, ask: did the number go <b>up</b> or <b>down</b>?',
   skills: ['Up means +, down means −', 'Work out both sides first', 'Try and check'],
+  img: { src: 'img/p1/p1t07.webp', alt: 'Teacher Hla Hla draws a hungry fish on the blackboard while Saw Htoo, Thiri and Nang Kham laugh' },
   explore: {
     setup: 'In class, Teacher Hla Hla writes two number sentences on the blackboard. Each has a missing sign: <b>4 ○ 5 = 9</b> and <b>7 ○ 2 = 5</b>. Then she writes <b>7 + 5 ○ 11</b>. Which signs go in the circles?',
     art: () => cards([4, '○', 5, '=', 9]) + cards([7, '○', 2, '=', 5]),

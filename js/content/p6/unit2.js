@@ -284,6 +284,7 @@ const t06 = {
   title: 'Powers',
   intro: 'Fold a sheet of paper in half again and again, and the layers multiply fast: 2 × 2 × 2 × 2 × 2. <b>Powers</b> are a short way to write repeated multiplication, with handy rules for multiplying and dividing them.',
   skills: ['Index notation', 'Multiplying and dividing powers', 'Repeated patterns'],
+  img: { src: 'img/p6/p6t06.webp', alt: 'Thiri lifts a big sheet of handmade paper from a stack at a workshop in Pindaya' },
   explore: {
     setup: 'In Pindaya, in Shan State, families make paper by hand from mulberry bark and dry it in the sun. Thiri visits a workshop there and is given a big, thin sheet. She folds it in half, then in half again, five times altogether. How many layers thick is the paper now?',
     steps: [

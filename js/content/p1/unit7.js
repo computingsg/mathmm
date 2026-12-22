@@ -183,6 +183,7 @@ const L4 = {
   title: 'Maths in Life: How Many Games?',
   intro: 'In a <b>round robin</b>, every player plays every other player <b>once</b>. To count the games, draw each player as a dot and join every pair with a line. Each line is one game. It is the same as counting line segments: 1 + 2 + 3 + …',
   skills: ['Draw dots and lines', 'Each pair plays once', 'Spot the pattern'],
+  img: { src: 'img/p1/p1L4.webp', alt: 'Nang Kham and Min Thu cheer as two leg-rowing boats race on Inle Lake' },
   explore: {
     setup: 'It is the hot-season holiday. <b>6</b> children on Min Thu\'s street in Yangon hold a carrom competition in the shade. Every pair of children plays <b>once</b>. How many games will be played?',
     art: () => roundRobin(6, { label: '6 players in a circle, every pair joined by a line: 15 lines' }),

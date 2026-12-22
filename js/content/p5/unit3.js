@@ -263,6 +263,7 @@ const L1 = {
   title: 'Maths in Life: Packing with the Least Material',
   intro: 'Shops, market sellers and families all wrap parcels to send by bus to other towns. Stack the boxes the smart way and you save paper, tape and money, and help the environment too!',
   skills: ['Surface area', 'Comparing arrangements', 'Real-life saving'],
+  img: { src: 'img/p5/p5L1.webp', alt: 'Lian stacks three gift boxes and gets ready to wrap them in brown paper at home in Hakha' },
   explore: {
     setup: 'Christmas is coming in Hakha. Lian is sending three identical gift boxes by bus to his cousins in Mandalay. Each box is <b>8 cm × 5 cm × 2 cm</b>. He will stack them into one block and wrap it in brown paper. Which way uses the <b>least</b> paper?',
     steps: [

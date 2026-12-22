@@ -272,6 +272,7 @@ const t14 = {
     ${tx(108, 214, 'with the current: faster!', { size: 12, fill: '#1f7a3f' })}
     ${boat(286, 190, { kind: 'rowboat', dir: -1, color: '#c98b55', s: .8 })}
     ${tx(286, 214, 'against it: slower', { size: 12, fill: '#b8372d' })}`, '#dff3ff'), 'A passenger boat going downstream past a riverside village, and a small rowing boat going upstream'),
+  img: { src: 'img/p4/t14.webp', alt: 'A passenger boat goes easily downstream on the Ayeyarwady River while a rower works hard to go upstream' },
   explore: {
     setup: 'Min Thu is staying with Thiri\'s uncle in a village beside the Ayeyarwady River, near Bagan. Everyone here travels by boat, and Thiri\'s uncle teaches the friends to row. In still water (like a calm lake), Min Thu can row at <b>6 km/h</b>. But this river flows at a steady <b>2 km/h</b>. The next village is <b>8 km</b> downstream.',
     art: () => svg('0 0 340 300', panel(340, 300, `

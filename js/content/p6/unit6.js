@@ -107,6 +107,7 @@ const L3 = {
   title: 'One Big Cracker or Two Small Ones?',
   intro: 'At a festival fair, a snack seller calls out: "One big rice cracker or two small ones, same price!" Which gives more to eat? The answer depends on <b>area</b>, not diameter, and a letter for the diameter shows why doubling the size gives <b>four times</b> as much.',
   skills: ['Area of a circle', 'Scale and area', 'Best value'],
+  img: { src: 'img/p6/p6L3.webp', alt: 'Thiri holds one big round rice cracker and Saw Htoo holds two smaller ones at a winter fair in Bagan' },
   explore: {
     setup: 'At a winter fair in Bagan, Thiri and her friends stop at a stall selling <i>mont lay bway</i>, big round rice crackers sweetened with jaggery and puffed up over charcoal. For <b>2,400 kyats</b> they can have <b>one 30 cm cracker</b> or <b>two 20 cm crackers</b>, all equally thin. Which gives more to eat?',
     art: () => crackers([30, 20, 20], { s: 4 }),

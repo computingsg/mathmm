@@ -184,6 +184,7 @@ const L2 = {
   title: 'Seats at the Reunion Dinner',
   intro: 'On the eve of Chinese New Year, Min Thu\'s classmate Kyaw Kyaw and his family sit down to their reunion dinner at a <b>round</b> table. They are a Sino-Myanmar family in Yangon\'s Chinatown, and everyone comes home for it. A round table has no "first" seat, so seating plans that are just turned round count as the <b>same</b>.',
   skills: ['Round tables', 'Fix one person', 'Together and apart around a circle'],
+  img: { src: 'img/p6/p6L2.webp', alt: 'Kyaw Kyaw’s family sit round a round table for their reunion dinner in Yangon’s Chinatown' },
   explore: {
     setup: 'Red lanterns hang over the street, and <b>6</b> members of Kyaw Kyaw\'s family sit at a round table for the reunion dinner. Two plans are the <b>same</b> if one is just the other turned round. How many different seating plans are there?',
     art: () => roundTable(6, ['A', 'B', 'C', 'D', 'E', 'F']),

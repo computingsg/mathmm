@@ -60,6 +60,7 @@ const t01 = {
   title: 'Tens and Ones: Place Value',
   intro: 'In a number, <b>where</b> a digit sits tells you what it is worth. In <b>36</b>, the 3 is in the <b>tens</b> place, so it means 3 tens, or 30. The 6 is in the <b>ones</b> place, so it means 6 ones. The same digit can be worth different amounts in different places!',
   skills: ['Tens and ones', 'The same digit, different values', 'Hundreds (a peek ahead)'],
+  img: { src: 'img/p1/p1t01.webp', alt: 'Thiri rides in a horse cart along a dusty lane in Bagan' },
   explore: {
     setup: 'In Bagan, Thiri rides to her auntie\'s house in horse cart No. <b>66</b>. "The two 6s on the cart look the same," she says. "Do they mean the same thing?"',
     art: () => blocks(0, 6, 6, { label: '66 in base-ten blocks: 6 tens rods and 6 ones cubes' }),

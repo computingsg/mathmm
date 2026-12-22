@@ -103,6 +103,7 @@ const t24 = {
   title: 'Sum and Difference',
   intro: 'If you know how many two people have <b>altogether</b> (the sum) and how many <b>more</b> one has (the difference), draw two bars. Take away the extra part: what is left is <b>two equal parts</b>. Halve it to find the smaller amount, then add the extra for the bigger amount.',
   skills: ['Draw two bars', 'Take away the extra', 'Halve, then add back'],
+  img: { src: 'img/p1/p1t24.webp', alt: 'Min Thu and Nang Kham lay out shells in two rows on Chaungtha beach' },
   explore: {
     setup: 'Thiri and Saw Htoo have <b>10</b> marbles altogether. Thiri has <b>2 more</b> than Saw Htoo. How many marbles does each of them have?',
     art: () => bars([{ name: 'Saw Htoo', segs: [U(4, '#3f7fb0', '?')] }, { name: 'Thiri', segs: [U(4, '#3f7fb0', '?'), U(2, '#cf3f2e', '2')] }], { u: 26, braces: [{ row: 1, from: 4, to: 6, text: '2 more', top: true }], label: 'Bar model: Saw Htoo one part; Thiri one part and 2 more; 10 altogether' }),

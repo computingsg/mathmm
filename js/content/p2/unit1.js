@@ -41,6 +41,7 @@ const t01 = {
   title: 'Odd and Even Numbers',
   intro: 'A number is <b>even</b> if you can put that many things into <b>pairs</b> with none left over: 2, 4, 6, 8, 10, … A number is <b>odd</b> if there is always <b>1 left over</b>: 1, 3, 5, 7, 9, … To check a big number, look at its <b>ones digit</b>.',
   skills: ['Pair them up', 'Look at the ones digit', 'Odd and even rules'],
+  img: { src: 'img/p2/p2t01.webp', alt: 'Thiri watches a seller join half rice cakes into whole mont lin maya at a stall in Bagan' },
   explore: {
     setup: 'Min Thu is helping at his aunt\'s tea shop in Yangon. He washes and dries <b>11</b> chopsticks for people who order Shan noodles. Can he put them all into <b>pairs</b>?',
     art: () => sticks(11, { label: '11 chopsticks: 5 pairs with 1 chopstick left over' }),

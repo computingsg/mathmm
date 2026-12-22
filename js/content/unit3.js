@@ -219,6 +219,7 @@ const t07 = {
   intro: 'Can you cut a shape into pieces that are exactly the same? It\'s like a puzzle in reverse! You\'ll also learn to find areas by cutting a shape up and moving the pieces.',
   skills: ['Identical pieces', 'Area', 'Spatial sense'],
   art: t07banner,
+  img: { src: 'img/p4/t07.webp', alt: 'Daw Mya helps Min Thu, Nang Kham, Saw Htoo and Thiri make a paper lantern for Thadingyut in Nyaungshwe' },
   explore: {
     setup: 'Thadingyut, the festival of lights, is near. In Nyaungshwe, Daw Mya helps the friends make a paper lantern with <b>4 sides</b>. She has just <b>one</b> piece of handmade Shan paper left, marked in small squares. They must cut it along the lines into <b>4 identical pieces</b>, one to decorate each side of the lantern.',
     art: () => {

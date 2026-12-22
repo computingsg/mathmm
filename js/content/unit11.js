@@ -234,6 +234,7 @@ const t25 = {
     ${pill(310, 98, 'Chinlone', { size: 14, fill: '#ffe9e6', color: SETC[1].d, stroke: CORAL })}
     ${pill(302, 196, 'Drawing', { size: 14, fill: '#efebff', color: SETC[2].d, stroke: GRAPE })}`, '#dff3ff'),
     'Three overlapping hula hoops on a school field labelled Singing, Chinlone and Drawing, with pupils and Shwe Zee standing inside the overlaps'),
+  img: { src: 'img/p4/t25.webp', alt: 'Min Thu, Nang Kham, Saw Htoo and Thiri stand in three overlapping rope circles on a school field' },
   explore: {
     setup: 'Teacher Khin Khin\'s class, Grade 4A, has <b>30</b> pupils. School closes soon for the hot season, and the class is planning a party. Class monitor Thiri asks, "Hands up if you want <b>samusas</b>!" and then, "Hands up if you want <b>fried noodles</b>!" Pupils may put up their hands both times.',
     art: classroom,

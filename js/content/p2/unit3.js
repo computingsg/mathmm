@@ -30,6 +30,7 @@ const t04 = {
   title: 'What × and ÷ Mean',
   intro: '<b>×</b> is a quick way to add <b>equal groups</b>: 4 groups of 3 is 3 + 3 + 3 + 3 = 4 × 3 = 12. <b>÷</b> undoes it. It can mean <b>sharing equally</b> (12 shared by 4 is 3 each) or <b>making groups</b> (how many 3s are in 12? 4).',
   skills: ['Equal groups', 'Rows and columns', 'Sharing and grouping'],
+  img: { src: 'img/p2/p2t04.webp', alt: 'Thiri and her friends put sticky rice balls into bowls at Thingyan in Bagan' },
   explore: {
     setup: 'It is Thingyan, the New Year water festival. Thiri\'s family in Bagan makes <i>mont lone yay paw</i>, sticky rice balls with sweet jaggery inside. There are <b>4</b> bowls and each bowl holds <b>3</b> rice balls. How many rice balls are there? Then the <b>12</b> rice balls are shared equally among <b>4</b> children. How many does each child get?',
     art: () => dots(4, 3, { color: '#fffdf5', label: '4 rows of 3 dots standing for 4 bowls of 3 rice balls' }),

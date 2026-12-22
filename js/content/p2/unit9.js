@@ -23,6 +23,7 @@ const t23 = {
   title: 'Half and Half Again',
   intro: 'When something is <b>halved</b> again and again and you only know the <b>end</b>, work <b>backwards</b>. The opposite of "take half away" is "<b>double</b>". The opposite of "give away 2 more" is "<b>add 2 back</b>". Undo the steps in the <b>reverse order</b>.',
   skills: ['Start from the end', 'Halve ↔ double', 'Undo in reverse order'],
+  img: { src: 'img/p2/p2t23.webp', alt: 'Auntie Mya sells sticky rice in bamboo at the five-day market by Inle Lake as Nang Kham and Thiri look on' },
   explore: {
     setup: 'At the five-day market by Inle Lake, Auntie Mya sells sticky rice steamed in bamboo. She sells <b>half</b> of her bamboo sticks in the first hour. In the second hour she sells <b>half</b> of what is left. Now she has <b>4</b> sticks. How many did she start with?',
     art: () => flow([['sells half', '× 2'], ['sells half', '× 2']], 4, { label: 'Flow chart: a number, sell half, sell half again, gives 4; undo by doubling twice' }),

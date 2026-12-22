@@ -105,6 +105,7 @@ const t07 = {
   title: 'How Multiplication Works',
   intro: 'To multiply a bigger number, <b>split</b> it into tens and ones, multiply each part, then <b>add</b>. For example, 14 × 3 = 10 × 3 + 4 × 3 = 30 + 12 = 42. This is how the written method works too.',
   skills: ['Split into tens and ones', 'Multiply each part', 'Add the parts'],
+  img: { src: 'img/p2/p2t07.webp', alt: 'Nang Kham, Min Thu, Saw Htoo and Thiri watch a giant paper balloon rise over the Shan hills' },
   explore: {
     setup: 'It is Tazaungdaing. Nang Kham\'s school in Nyaungshwe is taking pupils to Taunggyi to see the giant hot-air balloons. <b>3</b> small buses each carry <b>14</b> pupils. How many pupils are going? She only knows her tables up to 10 × 3.',
     art: () => areaSplit(10, 4, 3, { label: 'A rectangle 14 wide and 3 tall split into a 10 by 3 part making 30 and a 4 by 3 part making 12' }),
