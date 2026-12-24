@@ -189,7 +189,7 @@ const s3 = {
       hint: 'Zaw Zaw has 4 more. After Su Su gives 2, the gap is 8.',
       solution: ['Zaw Zaw has 4 more than Su Su.', 'After Su Su gives 2, the gap is 8, and Zaw Zaw has 3 parts to her 1 part: 2 parts = 8, 1 part = 4.', 'Su Su had 4 + 2 = <b>6</b>; Zaw Zaw had <b>10</b>.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'U Kyaw carves marionettes in Mandalay, and his son helps to paint them. U Kyaw is <b>24</b> years older than his son. He is also <b>4 times</b> as old as his son. How old are they?',
-      template: 'Son: {0} &nbsp; U Kyaw: {1}', blanks: [{ answer: 8, label: 'son' }, { answer: 32, label: 'U Kyaw' }],
+      template: 'Son: {0} &nbsp; U Kyaw: {1}', blanks: [{ answer: 8, unit: 'years', label: 'son' }, { answer: 32, unit: 'years', label: 'U Kyaw' }],
       hint: 'Father = 4 parts, son = 1 part. The 3 extra parts are 24 years.',
       solution: ['3 parts = 24, so 1 part = 8.', 'Son <b>8</b>, father <b>32</b>.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Mi Cho\'s aunt is packing rambutans for the market in Mawlamyine. Basket A has <b>3 times</b> as many as Basket B. After <b>20</b> are moved from A to B, the baskets have the same number. How many were in each at first?',

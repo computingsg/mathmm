@@ -79,7 +79,7 @@ const L6 = {
       hint: '16 × 3,600 is 16 × 36 hundreds.', solution: ['16 × 3,600 = <b>57,600</b>'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'A cook uses rice and water in the ratio <b>2 : 3</b>. How many milk tins of water go with <b>6</b> milk tins of rice?', template: '{0} milk tins', blanks: [{ answer: 9 }],
       hint: '6 is 3 times 2.', solution: ['2 : 3 = 6 : 9, so <b>9</b> milk tins of water'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'For a festival snack, sticky rice and plain rice are mixed in the ratio <b>1 : 4</b>. The mix is <b>10 pyi</b>. How many pyi of each are there?', template: 'Sticky rice: {0}<br>Plain rice: {1}', blanks: [{ answer: 2, size: 'sm', label: 'Sticky rice' }, { answer: 8, size: 'sm', label: 'Plain rice' }],
+    { id: 'e', level: 2, type: 'blanks', prompt: 'For a festival snack, sticky rice and plain rice are mixed in the ratio <b>1 : 4</b>. The mix is <b>10 pyi</b>. How many pyi of each are there?', template: 'Sticky rice: {0}<br>Plain rice: {1}', blanks: [{ answer: 2, unit: 'pyi', size: 'sm', label: 'Sticky rice' }, { answer: 8, unit: 'pyi', size: 'sm', label: 'Plain rice' }],
       hint: 'There are 1 + 4 = 5 parts.', solution: ['10 ÷ 5 = 2 pyi for one part.', 'Sticky rice: <b>2</b>. Plain rice: 4 × 2 = <b>8</b>'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'A family eats <b>4 milk tins</b> of rice a day. How many days does <b>half a tin</b> of rice last?', template: '{0} days', blanks: [{ answer: 16 }],
       hint: 'Half a tin is 8 pyi, or 64 milk tins.', solution: ['64 ÷ 4 = <b>16</b>'] },

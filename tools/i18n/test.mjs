@@ -56,7 +56,7 @@ if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWi
 
 // 4. UI strings
 const used = new Set();
-for (const f of ['js/app.js', 'js/engine.js', 'js/explorer.js']) {
+for (const f of ['js/app.js', 'js/engine.js', 'js/explorer.js', 'js/store.js', 'js/units.js']) {
   const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
   // every quoted string inside t( … ) or tr( … ), including both sides of a ternary
   for (const m of src.matchAll(/\b(?:tr|t)\(/g)) {
@@ -68,8 +68,11 @@ for (const f of ['js/app.js', 'js/engine.js', 'js/explorer.js']) {
     }
   }
 }
-const { THINK } = await import(ROOT + '/js/engine.js');
+const { THINK, TAG, LEVEL } = await import(ROOT + '/js/engine.js');
 for (const [, label] of Object.values(THINK)) used.add(label);
+for (const s of [...Object.values(TAG), ...LEVEL.filter(Boolean), 'whole number', 'numerator', 'denominator']) used.add(s);
+const { SAY } = await import(ROOT + '/js/marking.js');
+for (const s of Object.values(SAY).flat().filter(Boolean)) used.add(s);
 for (const s of used) if (!(s in MY)) fail(`js/i18n.js has no Burmese for t('${s}')`);
 
 console.log(`i18n: ${want.size} catalog strings, ${used.size} UI strings, ${files} content files (${keys} keys, ${stale} stale), ${bad} problems`);

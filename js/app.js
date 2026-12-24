@@ -6,8 +6,9 @@ import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
-import { renderQuestion } from './engine.js';
-import { topicScore, resetTopic, resetAll } from './store.js';
+// The ?v= makes returning visitors load a matching set of files. Change it (here, in engine.js and in index.html) whenever engine.js or store.js changes.
+import { renderQuestion } from './engine.js?v=mm3';
+import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=mm3';
 import { t as tr, isMy, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js';
 import { myanmarDigitsOn, setMyanmarDigits } from './digits.js';
 import * as A from './art.js';
@@ -287,8 +288,8 @@ function renderTopic(id) {
   const update = () => {
     const sc = topicScore(t);
     main.querySelector('#score').innerHTML = `<div class="bigstars" aria-label="${tr('{0} of 3 stars', sc.stars)}">${starStr(sc.stars)}</div>
-      <div style="flex:1;min-width:200px"><b>${tr('{0} of {1} questions done', sc.done, sc.total)}</b><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
-      <small style="color:var(--ink-soft)">${tr('Get it right on your first try to earn the most stars. ★★★ = 90% or more.')}</small></div>
+      <div style="flex:1;min-width:200px"><b>${tr('{0} of {1} questions solved', sc.done, sc.total)}</b><div>${scoreLine(sc)}</div><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
+      <small style="color:var(--ink-soft)">${tr('Solve questions to earn stars. Your own first tries count most, and opening a solution earns none. ★★★ = 90% or more.')}</small></div>
       <button class="btn alt small" id="resetT">${tr('Start again')}</button>`;
     main.querySelector('#resetT').onclick = () => { if (confirm(tr('Clear your answers for this topic?'))) { resetTopic(t.id); renderTopic(id); } };
   };
@@ -306,15 +307,15 @@ function renderProgress() {
     if (!ts.length) return '';
     return `<tr class="lvl-row"><th colspan="3" style="text-align:left">${L.label}</th></tr>` + ts.map(t => {
       const sc = topicScore(TOPICS[t.id]);
-      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : tr('Topic {0}: {1}', t.n, t.title)}</a></td><td>${sc.done}/${sc.total}</td><td style="color:var(--sun);font-size:22px">${starStr(sc.stars)}</td></tr>`;
+      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : tr('Topic {0}: {1}', t.n, t.title)}</a></td><td>${sc.done}/${sc.total}${sc.done ? `<br><small>${tr('{0} on your own', sc.independent)}</small>` : ''}</td><td style="color:var(--sun);font-size:22px;white-space:nowrap" aria-label="${tr('{0} of 3 stars', sc.stars)}">${starStr(sc.stars)}</td></tr>`;
     }).join('');
   }).join('');
   const total = allTopics.filter(t => TOPICS[t.id]).reduce((a, t) => a + topicScore(TOPICS[t.id]).stars, 0);
   const big = `<b style="font-size:26px;color:var(--teal)">${total}</b>`;
   main.innerHTML = `<div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
     <div style="width:120px">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), tr('Shwe Zee the golden owl'))}</div>
-    <div><h1 style="margin:0">${tr('My Stars')}</h1><p style="margin:0">${tr(total === 1 ? 'You have collected {0} star so far. Keep going!' : 'You have collected {0} stars so far. Keep going!', big)}</p></div></div>
-    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">${tr('Topic')}</th><th>${tr('Done')}</th><th>${tr('Stars')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div><h1 style="margin:0">${tr('My Stars')}</h1><p style="margin:0">${tr(total === 1 ? 'You have collected {0} star so far. Keep going!' : 'You have collected {0} stars so far. Keep going!', big)}</p><p style="margin:6px 0 0"><small>${tr('This is the work saved in this browser. If several children share this device, their work is mixed together here, so please do not use the stars as a report of what one child can do.')}</small></p></div></div>
+    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">${tr('Topic')}</th><th>${tr('Solved')}</th><th>${tr('Stars')}</th></tr></thead><tbody>${rows}</tbody></table>
     <p><button class="btn alt small" id="resetAll">${tr('Clear all my progress')}</button></p></div>`;
   main.querySelector('#resetAll').onclick = () => { if (confirm(tr('Clear ALL progress on this device?'))) { resetAll(); renderProgress(); } };
 }
@@ -330,13 +331,13 @@ const ABOUT_EN = `
   <ul>
     <li><b>Let's Explore</b>: a short worked example, revealed one step at a time, so children think before they see the next step.</li>
     <li><b>Remember</b>: the key ideas in a few sentences.</li>
-    <li><b>Practise</b>: questions rated ★ to ★★★. A wrong first try gives a <i>hint</i>; a second wrong try shows the <i>worked solution</i>, and the child can try again. Children can also press "Show me how" at any time.</li>
-    <li><b>Stars</b>: earned per topic (★★★ for 90% or more, with first-try answers counting most). Progress is stored only in this browser, so nothing is sent anywhere.</li>
+    <li><b>Practise</b>: questions marked Warm-up, Practice or Challenge. A wrong first try gives a <i>hint</i>; a second, different wrong try shows the <i>worked solution</i>, and the child can try again. Children can also press "Show me how" at any time.</li>
+    <li><b>Stars</b>: earned per topic for solved questions (★★★ for 90% or more, with first tries counting most). Opening a solution earns no star, and a question solved after a hint or a solution is counted separately as "with help". Stars are encouragement, not an assessment: to check understanding, ask your child to explain an answer or solve a similar question with new numbers. Progress is stored only in this browser, so nothing is sent anywhere, and children who share a device share one record.</li>
   </ul>
   <h3>Which grade is which</h3>
   <p>Primary school in Myanmar is kindergarten and Grades 1 to 5, so <b>Grade 6 here is the first year of middle school</b>. The pages are problem solving to go alongside school lessons. They have <b>not been matched topic by topic to the national curriculum</b>, and some go beyond it on purpose, for example magic squares, negative numbers and the pigeonhole principle. Choose the pages that suit your child, whatever the grade on the label. Each one ends with notes on what it builds, common mistakes and a tip.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>), typed with ordinary digits or Burmese digits (<code>၁၂၃</code>). To see every number on the page in Burmese digits, press <b data-keep-digits>၁၂၃</b> at the top. Fractions must be in their <b>simplest form</b>: an equal fraction such as <code>10/24</code> gets a gentle nudge to simplify. Units such as <code>cm</code> or <code>kyats</code> are ignored.</p>
+  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>), typed with ordinary digits or Burmese digits (<code>၁၂၃</code>). To see every number on the page in Burmese digits, press <b data-keep-digits>၁၂၃</b> at the top. Fractions must be in their <b>simplest form</b>: an equal fraction such as <code>10/24</code> gets a gentle nudge to simplify. You can leave the unit out. If your child types one, in English or Burmese, it must be the unit the question asks for, so <code>80 kg</code> is not accepted for a length in centimetres.</p>
   <h3>Prices and measures</h3>
   <p>Prices are in kyats and are made up to give good sums; they are not today's market prices. The traditional measures are real: 1 viss is 100 ticals, or about 1.63 kg, and 1 tin of rice is 16 pyi.</p>
   <h3>Credits and licence</h3>
@@ -351,13 +352,13 @@ const ABOUT_MY = `
   <ul>
     <li><b>လေ့လာကြည့်ကြမယ်</b>: ဥပမာပုစ္ဆာတိုတစ်ခုကို တစ်ဆင့်ချင်း ဖော်ပြသဖြင့် ကလေးများသည် နောက်တစ်ဆင့်ကို မမြင်မီ စဉ်းစားနိုင်ပါသည်။</li>
     <li><b>မှတ်ထားပါ</b>: အဓိကအချက်များကို ဝါကျအနည်းငယ်ဖြင့် ဖော်ပြထားပါသည်။</li>
-    <li><b>လေ့ကျင့်ကြမယ်</b>: မေးခွန်းများကို ★ မှ ★★★ အထိ အဆင့်သတ်မှတ်ထားပါသည်။ ပထမအကြိမ် မှားလျှင် <i>သဲလွန်စ</i> ပေးပြီး ဒုတိယအကြိမ် မှားလျှင် <i>တွက်နည်းအပြည့်အစုံ</i> ကို ပြပါသည်။ ထို့နောက် ပြန်ကြိုးစားနိုင်ပါသည်။ "တွက်နည်းပြပါ" ကိုလည်း အချိန်မရွေး နှိပ်နိုင်ပါသည်။</li>
-    <li><b>ကြယ်များ</b>: ခေါင်းစဉ်တစ်ခုချင်းအလိုက် ရရှိပါသည် (90% နှင့်အထက် ရလျှင် ★★★၊ ပထမအကြိမ် မှန်သော အဖြေက အမှတ်အများဆုံး ရပါသည်)။ မှတ်တမ်းကို ဤဘရောက်ဇာထဲတွင်သာ သိမ်းထားပြီး မည်သည့်နေရာသို့မျှ မပို့ပါ။</li>
+    <li><b>လေ့ကျင့်ကြမယ်</b>: မေးခွန်းများကို "အစပျိုး"၊ "လေ့ကျင့်"၊ "စိန်ခေါ်ပုစ္ဆာ" ဟူ၍ အဆင့်ခွဲထားပါသည်။ ပထမအကြိမ် မှားလျှင် <i>သဲလွန်စ</i> ပေးပြီး ဒုတိယအကြိမ် အဖြေအသစ်ဖြင့် ထပ်မှားလျှင် <i>တွက်နည်းအပြည့်အစုံ</i> ကို ပြပါသည်။ ထို့နောက် ပြန်ကြိုးစားနိုင်ပါသည်။ "တွက်နည်းပြပါ" ကိုလည်း အချိန်မရွေး နှိပ်နိုင်ပါသည်။</li>
+    <li><b>ကြယ်များ</b>: ခေါင်းစဉ်တစ်ခုချင်းအလိုက် ဖြေနိုင်သော မေးခွန်းများအတွက် ရရှိပါသည် (90% နှင့်အထက် ရလျှင် ★★★၊ ပထမအကြိမ် မှန်သော အဖြေက အမှတ်အများဆုံး ရပါသည်)။ တွက်နည်းကို ဖွင့်ကြည့်ရုံဖြင့် ကြယ်မရပါ။ သဲလွန်စ သို့မဟုတ် တွက်နည်းကို ကြည့်ပြီးမှ ဖြေနိုင်သော မေးခွန်းကို "အကူအညီဖြင့်" ဟု သီးခြား ရေတွက်ပါသည်။ ကြယ်များသည် အားပေးရန်သာ ဖြစ်ပြီး အကဲဖြတ်ချက် မဟုတ်ပါ။ နားလည်မှုကို စစ်လိုလျှင် အဖြေကို ရှင်းပြခိုင်းပါ၊ သို့မဟုတ် ဂဏန်းအသစ်ဖြင့် အလားတူ မေးခွန်းတစ်ခု ဖြေခိုင်းပါ။ မှတ်တမ်းကို ဤဘရောက်ဇာထဲတွင်သာ သိမ်းထားပြီး မည်သည့်နေရာသို့မျှ မပို့ပါ။ စက်တစ်လုံးကို ကလေးအများ သုံးလျှင် မှတ်တမ်းတစ်ခုတည်းကို မျှသုံးရပါသည်။</li>
   </ul>
   <h3>မည်သည့်အတန်းအတွက်လဲ</h3>
   <p>မြန်မာနိုင်ငံ၏ မူလတန်းတွင် သူငယ်တန်းနှင့် ပထမတန်းမှ ပဉ္စမတန်းအထိ ပါဝင်သဖြင့် <b>ဤနေရာရှိ ဆဋ္ဌမတန်းသည် အလယ်တန်း၏ ပထမနှစ် ဖြစ်ပါသည်</b>။ စာမျက်နှာများသည် ကျောင်းသင်ခန်းစာနှင့် တွဲဖက်လေ့ကျင့်ရန် ပုစ္ဆာဖြေရှင်းခြင်းများ ဖြစ်ပါသည်။ <b>နိုင်ငံတော်သင်ရိုးနှင့် ခေါင်းစဉ်တစ်ခုချင်း တိုက်ဆိုင်ထားခြင်း မရှိသေးပါ</b>။ မှော်စတုရန်း၊ အနုတ်ကိန်း၊ ခိုအိမ်နိယာမကဲ့သို့ သင်ရိုးထက် ပိုသော အကြောင်းအရာအချို့ကိုလည်း ရည်ရွယ်၍ ထည့်ထားပါသည်။ ဖော်ပြထားသော အတန်းကို မကြည့်ဘဲ သင့်ကလေးနှင့် ကိုက်ညီသော စာမျက်နှာကို ရွေးပါ။ စာမျက်နှာတိုင်း၏ အဆုံးတွင် လေ့ကျင့်ပေးသည့်အရာ၊ မှားတတ်သည့်အချက်များနှင့် အကြံပြုချက် ပါရှိပါသည်။</p>
   <h3>အဖြေရိုက်ထည့်ခြင်း</h3>
-  <p>အဖြေကွက်တွင် ကိန်းပြည့်၊ ဒသမကိန်း (<code>0.625</code>)၊ အပိုင်းကိန်း (<code>7/4</code>)၊ ကိန်းရော (<code>1 3/4</code>) နှင့် အနုတ်ကိန်း (<code>-5</code>) တို့ကို ထည့်နိုင်ပါသည်။ သာမန်ဂဏန်းဖြင့်ဖြစ်စေ မြန်မာဂဏန်း (<code>၁၂၃</code>) ဖြင့်ဖြစ်စေ ရိုက်နိုင်ပါသည်။ စာမျက်နှာရှိ ဂဏန်းအားလုံးကို မြန်မာဂဏန်းဖြင့် ကြည့်လိုလျှင် အပေါ်ဘက်ရှိ <b data-keep-digits>၁၂၃</b> ကို နှိပ်ပါ။ အပိုင်းကိန်းကို <b>အငယ်ဆုံးပုံစံ</b>ဖြင့် ဖြေရပါမည်။ <code>10/24</code> ကဲ့သို့ တန်ဖိုးတူသော အပိုင်းကိန်းကို ထည့်လျှင် ချုံ့ရန် သတိပေးပါမည်။ <code>cm</code> သို့မဟုတ် <code>ကျပ်</code> ကဲ့သို့ ယူနစ်များကို ထည့်သွင်းမစဉ်းစားပါ။</p>
+  <p>အဖြေကွက်တွင် ကိန်းပြည့်၊ ဒသမကိန်း (<code>0.625</code>)၊ အပိုင်းကိန်း (<code>7/4</code>)၊ ကိန်းရော (<code>1 3/4</code>) နှင့် အနုတ်ကိန်း (<code>-5</code>) တို့ကို ထည့်နိုင်ပါသည်။ သာမန်ဂဏန်းဖြင့်ဖြစ်စေ မြန်မာဂဏန်း (<code>၁၂၃</code>) ဖြင့်ဖြစ်စေ ရိုက်နိုင်ပါသည်။ စာမျက်နှာရှိ ဂဏန်းအားလုံးကို မြန်မာဂဏန်းဖြင့် ကြည့်လိုလျှင် အပေါ်ဘက်ရှိ <b data-keep-digits>၁၂၃</b> ကို နှိပ်ပါ။ အပိုင်းကိန်းကို <b>အငယ်ဆုံးပုံစံ</b>ဖြင့် ဖြေရပါမည်။ <code>10/24</code> ကဲ့သို့ တန်ဖိုးတူသော အပိုင်းကိန်းကို ထည့်လျှင် ချုံ့ရန် သတိပေးပါမည်။ ယူနစ်ကို မရေးဘဲ ထားနိုင်ပါသည်။ ကလေးက အင်္ဂလိပ်လိုဖြစ်စေ မြန်မာလိုဖြစ်စေ ယူနစ် ရေးလျှင် မေးခွန်းက တောင်းသော ယူနစ် ဖြစ်ရပါမည်။ ထို့ကြောင့် စင်တီမီတာဖြင့် ဖြေရမည့် အလျားအတွက် <code>80 kg</code> ကို လက်မခံပါ။</p>
   <h3>ဈေးနှုန်းနှင့် အတိုင်းအတာများ</h3>
   <p>ဈေးနှုန်းများကို ကျပ်ဖြင့် ဖော်ပြထားပြီး တွက်ရလွယ်ရန် စိတ်ကူးဖြင့် သတ်မှတ်ထားခြင်း ဖြစ်ပါသည်။ လက်ရှိ ပေါက်ဈေး မဟုတ်ပါ။ ရိုးရာအတိုင်းအတာများမှာ အမှန်ဖြစ်ပါသည်။ 1 ပိဿာသည် 100 ကျပ်သား (1.63 ကီလိုဂရမ်ခန့်) ဖြစ်ပြီး ဆန် 1 တင်းသည် 16 ပြည် ဖြစ်ပါသည်။</p>
   <h3>ကျေးဇူးတင်လွှာနှင့် လိုင်စင်</h3>

@@ -2,6 +2,10 @@
 // and the stored answers pass the same checker the site uses.
 import { TOPICS } from './js/content/index.js';
 import { checkQuestion, checkBlank, answerText, THINK } from './js/engine.js';
+import { diagnose, feedback } from './js/marking.js';
+import { UNITS, boxContext } from './js/units.js';
+import { getQ, setQ, noteMiss, noteShown, noteSolved, topicScore, scoreLine, resetAll } from './js/store.js';
+import { readFileSync } from 'fs';
 let n = 0, bad = 0;
 const fail = (t, q, m) => { bad++; console.log(`FAIL ${t}/${q.id}: ${m}`); };
 for (const [tid, t] of Object.entries(TOPICS)) {
@@ -61,5 +65,76 @@ pc.push([{ answer: 0.5 }, '0,5', true], [{ answer: 25 }, '2,5', false], [{ answe
   [{ answer: 50 }, '50%', true], [{ answer: 5 }, '5 cm³', true], [{ answer: 5 }, '5 cm2', true], [{ answer: 12 }, '12 စတုရန်းမီတာ', true], [{ answer: 12 }, '12 mm', true], [{ answer: 3 }, '3 လ', true], [{ answer: 3 }, '3 weeks', true], [{ answer: 3 }, '3 days', true],
   [{ kind: 'set', answer: [3, 5] }, '၃ သို့မဟုတ် ၅', true], [{ kind: 'pair', answer: [2, 5] }, '2 နှင့် 5', true], [{ answer: 0.5 }, '၁၀/၂၀', false], [{ answer: 0.5 }, '၁/၂', true]);
 for (const [b, v, exp] of pc) if (checkBlank(b, v) !== exp) { bad++; console.log('PARSER FAIL', b, v); }
+// ----- marking: what is said about a wrong answer -----
+// [template, blanks, typed, expected kind, expected reason per box, words the feedback must have, words it must not have]
+const one = (a, extra = {}) => [{ answer: a, ...extra }];
+const same = 'has the right value|equal to|simplest';
+const marks = [
+  ['The 8 is worth {0}.', one(80), ['2/4'], 'value', 'value', 'does not have the right value', same],
+  ['The 8 is worth {0}.', one(80), ['80 kg'], 'entry', 'unit', 'just the number', 'right value'],
+  ['The 8 is worth {0}.', one(80), ['80'], '', '', '', ''],
+  ['{0}', one(0.5), ['2/4'], 'nearly', 'form', 'simplest form', ''],
+  ['{0}', one(0.5), ['2/6'], 'value', 'value', 'does not have the right value', 'simplest'],
+  ['{0}', one(0.5), ['1/0'], 'entry', 'zero', 'cannot be', same],
+  ['{0}', one(0.5), ['3O'], 'entry', 'syntax', 'cannot read', same],
+  ['{0} tens and {1} ones', [{ answer: 4 }, { answer: 7 }], ['8/2', '6'], 'value', 'form,value', 'Answer 1 has the right value|Answer 2 is not right', ''],
+  ['{0} tens and {1} ones', [{ answer: 4 }, { answer: 7 }], ['4 tens', '7 ones'], '', ',', '', ''],
+  ['{f:0,1}', [{ answer: 1 }, { answer: 2 }], ['2', '4'], 'nearly', 'form,form', 'simplest form', ''],
+  ['{f:0,1}', [{ answer: 1 }, { answer: 2 }], ['2', '6'], 'value', 'value,value', 'not right', 'simplest'],
+  ['{f:0,1}', [{ answer: 1 }, { answer: 2 }], ['1', '0'], 'entry', ',zero', 'cannot be', same],
+  ['{f:0,1} of the tank', [{ answer: 1 }, { answer: 3 }], ['4', '12'], 'nearly', 'form,form', 'simplest form', ''], // from mathth L5, Q8
+  ['{f:0,1} of the tank', [{ answer: 1 }, { answer: 3 }], ['2', '4'], 'value', 'value,value', 'not right', 'simplest'],
+  ['{f:0,1}', [{ answer: 6 }, { answer: 8 }], ['3', '4'], 'nearly', 'equal,equal', 'another form', 'simplest'],
+  ['{f:0,1} and {2}', [{ answer: 1 }, { answer: 2 }, { answer: 9 }], ['2', '4', '8'], 'value', 'form,form,value', 'simplest form|Answer 3 is not right', ''],
+  ['{0} kyats', one(1500), ['K1,500'], '', '', '', ''], ['{0} kyats', one(1500), ['1500 Ks'], '', '', '', ''], ['{0} kyats', one(1500), ['၁,၅၀၀ ကျပ်'], '', '', '', ''], ['{0} ကျပ်ပါ', one(1500), ['1500 kyats'], '', '', '', ''],
+  ['{0} kyats', one(1500), ['$1500'], 'nearly', 'unit', 'kyats', ''], ['{0} ကျပ်', one(50), ['50 ကျပ်သား'], 'nearly', 'unit', 'kyats', ''], ['{0} ကျပ်သား', one(50), ['50 ကျပ်'], 'nearly', 'unit', 'ticals', ''], ['{0} viss', one(2), ['၂ ပိဿာ'], '', '', '', ''],
+  // Burmese digits and words
+  ['{0}', one(0.5), ['၂/၄'], 'nearly', 'form', 'simplest form', ''], ['{0}', one(0.5), ['၂/၆'], 'value', 'value', 'does not have the right value', 'simplest'], ['{0}', one(0.5), ['၁/၀'], 'entry', 'zero', 'cannot be', same], ['{f:0,1}', [{ answer: 1 }, { answer: 2 }], ['၂', '၄'], 'nearly', 'form,form', 'simplest form', ''],
+  ['{0} လုံးရပြီး', one(8), ['၈ လုံး'], '', '', '', ''], ['{0}', one(8), ['၈ ခု'], '', '', '', ''], ['{0} cm', one(8), ['၈ ခု'], 'entry', 'syntax', 'just the number', ''], ['{0} မိနစ်အကြာမှာ', one(8), ['8 min'], '', '', '', ''], ['{0} မိနစ်', one(8), ['8 နာရီ'], 'nearly', 'unit', 'minutes', ''],
+  ['{0} စတုရန်းမီတာ', one(12), ['12 m²'], '', '', '', ''], ['{0} m²', one(12), ['၁၂ စတုရန်း မီတာ'], '', '', '', ''], ['{0} ပတ်', one(3, { unit: '' }), ['၃ ပတ်'], '', '', '', ''], ['{0} လက်', one(3), ['3 months'], 'entry', 'unit', 'just the number', ''],
+  ['Nang Kham: {0} Min Thu: {1}', [{ answer: 4 }, { answer: 7 }], ['4 min', '7'], 'entry', 'unit,', 'just the number', ''], ['g = {0} g = {1}', [{ answer: 4 }, { answer: 7 }], ['4', '7'], '', ',', '', ''],
+  ['{0} m²', one(12), ['12 m2'], '', '', '', ''], ['{0} m²', one(12), ['12 sq m'], '', '', '', ''], ['{0} m²', one(12), ['12 m'], 'nearly', 'unit', 'm²', ''], ['{0} m', one(12), ['12 m²'], 'nearly', 'unit', 'in <b>m</b>', ''],
+  ['{0} km/h', one(60), ['60 km / h'], '', '', '', ''], ['{0} km/h', one(60), ['60 h'], 'nearly', 'unit', 'km/h', ''], ['{0} hours', one(3), ['3 km/h'], 'nearly', 'unit', 'hours', ''], ['{0} minutes', one(3), ['3 min'], '', '', '', ''],
+  ['{0} cm', one(300), ['3 m'], 'nearly', 'unit', 'cm', ''], ['{0} kg', one(80), ['80 kg'], '', '', '', ''], ['{0} pupils', one(20), ['20 pupils.'], '', '', '', ''], ['{0} pupils', one(20), ['20 apples'], 'entry', 'syntax', 'just the number', ''],
+  ['{0}', [{ kind: 'expr', answer: '3x-4', simplified: true }], ['-(4-3x)'], 'nearly', 'brackets', 'brackets', ''],
+];
+for (const [template, blanks, typed, kind, whys, has, not] of marks) {
+  const q = { type: 'blanks', template, blanks }, d = diagnose(q, typed), text = d.ok ? '' : feedback(q, typed, d);
+  const miss = d.kind !== kind || d.whys.join(',') !== whys || (has && !has.split('|').every(w => text.includes(w))) || (not && not.split('|').some(w => text.includes(w)));
+  if (miss) { bad++; console.log(`FAIL marking ${template} ${typed}: ${d.kind} [${d.whys}] ${text}`); }
+}
+const myText = {};
+for (const l of ['p1', 'p2', 'p3', 'p4', 'p5', 'p6']) Object.assign(myText, JSON.parse(readFileSync(new URL(`./js/i18n/my/${l}.json`, import.meta.url), 'utf8')));
+// the printed unit is accepted, and a contradictory one is not, in every number box on the site, in both languages
+for (const [tid, t] of Object.entries(TOPICS)) for (const q of [...(t.types || []).flatMap(x => x.practice || []), ...(t.practice || [])]) if (q.type === 'blanks') {
+  const my = myText[`${tid}|practice.${(t.practice || []).indexOf(q)}.template`]?.[1];
+  const en = boxContext(q);
+  for (const ctx of [en, my ? boxContext({ ...q, template: my }) : en]) q.blanks.forEach((b, i) => {
+    if (b.kind) return;
+    const a = answerText(b), u = ctx[i]?.unit, wrong = u === 'kg' ? 'cm' : 'kg';
+    if (en[i]?.unit && u !== en[i].unit) fail(tid, q, `box ${i}: unit is ${en[i].unit} in English but ${u || 'missing'} in Burmese`);
+    if (u && !UNITS[u].every(name => checkBlank(b, `${a} ${name}`, ctx[i]))) fail(tid, q, `own unit ${u} refused`);
+    if (checkBlank(b, `${a} ${wrong}`, ctx[i])) fail(tid, q, `${a} ${wrong} accepted`);
+  });
+}
+// ----- saved progress: opening a solution is not solving, and a reload changes nothing -----
+{
+  const topic = { id: 'T', practice: 'abcdefghi'.split('').map(id => ({ id, type: 'blanks' })) };
+  const is = (what, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) { bad++; console.log(`FAIL progress ${what}: ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`); } };
+  resetAll();
+  noteShown('T', 'a'); is('reveal only', [topicScore(topic).stars, topicScore(topic).done, getQ('T', 'a').status], [0, 0, 'shown']);
+  is('solved after reveal', [noteSolved('T', 'a'), getQ('T', 'a').status, getQ('T', 'a').first, topicScore(topic).stars], [false, 'later', 'shown', 1]);
+  noteMiss('T', 'b'); is('one miss', [getQ('T', 'b').status, topicScore(topic).done], ['tried', 1]);
+  noteSolved('T', 'b'); is('solved after a miss', getQ('T', 'b').status, 'later');
+  is('first try', [noteSolved('T', 'c'), getQ('T', 'c').status], [true, 'first']);
+  noteShown('T', 'c'); noteMiss('T', 'c'); is('a first try is kept', [getQ('T', 'c').status, getQ('T', 'c').help], ['first', 'solution']);
+  noteMiss('T', 'd', 'nearly'); noteSolved('T', 'd'); is('solved after a simplify nudge', getQ('T', 'd').status, 'later');
+  noteShown('T', 'e'); is('score line', scoreLine(topicScore(topic)), '1 on your own · 3 with help · 1 solution opened · 4 left');
+  resetAll(); // records saved by the older version of the site
+  setQ('T', 'a', { status: 'first', tries: 0 }); setQ('T', 'b', { status: 'later', tries: 1 }); setQ('T', 'c', { status: 'shown', tries: 2 });
+  is('old records', scoreLine(topicScore(topic)), '1 on your own · 1 with help · 1 solution opened · 6 left');
+  noteSolved('T', 'c'); is('old reveal, then solved', getQ('T', 'c').status, 'later');
+  resetAll();
+}
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);

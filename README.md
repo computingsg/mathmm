@@ -4,7 +4,7 @@ Free, interactive maths-thinking practice for pupils in Myanmar, Grade 1 to Grad
 
 - **Let's Explore**: a story that builds one idea, a step at a time
 - **Remember**: the key ideas on four cards
-- **Practise**: questions from ★ to ★★★ with instant checking, a hint after a first wrong try and a worked solution after a second
+- **Practise**: questions marked Warm-up, Practice or Challenge, with instant checking, a hint after a first wrong try and a worked solution after a second
 - **Stars** for each page, kept only in the child's own browser
 
 It is a plain static site. There is nothing to install or build: serve the folder (`python3 -m http.server`) and open it.

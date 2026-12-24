@@ -147,7 +147,7 @@ const t21 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'A small Pathein parasol and a paper fan cost <b>12,000 kyats</b> together. The parasol costs <b>3 times</b> as much as the fan. Thiri buys <b>2</b> parasols. How much does she pay?',
       template: '{0} kyats', blanks: [{ answer: 18000 }], hint: 'Find the cost of one parasol first.', solution: ['4 units = 12,000 kyats, so 1 unit = 3,000 kyats.', 'One parasol = 9,000 kyats. Two parasols: <b>18,000 kyats</b>.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'Saw Htoo\'s father is <b>4 times</b> as old as Saw Htoo. Their ages add up to <b>40</b>. How old will Saw Htoo be in <b>5</b> years?',
-      template: '{0}', blanks: [{ answer: 13 }], hint: '5 units = 40.', solution: ['1 unit = 8, so Saw Htoo is 8 now.', 'In 5 years: <b>13</b>.'] },
+      template: '{0}', blanks: [{ answer: 13, unit: 'years' }], hint: '5 units = 40.', solution: ['1 unit = 8, so Saw Htoo is 8 now.', 'In 5 years: <b>13</b>.'] },
   ],
   adult: '<b>What it builds:</b> seeing "times as many" as equal parts in a bar model, which gets children ready for ratio.<br><b>Common mistakes:</b> dividing the total by the "times" number (24 ÷ 3) instead of by all the units (24 ÷ 4).<br><b>Tip:</b> share out peanuts or beans: one small pile for you, three piles of the same size for your child. Count the piles first, then the peanuts.',
 };
@@ -186,7 +186,7 @@ const t22 = {
     { id: 'd', level: 2, type: 'blanks', prompt: 'Lian\'s choir in Hakha is practising Christmas songs. There are <b>3 times</b> as many girls as boys. There are <b>16</b> more girls than boys. How many children are in the choir?',
       template: '{0}', blanks: [{ answer: 32 }], hint: '2 units = 16. The choir has 4 units.', solution: ['1 unit = 8.', 'Choir = 4 units = <b>32</b> children.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Mum is <b>4 times</b> as old as Thiri. Mum is <b>24</b> years older. How old is Mum?',
-      template: '{0}', blanks: [{ answer: 32 }], hint: '3 units = 24.', solution: ['1 unit = 8 (Thiri\'s age).', 'Mum = 4 × 8 = <b>32</b>.'] },
+      template: '{0}', blanks: [{ answer: 32, unit: 'years' }], hint: '3 units = 24.', solution: ['1 unit = 8 (Thiri\'s age).', 'Mum = 4 × 8 = <b>32</b>.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'At a stall by the school gate, a sticky rice cake costs <b>3 times</b> as much as a tamarind sweet. The cake costs <b>400 kyats</b> more than the sweet. How much do they cost together?',
       template: '{0} kyats', blanks: [{ answer: 800 }], hint: '2 units = 400 kyats.', solution: ['1 unit = 200 kyats (the sweet). The cake is 600 kyats.', 'Together: 200 + 600 = <b>800 kyats</b>.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'Auntie packs duck eggs for the market. Basket A has <b>2 times</b> as many eggs as Basket B. After <b>10</b> eggs are moved from A to B, they have the <b>same</b> number. How many eggs were in Basket A?',

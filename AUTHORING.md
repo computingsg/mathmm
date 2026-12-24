@@ -87,3 +87,12 @@ Each entry remembers the English it was made from. When the English changes, the
 - Run the scripts in `tools/verify/` for the units you changed.
 - Look at the page in both languages, at 1200 and 390 pixels wide.
 - After a change to CSS or shared JavaScript, raise `?v=` in `index.html`. Put a new shared helper in a new file, because an old cached file would lack it and break the page.
+
+## Marking and saved progress (December 2026)
+
+Ported from mathsg, where the shared version began.
+- **Where:** `js/marking.js` decides what is wrong with an answer and holds every feedback sentence in English (`SAY`). The Burmese is in `js/i18n.js`. `js/units.js` holds the units and Burmese counting words. `js/store.js` holds what counts as solved alone, solved with help, or solution opened. `js/engine.js` only draws the question.
+- **Units:** the engine reads the unit from the text beside the box, in the language shown: `{0} cm`, `{0} kyats`, `{0} ကျပ်ပါ`. A bare number or that unit (English or Burmese) is accepted, any other unit is not. If the unit is not printed beside the box, set `unit: 'years'` on the blank, using a key of `UNITS`. Set `unit: ''` where the word beside the box only looks like a unit (ပတ် for turns). `node tests.mjs` checks that both languages give each box the same unit.
+- **Labels:** a screen reader hears the question number, the blank's `label` (or the words before the box) and the unit.
+- **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
+- **After changing `engine.js` or `store.js`:** change the `?v=` in the imports at the top of `app.js` and `engine.js` and in `index.html`, or returning visitors may get a mix of old and new files. Never import a new name from an old file: put it in a new file.

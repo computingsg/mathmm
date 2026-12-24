@@ -82,7 +82,7 @@ const L5 = {
       hint: 'Draw a loop with 3 stations and count its gaps.', solution: ['On a closed loop the last station joins the first one.', 'So there are as many gaps as stations: <b>39</b>'] },
     { id: 'e', level: 2, type: 'mcq', prompt: 'The loop is <b>46 km</b> long and has 39 gaps between stations. About how far apart are two stations on average?', options: ['0.4 km', '1.2 km', '3.9 km', '12 km'], answer: 1,
       hint: '39 gaps of 1 km would be 39 km.', solution: ['46 ÷ 39 is a little more than 1, so about <b>1.2 km</b>'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A faster train goes round the <b>46 km</b> loop in <b>2.5 hours</b>. What is its average speed?', template: '{0} km/h', blanks: [{ answer: 18.4 }],
+    { id: 'f', level: 2, type: 'blanks', prompt: 'A faster train goes round the <b>46 km</b> loop in <b>2.5 hours</b>. What is its average speed?', template: '{0} km/h', blanks: [{ answer: 18.4, unit: 'km/h' }],
       hint: '46 ÷ 2.5 is the same as 92 ÷ 5.', solution: ['46 ÷ 2.5 = <b>18.4</b>'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'Two trains leave Yangon Central at the same time and go round the <b>46 km</b> loop in <b>opposite</b> directions, one at <b>22 km/h</b> and the other at <b>24 km/h</b>. After how many minutes do they meet?', template: '{0} minutes', blanks: [{ answer: 60 }],
       hint: 'How many kilometres do they travel together in one hour?', solution: ['Together they travel 22 + 24 = 46 km in one hour.', 'That is the whole loop, so they meet after 1 hour = <b>60</b> minutes.'] },

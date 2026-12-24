@@ -327,7 +327,7 @@ const t08 = {
       hint: 'The edge of the flower is made only of the four semicircles. How many whole circles is that?',
       solution: ['The square\'s sides are inside the flower, so they do not count.', 'Four semicircles of diameter 10 cm = 2 whole circles.', 'Perimeter = 2 × 3.14 × 10 = <b>62.8 cm</b>'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'A bicycle wheel has a diameter of <b>56 cm</b>. How many complete turns does it make when Zaw Zaw rides <b>352 m</b> to school along a village lane near Pyay? (π = ' + F(22, 7) + ')',
-      template: '{0} turns', blanks: [{ answer: 200 }],
+      template: '{0} turns', blanks: [{ answer: 200, unit: '' }],
       hint: 'Find the circumference in cm, and change 352 m into cm.',
       solution: ['One turn = ' + F(22, 7) + ' × 56 = 176 cm', '352 m = 35,200 cm', '35,200 ÷ 176 = <b>200 turns</b>'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'Uncle Soe stacks three logs, each of radius <b>7 cm</b>, in a triangle and ties them with rope to carry them on his bicycle. How long is the rope? (π = ' + F(22, 7) + ')', art: bundle([[0, 0], [1, 0], [0.5, -0.866]], 14, 'Three logs stacked in a triangle with a rope round them'),
