@@ -7,10 +7,10 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change every one at once (AUTHORING.md, "Marking and saved progress").
-import { renderQuestion } from './engine.js?v=mm5';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=mm5';
-import { sectionNav, clearSectionNav } from './lesson.js?v=mm5';
-import { t as tr, isMy, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=mm5';
+import { renderQuestion } from './engine.js?v=mm6';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=mm6';
+import { sectionNav, clearSectionNav } from './lesson.js?v=mm6';
+import { t as tr, isMy, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=mm6';
 import { myanmarDigitsOn, setMyanmarDigits } from './digits.js';
 import * as A from './art.js';
 import { parasol, tray } from './lacquer.js';
@@ -300,6 +300,7 @@ function renderTopic(id) {
   sectionNav(main, [
     { label: tr('Example'), el: main.querySelector('#explore') },
     { label: tr('Key idea'), el: main.querySelector('#keys') },
+    { el: main.querySelector('#practice') },
   ], el => !['first', 'later', 'proof'].includes(getQ(t.id, el.id.slice(2))?.status)); // does this question still need an answer?
 }
 
