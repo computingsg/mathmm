@@ -1,7 +1,7 @@
 // Units a pupil may type after (or, for money, before) a number, in English or Burmese.
 // A bare number is always fine. A typed unit must be the one the answer box asks for:
 // the unit is read from the text printed next to the box (in either language), or from `unit` on the blank.
-import { t, isMy } from './i18n.js';
+import { t, isMy } from './i18n.js?v=mm4';
 import { myDigits } from './format.js';
 
 export const UNITS = {

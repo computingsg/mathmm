@@ -6,10 +6,10 @@ import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
-// The ?v= makes returning visitors load a matching set of files. Change it (here, in engine.js and in index.html) whenever engine.js or store.js changes.
-import { renderQuestion } from './engine.js?v=mm3';
-import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=mm3';
-import { t as tr, isMy, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js';
+// The ?v= makes returning visitors load a matching set of files. Change every one at once (AUTHORING.md, "Marking and saved progress").
+import { renderQuestion } from './engine.js?v=mm4';
+import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=mm4';
+import { t as tr, isMy, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=mm4';
 import { myanmarDigitsOn, setMyanmarDigits } from './digits.js';
 import * as A from './art.js';
 import { parasol, tray } from './lacquer.js';
