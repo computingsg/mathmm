@@ -26,11 +26,11 @@ export const keep = s => `<span data-keep-digits>${s}</span>`;
 export function digitChart() {
   const g = [...'0123456789'].map((d, i) => {
     const x = 8 + (i % 5) * 68, y = 8 + Math.floor(i / 5) * 92;
-    return `<rect x="${x}" y="${y}" width="60" height="84" rx="10" fill="${C.cream}" ${S}/><path d="M${x} ${y + 48} h60" stroke="${C.gold}" stroke-width="2"/>${T(x + 30, y + 37, String.fromCharCode(0x1040 + i), { size: 32, fill: C.red })}${T(x + 30, y + 74, d, { size: 24 })}`;
+    return `<rect x="${x}" y="${y}" width="60" height="84" rx="10" fill="${C.cream}" ${S}/><path d="M${x} ${y + 48} h60" stroke="${C.gold}" stroke-width="2"/>${T(x + 30, y + 31, String.fromCharCode(0x1040 + i), { size: 26, fill: C.red })}${T(x + 30, y + 74, d, { size: 24 })}`;
   }).join('');
   return svg('0 0 348 192', `<g data-keep-digits>${g}</g>`, 'The ten Burmese digits above the digits 0 to 9', 'style="max-width:420px"');
 }
-export const card = s => svg('0 0 150 74', `<g data-keep-digits><rect x="6" y="6" width="138" height="62" rx="10" fill="${C.red}" ${S}/><rect x="13" y="13" width="124" height="48" rx="6" fill="none" stroke="${C.gold}" stroke-width="2"/>${T(75, 50, s, { size: 34, fill: '#fff8e6' })}</g>`, 'A sign with a number in Burmese digits', 'style="max-width:190px"');
+export const card = s => svg('0 0 150 74', `<g data-keep-digits><rect x="6" y="6" width="138" height="62" rx="10" fill="${C.red}" ${S}/><rect x="13" y="13" width="124" height="48" rx="6" fill="none" stroke="${C.gold}" stroke-width="2"/>${T(75, 41, s, { size: 31, fill: '#fff8e6' })}</g>`, 'A sign with a number in Burmese digits', 'style="max-width:190px"');
 
 // ---- eight signs, seven days ----
 export const SIGNS = [['Sunday', 'garuda', C.gold], ['Monday', 'tiger', C.ochre], ['Tuesday', 'lion', C.red], ['Wednesday morning', 'elephant with tusks', C.teal], ['Wednesday afternoon', 'elephant without tusks', C.blue], ['Thursday', 'rat', C.plum], ['Friday', 'guinea pig', C.green], ['Saturday', 'naga', '#4a5a8a']];

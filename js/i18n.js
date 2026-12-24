@@ -96,7 +96,7 @@ export const MY = {
   'Show digits in Burmese': 'မြန်မာဂဏန်းဖြင့် ပြပါ',
   'Show digits as 1, 2, 3': 'ဂဏန်းများကို 1, 2, 3 ဖြင့် ပြပါ',
   'Grade 1 to 6': 'ပထမတန်းမှ ဆဋ္ဌမတန်း',
-  'Grade 1': 'ပထမတန်း', 'Grade 2': 'ဒုတိယတန်း', 'Grade 3': 'တတိယတန်း', 'Grade 4': 'စတုတ္ထတန်း', 'Grade 5': 'ပဉ္စမတန်း', 'Grade 6': 'ဆဋ္ဌမတန်း',
+  'Grade 1': 'ပထမတန်း', 'Grade 2': 'ဒုတိယတန်း', 'Grade 3': 'တတိယတန်း', 'Grade 4': 'စတုတ္ထတန်း', 'Grade 5': 'ပဉ္စမတန်း', 'Grade 6': 'ဆဋ္ဌမတန်း', 'first year of middle school': 'အလယ်တန်း ပထမနှစ်',
   'Free maths-thinking practice for Myanmar pupils from Grade 1 to Grade 6. Questions and stories are set in Myanmar. Scene illustrations are AI-generated; Shwe Zee and all maths diagrams are hand-drawn SVG.':
     'မြန်မာကျောင်းသားများအတွက် ပထမတန်းမှ ဆဋ္ဌမတန်းအထိ အခမဲ့ သင်္ချာအတွေးအခေါ် လေ့ကျင့်ခန်းများ ဖြစ်ပါသည်။ မေးခွန်းနှင့် ပုံပြင်များကို မြန်မာနိုင်ငံ နောက်ခံဖြင့် ရေးထားပါသည်။ မြင်ကွင်းပုံများကို AI ဖြင့် ဖန်တီးပြီး ရွှေဇီးနှင့် သင်္ချာပုံများကို လက်ဖြင့် ရေးဆွဲထားပါသည်။',
   'Adapted from {0} by ComputingSG · Progress is saved on this device only.':

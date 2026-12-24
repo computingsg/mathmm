@@ -1,6 +1,8 @@
 // Grade 1 "Maths in Life": making ten at the tea shop, and two ways to write a number.
 import { tenStools, digitChart, card, keep } from '../life-draw.js';
 
+const columns = (tens, ones) => `<table class="tbl"><thead><tr><th>Tens</th><th>Ones</th></tr></thead><tbody><tr><td>${keep(tens)}</td><td>${keep(ones)}</td></tr></tbody></table>`;
+
 const L5 = {
   id: 'p1L5',
   title: 'Maths in Life: Stools at the Tea Shop',
@@ -70,11 +72,15 @@ const L6 = {
   ],
   practice: [
     { id: 'a', level: 1, type: 'mcq', prompt: 'What is the number of this bus?', art: card('၄၇'), options: ['47', '74', '41', '17'].map(keep), answer: 0,
-      hint: 'Read the tens first.', solution: ['4 tens and 7 ones: <b>47</b>'] },
+      hint: `Put each shape in its column. The digit on the <b>left</b> counts the tens.${columns('၄', '၇')}`, solution: ['4 tens and 7 ones: <b>47</b>', `74 has the same two digits in the other order: ${keep('၇၄')}. That is 7 tens and 4 ones.`] },
+    { id: 'i', level: 1, type: 'mcq', prompt: `A new sign says <b>${keep('၅၈')}</b>. How much is the digit on the <b>left</b> worth?`, options: ['50', '5', '8', '80'].map(keep), answer: 0,
+      hint: 'The digit on the left counts tens. How many tens are there?', solution: [`${keep('၅')} is 5. It is in the tens place, so it is worth <b>50</b>.`, `${keep('၈')} is 8 ones. 50 + 8 = 58`] },
     { id: 'b', level: 1, type: 'mcq', prompt: 'A steamed bun has this price in kyats. How much is it?', art: card('၃၀၀'), options: ['300', '30', '800', '100'].map(keep), answer: 0,
       hint: 'There are two zeros.', solution: ['3, then 0, then 0: <b>300</b> kyats'] },
     { id: 'c', level: 1, type: 'mcq', prompt: `Which card shows <b>${keep('26')}</b>?`, options: ['၂၆', '၆၂', '၂၉', '၅၆'].map(keep), answer: 0,
-      hint: '2 tens and 6 ones.', solution: [`<b>${keep('၂၆')}</b> has 2 tens and 6 ones.`] },
+      hint: '2 tens and 6 ones.', solution: [`<b>${keep('၂၆')}</b> has 2 tens and 6 ones.`, `${keep('၆၂')} is 62: the tens and ones have changed places. ${keep('၂၉')} is 29: look at the last shape again.`] },
+    { id: 'j', level: 2, type: 'mcq', prompt: 'Saw Htoo ties sticks into bundles of <b>ten</b>. He has <b>5</b> bundles and <b>2</b> single sticks. Which card shows how many sticks he has?', options: ['၂၅', '၅၂', '၅၀', '၇'].map(keep), answer: 1,
+      hint: 'Each bundle is one ten. Which place do the bundles go in?', solution: ['5 bundles are 5 tens: 50 sticks.', `50 + 2 = 52, and 52 is <b>${keep('၅၂')}</b>.`] },
     { id: 'd', level: 2, type: 'blanks', prompt: `Work it out: <b>${keep('၇ + ၅')}</b>`, template: '= {0}', blanks: [{ answer: 12 }],
       hint: 'It is 7 + 5. Make ten first.', solution: ['7 + 3 = 10, and 2 more.', '10 + 2 = <b>12</b>'] },
     { id: 'e', level: 2, type: 'mcq', prompt: 'Which number is the <b>biggest</b>?', options: ['၁၉', '၃၁', '၂၈', '၁၃'].map(keep), answer: 1,
@@ -86,7 +92,7 @@ const L6 = {
     { id: 'h', level: 3, type: 'blanks', prompt: `Saw Htoo writes every number from 1 to 12 in Burmese digits. How many times does he write <b>${keep('၁')}</b>?`, template: '{0} times', blanks: [{ answer: 5 }],
       hint: 'Look at 1, 10, 11 and 12. One of them has two.', solution: ['1 has one, 10 has one, 11 has two and 12 has one.', '1 + 1 + 2 + 1 = <b>5</b>'] },
   ],
-  adult: `<b>What it builds:</b> reading Burmese digits and 0 to 9 side by side, and seeing that place value works the same way in both.<br><b>Common mistakes:</b> swapping tens and ones; mixing up ${keep('၃')} and ${keep('၁')}, or ${keep('၆')} and ${keep('၉')}.<br><b>Tip:</b> look for both kinds of digits on calendars, price cards and buses, and ask your child to read them aloud. The ${keep('၁၂၃')} button at the top of the page changes every other page to Burmese digits.`,
+  adult: `<b>What it builds:</b> reading Burmese digits and 0 to 9 side by side, and seeing that place value works the same way in both.<br><b>Common mistakes:</b> swapping tens and ones; mixing up ${keep('၃')} and ${keep('၁')}, or ${keep('၆')} and ${keep('၉')}. These need different help. A child who reads ${keep('၄၇')} as 74 knows the shapes but has swapped the places. A child who reads it as 41 or 17 has mixed up a shape.<br><b>Tip:</b> ask your child to build 47 with 4 bundles of ten sticks and 7 single sticks, then to write it both ways with the digit chart covered. Look for both kinds of digits on calendars, price cards and buses, and ask your child to read them aloud. The ${keep('၁၂၃')} button at the top of the page changes every other page to Burmese digits.`,
 };
 
 export default { p1L5: L5, p1L6: L6 };

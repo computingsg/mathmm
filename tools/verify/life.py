@@ -14,6 +14,7 @@ def put(page, **k):
 num = lambda s: int(''.join(str('၀၁၂၃၄၅၆၇၈၉'.index(c)) if c in '၀၁၂၃၄၅၆၇၈၉' else c for c in s))
 put('p1L5', a=10 - 7, b=next(f'{a} and {b}' for a, b in [(6, 4), (7, 4), (5, 4), (8, 3)] if a + b == 10), c=9 + 4, d=[10 - 8, 6 - 2], e=15 - 10, f=16 - 9, g=7 + 5 + 3, h=2 * 10 + 4)
 put('p1L6', a=str(num('၄၇')), b=str(num('၃၀၀')), c=next(s for s in ['၂၆', '၆၂', '၂၉', '၅၆'] if num(s) == 26), d=num('၇') + num('၅'), e=max(['၁၉', '၃၁', '၂၈', '၁၃'], key=num), f=num('၁၉') + 1,
+    i='50', j=next(s for s in ['၂၅', '၅၂', '၅၀', '၇'] if num(s) == 5 * 10 + 2),
     g=min(10 * a + b for a, b in itertools.permutations([3, 1, 4], 2)), h=''.join(map(str, range(1, 13))).count('1'))
 D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 on = lambda d, n: D[(D.index(d) + n) % 7]
