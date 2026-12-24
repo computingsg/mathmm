@@ -60,5 +60,9 @@
  "Insein": "အင်းစိန်",
  "Mingaladon": "မင်္ဂလာဒုံ",
  "# jobs": "အလုပ် # ခု",
- "CLEAN-UP DAY": "သန့်ရှင်းရေးနေ့"
+ "CLEAN-UP DAY": "သန့်ရှင်းရေးနေ့",
+ "Read this graph as a table": "ဒီဂရပ်ကို ဇယားနဲ့ ကြည့်မယ်",
+ "Food or drink": "အစားအသောက်",
+ "Cups in the graph": "ဂရပ်ထဲက ခွက်အရေအတွက်",
+ "One cup stands for # orders.": "ခွက်တစ်ခွက်က # ပွဲကို ကိုယ်စားပြုတယ်။"
 }

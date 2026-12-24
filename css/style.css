@@ -421,14 +421,14 @@ input.blank.wide{width:12em}
 .h-line h2{margin:0;font-size:32px}
 .h-line::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
 .lead-in{margin:0 0 18px;color:var(--ink-soft);max-width:44em}
-.parasols{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 14px}
+.parasols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 14px}
 .parasols a{display:block;text-align:center;text-decoration:none;color:var(--ink);padding:8px 4px 10px;border-radius:14px}
 .parasols a svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(70,35,15,.22));transition:transform .6s ease}
 .parasols a:hover svg,.parasols a:focus-visible svg{transform:rotate(15deg)}
 .parasols b{display:block;font-family:var(--font-h);font-size:22px;margin-top:10px}
 .parasols em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--teal)}
 .parasols span{font-size:14px;color:var(--ink-soft);font-weight:600}
-@media (max-width:860px){.parasols{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){.parasols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .around{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
 .around a{display:flex;flex-direction:column;background:var(--paper);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);border-bottom:5px solid var(--lv,var(--teal))}
 .around img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -486,3 +486,27 @@ html.my-digits svg text{font-family:'Noto Sans Myanmar','Cabin',sans-serif}
 .lang-toggle button[lang="my"]{font-family:'Noto Sans Myanmar',var(--font);font-weight:600}
 /* the Burmese menu words are longer, so on a phone the menu takes its own line */
 @media (max-width:560px){html:lang(my) .topbar{flex-wrap:wrap;gap:4px 12px}html:lang(my) .topnav{width:100%;justify-content:space-between;align-items:center}}
+
+/* Lesson pages: a strip of section links stays in view, and the site header scrolls away to leave room */
+.in-lesson .topbar{position:relative}
+.lesson-nav{position:sticky;top:0;z-index:15;display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding:8px;background:var(--lacquer);border-bottom:2px solid var(--gold);border-radius:0 0 12px 12px}
+.lesson-nav button{flex:none;min-height:44px;padding:6px 14px;border:1px solid transparent;border-radius:10px;background:none;color:#fbeccb;font:700 15px var(--font);cursor:pointer}
+.lesson-nav button:hover{background:#3a231c}
+.lesson-nav button[aria-current]{color:#ffd77d;border-color:var(--gold)}
+.lesson-nav .now{position:sticky;right:0;margin-left:auto;background:var(--gold);color:var(--lacquer);box-shadow:12px 0 0 var(--lacquer),-6px 0 0 var(--lacquer)}
+.lesson-nav .now:hover{background:#ffd77d}
+.lesson-nav button:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.in-lesson .q,.in-lesson .section{scroll-margin-top:76px}
+.in-lesson .story>.art{top:76px}
+.q:focus,.section-title h2:focus{outline:3px solid var(--grape);outline-offset:4px;border-radius:12px}
+html:lang(my) .lesson-nav button{line-height:1.6}
+.data-table{margin-top:8px;font-size:16px;text-align:left}
+.data-table summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--teal-d)}
+
+/* Very narrow screens: one answer option per row, and wide tables scroll inside their own box */
+.opt>span:last-child{min-width:0;overflow-wrap:break-word}
+@media (max-width:350px){.opts{grid-template-columns:minmax(0,1fr)}.part-head{flex-wrap:wrap}}
+@media (max-width:560px){.q-art:has(>table),.q-prompt:has(>table){overflow-x:auto}}
+.part-head>div{min-width:0;overflow-wrap:break-word}
+.data-table summary::before{content:"▸";margin-right:8px}
+.data-table[open] summary::before{content:"▾"}

@@ -1,7 +1,7 @@
 // Units a pupil may type after (or, for money, before) a number, in English or Burmese.
 // A bare number is always fine. A typed unit must be the one the answer box asks for:
 // the unit is read from the text printed next to the box (in either language), or from `unit` on the blank.
-import { t, isMy } from './i18n.js?v=mm4';
+import { t, isMy } from './i18n.js?v=mm5';
 import { myDigits } from './format.js';
 
 export const UNITS = {
@@ -51,11 +51,13 @@ export function splitUnit(raw) {
   return { num: m[1], unit: known || '', word: known ? '' : word, raw: word };
 }
 
-const plain = s => s.replace(/<sup>([23])<\/sup>/g, (_, p) => (p === '2' ? '²' : '³')).replace(/<[^>]*>/g, ' ').replace(/\*\*/g, '').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
-// The unit a piece of printed text starts with. "g = " is a letter being worked out, not grams.
+const plain = s => s.replace(/\s+/g, ' ').replace(/ ?<br *\/?> ?/g, '\n').replace(/<sup>([23])<\/sup>/g, (_, p) => (p === '2' ? '²' : '³')).replace(/<[^>]*>/g, ' ').replace(/\*\*/g, '').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
+// The unit a piece of printed text starts with.
 function unitAt(text) {
   if (/^\s*Min Thu\b/.test(text)) return ''; // our friend, not minutes
-  const s = tidy(text).trim(), w = s.match(/^([a-z°¢²³/%$]+)(?!\s*=)(?![a-z²³/])/);
+  // Only a word right beside the box can be its unit: after a wide gap or on the next line comes the next box's label, and "five {0}s" is a plural.
+  if (/^s(?![\w/])/.test(text) || /^\s{3}/.test(text)) return '';
+  const s = tidy(text.split('\n')[0]).trim(), w = s.match(/^([a-z°¢²³/%$]+)(?![a-z²³/])/);
   return ALIAS.get(w ? w[1] : myUnitAt(s)) || '';
 }
 // What is printed around each answer box: { before, after, unit } by blank number.

@@ -245,6 +245,10 @@ export const MY = {
   // engine.js: levels, names of the answer boxes for screen readers, tags
   'Warm-up': 'အစပျိုး',
   'Practice': 'လေ့ကျင့်',
+  // lesson.js: the strip of section links
+  'On this page': 'ဒီစာမျက်နှာမှာ',
+  'Example': 'ဥပမာ',
+  'Key idea': 'အဓိကအချက်',
   'Question {0}': 'မေးခွန်း {0}',
   'Question {0}, choices': 'မေးခွန်း {0}၊ ရွေးစရာများ',
   'answer': 'အဖြေ',

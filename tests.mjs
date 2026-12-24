@@ -92,7 +92,7 @@ const marks = [
   ['{0}', one(0.5), ['၂/၄'], 'nearly', 'form', 'simplest form', ''], ['{0}', one(0.5), ['၂/၆'], 'value', 'value', 'does not have the right value', 'simplest'], ['{0}', one(0.5), ['၁/၀'], 'entry', 'zero', 'cannot be', same], ['{f:0,1}', [{ answer: 1 }, { answer: 2 }], ['၂', '၄'], 'nearly', 'form,form', 'simplest form', ''],
   ['{0} လုံးရပြီး', one(8), ['၈ လုံး'], '', '', '', ''], ['{0}', one(8), ['၈ ခု'], '', '', '', ''], ['{0} cm', one(8), ['၈ ခု'], 'entry', 'syntax', 'just the number', ''], ['{0} မိနစ်အကြာမှာ', one(8), ['8 min'], '', '', '', ''], ['{0} မိနစ်', one(8), ['8 နာရီ'], 'nearly', 'unit', 'minutes', ''],
   ['{0} စတုရန်းမီတာ', one(12), ['12 m²'], '', '', '', ''], ['{0} m²', one(12), ['၁၂ စတုရန်း မီတာ'], '', '', '', ''], ['{0} ပတ်', one(3, { unit: '' }), ['၃ ပတ်'], '', '', '', ''], ['{0} လက်', one(3), ['3 months'], 'entry', 'unit', 'just the number', ''],
-  ['Nang Kham: {0} Min Thu: {1}', [{ answer: 4 }, { answer: 7 }], ['4 min', '7'], 'entry', 'unit,', 'just the number', ''], ['g = {0} g = {1}', [{ answer: 4 }, { answer: 7 }], ['4', '7'], '', ',', '', ''],
+  ['Nang Kham: {0} Min Thu: {1}', [{ answer: 4 }, { answer: 7 }], ['4 min', '7'], 'entry', 'unit,', 'just the number', ''], ['g = {0} &nbsp; g = {1}', [{ answer: 4 }, { answer: 7 }], ['4', '7'], '', ',', '', ''],
   ['{0} m²', one(12), ['12 m2'], '', '', '', ''], ['{0} m²', one(12), ['12 sq m'], '', '', '', ''], ['{0} m²', one(12), ['12 m'], 'nearly', 'unit', 'm²', ''], ['{0} m', one(12), ['12 m²'], 'nearly', 'unit', 'in <b>m</b>', ''],
   ['{0} km/h', one(60), ['60 km / h'], '', '', '', ''], ['{0} km/h', one(60), ['60 h'], 'nearly', 'unit', 'km/h', ''], ['{0} hours', one(3), ['3 km/h'], 'nearly', 'unit', 'hours', ''], ['{0} minutes', one(3), ['3 min'], '', '', '', ''],
   ['{0} cm', one(300), ['3 m'], 'nearly', 'unit', 'cm', ''], ['{0} kg', one(80), ['80 kg'], '', '', '', ''], ['{0} pupils', one(20), ['20 pupils.'], '', '', '', ''], ['{0} pupils', one(20), ['20 apples'], 'entry', 'syntax', 'just the number', ''],
@@ -116,6 +116,12 @@ for (const [tid, t] of Object.entries(TOPICS)) for (const q of [...(t.types || [
     if (u && !UNITS[u].every(name => checkBlank(b, `${a} ${name}`, ctx[i]))) fail(tid, q, `own unit ${u} refused`);
     if (checkBlank(b, `${a} ${wrong}`, ctx[i])) fail(tid, q, `${a} ${wrong} accepted`);
   });
+}
+// words on the next line, the next box's label and a plural s are not the unit of a box
+for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br>m = {1}', ['', '']], ['{0}<br>ကျပ် {1}', ['', '']], ['{0} kyats<br>{1} ပိဿာ', ['kyats', 'viss']],
+  ['f = {0} &nbsp;&nbsp; g = {1}', ['', '']], ['five {0}s', ['']], ['{0} s', ['s']], ['{0} m³ = {1} L', ['m³', 'l']]]) {
+  const got = boxContext({ template: tpl, blanks: [{}, {}] }).map(c => c.unit);
+  if (got.join() !== want.join()) { bad++; console.log(`FAIL unit beside the box: ${tpl} gave ${got}`); }
 }
 // ----- saved progress: opening a solution is not solving, and a reload changes nothing -----
 {

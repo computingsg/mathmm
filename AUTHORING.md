@@ -96,3 +96,10 @@ Ported from mathsg, where the shared version began.
 - **Labels:** a screen reader hears the question number, the blank's `label` (or the words before the box) and the unit.
 - **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
 - **After changing any of `app.js`, `engine.js`, `store.js`, `marking.js`, `units.js`, `explorer.js` or `i18n.js`:** change every `?v=` at once (`grep -rn "?v=" js index.html`), or returning visitors may get a mix of old and new files. Never import a new name from an old file that has no `?v=`: put it in a new file.
+
+## Lesson pages on phones and for screen readers (December 2026)
+
+- **Section links:** `js/lesson.js` draws the strip that stays in view (example, key idea, current question). They are buttons, not `#` links, because the router uses the part after `#`.
+- **Graphs:** `rainGraph` and `pictograph` in `js/content/life-draw.js` add "Read this graph as a table" (`js/datatable.js`). Put in it only what the graph shows, never the answer. Its words are diagram labels, so add the Burmese to `i18n/my/labels/life.json`.
+- **Picture descriptions:** say what is drawn, with its numbers, and leave the reasoning to the pupil.
+- **Narrow phones:** check 320, 360 and 390 px in both languages. Nothing should be wider than the screen.

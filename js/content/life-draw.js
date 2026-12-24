@@ -1,5 +1,6 @@
 // Drawings for the "Maths in Life" pages. Words are written in English; the Burmese comes from i18n/my/labels/life.json.
 import { svg } from '../art.js';
+import { dataTable } from '../datatable.js';
 export { svg };
 export const INK = '#2b1b17';
 export const C = { red: '#cf3f2e', gold: '#e8b341', green: '#5b8f3a', blue: '#3f7fb0', plum: '#7a3f7d', teal: '#1f7a74', ochre: '#c98a1b', cream: '#fff8e6', wood: '#b9793f' };
@@ -44,6 +45,7 @@ export function signChart() {
 
 // ---- picture graph: rows [label, value]; one cup stands for `key` ----
 const cup = (x, y, half) => { const c = half ? `<clipPath id="hc${x}${y}"><rect x="${x - 16}" y="${y - 16}" width="16" height="34"/></clipPath>` : ''; return `${c}<g ${half ? `clip-path="url(#hc${x}${y})"` : ''}><path d="M${x - 11} ${y - 8} h22 l-3 18 q-8 4 -16 0z" fill="#e7b987" ${S}/><path d="M${x - 11} ${y - 8} h22" ${S}/><path d="M${x + 10} ${y - 4} q8 1 -1 9" fill="none" ${S}/></g>`; };
+const cups = n => `${Math.floor(n)}${n % 1 ? '½' : ''}`;
 export function pictograph(rows, key) {
   let g = `<rect x="4" y="4" width="412" height="${rows.length * 44 + 52}" rx="12" fill="${C.cream}" ${S}/><path d="M128 14 v${rows.length * 44 + 2}" ${S}/>`;
   rows.forEach(([l, v], r) => {
@@ -52,7 +54,8 @@ export function pictograph(rows, key) {
     if (v % key) g += cup(152 + Math.floor(v / key) * 38, y, true);
   });
   const y = rows.length * 44 + 36; g += cup(150, y, false) + T(172, y + 6, `= ${key} orders`, { a: 'start', size: 15 });
-  return svg(`0 0 420 ${rows.length * 44 + 60}`, g, 'Picture graph of tea shop orders', 'style="max-width:480px"');
+  return svg(`0 0 420 ${rows.length * 44 + 60}`, g, `Picture graph of tea shop orders. ${rows.map(([l, v]) => `${l}: ${cups(v / key)}`).join(', ')}. One cup stands for ${key} orders.`, 'style="max-width:480px"')
+    + dataTable(['Food or drink', 'Cups in the graph'], rows.map(([l, v]) => [l, cups(v / key)]), `One cup stands for ${key} orders.`);
 }
 export function tally(n) {
   let g = '', x = 14;
@@ -101,7 +104,8 @@ export function rainGraph(cities = ['Yangon', 'Mandalay']) {
     g += `<path d="M${RAIN[c].map((v, i) => `${X(i)} ${Y(v).toFixed(1)}`).join(' L')}" fill="none" stroke="${col[c]}" stroke-width="3.4" stroke-linejoin="round"/>` + RAIN[c].map((v, i) => (k ? `<rect x="${X(i) - 4}" y="${(Y(v) - 4).toFixed(1)}" width="8" height="8" fill="${col[c]}"/>` : `<circle cx="${X(i)}" cy="${Y(v).toFixed(1)}" r="4.6" fill="${col[c]}"/>`)).join('');
     g += `<rect x="${330}" y="${18 + k * 24}" width="16" height="6" fill="${col[c]}"/>` + T(352, 26 + k * 24, c, { size: 14, a: 'start', fill: col[c] });
   });
-  return svg('0 0 456 268', `<rect width="456" height="268" rx="12" fill="${C.cream}"/>${g}${T(46, 20, 'Rain (mm)', { size: 13, a: 'start' })}<path d="M46 30 V236 H446" fill="none" ${S}/>`, 'Line graph of the rain each month in ' + cities.join(' and '), 'style="max-width:560px"');
+  return svg('0 0 456 268', `<rect width="456" height="268" rx="12" fill="${C.cream}"/>${g}${T(46, 20, 'Rain (mm)', { size: 13, a: 'start' })}<path d="M46 30 V236 H446" fill="none" ${S}/>`, 'Line graph of the rain each month in ' + cities.join(' and ') + '. The scale goes from 0 to 600 mm in steps of 100. The table below has the numbers.', 'style="max-width:560px"')
+    + dataTable(['Rain (mm)', ...cities], MONTHS.map((m, i) => [m, ...cities.map(c => RAIN[c][i])]));
 }
 export const rainTable = () => table(['Rain (mm)', ...MONTHS], Object.entries(RAIN).map(([c, v]) => [c, ...v]), ' tight');
 
@@ -121,7 +125,7 @@ export function pie(parts) {
     const b = a + v / 50 * Math.PI, m = (a + b) / 2, [x1, y1] = p(a, 100), [x2, y2] = p(b, 100), [tx, ty] = p(m, 62);
     g += `<path d="M0 0 L${x1.toFixed(1)} ${y1.toFixed(1)} A100 100 0 ${v > 50 ? 1 : 0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}z" fill="${C[c]}" ${S}/>` + T(tx.toFixed(1), ty.toFixed(1), l, { size: 15, fill: '#fff' }) + T(tx.toFixed(1), (ty + 19).toFixed(1), v + '%', { size: 16, fill: '#fff' }); a = b;
   }
-  return svg('-106 -106 212 212', g, 'Pie chart of a tea shop’s sales', 'style="max-width:300px"');
+  return svg('-106 -106 212 212', g, `Pie chart of a tea shop’s sales: ${parts.map(([l, v]) => `${l} ${v}%`).join(', ')}`, 'style="max-width:300px"');
 }
 
 // ---- rice measures ----
