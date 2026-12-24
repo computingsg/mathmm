@@ -24,7 +24,7 @@ const LEVELS = {
   p3: { key: 'p3', label: tr('Grade 3'), home: '#/p3', parts: P3_PARTS, units: P3_UNITS },
   p4: { key: 'p4', label: tr('Grade 4'), home: '#/p4', parts: PARTS, units: UNITS },
   p5: { key: 'p5', label: tr('Grade 5'), home: '#/p5', parts: P5_PARTS, units: P5_UNITS },
-  p6: { key: 'p6', label: tr('Grade 6'), home: '#/p6', parts: P6_PARTS, units: P6_UNITS },
+  p6: { key: 'p6', label: tr('Grade 6'), note: tr('first year of middle school'), home: '#/p6', parts: P6_PARTS, units: P6_UNITS },
 };
 await translateCatalogs(Object.values(LEVELS)); // Burmese titles and blurbs, before anything copies them
 if (isMy) (await import('./labels.js')).startLabels(); // Burmese words inside the drawings
@@ -149,7 +149,7 @@ function renderIndex() {
         <p>${tr('Maths-thinking practice from <b>Grade 1</b> to <b>Grade 6</b>, set around Myanmar. Open a parasol for a whole grade, or jump straight to any topic here.')}</p>
         ${btnAdults()}</div>
       <form class="picker" id="picker">
-        <label>${tr('Grade')} <select id="pkLevel">${Object.values(LEVELS).map(L => `<option value="${L.key}">${L.label}</option>`).join('')}</select></label>
+        <label>${tr('Grade')} <select id="pkLevel">${Object.values(LEVELS).map(L => `<option value="${L.key}">${L.label}${L.note ? ` (${L.note})` : ''}</option>`).join('')}</select></label>
         <label>${tr('Topic')} <select id="pkTopic">${opts(LEVELS.p1)}</select></label>
         <button class="btn coral" type="submit">${tr('Start here →')}</button>
       </form>
@@ -158,7 +158,7 @@ function renderIndex() {
   <div class="h-line"><h2>${tr('Six grades, six parasols')}</h2></div>
   <div class="parasols">${ready.map(({ L, topics }, i) => {
     const stars = topics.reduce((s, t) => s + topicScore(TOPICS[t.id]).stars, 0);
-    return `<a href="${L.home}">${parasol({ ...PARASOLS[L.key], label: i + 1 })}<b>${L.label}</b><span>${tr('{0} pages', topics.length)} · ${stars}/${topics.length * 3} ★</span></a>`; }).join('')}</div>
+    return `<a href="${L.home}">${parasol({ ...PARASOLS[L.key], label: i + 1 })}<b>${L.label}</b>${L.note ? `<em>${L.note}</em>` : ''}<span>${tr('{0} pages', topics.length)} · ${stars}/${topics.length * 3} ★</span></a>`; }).join('')}</div>
   <div class="h-line"><h2>${tr('Maths around Myanmar')}</h2></div>
   <p class="lead-in">${tr('Markets that move from town to town, rice measured in milk tins, a parasol with sixteen ribs. These pages start from everyday life and find the maths in it.')}</p>
   <div class="around">${AROUND.map(id => allTopics.find(t => t.id === id)).filter(t => t && TOPICS[t.id]).map(t => `<a href="#/t/${t.id}" style="--lv:${PARASOLS[t.level].c1}">${TOPICS[t.id].img ? `<img src="${TOPICS[t.id].img.src}" alt="" width="1200" height="675" loading="lazy" decoding="async">` : ''}<div><small>${LEVELS[t.level].label}</small><h3>${bareTitle(t.title)}</h3></div></a>`).join('')}</div>`;

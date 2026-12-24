@@ -42,7 +42,7 @@ function montTrays(full, left) {
 const t01 = {
   id: 'p5t01',
   title: 'Whole Parts and Decimal Parts',
-  intro: 'How many <b>full</b> trays? How many <b>whole</b> metres? Some questions only care about the whole-number part of an answer. Meet two special brackets that split any number into its whole part and its decimal part.',
+  intro: 'How many <b>full</b> trays? How many <b>whole</b> metres? Some questions only care about the whole-number part of an answer. Meet two special brackets that split a number into its whole part and its decimal part. In this lesson we use numbers from <b>zero upwards</b>.',
   skills: ['Decimals', 'Whole part [x]', 'Decimal part {x}'],
   img: { src: 'img/p5/p5t01.webp', alt: 'Nang Kham, Min Thu and Grandma put mont lone yay paw on small trays lined with banana leaf at Thingyan' },
   explore: {
@@ -52,17 +52,17 @@ const t01 = {
       { who: 'aisyah', text: '50 ÷ 6 = 8.333… So how many trays can we <b>fill completely</b>?' },
       { who: 'leo', text: 'Only the <b>whole-number part</b> of 8.333… counts: <b>8 full trays</b>. Mathematicians have a bracket for this. We write ' + W('8.333…') + ' = 8 and say "the whole part of 8.333… is 8".', art: () => montTrays(8, 2) },
       { who: 'weiming', mood: 'think', text: 'Isn\'t that just rounding? 8.333… rounds to 8 too.' },
-      { who: 'leo', mood: 'think', text: 'Try 9.86. Rounding gives <b>10</b>, but ' + W('9.86') + ' = <b>9</b>. The whole-part bracket <b>never goes up</b>. It simply drops everything after the decimal point.',
+      { who: 'leo', mood: 'think', text: 'Try 9.86. Rounding gives <b>10</b>, but ' + W('9.86') + ' = <b>9</b>. The whole-part bracket <b>never goes up</b>. It tells us how many <b>complete</b> units there are. The decimal part is what remains.',
         art: () => `<table class="tbl"><thead><tr><th>Number</th><th>Rounded to a whole number</th><th>Whole part [x]</th><th>Decimal part {x}</th></tr></thead><tbody>
           <tr><td>3.3</td><td>3</td><td class="hl">3</td><td>0.3</td></tr><tr><td>9.86</td><td>10</td><td class="hl">9</td><td>0.86</td></tr>
           <tr><td>0.76</td><td>1</td><td class="hl">0</td><td>0.76</td></tr><tr><td>7</td><td>7</td><td class="hl">7</td><td>0</td></tr></tbody></table>` },
-      { who: 'chloe', text: 'And the curly bracket keeps only the bit <b>after</b> the decimal point: ' + D('9.86') + ' = 0.86. So any number = whole part + decimal part: 9.86 = 9 + 0.86.', art: () => wholeDecLine(9.86, 8, 11, 'x') },
+      { who: 'chloe', text: 'And the curly bracket keeps only the bit <b>after</b> the decimal point: ' + D('9.86') + ' = 0.86. Put them together and you get the number back: 9.86 = 9 + 0.86.', art: () => wholeDecLine(9.86, 8, 11, 'x') },
       { who: 'arjun', text: 'For the mont lone yay paw, ' + D('8.333…') + ' = 0.333… of a tray. 0.333… × 6 = <b>2 rice balls</b> left over, the same as the remainder of 50 ÷ 6!' },
       { who: 'aisyah', mood: 'think', text: 'But if Grandma wants <b>every</b> rice ball on a tray, we need 8 full trays <b>plus 1 more</b> for the last 2: <b>9 trays</b>. "How many full?" and "how many needed?" are different questions!' },
     ],
   },
   keys: [
-    { title: 'Whole part ' + W('x'), text: 'The biggest whole number that is <b>not more than</b> x. Just drop the decimal part: ' + W('6.95') + ' = 6, ' + W('0.4') + ' = 0, ' + W('12') + ' = 12.' },
+    { title: 'Whole part ' + W('x'), text: 'The biggest whole number that is <b>not more than</b> x: how many complete units there are. In this lesson x is never below zero, so you can drop the decimal part: ' + W('6.95') + ' = 6, ' + W('0.4') + ' = 0, ' + W('12') + ' = 12.' },
     { title: 'Decimal part ' + D('x'), text: D('x') + ' = x − ' + W('x') + '. It is always at least 0 and less than 1: ' + D('6.95') + ' = 0.95, ' + D('12') + ' = 0.' },
     { title: 'Not the same as rounding', text: 'Rounding can go up (6.95 → 7). The whole part never goes up. "How many <b>full</b>?" uses ' + W('x') + '. "How many <b>needed</b>?" is ' + W('x') + ' + 1 when there is something left over.' },
     { title: 'Work inside first', text: 'Calculate inside the brackets before taking the part: ' + W('2.5 + 3.7') + ' = ' + W('6.2') + ' = 6, but ' + W('2.5') + ' + ' + W('3.7') + ' = 2 + 3 = 5.' },
@@ -114,7 +114,7 @@ const t01 = {
       hint: 'Call the whole part n. Then 2 × ' + D('x') + ' = 7.4 − n. Since ' + D('x') + ' is between 0 and 1, 2 × ' + D('x') + ' must be at least 0 and less than 2. Which whole numbers n make that true?',
       solution: ['Let n = ' + W('x') + '. Then 2 × ' + D('x') + ' = 7.4 − n.', '0 ≤ ' + D('x') + ' &lt; 1, so 0 ≤ 7.4 − n &lt; 2. Only n = 6 or n = 7 work.', 'n = 6: 2 × ' + D('x') + ' = 1.4, so ' + D('x') + ' = 0.7 and x = <b>6.7</b>.', 'n = 7: 2 × ' + D('x') + ' = 0.4, so ' + D('x') + ' = 0.2 and x = <b>7.2</b>.', 'Check: 6 + 2 × 0.7 = 7.4 ✓ and 7 + 2 × 0.2 = 7.4 ✓'] },
   ],
-  adult: '<b>What it builds:</b> understanding that a decimal is a whole number plus a part smaller than 1, and choosing the right whole number in real problems. "How many full trays?", "how many buses?" and "every 30 minutes or part of 30 minutes" are all this idea. This goes beyond primary school: [x] is the <i>floor function</i>, usually written ⌊x⌋ and met in later maths. We use only positive numbers here.<br><b>Common mistakes:</b> treating [x] as rounding ([6.8] is 6, not 7); taking the whole part of each number instead of working inside the bracket first ([2.6 × 3] is not the same as 3 × [2.6]); and forgetting the "+ 1" when the question asks how many are <i>needed</i>.<br><b>Tip:</b> share out mangoes or eggs into bags of 6 and ask both questions: how many full bags, and how many bags to hold them all? Then link {x} to the remainder: for 50 ÷ 6, {8.333…} × 6 = 2.',
+  adult: '<b>What it builds:</b> understanding that a decimal is a whole number plus a part smaller than 1, and choosing the right whole number in real problems. "How many full trays?", "how many buses?" and "every 30 minutes or part of 30 minutes" are all this idea. This goes beyond primary school: [x] is the <i>floor function</i>, usually written ⌊x⌋ and met in later maths. This lesson uses only numbers from zero upwards, where dropping the decimals gives the right answer. Below zero it does not: dropping the decimals of −2.3 gives −2, but [−2.3] is −3, the greatest whole number that is not more than −2.3. Then {−2.3} = −2.3 − (−3) = 0.7, which is still between 0 and 1. Your child does not need this yet.<br><b>Common mistakes:</b> treating [x] as rounding ([6.8] is 6, not 7); taking the whole part of each number instead of working inside the bracket first ([2.6 × 3] is not the same as 3 × [2.6]); and forgetting the "+ 1" when the question asks how many are <i>needed</i>.<br><b>Tip:</b> share out mangoes or eggs into bags of 6 and ask both questions: how many full bags, and how many bags to hold them all? Then link {x} to the remainder: for 50 ÷ 6, {8.333…} × 6 = 2.',
 };
 
 export default { p5t01: t01 };

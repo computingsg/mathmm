@@ -425,6 +425,7 @@ input.blank.wide{width:12em}
 .parasols a svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(70,35,15,.22));transition:transform .6s ease}
 .parasols a:hover svg,.parasols a:focus-visible svg{transform:rotate(15deg)}
 .parasols b{display:block;font-family:var(--font-h);font-size:22px;margin-top:10px}
+.parasols em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--teal)}
 .parasols span{font-size:14px;color:var(--ink-soft);font-weight:600}
 @media (max-width:860px){.parasols{grid-template-columns:repeat(3,1fr)}}
 .around{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
@@ -479,7 +480,7 @@ html:lang(my) .hero h1,html:lang(my) .home-hero h1,html:lang(my) .topic-hero h1{
 html:lang(my) .btn,html:lang(my) .chip,html:lang(my) .level-switch a{line-height:1.6}
 html:lang(my) .topnav a{line-height:1.7}
 html:lang(my) .brand-text small{letter-spacing:0;text-transform:none;line-height:1.6}
-html:lang(my) svg text,html.my-digits svg text{font-family:'Cabin','Noto Sans Myanmar',sans-serif}
+svg [data-keep-digits] text,html:lang(my) svg text,html.my-digits svg text{font-family:'Cabin','Noto Sans Myanmar',sans-serif}
 html.my-digits svg text{font-family:'Noto Sans Myanmar','Cabin',sans-serif}
 .lang-toggle button[lang="my"]{font-family:'Noto Sans Myanmar',var(--font);font-weight:600}
 /* the Burmese menu words are longer, so on a phone the menu takes its own line */
