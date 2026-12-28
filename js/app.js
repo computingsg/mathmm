@@ -7,13 +7,14 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS, loadTopic, isLoaded } from './content/load.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change every one at once (AUTHORING.md, "Marking and saved progress").
-import { renderQuestion } from './engine.js?v=mm8';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=mm8';
-import { sectionNav, clearSectionNav } from './lesson.js?v=mm8';
-import { t as tr, isMy, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=mm8';
+import { renderQuestion } from './engine.js?v=mm9';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=mm9';
+import { sectionNav, clearSectionNav } from './lesson.js?v=mm9';
+import { t as tr, isMy, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=mm9';
 import { myanmarDigitsOn, setMyanmarDigits } from './digits.js';
 import * as A from './art.js';
 import { parasol, tray } from './lacquer.js';
+import { mountNumberNote } from './numbers.js?v=mm9';
 
 const main = document.getElementById('main');
 const SITE = 'MM Maths Thinkers';
@@ -304,6 +305,7 @@ function renderTopic(id) {
     main.querySelector('#resetT').onclick = () => { if (confirm(tr('Clear your answers for this topic?'))) { resetTopic(t.id); renderTopic(id); } };
   };
   t.practice.forEach((q, k) => ql.append(renderQuestion(q, k + 1, t.id, update)));
+  mountNumberNote(main, tr);
   update();
   sectionNav(main, [
     { label: tr('Example'), el: main.querySelector('#explore') },
@@ -352,7 +354,7 @@ const ABOUT_EN = `
   <h3>Which grade is which</h3>
   <p>Primary school in Myanmar is kindergarten and Grades 1 to 5, so <b>Grade 6 here is the first year of middle school</b>. The pages are problem solving to go alongside school lessons. They have <b>not been matched topic by topic to the national curriculum</b>, and some go beyond it on purpose, for example magic squares, negative numbers and the pigeonhole principle. Choose the pages that suit your child, whatever the grade on the label. Each one ends with notes on what it builds, common mistakes and a tip.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>), typed with ordinary digits or Burmese digits (<code>၁၂၃</code>). To see every number on the page in Burmese digits, press <b data-keep-digits>၁၂၃</b> at the top. Fractions must be in their <b>simplest form</b>: an equal fraction such as <code>10/24</code> gets a gentle nudge to simplify. You can leave the unit out. If your child types one, in English or Burmese, it must be the unit the question asks for, so <code>80 kg</code> is not accepted for a length in centimetres.</p>
+  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>), typed with ordinary digits or Burmese digits (<code>၁၂၃</code>). Whole numbers are typed with digits only: <code>20000</code>, not <code>20,000</code>, <code>20.000</code> or <code>20 000</code>. A decimal can have a point or a comma (<code>0.5</code> or <code>0,5</code>). To see every number on the page in Burmese digits, press <b data-keep-digits>၁၂၃</b> at the top. Fractions must be in their <b>simplest form</b>: an equal fraction such as <code>10/24</code> gets a gentle nudge to simplify. You can leave the unit out. If your child types one, in English or Burmese, it must be the unit the question asks for, so <code>80 kg</code> is not accepted for a length in centimetres.</p>
   <h3>Prices and measures</h3>
   <p>Prices are in kyats and are made up to give good sums; they are not today's market prices. The traditional measures are real: 1 viss is 100 ticals, or about 1.63 kg, and 1 tin of rice is 16 pyi.</p>
   <h3>Credits and licence</h3>
@@ -373,7 +375,7 @@ const ABOUT_MY = `
   <h3>မည်သည့်အတန်းအတွက်လဲ</h3>
   <p>မြန်မာနိုင်ငံ၏ မူလတန်းတွင် သူငယ်တန်းနှင့် ပထမတန်းမှ ပဉ္စမတန်းအထိ ပါဝင်သဖြင့် <b>ဤနေရာရှိ ဆဋ္ဌမတန်းသည် အလယ်တန်း၏ ပထမနှစ် ဖြစ်ပါသည်</b>။ စာမျက်နှာများသည် ကျောင်းသင်ခန်းစာနှင့် တွဲဖက်လေ့ကျင့်ရန် ပုစ္ဆာဖြေရှင်းခြင်းများ ဖြစ်ပါသည်။ <b>နိုင်ငံတော်သင်ရိုးနှင့် ခေါင်းစဉ်တစ်ခုချင်း တိုက်ဆိုင်ထားခြင်း မရှိသေးပါ</b>။ မှော်စတုရန်း၊ အနုတ်ကိန်း၊ ခိုအိမ်နိယာမကဲ့သို့ သင်ရိုးထက် ပိုသော အကြောင်းအရာအချို့ကိုလည်း ရည်ရွယ်၍ ထည့်ထားပါသည်။ ဖော်ပြထားသော အတန်းကို မကြည့်ဘဲ သင့်ကလေးနှင့် ကိုက်ညီသော စာမျက်နှာကို ရွေးပါ။ စာမျက်နှာတိုင်း၏ အဆုံးတွင် လေ့ကျင့်ပေးသည့်အရာ၊ မှားတတ်သည့်အချက်များနှင့် အကြံပြုချက် ပါရှိပါသည်။</p>
   <h3>အဖြေရိုက်ထည့်ခြင်း</h3>
-  <p>အဖြေကွက်တွင် ကိန်းပြည့်၊ ဒသမကိန်း (<code>0.625</code>)၊ အပိုင်းကိန်း (<code>7/4</code>)၊ ကိန်းရော (<code>1 3/4</code>) နှင့် အနုတ်ကိန်း (<code>-5</code>) တို့ကို ထည့်နိုင်ပါသည်။ သာမန်ဂဏန်းဖြင့်ဖြစ်စေ မြန်မာဂဏန်း (<code>၁၂၃</code>) ဖြင့်ဖြစ်စေ ရိုက်နိုင်ပါသည်။ စာမျက်နှာရှိ ဂဏန်းအားလုံးကို မြန်မာဂဏန်းဖြင့် ကြည့်လိုလျှင် အပေါ်ဘက်ရှိ <b data-keep-digits>၁၂၃</b> ကို နှိပ်ပါ။ အပိုင်းကိန်းကို <b>အငယ်ဆုံးပုံစံ</b>ဖြင့် ဖြေရပါမည်။ <code>10/24</code> ကဲ့သို့ တန်ဖိုးတူသော အပိုင်းကိန်းကို ထည့်လျှင် ချုံ့ရန် သတိပေးပါမည်။ ယူနစ်ကို မရေးဘဲ ထားနိုင်ပါသည်။ ကလေးက အင်္ဂလိပ်လိုဖြစ်စေ မြန်မာလိုဖြစ်စေ ယူနစ် ရေးလျှင် မေးခွန်းက တောင်းသော ယူနစ် ဖြစ်ရပါမည်။ ထို့ကြောင့် စင်တီမီတာဖြင့် ဖြေရမည့် အလျားအတွက် <code>80 kg</code> ကို လက်မခံပါ။</p>
+  <p>အဖြေကွက်တွင် ကိန်းပြည့်၊ ဒသမကိန်း (<code>0.625</code>)၊ အပိုင်းကိန်း (<code>7/4</code>)၊ ကိန်းရော (<code>1 3/4</code>) နှင့် အနုတ်ကိန်း (<code>-5</code>) တို့ကို ထည့်နိုင်ပါသည်။ သာမန်ဂဏန်းဖြင့်ဖြစ်စေ မြန်မာဂဏန်း (<code>၁၂၃</code>) ဖြင့်ဖြစ်စေ ရိုက်နိုင်ပါသည်။ ကိန်းပြည့်ကို ဂဏန်းချည်းသာ ရိုက်ရပါမည်။ <code>20000</code> ဟု ရိုက်ပါ။ <code>20,000</code>၊ <code>20.000</code>၊ <code>20 000</code> ဟု မရိုက်ပါနှင့်။ ဒသမကိန်းတွင် အစက် သို့မဟုတ် ကော်မာ သုံးနိုင်ပါသည် (<code>0.5</code> သို့မဟုတ် <code>0,5</code>)။ စာမျက်နှာရှိ ဂဏန်းအားလုံးကို မြန်မာဂဏန်းဖြင့် ကြည့်လိုလျှင် အပေါ်ဘက်ရှိ <b data-keep-digits>၁၂၃</b> ကို နှိပ်ပါ။ အပိုင်းကိန်းကို <b>အငယ်ဆုံးပုံစံ</b>ဖြင့် ဖြေရပါမည်။ <code>10/24</code> ကဲ့သို့ တန်ဖိုးတူသော အပိုင်းကိန်းကို ထည့်လျှင် ချုံ့ရန် သတိပေးပါမည်။ ယူနစ်ကို မရေးဘဲ ထားနိုင်ပါသည်။ ကလေးက အင်္ဂလိပ်လိုဖြစ်စေ မြန်မာလိုဖြစ်စေ ယူနစ် ရေးလျှင် မေးခွန်းက တောင်းသော ယူနစ် ဖြစ်ရပါမည်။ ထို့ကြောင့် စင်တီမီတာဖြင့် ဖြေရမည့် အလျားအတွက် <code>80 kg</code> ကို လက်မခံပါ။</p>
   <h3>ဈေးနှုန်းနှင့် အတိုင်းအတာများ</h3>
   <p>ဈေးနှုန်းများကို ကျပ်ဖြင့် ဖော်ပြထားပြီး တွက်ရလွယ်ရန် စိတ်ကူးဖြင့် သတ်မှတ်ထားခြင်း ဖြစ်ပါသည်။ လက်ရှိ ပေါက်ဈေး မဟုတ်ပါ။ ရိုးရာအတိုင်းအတာများမှာ အမှန်ဖြစ်ပါသည်။ 1 ပိဿာသည် 100 ကျပ်သား (1.63 ကီလိုဂရမ်ခန့်) ဖြစ်ပြီး ဆန် 1 တင်းသည် 16 ပြည် ဖြစ်ပါသည်။</p>
   <h3>ကျေးဇူးတင်လွှာနှင့် လိုင်စင်</h3>

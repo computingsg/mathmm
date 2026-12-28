@@ -60,8 +60,8 @@ pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answe
 // decimal commas, thousands, units and Burmese digits and words
 // many keyboards make it easy to type the letter ဝ (wa) for the digit ၀ (zero)
 pc.push([{ answer: 105 }, '၁ဝ၅', true], [{ answer: 0 }, 'ဝ', true]);
-pc.push([{ answer: 0.5 }, '0,5', true], [{ answer: 25 }, '2,5', false], [{ answer: 2.5 }, '၂,၅', true], [{ answer: 0.125 }, '0,125', true], [{ answer: 1200 }, '1,200', true], [{ answer: 1200 }, '1,200 kyats', true],
-  [{ answer: 1234567 }, '1,234,567', true], [{ answer: 1234.5 }, '1,234.5', true], [{ answer: 123 }, '1,2,3', false], [{ answer: 14000 }, '၁၄,၀၀၀ ကျပ်', true],
+pc.push([{ answer: 0.5 }, '0,5', true], [{ answer: 25 }, '2,5', false], [{ answer: 2.5 }, '၂,၅', true], [{ answer: 0.125 }, '0,125', true], [{ answer: 1200 }, '1,200', false], [{ answer: 1200 }, '1,200 kyats', false],
+  [{ answer: 1234567 }, '1,234,567', false], [{ answer: 1234.5 }, '1,234.5', false], [{ answer: 123 }, '1,2,3', false], [{ answer: 14000 }, '၁၄,၀၀၀ ကျပ်', false],
   [{ answer: 50 }, '50%', true], [{ answer: 5 }, '5 cm³', true], [{ answer: 5 }, '5 cm2', true], [{ answer: 12 }, '12 စတုရန်းမီတာ', true], [{ answer: 12 }, '12 mm', true], [{ answer: 3 }, '3 လ', true], [{ answer: 3 }, '3 weeks', true], [{ answer: 3 }, '3 days', true],
   [{ kind: 'set', answer: [3, 5] }, '၃ သို့မဟုတ် ၅', true], [{ kind: 'pair', answer: [2, 5] }, '2 နှင့် 5', true], [{ answer: 0.5 }, '၁၀/၂၀', false], [{ answer: 0.5 }, '၁/၂', true]);
 for (const [b, v, exp] of pc) if (checkBlank(b, v) !== exp) { bad++; console.log('PARSER FAIL', b, v); }
@@ -86,7 +86,7 @@ const marks = [
   ['{f:0,1} of the tank', [{ answer: 1 }, { answer: 3 }], ['2', '4'], 'value', 'value,value', 'not right', 'simplest'],
   ['{f:0,1}', [{ answer: 6 }, { answer: 8 }], ['3', '4'], 'nearly', 'equal,equal', 'another form', 'simplest'],
   ['{f:0,1} and {2}', [{ answer: 1 }, { answer: 2 }, { answer: 9 }], ['2', '4', '8'], 'value', 'form,form,value', 'simplest form|Answer 3 is not right', ''],
-  ['{0} kyats', one(1500), ['K1,500'], '', '', '', ''], ['{0} kyats', one(1500), ['1500 Ks'], '', '', '', ''], ['{0} kyats', one(1500), ['၁,၅၀၀ ကျပ်'], '', '', '', ''], ['{0} ကျပ်ပါ', one(1500), ['1500 kyats'], '', '', '', ''],
+  ['{0} kyats', one(1500), ['K1,500'], 'entry', 'sep', '20000', ''], ['{0} kyats', one(1500), ['1500 Ks'], '', '', '', ''], ['{0} kyats', one(1500), ['၁,၅၀၀ ကျပ်'], 'entry', 'sep', '20000', ''], ['{0} ကျပ်ပါ', one(1500), ['1500 kyats'], '', '', '', ''],
   ['{0} kyats', one(1500), ['$1500'], 'nearly', 'unit', 'kyats', ''], ['{0} ကျပ်', one(50), ['50 ကျပ်သား'], 'nearly', 'unit', 'kyats', ''], ['{0} ကျပ်သား', one(50), ['50 ကျပ်'], 'nearly', 'unit', 'ticals', ''], ['{0} viss', one(2), ['၂ ပိဿာ'], '', '', '', ''],
   // Burmese digits and words
   ['{0}', one(0.5), ['၂/၄'], 'nearly', 'form', 'simplest form', ''], ['{0}', one(0.5), ['၂/၆'], 'value', 'value', 'does not have the right value', 'simplest'], ['{0}', one(0.5), ['၁/၀'], 'entry', 'zero', 'cannot be', same], ['{f:0,1}', [{ answer: 1 }, { answer: 2 }], ['၂', '၄'], 'nearly', 'form,form', 'simplest form', ''],
@@ -146,6 +146,16 @@ for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br
 {
   const { execFileSync } = await import('child_process');
   try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
+}
+// ----- typing numbers (js/numbers.js): digits only in a big number, a point or a comma in a decimal -----
+{
+  const { diagnoseBlank } = await import('./js/marking.js');
+  const no = [[20000, '20,000'], [20000, '20.000'], [20000, '20 000'], [20000, '20\u00a0000'], [20, '20.000'], [1250000, '1.250.000'], [1250000, '1,250,000'], [1125, '1,125'], [1125, '1.125'], [1250.5, '1,250.5'], [1250.5, '1.250,5'], [400, '1,200/3'], [-20000, '-20,000']];
+  const yes = [[20000, '20000'], [0.5, '0,5'], [0.5, '0.5'], [-0.5, '-0,5'], [0.625, '0,625'], [1.125, '1,125'], [1.125, '1.125'], [1250.5, '1250,5'], [1250.5, '1250.5'], [0.75, '3/4'], [1.75, '1 3/4']];
+  for (const [answer, v] of no) if (diagnoseBlank({ answer }, v) !== 'sep') { bad++; console.log('TYPING FAIL', answer, v, 'should ask for digits only'); }
+  for (const [answer, v] of yes) if (diagnoseBlank({ answer }, v) !== '') { bad++; console.log('TYPING FAIL', answer, v, 'should be accepted'); }
+  for (const [answer, v] of [[25, '2,5'], [625, '0,625'], [125, '12,5'], [7, '20,5']]) if (checkBlank({ answer }, v)) { bad++; console.log('TYPING FAIL', answer, v, 'should be wrong'); }
+  for (const [answer, v, ok] of [[[2, 5], '2,5', true], [[2, 500], '2,500', true], [[2026, 2027], '2026 or 2027', true], [[2026, 2027], '2,026 or 2,027', false], [[2026, 2027], '2.026 or 2.027', false]]) if (checkBlank({ kind: 'set', answer }, v) !== ok) { bad++; console.log('TYPING FAIL set', answer, v); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);
