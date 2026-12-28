@@ -75,7 +75,7 @@ function shell() {
   nav.append(dig);
   const foot = document.querySelector('.foot');
   foot.innerHTML = `<p>${tr('Free maths-thinking practice for Myanmar pupils from Grade 1 to Grade 6. Questions and stories are set in Myanmar. Scene illustrations are AI-generated; Shwe Zee and all maths diagrams are hand-drawn SVG.')}</p>
-  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>
+  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://computing.sg/mathsg/" rel="noopener">SG Maths Thinkers</a>')}</p>
   <p>${tr('Other countries: {0}', '<a href="https://computing.sg/aseanmath/">Maths Thinkers around ASEAN</a>')}</p>`;
 }
 shell();
@@ -340,7 +340,7 @@ function renderProgress() {
 }
 
 // ---------- For parents & teachers (English and Burmese versions) ----------
-const ORIGINAL = 'https://github.com/computingsg/mathsg';
+const ORIGINAL = 'https://computing.sg/mathsg/';
 const LICENCE = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
 const REPO = 'https://github.com/computingsg/mathmm';
 const ABOUT_EN = `
