@@ -7,10 +7,10 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS, loadTopic, isLoaded } from './content/load.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change every one at once (AUTHORING.md, "Marking and saved progress").
-import { renderQuestion } from './engine.js?v=mm7';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=mm7';
-import { sectionNav, clearSectionNav } from './lesson.js?v=mm7';
-import { t as tr, isMy, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=mm7';
+import { renderQuestion } from './engine.js?v=mm8';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=mm8';
+import { sectionNav, clearSectionNav } from './lesson.js?v=mm8';
+import { t as tr, isMy, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=mm8';
 import { myanmarDigitsOn, setMyanmarDigits } from './digits.js';
 import * as A from './art.js';
 import { parasol, tray } from './lacquer.js';
@@ -72,7 +72,8 @@ function shell() {
   nav.append(dig);
   const foot = document.querySelector('.foot');
   foot.innerHTML = `<p>${tr('Free maths-thinking practice for Myanmar pupils from Grade 1 to Grade 6. Questions and stories are set in Myanmar. Scene illustrations are AI-generated; Shwe Zee and all maths diagrams are hand-drawn SVG.')}</p>
-  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>`;
+  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>
+  <p>${tr('Other countries: {0}', '<a href="https://computing.sg/aseanmath/">Maths Thinkers around ASEAN</a>')}</p>`;
 }
 shell();
 

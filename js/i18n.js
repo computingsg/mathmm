@@ -2,7 +2,7 @@
 //  - The choice is kept in localStorage ('mmthinkers-lang'); ?lang=my or ?lang=en in the URL sets it once.
 //  - t(english, ...args) returns the Burmese version of a UI string in Burmese mode ({0}, {1} are filled from args).
 //  - Catalog titles and blurbs: i18n/my/catalog.json (English → Burmese), applied once at startup.
-//  - Topic content: js/i18n/my/<level>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
+//  - Topic content: js/i18n/my/topics/<topic id>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
 //    Each entry is "<topicId>|<path>": [hash of the English, Burmese]; a stale or missing entry leaves the English in place.
 import { walk, hash } from './walk.js';
 
@@ -104,6 +104,7 @@ export const MY = {
   'Choose a grade': 'အတန်းရွေးပါ',
   'All grades': 'အတန်းအားလုံး',
   'Loading…': 'ဖွင့်နေပါတယ်…',
+  'Other countries: {0}': 'အခြားနိုင်ငံများ - {0}',
   'This page did not load. Check the internet connection, then try again.': 'ဤစာမျက်နှာကို ဖွင့်၍မရပါ။ အင်တာနက်ကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။',
   'Try again': 'ထပ်ကြိုးစားပါ',
   // lists
