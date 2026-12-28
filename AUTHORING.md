@@ -87,6 +87,7 @@ Each entry remembers the English it was made from. When the English changes, the
 - Run the scripts in `tools/verify/` for the units you changed.
 - Look at the page in both languages, at 1200 and 390 pixels wide.
 - After a change to CSS or shared JavaScript, raise `?v=` in `index.html`. Put a new shared helper in a new file, because an old cached file would lack it and break the page.
+- **After adding, moving or renaming a topic, a question id or a topic picture:** run `node tools/summary.mjs`. The site first loads only `js/content/summary.js` (topic ids, question ids, pictures) and fetches a topic's own unit file when a pupil opens it (`js/content/load.js`). `tests.mjs` fails while the summary is out of date. The local words are built the same way, one file per topic, in `js/i18n/my/topics/`.
 
 ## Marking and saved progress (December 2026)
 

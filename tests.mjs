@@ -5,7 +5,7 @@ import { checkQuestion, checkBlank, answerText, THINK } from './js/engine.js';
 import { diagnose, feedback } from './js/marking.js';
 import { UNITS, boxContext } from './js/units.js';
 import { getQ, setQ, noteMiss, noteShown, noteSolved, topicScore, scoreLine, resetAll } from './js/store.js';
-import { readFileSync } from 'fs';
+import { readdirSync, readFileSync } from 'fs';
 let n = 0, bad = 0;
 const fail = (t, q, m) => { bad++; console.log(`FAIL ${t}/${q.id}: ${m}`); };
 for (const [tid, t] of Object.entries(TOPICS)) {
@@ -104,7 +104,7 @@ for (const [template, blanks, typed, kind, whys, has, not] of marks) {
   if (miss) { bad++; console.log(`FAIL marking ${template} ${typed}: ${d.kind} [${d.whys}] ${text}`); }
 }
 const myText = {};
-for (const l of ['p1', 'p2', 'p3', 'p4', 'p5', 'p6']) Object.assign(myText, JSON.parse(readFileSync(new URL(`./js/i18n/my/${l}.json`, import.meta.url), 'utf8')));
+Object.assign(myText, ...readdirSync(new URL('./js/i18n/my/topics/', import.meta.url)).map(f => JSON.parse(readFileSync(new URL('./js/i18n/my/topics/' + f, import.meta.url), 'utf8'))));
 // the printed unit is accepted, and a contradictory one is not, in every number box on the site, in both languages
 for (const [tid, t] of Object.entries(TOPICS)) for (const q of [...(t.types || []).flatMap(x => x.practice || []), ...(t.practice || [])]) if (q.type === 'blanks') {
   const my = myText[`${tid}|practice.${(t.practice || []).indexOf(q)}.template`]?.[1];
@@ -141,6 +141,11 @@ for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br
   is('old records', scoreLine(topicScore(topic)), '1 on your own · 1 with help · 1 solution opened · 6 left');
   noteSolved('T', 'c'); is('old reveal, then solved', getQ('T', 'c').status, 'later');
   resetAll();
+}
+// ----- the browser loads one topic at a time: its list of topics is up to date, and each topic arrives whole -----
+{
+  const { execFileSync } = await import('child_process');
+  try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);

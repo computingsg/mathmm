@@ -1,5 +1,5 @@
 // Progress kept on this device (localStorage, falls back to memory).
-import { t } from './i18n.js?v=mm6';
+import { t } from './i18n.js?v=mm7';
 const KEY = 'mmthinkers:v1';
 let mem = {};
 function load() {
