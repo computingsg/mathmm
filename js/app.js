@@ -141,7 +141,7 @@ const btnAdults = (style = '') => `<a class="btn alt" href="#/about"${style ? ` 
 
 // One painted parasol per grade.
 const PARASOLS = {
-  p1: { c1: '#b8321f', c2: '#d2553c' }, p2: { c1: '#bd7d12', c2: '#dca03a' }, p3: { c1: '#3f7a45', c2: '#63985a' },
+  p1: { c1: '#b8321f', c2: '#d2553c' }, p2: { c1: '#946008', c2: '#dca03a' }, p3: { c1: '#3f7a45', c2: '#63985a' },
   p4: { c1: '#2c638f', c2: '#4b86b3' }, p5: { c1: '#6d3570', c2: '#91568f' }, p6: { c1: '#166660', c2: '#3b8b83' },
 };
 // The pages on everyday life in Myanmar, shown together on the home page.

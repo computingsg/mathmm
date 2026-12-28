@@ -5,8 +5,9 @@ const S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linec
 let uid = 0;
 const limb = (d, c, w = 10) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
 const id = p => `${p}${++uid}`;
+// Without a label the drawing is decoration, and screen readers skip it.
 export const svg = (vb, inner, label = '', extra = '') =>
-  `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" ${extra}>${label ? `<title>${label}</title>` : ''}${inner}</svg>`;
+  `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} ${extra}>${label ? `<title>${label}</title>` : ''}${inner}</svg>`;
 
 /* ---------------- Shwe Zee the golden owl (mascot): gold with cinnabar lacquer patterns, like the lucky owls of Myanmar ---------------- */
 const OWL = { gold: '#efb93c', deep: '#c98a1b', pale: '#fdeec2', red: '#c8372a', green: '#3f7a55', eye: '#fffaf0' };
