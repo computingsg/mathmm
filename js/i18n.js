@@ -294,6 +294,7 @@ export const MY = {
   'I cannot read {box}. Type just the number, like <b>12</b>, <b>0.5</b> or <b>3/4</b>.': '{box} ကို ဖတ်လို့ မရပါ။ <b>12</b>၊ <b>0.5</b>၊ <b>3/4</b> လို ဂဏန်းကိုပဲ ရိုက်ပါ။',
   'I cannot read that answer. Look at the example under the box.': 'ဒီအဖြေကို ဖတ်လို့ မရပါ။ အကွက်အောက်က ဥပမာကို ကြည့်ပါ။',
   'I cannot read {box}. Look at the example under the boxes.': '{box} ကို ဖတ်လို့ မရပါ။ အကွက်အောက်က ဥပမာကို ကြည့်ပါ။',
+  'Slide sideways to see the rest': 'ကျန်တာကို ကြည့်ဖို့ ဘေးဘက်ကို ဆွဲပါ',
   'How to type numbers': 'ဂဏန်း ရိုက်နည်း',
   'Type a whole number with digits only. Leave out any comma, point or space you see inside a big number.': 'ကိန်းပြည့်ကို ဂဏန်းချည်းပဲ ရိုက်ပါ။ ကိန်းကြီးတွေထဲမှာ မြင်ရတဲ့ ကော်မာ၊ အစက်၊ ကွက်လပ်တွေကို မရိုက်ပါနဲ့။',
   'Accepted': 'လက်ခံတယ်',

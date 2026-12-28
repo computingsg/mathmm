@@ -15,8 +15,10 @@ import { myanmarDigitsOn, setMyanmarDigits } from './digits.js';
 import * as A from './art.js';
 import { parasol, tray } from './lacquer.js';
 import { mountNumberNote } from './numbers.js?v=mm9';
+import { mountWide } from './wide.js?v=mm11';
 
 const main = document.getElementById('main');
+mountWide(main, tr);
 const SITE = 'MM Maths Thinkers';
 
 // Levels: #/ is the all-levels index; each level has its own home (#/p1 … #/p6). Topic links (#/t/id) work from anywhere.
